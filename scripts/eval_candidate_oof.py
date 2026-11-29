@@ -23,6 +23,9 @@ A candidate is data (a JSON file):
      "real_augment": null,        # {"target": 60, "max_factor": 2, "k": 5, "swap": 0.5, "weight": 0.5}:
                                   # per fold, new rows for rare classes made from pairs of that fold's
                                   # REAL training rows (train_xgb_misconception.augment_real_rows)
+     "extra_rows": null,          # {"csv": "<path>", "weight": 1.0}: rows from other problems added to
+                                  # every fold's training set and never scored (row_id, label,
+                                  # problem_id, then features; build_codenet_verified_rows.py)
      "calibration": "served",     # served | refit: temperature and threshold
      "bars": "served",            # served | none | cross_fit | {class: bar}
      "include_dev_gold": false,   # also train and score on the dev-gold rows (training-side)
@@ -91,7 +94,7 @@ MIN_SUPPORT = 10
 DEFAULTS: dict[str, Any] = {
     "variant": "execution", "profile": None, "balance": "none", "synthetic_multiplier": 1.0,
     "synthetic_class_weight": {}, "exclude_prefixes": None, "synthetic_cap": None, "drop_features": [],
-    "drop_rule_only": False, "real_augment": None,
+    "drop_rule_only": False, "real_augment": None, "extra_rows": None,
     "calibration": "served", "bars": "served", "include_dev_gold": False, "run_records": True,
     "folds": 3, "repeats": 3, "seed": 7,
 }
@@ -175,6 +178,23 @@ def weights(rows: list[dict[str, Any]], cand: dict[str, Any]) -> np.ndarray:
     return w
 
 
+def extra_training_rows(cand: dict[str, Any], features: list[str], classes: list[str]):
+    """(X, y, w) of the candidate's `extra_rows`: training-only rows from problems no scored row comes
+    from. Rule-only labels get weight 0 under `drop_rule_only`, as the scored rows do."""
+    spec = cand["extra_rows"]
+    if not spec:
+        return np.zeros((0, len(features))), np.zeros(0, dtype=int), np.zeros(0)
+    X, y = [], []
+    with (ROOT / spec["csv"]).open(newline="", encoding="utf-8") as fh:
+        for rec in csv.DictReader(fh):
+            X.append([float(rec[f]) if rec.get(f) not in (None, "", "nan", "NaN") else math.nan for f in features])
+            y.append(classes.index(rec["label"]))
+    w = np.full(len(y), float(spec.get("weight", 1.0)))
+    if cand["drop_rule_only"]:
+        w = w * np.array([classes[k] not in T.RULE_ONLY_LABELS for k in y], dtype=float)
+    return np.array(X, dtype=float).reshape(len(y), len(features)), np.array(y, dtype=int), w
+
+
 def oof_probabilities(rows, features: list[str], classes: list[str], cand: dict[str, Any]):
     """Per-repeat out-of-fold raw probabilities (repeats x rows x classes) and the fold of each row per repeat."""
     from sklearn.model_selection import StratifiedGroupKFold
@@ -191,6 +211,7 @@ def oof_probabilities(rows, features: list[str], classes: list[str], cand: dict[
         # per class, so the served label encoder still matches, and those rows teach nothing.
         w_all = w_all * np.array([r["label"] not in T.RULE_ONLY_LABELS for r in rows], dtype=float)
     aug = cand["real_augment"]
+    X_ex, y_ex, w_ex = extra_training_rows(cand, features, classes)
     for rep in range(cand["repeats"]):
         splitter = StratifiedGroupKFold(cand["folds"], shuffle=True, random_state=cand["seed"] + rep)
         for k, (tr, va) in enumerate(splitter.split(X, y, groups)):
@@ -201,6 +222,8 @@ def oof_probabilities(rows, features: list[str], classes: list[str], cand: dict[
                 X_tr = np.vstack([X_tr, X_new])
                 y_tr = np.concatenate([y_tr, y_new])
                 w_tr = np.concatenate([w_tr, np.full(len(y_new), float(aug.get("weight", 0.5)))])
+            if len(y_ex):
+                X_tr, y_tr, w_tr = np.vstack([X_tr, X_ex]), np.concatenate([y_tr, y_ex]), np.concatenate([w_tr, w_ex])
             reps[rep, va] = T._fit_predict(X_tr, y_tr, w_tr, X[va], cand["seed"], len(classes))
             fold_of[rep, va] = k
     return reps, fold_of, y
