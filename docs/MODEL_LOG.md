@@ -580,7 +580,10 @@ with 208 dev-gold rows held out, 1,557 in all). The ids of those rows were never
 rows the way the plain profile does (train split, human-labelled real rows, the three allowed
 synthetic families) from the files at the tag gives 2,184 train rows (1,368 real-source, 816
 synthetic), not 1,349. The data files were re-merged after the model was trained, so the hashes above
-identify the pool as committed, not the rows the model used. The split of the 1,349 into 800
-real-source and 549 synthetic comes from the team's work plan of 16 November and cannot be checked
-from the committed files. Models trained from now on write `training_row_ids.txt` and list its hash in
-`dataset_manifest.json`, so this limit applies to this model only.
+identify the pool as committed, not the rows the model used.
+
+Added 29 November: the split of those rows is recorded even though their ids are not.
+`calibrator.json` at the tag gives `fitted_on.rows: 1349` and `fitted_on.non_synthetic_rows: 800`
+for the execution variant, so 800 rows are real-source and 549 synthetic. The trainer now writes
+`training_row_ids.txt` and the manifest lists its hash. The manifest for the model served since
+22 November (`8860b506`) has no row list either, so its training row ids are not recorded.
