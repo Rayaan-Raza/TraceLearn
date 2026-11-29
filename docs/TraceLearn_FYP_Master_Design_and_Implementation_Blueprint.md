@@ -1322,7 +1322,7 @@ TraceLearn | FYP Master Design and Implementation Blueprint
 
 ## **Implementation update, 22 November 2026: evidence records, hint selection and screens** 
 
-Written by Eman Ihsan from the code on `main` (commit eec9639). It describes what is running, and says so where something is still open. The decision order and the background queue are Rayaan's section; learner-state transitions are Umaima's.
+Written by Eman Ihsan from the code on `main` (commit eec9639) and updated on 29 November from commit 48d47b9. It describes what is running. The decision order and the background queue are Rayaan's section; learner-state transitions are Umaima's.
 
 #### **Evidence records** 
 
@@ -1332,21 +1332,21 @@ Every observation about a submission is one evidence record: a source, a code, a
 
 The model contributes one record, with a distinct code for each outcome so a teacher can tell them apart. `MODEL_PREDICTION` supports one misconception and is weighted by the probability times a ceiling of 0.40. `MODEL_ABSTAINED` and `MODEL_OTHER_ERROR` are neutral with weight 0: they say the classifier was unsure, or that nothing modelled fits, which is not evidence for any one belief. `MODEL_SHADOW` has weight 0 and is kept only for comparison. The `details` object is the prediction as stored (variant, model hash, label, probability, threshold, temperature, top three, missing-feature count).
 
-Open: the stage that decided a prediction (classifier, repair check, and later the narrow repairs and class rules) is stored on the pull requests #19 to #21 but not on `main` yet. Until it is, a repair decision is stored with probability 1.0, which is not a measured figure.
+Each stored prediction says which stage decided it (`decision_source`). The classifier always runs first, so its own answer and probabilities are kept (`classifier_label`, `classifier_probability`, `classifier_abstained`). The rule stages are then tried in order, and the first that fires decides: `class_rule`, `repair`, `narrow_repair`. A rule does not report certainty; it reports the lower 95% Wilson bound of its measured precision on training-side rows (about 0.94, 0.82 and 0.72). MISSING_BASE_CASE and WRONG_LOOP_DIR are named only by rules. The class-rule figure rests on synthetic rows: its one fire on a real training-side row was wrong.
 
 #### **Hint selection** 
 
 `hint_levels` decides what a student can be shown. An uncertain diagnosis, or one that needs teacher review, gets one generic hint. Otherwise a problem-specific hint in `problem_hints` is used, and failing that the template for the misconception. The bank stores its C++ hints under the bank code (for example `CPP-M05`) while a diagnosis holds the backend code (`CPP_RANGE_CHECK`), so the query accepts every spelling the mapping table knows. The bank supplies three levels per problem and the templates four; there is no fifth level in the code.
 
-`select_hint` starts at the lowest level. It starts at level 2 instead when a model prediction is given that is not abstained, is not OTHER_ERROR, has probability of 0.75 or more, and a level 2 exists. The student then asks for further levels one at a time (`POST /submissions/{id}/next-hint`), and every level shown is stored as a `HintEvent`.
+`select_hint` starts at the lowest level. It starts at level 2 instead when a model prediction is given that is not abstained, is not OTHER_ERROR, names the same misconception as the hint, has probability of 0.75 or more, and a level 2 exists. The student then asks for further levels one at a time (`POST /submissions/{id}/next-hint`), and every level shown is stored as a `HintEvent`.
 
-Open: on `main`, `SubmissionService.diagnose` does not pass a prediction to `select_hint`, so the level-2 shortcut cannot fire in a real submission. Pull request #20 passes the stored prediction and adds a guard that it must name the same misconception as the hint; the integration test for this is pull request #24.
+`SubmissionService.diagnose` reads the stored `MODEL_PREDICTION` record and passes it to `select_hint`, so the shortcut works the same on the background worker and after a restart. Shadow, abstained and OTHER_ERROR records are ignored. Under the default `model_first` fusion a confident prediction also moves the diagnosis to its class, so a different-class mismatch arises only when the rules decide. `backend/tests/test_hint_integration.py` checks this through the real submission path.
 
 #### **What each screen shows** 
 
 Student screens: Dashboard and Progress (charts of the student's own states), Practice and Problem (the problem and the editor), Result (test outcomes, then the diagnosis area and the hints; while a diagnosis is pending it polls for it), Submissions and Submission detail (earlier attempts with their hints), and Classroom. A student sees an area name and a hint, not raw probabilities, and never sees OTHER_ERROR as a finding.
 
-Teacher screens: Classroom and Class overview, Students and Student details, Misconceptions, assignment screens with a per-assignment chart, Research, and Submission detail. Submission detail shows the code, the current-only and history-aware diagnoses side by side, the model panel, the evidence grouped by source with weights, every test including hidden ones, and the confirm or correct form that records a teacher review. Research shows experiment metrics and the classifier's training-time figures. Pull request #30 changes the model panel to say which stage decided and to label a rule's figure as a measured precision.
+Teacher screens: Classroom and Class overview, Students and Student details, Misconceptions, assignment screens with a per-assignment chart, Research, and Submission detail. Submission detail shows the code, the current-only and history-aware diagnoses side by side, the model panel, the evidence grouped by source with weights, every test including hidden ones, and the confirm or correct form that records a teacher review. Research shows experiment metrics and the classifier's training-time figures. The model panel says which stage decided, labels a rule's figure as the measured precision of that check, and keeps the classifier's own answer beneath it.
 
 ## **Implementation update, 23 November 2026: learner-state transitions for C++** 
 
