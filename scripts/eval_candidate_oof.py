@@ -30,6 +30,9 @@ A candidate is data (a JSON file):
      "bar_min_precision": null,   # cross_fit bars: the precision a class must reach (tune_class_thresholds
                                   # MIN_PRECISION, default 0.5); a higher floor keeps a class silent unless
                                   # it is reliable
+     "two_stage": false,          # stage 1: misconception vs OTHER_ERROR (binary); stage 2: which named class,
+                                  # trained on the named rows only. P(OTHER) = 1 - p1, P(c) = p1 * p2(c); the
+                                  # result goes through the same calibration, bars and runtime
      "add_features": [],          # features added to the served variant's list (schema 1.3 printing signals)
      "extra_rows": null,          # {"csv": "<path>", "weight": 1.0}: rows from other problems added to
                                   # every fold's training set and never scored (row_id, label,
@@ -102,7 +105,7 @@ MIN_SUPPORT = 10
 DEFAULTS: dict[str, Any] = {
     "variant": "execution", "profile": None, "balance": "none", "synthetic_multiplier": 1.0,
     "synthetic_class_weight": {}, "exclude_prefixes": None, "synthetic_cap": None, "drop_features": [],
-    "drop_rule_only": False, "real_augment": None, "extra_rows": None, "split_classes": None, "add_features": [], "bar_min_precision": None,
+    "drop_rule_only": False, "real_augment": None, "extra_rows": None, "split_classes": None, "add_features": [], "bar_min_precision": None, "two_stage": False,
     "calibration": "served", "bars": "served", "include_dev_gold": False, "run_records": True,
     "folds": 3, "repeats": 3, "seed": 7,
 }
@@ -216,6 +219,30 @@ def extra_training_rows(cand: dict[str, Any], features: list[str], classes: list
     return np.array(X, dtype=float).reshape(len(y), len(features)), np.array(y, dtype=int), w, g
 
 
+def fit_predict(X_tr, y_tr, w_tr, X_ev, cand: dict[str, Any], classes: list[str]) -> np.ndarray:
+    """One model, or with `two_stage` two: a binary misconception-vs-OTHER_ERROR model, and a model
+    over the named classes trained on the named rows only, so OTHER_ERROR never competes with them.
+    Both use the trainer's profile and weights."""
+    n = len(classes)
+    if not cand["two_stage"]:
+        return T._fit_predict(X_tr, y_tr, w_tr, X_ev, cand["seed"], n)
+    other = classes.index(OTHER_LABEL)
+    from xgboost import XGBClassifier
+    # The trainer's model is multi:softprob, which XGBoost refuses for two classes: the binary stage
+    # uses binary:logistic with the same profile parameters.
+    stage1 = XGBClassifier(**T.PROFILES[T._ACTIVE_PROFILE], objective="binary:logistic", eval_metric="logloss",
+                           tree_method="hist", random_state=cand["seed"], n_jobs=1, verbosity=0)
+    stage1.fit(X_tr, (y_tr != other).astype(int), sample_weight=w_tr)
+    p1 = stage1.predict_proba(X_ev)[:, 1]
+    named = y_tr != other
+    p2 = T._fit_predict(X_tr[named], y_tr[named], w_tr[named], X_ev, cand["seed"], n)
+    p2[:, other] = 0.0
+    p2 = p2 / np.clip(p2.sum(axis=1, keepdims=True), 1e-12, None)
+    out = p2 * p1[:, None]
+    out[:, other] = 1.0 - p1
+    return out
+
+
 def oof_probabilities(rows, features: list[str], classes: list[str], cand: dict[str, Any]):
     """Per-repeat out-of-fold raw probabilities (repeats x rows x classes) and the fold of each row per repeat."""
     from sklearn.model_selection import StratifiedGroupKFold
@@ -248,7 +275,7 @@ def oof_probabilities(rows, features: list[str], classes: list[str], cand: dict[
                 m = np.array([c is None or c in train_clusters for c in g_ex], dtype=bool)
                 X_tr = np.vstack([X_tr, X_ex[m]])
                 y_tr, w_tr = np.concatenate([y_tr, y_ex[m]]), np.concatenate([w_tr, w_ex[m]])
-            reps[rep, va] = T._fit_predict(X_tr, y_tr, w_tr, X[va], cand["seed"], len(classes))
+            reps[rep, va] = fit_predict(X_tr, y_tr, w_tr, X[va], cand, classes)
             fold_of[rep, va] = k
     return reps, fold_of, y
 

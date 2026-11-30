@@ -375,6 +375,34 @@ its printing features, and the precision floor on the bars. The next step on tha
 two-stage decision (section 5.4, item 2), and, if the team accepts the trade, the near-miss
 `split_fmt_p08` candidate (OTHER_ERROR_SPLIT.md section 7.4).
 
+## 7. Two-stage decision (2026-11-30)
+
+Harness key `two_stage` (`eval_candidate_oof.fit_predict`). Stage 1 is a binary misconception-vs-
+OTHER_ERROR XGBoost (`binary:logistic`, same profile). Stage 2 is the multi-class model trained on the
+named rows only, so OTHER_ERROR never competes with the named classes. The two combine as
+P(OTHER) = 1 − p₁ and P(c) = p₁·p₂(c), and the result goes through the same calibration, cross-fitted
+bars (0.8 floor) and runtime. Each two-stage candidate is compared with its single-stage twin.
+
+| Candidate | False alarm | Precision | Recall | Estimable macro-F1 |
+|---|---:|---:|---:|---:|
+| s0_ref_p08 (single stage, no split) | 24/998 | 0.805 | 0.526 | 0.611 |
+| t0_two_stage_p08 | 22/998 | 0.796 | 0.518 | 0.601 |
+| s6_split_feat_p08 (single stage, split) | 27/998 | 0.782 | 0.545 | 0.639 |
+| t1_two_stage_split_p08 | 29/998 | 0.767 | 0.518 | 0.602 |
+
+| Paired | Macro-F1 (95%) | False alarm (95%) |
+|---|---|---|
+| s0_ref_p08 → t0 | −0.010 (−0.048, +0.009) | −0.002 (−0.013, +0.013) |
+| s6_split_feat_p08 → t1 | **−0.028 (−0.132, −0.010), worse** | +0.002 (−0.005, +0.008) |
+
+**Result: two stages are worse.** With the split, macro-F1 falls significantly: OUTPUT_FORMAT drops
+from 0.73 to 0.63 and INT_OVERFLOW from 0.92 to 0.86. Without the split there is no difference.
+
+A likely reason: stage 2 learns from the ~550 named rows alone and loses the contrast with
+OTHER_ERROR that the joint model uses. The imbalance itself was already handled at decision time
+by the per-class bars. The single-stage `s6_split_feat_p08` remains the best candidate. Not used;
+no held-out read.
+
 ## Sources
 
 - [Codeflaws on GitHub](https://github.com/codeflaws/codeflaws) and
