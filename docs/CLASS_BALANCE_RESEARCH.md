@@ -220,6 +220,97 @@ is scored on.
 3. **Report the ratio on the enlarged set.** The 5x target is met there, but this is a data
    statistic, not a model improvement.
 
+## 5. In-domain fix pairs, and methods for our exact problem (2026-11-30)
+
+### 5.1 In-domain fix pairs are too few
+
+The fixed labeller was run on same-student attempt histories in the two in-domain sources:
+
+| Source | WA/RE → AC pairs | With a labelled single edit |
+|---|---:|---:|
+| ProgPedia, training problems | 214 | 17 |
+| CodeStream (`cache/fix_pairs.jsonl`) | 123 | 11 |
+
+That is about 28 rows; some may already be in the dataset. These sources do not hold enough
+single-fix attempt histories to change anything, so the route stops here.
+
+### 5.2 What the problem really is
+
+Every data-side attempt has now moved the class counts without moving the model:
+- reweighting and capping;
+- augmentation;
+- 225 operator-proven bugs;
+- 1,432 student-fixed bugs (2.5x ratio reached).
+
+The model's limit is generalising to **new problems** from a few hundred real examples, not the
+ratio itself. That points at methods that bring knowledge from outside our rows.
+
+### 5.3 What the literature says about that exact setting
+
+- **PyMETA** (student-code error classification, problem-disjoint split, 48,646 Python submissions,
+  14 classes, highly imbalanced) [arXiv 2606.30610](https://arxiv.org/abs/2606.30610). Macro-F1 on
+  unseen problems:
+
+  | Model | Macro-F1 | Rare classes |
+  |---|---:|---|
+  | CodeBERT (fine-tuned) | 45.2 | 0 on Recursion and Other |
+  | CodeLlama-7B (LoRA) | 80.6 | |
+  | Prompted LLMs, recent generation (given statement, reference solution and submission) | 87.5–93.8 | |
+  | Prompted LLMs, earlier generation | 8.8–71.9 | "far weaker on low-support classes" |
+
+  Its classes are interpreter outcomes, which are easier than misconceptions. Even so, the gap
+  between a small trained classifier and a model that reads the statement and the code is largest
+  exactly on rare classes and unseen problems.
+- **Error-type relations in the prompt.** Writing the relationships between confusable error types
+  into the prompt raised LLM classification of student logical errors by about 21% (abstract only).
+  [arXiv 2404.19336](https://arxiv.org/abs/2404.19336). Our guideline's "not when" column is
+  exactly such a relation table.
+- **Conceptual mutation testing.** Mutants built from clusters of real student failures detect
+  misconceptions better than generic mutants. [arXiv 2401.00021](https://arxiv.org/pdf/2401.00021).
+  BugFarm and other LLM mutation work shows that LLM-generated bugs are behaviourally closer to real
+  ones than operator mutants. [arXiv 2310.02407](https://arxiv.org/abs/2310.02407).
+- **Code embeddings for unseen problems.** CodeBERT-style embeddings help knowledge-tracing models
+  across problems. [BePKT](https://arxiv.org/pdf/2112.08273),
+  [Code-DKT](https://educationaldatamining.org/edm2022/proceedings/2022.EDM-long-papers.5/index.html).
+  PyMETA shows small encoders are far behind larger code models.
+- **Abstention under imbalance.** Abstention tends to reject minority-class items
+  disproportionately. [arXiv 2401.12708](https://arxiv.org/pdf/2401.12708). Under a balanced-error
+  objective, the best reject rule depends on all class probabilities, not one threshold.
+  [ICLR 2024](https://proceedings.iclr.cc/paper_files/paper/2024/file/c4f129179494c1ea14b63fc0019f3095-Paper-Conference.pdf),
+  [arXiv 1802.07024](https://arxiv.org/pdf/1802.07024).
+- **OTHER as unlabeled data with hidden positives.** Multi-positive-unlabeled learning treats the
+  "other" pool as containing hidden members of the named classes.
+  [Xu et al. 2017](https://www.ijcai.org/proceedings/2017/444),
+  [arXiv 2510.25226](https://arxiv.org/html/2510.25226v1).
+
+### 5.4 Plan, ranked by expected effect
+
+1. **An LLM stage that names the class, with the existing pipeline as the gate.**
+   - **Keep as they are:** the repair-first and narrow-repair rules, which already have high
+     precision.
+   - **The new stage:** on programs where no rule fires, send the statement, the code, the first
+     failing test (input, expected, observed) and the guideline's class table with its "not when"
+     relations to an LLM. It returns one class or OTHER_ERROR, with abstention.
+   - **Why it fits:** an LLM is not trained on our class counts, so the imbalance stops being a
+     training problem; PyMETA's numbers are on unseen problems.
+   - **The evaluation trap:** many of our labels came from annotator agents of the same model
+     family, so an LLM classifier would agree with them partly by construction. It must be scored
+     on **human-labelled rows only**: the Umaima and Eman reviews, human_review rows, and the
+     confirmatory set's human labels.
+   - **Plan for:** cost, latency and privacy of sending student code to an API.
+2. **Two-stage decision** (named versus OTHER, then which named class), as in PyMETA's hierarchy.
+   It keeps OTHER_ERROR out of the named-class softmax, and pairs naturally with option 1, where
+   the LLM handles stage 2.
+3. **Realistic in-domain synthetic bugs.** Invert the 1,432 reviewed student fixes into edit
+   patterns and apply them to accepted programs of our training problems; keep a mutant only if it
+   fails the problem's tests. This gives in-domain, realistic, labelled rows, combining conceptual
+   mutation testing with our fix-pair rules. Earlier operator mutants did not transfer, so judge it
+   only by the out-of-fold harness on real rows.
+4. **Learned code representations as extra features**: embeddings from a code model, added beside
+   the execution features. Expect little from small encoders, given PyMETA's CodeBERT result.
+5. **A balanced-error reject rule** in place of the global threshold plus bars. Check how many
+   minority items each rule rejects. This is cheap and is a decision-rule change only.
+
 ## Sources
 
 - [Codeflaws on GitHub](https://github.com/codeflaws/codeflaws) and
@@ -233,5 +324,16 @@ is scored on.
   [AOJ wrong-then-correct pairs](https://arxiv.org/pdf/2309.14760)
 - [Long-tail learning via logit adjustment](https://arxiv.org/abs/2007.07314)
 - [MiRAGE](https://arxiv.org/pdf/2511.01182)
+- [PyMETA](https://arxiv.org/abs/2606.30610),
+  [error-type relations in LLM prompts](https://arxiv.org/abs/2404.19336),
+  [conceptual mutation testing](https://arxiv.org/pdf/2401.00021),
+  [BugFarm / LLM bug generation](https://arxiv.org/abs/2310.02407)
+- [BePKT](https://arxiv.org/pdf/2112.08273),
+  [Code-DKT](https://educationaldatamining.org/edm2022/proceedings/2022.EDM-long-papers.5/index.html)
+- [Abstention benchmarks under imbalance](https://arxiv.org/pdf/2401.12708),
+  [abstention under label shift](https://arxiv.org/pdf/1802.07024),
+  [balanced-error rejection (ICLR 2024)](https://proceedings.iclr.cc/paper_files/paper/2024/file/c4f129179494c1ea14b63fc0019f3095-Paper-Conference.pdf)
+- [Multi-positive and unlabeled learning](https://www.ijcai.org/proceedings/2017/444),
+  [cost-sensitive MPU](https://arxiv.org/html/2510.25226v1)
 - [Reducing Network Agnostophobia](https://arxiv.org/abs/1811.04110),
   [one-versus-all rejection](https://arxiv.org/html/2311.13355v2)
