@@ -37,6 +37,22 @@ OUT = DS / "cache" / "codenet_verified"
 
 
 def lane_row(rec: dict) -> dict:
+    if rec.get("problem_id"):
+        # An in-domain learned mutant (scripts/learned_mutants.py): its own problem and source.
+        full = rec["problem_id"]
+        src = full.split("-")[1]
+        return {
+            "row_id": rec["row_id"], "dataset_source": "LEARNED_MUTANT", "source_record_id": rec["row_id"],
+            "source_code_path": None, "submission_id": None, "problem_id": full, "problem_cluster": None,
+            "language": "cpp", "label": rec["verified_class"], "label_source": "learned_mutation",
+            "label_confidence": 0.9, "label_status": "real_fix_pattern_replayed", "secondary_labels": [],
+            "verdict": None, "verified_by_execution": True,
+            "audit": {"key": "learned_mutant", "template": rec.get("template"), "pipeline": "scripts/learned_mutants.py"},
+            "meta": {}, "static": None, "warnings": None, "runtime": None, "tests": None, "cpg": None,
+            "context": {"source": src, "problem": full.split("-", 2)[2]},
+            "test_source": "problem_tests", "evidence_vocab": "sandbox_runner",
+            "taxonomy_version": "tl-cpp-v2", "schema_version": "1.1",
+        }
     pid = rec["problem"]
     return {
         "row_id": rec["row_id"], "dataset_source": "CODENET", "source_record_id": rec["source_record_id"],
@@ -90,8 +106,11 @@ def main() -> int:
     recs = [r for r in recs if r.get("verified_class")]
     rows, measured, ablated = [], [], []
     for rec in recs:
-        rel = rec["source_record_id"].split(":", 1)[1]
-        code = (a.cn_root / "data" / rel).read_text(encoding="utf-8", errors="replace")
+        if rec.get("code"):
+            code = rec["code"]          # a learned mutant carries its own code
+        else:
+            rel = rec["source_record_id"].split(":", 1)[1]
+            code = (a.cn_root / "data" / rel).read_text(encoding="utf-8", errors="replace")
         row = lane_row(rec)
         rows.append(row)
         measured.append(build(row, rec, code))

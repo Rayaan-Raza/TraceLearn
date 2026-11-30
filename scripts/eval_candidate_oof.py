@@ -192,20 +192,28 @@ def weights(rows: list[dict[str, Any]], cand: dict[str, Any]) -> np.ndarray:
 
 
 def extra_training_rows(cand: dict[str, Any], features: list[str], classes: list[str]):
-    """(X, y, w) of the candidate's `extra_rows`: training-only rows from problems no scored row comes
-    from. Rule-only labels get weight 0 under `drop_rule_only`, as the scored rows do."""
+    """(X, y, w, cluster) of the candidate's `extra_rows`: training-only rows, never scored. `cluster` is
+    the row's problem cluster when its problem is in splits.csv (an in-domain row, e.g. a mutant of a
+    training problem), else None; `oof_probabilities` adds an in-domain row only to folds whose training
+    side holds that cluster, so no fold trains on rows of the problem it scores. Rule-only labels get
+    weight 0 under `drop_rule_only`, as the scored rows do."""
     spec = cand["extra_rows"]
     if not spec:
-        return np.zeros((0, len(features))), np.zeros(0, dtype=int), np.zeros(0)
-    X, y = [], []
+        return np.zeros((0, len(features))), np.zeros(0, dtype=int), np.zeros(0), []
+    cluster_of = {}
+    with (DS / "splits" / "splits.csv").open(newline="", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            cluster_of[r["problem_id"]] = r["cluster_id"]
+    X, y, g = [], [], []
     with (ROOT / spec["csv"]).open(newline="", encoding="utf-8") as fh:
         for rec in csv.DictReader(fh):
             X.append([float(rec[f]) if rec.get(f) not in (None, "", "nan", "NaN") else math.nan for f in features])
             y.append(classes.index(rec["label"]))
+            g.append(cluster_of.get(rec.get("problem_id") or ""))
     w = np.full(len(y), float(spec.get("weight", 1.0)))
     if cand["drop_rule_only"]:
         w = w * np.array([classes[k] not in T.RULE_ONLY_LABELS for k in y], dtype=float)
-    return np.array(X, dtype=float).reshape(len(y), len(features)), np.array(y, dtype=int), w
+    return np.array(X, dtype=float).reshape(len(y), len(features)), np.array(y, dtype=int), w, g
 
 
 def oof_probabilities(rows, features: list[str], classes: list[str], cand: dict[str, Any]):
@@ -224,7 +232,7 @@ def oof_probabilities(rows, features: list[str], classes: list[str], cand: dict[
         # per class, so the served label encoder still matches, and those rows teach nothing.
         w_all = w_all * np.array([r["label"] not in T.RULE_ONLY_LABELS for r in rows], dtype=float)
     aug = cand["real_augment"]
-    X_ex, y_ex, w_ex = extra_training_rows(cand, features, classes)
+    X_ex, y_ex, w_ex, g_ex = extra_training_rows(cand, features, classes)
     for rep in range(cand["repeats"]):
         splitter = StratifiedGroupKFold(cand["folds"], shuffle=True, random_state=cand["seed"] + rep)
         for k, (tr, va) in enumerate(splitter.split(X, y, groups)):
@@ -236,7 +244,10 @@ def oof_probabilities(rows, features: list[str], classes: list[str], cand: dict[
                 y_tr = np.concatenate([y_tr, y_new])
                 w_tr = np.concatenate([w_tr, np.full(len(y_new), float(aug.get("weight", 0.5)))])
             if len(y_ex):
-                X_tr, y_tr, w_tr = np.vstack([X_tr, X_ex]), np.concatenate([y_tr, y_ex]), np.concatenate([w_tr, w_ex])
+                train_clusters = set(groups[tr])
+                m = np.array([c is None or c in train_clusters for c in g_ex], dtype=bool)
+                X_tr = np.vstack([X_tr, X_ex[m]])
+                y_tr, w_tr = np.concatenate([y_tr, y_ex[m]]), np.concatenate([w_tr, w_ex[m]])
             reps[rep, va] = T._fit_predict(X_tr, y_tr, w_tr, X[va], cand["seed"], len(classes))
             fold_of[rep, va] = k
     return reps, fold_of, y

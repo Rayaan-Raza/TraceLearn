@@ -313,6 +313,68 @@ on unseen problems.
    model: embeddings beside the execution features, if the team counts that as allowed. Expect
    little, given PyMETA's CodeBERT result.
 
+## 6. Realistic in-domain bugs: learned mutants (2026-11-30)
+
+`scripts/learned_mutants.py` builds them in three steps.
+
+1. **Templates.** From each reviewed CodeNet student fix it takes the single token edit, read in
+   reverse (accepted → buggy), with 3 tokens of context on each side; identifiers become ID and
+   numbers other than 0–2 become NUM. That gives 566 templates, 102 of them seen on two or more
+   problems. OUTPUT_FORMAT edits are left out.
+2. **Generation.** It replays the templates wherever their context matches in accepted programs
+   of our own training problems (CodeStream, CodeNet-11, ProgPedia; train split only): 907
+   candidates over 21 problems.
+3. **Execution check.** The original must pass every test, and the mutant must compile and fail
+   one. **438 kept:**
+
+   | Class | Kept |
+   |---|---:|
+   | OFF_BY_ONE | 152 |
+   | LOOP_BOUNDARY | 108 |
+   | ASSIGN_VS_COMPARE | 80 |
+   | UNINITIALIZED_VAR | 60 |
+   | RANGE_CHECK | 22 |
+   | INT_OVERFLOW | 16 |
+   | ARRAY_BOUNDS | 0 (shrunk arrays did not fail these tests) |
+
+   The repair rule already names 252 of them.
+
+**Leakage guard.** The harness adds an in-domain extra row only to folds whose training side holds
+that row's problem cluster (`extra_training_rows` returns the cluster; `oof_probabilities`
+filters), so no fold trains on mutants of the problem it scores.
+
+**Results**, out of fold, on top of `s6_split_feat_p08`:
+
+| Candidate | False alarm | Precision | Recall | Estimable macro-F1 |
+|---|---:|---:|---:|---:|
+| s6_split_feat_p08 | 27/998 | 0.782 | 0.545 | 0.639 |
+| s8_learned_mutants_w1 | 53/998 | 0.716 | 0.561 | 0.640 |
+| s8_learned_mutants_w05 | 42/998 | 0.741 | 0.558 | 0.644 |
+
+| Paired comparison | Macro-F1 (95%) | False alarm (95%) |
+|---|---|---|
+| s6 → s8 weight 1 | −0.001 (−0.026, +0.028) | **+0.026 (+0.006, +0.050), worse** |
+| s6 → s8 weight 0.5 | +0.004 (−0.013, +0.019) | **+0.015 (+0.002, +0.029), worse** |
+| s0_ref → s8 weight 0.5 | **+0.031 (+0.006, +0.113)** | −0.022 (−0.039, −0.003) |
+
+**Result: the mutants add nothing and raise false alarms.** They make the classifier name a bug more
+often without naming it better. The last row is the first candidate with a macro-F1 interval above
+0 against the served configuration, but s6 → s8 shows that gain comes from the split and the 0.8
+bar floor, not from the mutants. Not used; no held-out read.
+
+**What the whole series shows.** Every way of adding rows has left the named classes unchanged:
+- reweighting;
+- capping;
+- augmentation;
+- operator-proven bugs;
+- student-fixed bugs from other problems;
+- realistic mutants of our own problems.
+
+What did move the system was decision-side and class-definition work: the OUTPUT_FORMAT split,
+its printing features, and the precision floor on the bars. The next step on that side is the
+two-stage decision (section 5.4, item 2), and, if the team accepts the trade, the near-miss
+`split_fmt_p08` candidate (OTHER_ERROR_SPLIT.md section 7.4).
+
 ## Sources
 
 - [Codeflaws on GitHub](https://github.com/codeflaws/codeflaws) and
