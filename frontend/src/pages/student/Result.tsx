@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import { api } from '../../api/client'
 import type { Diagnosis, Hint, RunResult, Submission, TestResult } from '../../api/types'
+import { HintHistory } from '../../components/HintHistory'
 import { CodeBlock } from '../../components/CodeBlock'
 import { ErrorState, Loading } from '../../components/PageState'
 import { StatusBadge } from '../../components/StatusBadge'
@@ -88,7 +89,8 @@ export function ResultPage() {
   const allPassed = total > 0 && passedCount === total
   const firstVisibleFail = tests.find((t) => !t.passed && t.test_type === 'visible')
   const hiddenFails = tests.filter((t) => !t.passed && t.test_type !== 'visible').length
-  const current = hints[hints.length - 1]
+  // The highest level revealed so far; it decides whether there is a next one.
+  const current = [...hints].sort((a, b) => a.level - b.level)[hints.length - 1]
   const maxLevel = current?.max_level ?? 1
   const area = history && isRealMisconception(history.primary_misconception) ? misconceptionLabel(history.primary_misconception) : null
 
@@ -207,7 +209,7 @@ export function ResultPage() {
           <div className="split-header">
             <div>
               <div className="card-label">{current ? `Hint · Level ${current.level} of ${maxLevel}` : 'Hints'}</div>
-              <h2 style={{ margin: 0 }}>{current ? (current.level === 1 ? 'Guiding question' : current.level === 2 ? 'Concept reminder' : 'Where to look') : 'Need a nudge?'}</h2>
+              <h2 style={{ margin: 0 }}>{current ? 'Your hints' : 'Need a nudge?'}</h2>
             </div>
           </div>
           {current ? (
@@ -217,7 +219,7 @@ export function ResultPage() {
                   <div key={lvl} className={`hint-dot${lvl < current.level ? ' done' : lvl === current.level ? ' active' : ''}`} />
                 ))}
               </div>
-              <blockquote className="quote">{current.text}</blockquote>
+              <HintHistory hints={hints} />
             </>
           ) : null}
           {hintError ? <p className="form-error">{hintError}</p> : null}
