@@ -3,6 +3,16 @@
   "taxonomy_version": "tl-cpp-v2",
   "description": "Label-defining feature registry (§6 R1): which feature values an LF or operator may look at to assign a label. The masked training variant NaNs exactly these inputs on weak rows at train time (§11.5). Group entries cover many classes; entries never list the row's own label as an input (labels are never features).",
   "entries": {
+    "agent_consensus": {
+      "kind": "agent_consensus",
+      "labels": [
+        "CPP_OUTPUT_FORMAT"
+      ],
+      "features": [],
+      "confidence_cap": 1.0,
+      "status": "active",
+      "note": "Rows moved from CPP_OTHER_ERROR by two annotator agents of the same model plus a blind adjudicator (review/OUTPUT_FORMAT_PROTOCOL.md, annotations/label_split_decisions.jsonl). Not independent human review."
+    },
     "synthetic_ops": {
       "kind": "operator_group",
       "labels": [

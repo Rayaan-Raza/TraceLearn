@@ -21,6 +21,11 @@
     },
     "unknown_row_ids": []
   },
+  "split_decisions": {
+    "file": "label_split_decisions.jsonl",
+    "applied": 324,
+    "unknown_row_ids": []
+  },
   "n_rows_before_dedupe": 4387,
   "n_rows": 3697,
   "deduped": 554,
@@ -1794,7 +1799,7 @@
     "comparison": "train_vs_test",
     "gate_scope": "plan G7's PSI<0.2 gate is specced for train/val (same pool) and is evaluated at training time (T9); this train-vs-test probe is informational — violations here reflect pool asymmetry (frozen CodeStream-only test) and require team review before G3, not a merge abort",
     "threshold": 0.2,
-    "n_features_checked": 229,
+    "n_features_checked": 238,
     "max": 16.7691,
     "worst_feature": "context.statement_length",
     "violations": [
@@ -1829,6 +1834,10 @@
       {
         "feature": "source.if_strict",
         "psi": 1.3675
+      },
+      {
+        "feature": "source.out_stmts",
+        "psi": 1.3034
       },
       {
         "feature": "evidence.nd_frac",
@@ -1989,6 +1998,10 @@
       {
         "feature": "semantics.index_is_bound",
         "psi": 0.2737
+      },
+      {
+        "feature": "source.out_text_lits",
+        "psi": 0.2508
       },
       {
         "feature": "tests.first_fail_index",

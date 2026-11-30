@@ -1,0 +1,10 @@
+{
+ "name": "s2_split_only",
+ "calibration": "refit",
+ "bars": "cross_fit",
+ "run_records": true,
+ "split_classes": {
+  "CPP_OUTPUT_FORMAT": "CPP_OTHER_ERROR"
+ },
+ "note": "CPP_OUTPUT_FORMAT as its own class, served feature list unchanged."
+}

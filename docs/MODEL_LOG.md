@@ -21,6 +21,31 @@ measured at the time. Where an entry and the report disagree, the report is curr
 
 ---
 
+## 2026-11-30: CPP_OUTPUT_FORMAT split out of OTHER_ERROR (candidate 66021425 not served)
+
+Branch `feat/split-other-error`. The full account is in [`OTHER_ERROR_SPLIT.md`](OTHER_ERROR_SPLIT.md).
+
+- **New class.** CPP_OUTPUT_FORMAT: the first failing test fails only because of how the answer is
+  printed. It came from the annotator notes on the 998 OTHER_ERROR training rows.
+- **Labels.** Two annotator agents and a blind adjudicator (one model, separate runs) moved 324
+  real rows: 186 train, 138 held-out. Kappa was 0.97 on train and 0.95 on held-out.
+- **Features.** Nine schema-1.3 printing features, added to the stored records without re-running
+  any program (0 parity mismatches).
+- **Out of fold.** OUTPUT_FORMAT F1 0.79. The 10 named classes moved +0.008 (−0.019, +0.088),
+  and false alarm went from 0.064 to 0.060.
+- **Held-out, one read (`split_fmt`), old taxonomy, against pr17.** Problem-weighted macro-F1 rose
+  from 0.679 to 0.715, and from 0.695 to 0.733 without 00000039. Precision fell from 0.895 to 0.803,
+  and false alarm rose from 5/460 to 17/460. **Section 6 failed on precision and false alarm.**
+  OUTPUT_FORMAT itself scored F1 0.62.
+- **Mined CodeNet bugs.** The 225 verified bugs added on top of the split showed no difference
+  (ablated +0.004) or were worse (as measured, −0.019).
+- **Not served.** The served model stays 8860b506.
+
+To reproduce: `git checkout feat/split-other-error`, then follow the files table in
+`OTHER_ERROR_SPLIT.md`.
+
+---
+
 ## 2026-11-23: rule-only classes, real-row augmentation (candidate 4fd55a25 not served)
 
 A candidate for the served model. The training-side figures come first, then the one

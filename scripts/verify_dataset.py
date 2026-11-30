@@ -89,6 +89,7 @@ CERTAIN_FLOOR: dict[str, int] = {
     "CPP_RANGE_CHECK": 200,
     "CPP_STALE_EXIT": 200,
     "CPP_OTHER_ERROR": 200,
+    "CPP_OUTPUT_FORMAT": 0,   # real rows only, split out of OTHER_ERROR (no synthetic floor)
 }
 
 # Keys that must be present and non-null on every row (G1 "resolvers").

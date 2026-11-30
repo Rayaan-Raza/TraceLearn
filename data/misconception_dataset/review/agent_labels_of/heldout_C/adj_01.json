@@ -1,0 +1,14 @@
+{
+ "OF-HE0076": ["CPP_OTHER_ERROR", 1, "search loop keeps printing spurious soma[0] values; control flow broken"],
+ "OF-HE0173": ["CPP_OUTPUT_FORMAT", 2, "exact hit printed correctly, then extra nearest sum line"],
+ "OF-HE0175": ["CPP_OUTPUT_FORMAT", 1, "correct m printed, missing else prints extra re-toggled M"],
+ "OF-HE0185": ["CPP_OUTPUT_FORMAT", 3, "debug arrays printed; final order 2 1 3 4 correct"],
+ "OF-HE0223": ["CPP_ASSIGN_VS_COMPARE", 3, "b == 14 used instead of b = 14"],
+ "OF-HE0231": ["CPP_OTHER_ERROR", 2, "hardcoded sample outputs, nothing computed"],
+ "OF-HE0234": ["CPP_ARRAY_BOUNDS", 2, "pos=0 reads somas[-1], prints garbage 25818 as answer"],
+ "OF-HE0298": ["CPP_ARRAY_BOUNDS", 2, "bisearch returns -1, prints somas[-1] garbage"],
+ "OF-HE0320": ["CPP_OUTPUT_FORMAT", 1, "correct Bob printed, then extra Alice from second if"],
+ "OF-HE0321": ["CPP_OTHER_ERROR", 2, "low/low typo picks v[high]=v[-1], garbage printed"],
+ "OF-HE0329": ["CPP_OUTPUT_FORMAT", 1, "Pre/After debug trace lines precede answers; rest not visible"],
+ "OF-HE0330": ["CPP_OUTPUT_FORMAT", 2, "exact hit printed correctly, then extra nearest sum line"]
+}

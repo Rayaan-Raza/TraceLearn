@@ -35,7 +35,9 @@ LF_JSON = FEATURES_DIR / "label_defining_features.json"
 
 def test_taxonomy_version_and_counts():
     assert taxonomy.TAXONOMY_VERSION == "tl-cpp-v2"
-    assert len(taxonomy.MODELED_LABELS) == 11
+    # 10 misconceptions + OTHER_ERROR, plus CPP_OUTPUT_FORMAT split out of OTHER_ERROR on this branch
+    # (docs/OTHER_ERROR_SPLIT.md)
+    assert len(taxonomy.MODELED_LABELS) == 12
     assert taxonomy.NO_MISCONCEPTION not in taxonomy.MODELED_LABELS
 
 
@@ -52,6 +54,7 @@ def test_taxonomy_labels_match_master_plan_section_3_1():
         "CPP_RANGE_CHECK",
         "CPP_STALE_EXIT",
         "CPP_OTHER_ERROR",
+        "CPP_OUTPUT_FORMAT",
     ]
 
 
@@ -68,6 +71,7 @@ def test_families_match_section_3_1():
         "CPP_ASSIGN_VS_COMPARE": "Logic",
         "CPP_RANGE_CHECK": "Logic",
         "CPP_OTHER_ERROR": "Other",
+        "CPP_OUTPUT_FORMAT": "Other",
     }
     assert taxonomy.HARD_3 == (
         "CPP_WRONG_LOOP_DIR",
@@ -235,7 +239,8 @@ def test_discovery_detectors_are_candidates_never_labels(lf_registry):
 def test_schema_md_exists_and_pins_version():
     text = SCHEMA_MD.read_text(encoding="utf-8")
     assert "schema_version" in text
-    assert re.search(r"schema_version.*\b1\.2\b", text)
+    from tracelearn_features.schema import SCHEMA_VERSION
+    assert re.search(r"schema_version.*\b" + re.escape(SCHEMA_VERSION) + r"\b", text)
     assert taxonomy.TAXONOMY_VERSION in text
 
 
