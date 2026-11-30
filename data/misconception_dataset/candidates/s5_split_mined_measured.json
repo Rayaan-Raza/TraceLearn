@@ -1,0 +1,25 @@
+{
+ "name": "s5_split_mined_measured",
+ "note": "s1 plus the 225 verified CodeNet bugs as measured (never scored)",
+ "calibration": "refit",
+ "bars": "cross_fit",
+ "run_records": true,
+ "split_classes": {
+  "CPP_OUTPUT_FORMAT": "CPP_OTHER_ERROR"
+ },
+ "add_features": [
+  "evidence.case_only",
+  "evidence.alnum_equal",
+  "evidence.expected_inside",
+  "evidence.alpha_extra",
+  "evidence.fr_fmt",
+  "source.out_stmts",
+  "source.out_text_lits",
+  "source.freopen",
+  "source.uses_cerr"
+ ],
+ "extra_rows": {
+  "csv": "data/misconception_dataset/cache_split_mined/mined_measured.csv",
+  "weight": 1.0
+ }
+}
