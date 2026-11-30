@@ -1,0 +1,26 @@
+{
+ "name": "s8_learned_mutants_w1",
+ "note": "s6_split_feat_p08 plus 438 in-domain learned mutants (real student fix patterns replayed on accepted programs of training problems), weight 1.0; added only to folds whose training side holds the mutant's problem",
+ "calibration": "refit",
+ "bars": "cross_fit",
+ "run_records": true,
+ "split_classes": {
+  "CPP_OUTPUT_FORMAT": "CPP_OTHER_ERROR"
+ },
+ "add_features": [
+  "evidence.case_only",
+  "evidence.alnum_equal",
+  "evidence.expected_inside",
+  "evidence.alpha_extra",
+  "evidence.fr_fmt",
+  "source.out_stmts",
+  "source.out_text_lits",
+  "source.freopen",
+  "source.uses_cerr"
+ ],
+ "bar_min_precision": 0.8,
+ "extra_rows": {
+  "csv": "data/misconception_dataset/cache_split_mined/learned_mutants.csv",
+  "weight": 1.0
+ }
+}
