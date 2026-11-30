@@ -285,31 +285,33 @@ ratio itself. That points at methods that bring knowledge from outside our rows.
 
 ### 5.4 Plan, ranked by expected effect
 
-1. **An LLM stage that names the class, with the existing pipeline as the gate.**
-   - **Keep as they are:** the repair-first and narrow-repair rules, which already have high
-     precision.
-   - **The new stage:** on programs where no rule fires, send the statement, the code, the first
-     failing test (input, expected, observed) and the guideline's class table with its "not when"
-     relations to an LLM. It returns one class or OTHER_ERROR, with abstention.
-   - **Why it fits:** an LLM is not trained on our class counts, so the imbalance stops being a
-     training problem; PyMETA's numbers are on unseen problems.
-   - **The evaluation trap:** many of our labels came from annotator agents of the same model
-     family, so an LLM classifier would agree with them partly by construction. It must be scored
-     on **human-labelled rows only**: the Umaima and Eman reviews, human_review rows, and the
-     confirmatory set's human labels.
-   - **Plan for:** cost, latency and privacy of sending student code to an API.
-2. **Two-stage decision** (named versus OTHER, then which named class), as in PyMETA's hierarchy.
-   It keeps OTHER_ERROR out of the named-class softmax, and pairs naturally with option 1, where
-   the LLM handles stage 2.
-3. **Realistic in-domain synthetic bugs.** Invert the 1,432 reviewed student fixes into edit
-   patterns and apply them to accepted programs of our training problems; keep a mutant only if it
-   fails the problem's tests. This gives in-domain, realistic, labelled rows, combining conceptual
-   mutation testing with our fix-pair rules. Earlier operator mutants did not transfer, so judge it
-   only by the out-of-fold harness on real rows.
-4. **Learned code representations as extra features**: embeddings from a code model, added beside
-   the execution features. Expect little from small encoders, given PyMETA's CodeBERT result.
-5. **A balanced-error reject rule** in place of the global threshold plus bars. Check how many
-   minority items each rule rejects. This is cheap and is a decision-rule change only.
+**Constraint (owner decision, 2026-11-30): no LLM in the prediction path.** Misconceptions are
+predicted by the rules and the trained classifier only. PyMETA's prompted-LLM results are therefore
+context, not a plan. Its fine-tuned results still say a stronger learned code representation helps
+on unseen problems.
+
+1. **Realistic in-domain synthetic bugs from real student fixes.**
+   - **Method:** invert the 1,432 reviewed CodeNet student fixes into edit patterns: a loop
+     operator flipped back, `long long` narrowed to `int`, an initialiser removed, an array shrunk,
+     a `+1` removed. Apply them to accepted programs of our own training problems (ProgPedia,
+     CodeStream, CodeNet-11). Keep a mutant only if it fails that problem's tests, and require that
+     restoring the edit makes it pass.
+   - **Why it differs from what failed:**
+     - The 1,432 rows were real but came from other problems.
+     - The old synthetic mutants were on our problems but used generic operators and did not
+       transfer (P1).
+     - These are on our problems, and their edits copy what real students did, as in conceptual
+       mutation testing.
+   - **How it is judged:** only by the out-of-fold harness on real rows, as training-only rows.
+2. **Two-stage decision**, as in PyMETA's hierarchy: one XGBoost for named versus OTHER_ERROR,
+   then one over the named classes only. Stage 2 sees about 3.5x imbalance, not 9x. Stage 1 can
+   carry its own precision-first threshold, the lever that held false alarms down in
+   `split_fmt_p08`.
+3. **A balanced-error reject rule** in place of the global threshold plus bars. Check how many
+   minority items each rule rejects. This is cheap and only changes the decision rule.
+4. **Learned code representations as extra features** from a small local encoder, not a generative
+   model: embeddings beside the execution features, if the team counts that as allowed. Expect
+   little, given PyMETA's CodeBERT result.
 
 ## Sources
 
