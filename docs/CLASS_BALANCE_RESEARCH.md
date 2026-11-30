@@ -138,6 +138,88 @@ decide.
 - CodeNet code stays in the git-ignored cache. Codeflaws is MIT, but keep its code in the cache
   too, for consistency.
 
+## 4. Pilot: CodeNet fix pairs (2026-11-30)
+
+`scripts/mine_codenet_fix_pairs.py` runs on the 43 problems that have derived tests. It reuses
+the token labeller of `scripts/mine_fix_pairs.py` and adds an INT_OVERFLOW rule (widened integer
+type) and an OUTPUT_FORMAT rule (printed text only).
+
+The pilot found a bug in that labeller. `enclosing()` stopped at the first `;`, so every
+`for (init; cond; step)` header read as an `if`, and its operator fixes were labelled RANGE_CHECK.
+It is fixed and covered by `tests/test_codenet_fix_pairs.py`. The old miner's output was never
+ingested, so no dataset label was affected.
+
+**Pairs.** 101,903 same-user WA/RE → AC pairs; at most 15 per class per problem gives 2,001 pairs.
+
+**Rule precision.** Blind review of 15 pairs per draft class by two agents, with A = B on 132 of
+135 (`review/agent_labels_fp/`, `scripts/build_fix_pair_review.py`):
+
+| Sub-rule | Agreed label = draft | Kept |
+|---|---:|---|
+| loop operator → LOOP_BOUNDARY | 15/15 | yes |
+| integer type widened → INT_OVERFLOW | 15/15 | yes |
+| initialiser added → UNINITIALIZED_VAR | 15/15 | yes |
+| `=` → `==` in a condition → ASSIGN_VS_COMPARE | 15/15 | yes |
+| array size raised → ARRAY_BOUNDS | 14/15 | yes |
+| printed text only → OUTPUT_FORMAT | 12/13 | yes |
+| `+1` / `-1` added or removed → OFF_BY_ONE | 7/7 | yes |
+| condition operator → RANGE_CHECK | 8/10 | yes (at the 0.8 bar) |
+| constant moved by one outside an `if` → OFF_BY_ONE | 4/7 | no |
+| `if` constant moved by one → RANGE_CHECK | 0/5 (reviewers: OFF_BY_ONE) | no |
+| loop direction → WRONG_LOOP_DIR | 5/15 | no |
+
+**Execution check.** The buggy program fails a derived test and the accepted one passes them all:
+1,792 of 2,001. With the kept sub-rules, **1,432 real rows remain across 43 problems**:
+
+| Class | Rows |
+|---|---:|
+| OUTPUT_FORMAT | 295 |
+| RANGE_CHECK | 234 |
+| INT_OVERFLOW | 233 |
+| OFF_BY_ONE | 229 |
+| LOOP_BOUNDARY | 212 |
+| ARRAY_BOUNDS | 131 |
+| ASSIGN_VS_COMPARE | 65 |
+| UNINITIALIZED_VAR | 33 |
+
+The repair rule already names the class for 653 of them.
+
+**Class balance.** Counting these as real training rows, each named class rises:
+
+| Class | Before | After |
+|---|---:|---:|
+| OFF_BY_ONE | 92 | 321 |
+| RANGE_CHECK | 27 | 261 |
+| INT_OVERFLOW | 66 | 299 |
+| LOOP_BOUNDARY | 26 | 238 |
+| ARRAY_BOUNDS | 92 | 223 |
+
+OTHER_ERROR (812) is then 2.5x the largest named class, not 9x, and 3.6x ARRAY_BOUNDS. UNINITIALIZED_VAR (55 + 33 = 88) stays about 9x. **The 5x target is met for every estimable class except UNINITIALIZED_VAR.**
+
+**Model.** The rows are added to every fold's training set and never scored, on top of the best
+split candidate (`s6_split_feat_p08`):
+
+| Candidate | False alarm | Precision | Recall | Estimable macro-F1 | vs s6 (95%) | OUTPUT_FORMAT F1 |
+|---|---:|---:|---:|---:|---|---:|
+| s6_split_feat_p08 | 27/998 | 0.782 | 0.545 | 0.639 | — | 0.73 |
+| s7_fixpairs_w1 (weight 1) | 24/998 | 0.784 | 0.531 | 0.633 | −0.016 (−0.038, 0.000) | 0.79 |
+| s7_fixpairs_w05 (weight 0.5) | 33/998 | 0.761 | 0.534 | 0.636 | −0.012 (−0.029, +0.003) | 0.79 |
+
+**Result: balance, but no better model.** The named classes do not improve on the existing real
+training problems; only OUTPUT_FORMAT gains (F1 0.73 → 0.79). No held-out read was taken.
+
+This matches every earlier attempt: more rows of a class from **other problems** (here AtCoder
+beginner contests) do not teach the classifier the ProgPedia, CodeStream and CodeNet problems it
+is scored on.
+
+**Remaining routes, in order:**
+1. **In-domain fix pairs.** ProgPedia and CodeStream have attempt histories too (the original
+   `mine_fix_pairs.py` was written for them). Mine those pairs with the fixed labeller on the
+   training problems only, with the same review and execution checks.
+2. **The two-stage model** (section 2.3).
+3. **Report the ratio on the enlarged set.** The 5x target is met there, but this is a data
+   statistic, not a model improvement.
+
 ## Sources
 
 - [Codeflaws on GitHub](https://github.com/codeflaws/codeflaws) and

@@ -58,7 +58,9 @@ def lane_row(rec: dict) -> dict:
 def ablate(rec: dict) -> dict:
     """The record with the proving class's edit counted as not found."""
     out = copy.deepcopy(rec)
-    v = out["cf"]["classes"][rec["verified_class"]]
+    v = ((out.get("cf") or {}).get("classes") or {}).get(rec["verified_class"])
+    if v is None:          # a class with no repair operators (CPP_OUTPUT_FORMAT): nothing to hide
+        return out
     for k in ("fix_first", "fix_first_noreg", "fix_all"):
         v[k] = 0
     v["best_gain"] = 0.0
@@ -78,8 +80,13 @@ def build(row: dict, rec: dict, code: str) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--cn-root", type=Path, required=True)
+    ap.add_argument("--src", type=Path, default=OUT / "evidence.jsonl",
+                    help="run records with verified_class (default: the single-edit miner's)")
+    ap.add_argument("--out-dir", type=Path, default=OUT)
     a = ap.parse_args()
-    recs = [json.loads(line) for line in (OUT / "evidence.jsonl").open(encoding="utf-8") if line.strip()]
+    out = a.out_dir
+    out.mkdir(parents=True, exist_ok=True)
+    recs = [json.loads(line) for line in a.src.open(encoding="utf-8") if line.strip()]
     recs = [r for r in recs if r.get("verified_class")]
     rows, measured, ablated = [], [], []
     for rec in recs:
@@ -90,17 +97,17 @@ def main() -> int:
         measured.append(build(row, rec, code))
         ablated.append(build(row, ablate(rec), code))
     names = feature_names()
-    with (OUT / "rows.jsonl").open("w", encoding="utf-8", newline="\n") as fh:
+    with (out / "rows.jsonl").open("w", encoding="utf-8", newline="\n") as fh:
         for r in rows:
             fh.write(json.dumps(r) + "\n")
     for name, built in (("features.csv", measured), ("features_ablated.csv", ablated)):
         pid = {r["row_id"]: r["problem_id"] for r in built}
-        with (OUT / name).open("w", encoding="utf-8", newline="") as fh:
+        with (out / name).open("w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=["row_id", "label", "problem_id"] + names, lineterminator="\n")
             w.writeheader()
             for flat in flatten_features(built):
                 w.writerow({**flat, "problem_id": pid[flat["row_id"]]})
-    print(f"{len(rows)} verified rows -> {OUT}")
+    print(f"{len(rows)} verified rows -> {out}")
     return 0
 
 

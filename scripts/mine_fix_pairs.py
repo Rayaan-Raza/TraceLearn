@@ -58,8 +58,12 @@ def enclosing(toks: list[str], at: int) -> str:
             if depth == 0:
                 return toks[i - 1] if i else ""
             depth -= 1
-        elif t in (";", "{", "}") and depth == 0:
+        elif t in ("{", "}") and depth == 0:
             break
+        # A ';' at depth 0 does not end the search: inside `for (init; cond; step)` the header's '('
+        # is further back. Before 2026-11-30 every `for` with an init clause read as '' (an `if`),
+        # so its operator fixes were labelled RANGE_CHECK instead of LOOP_BOUNDARY. An ordinary
+        # statement still reaches '{' or '}' first, because the parentheses before it are balanced.
     return ""
 
 
