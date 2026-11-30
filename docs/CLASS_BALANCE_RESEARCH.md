@@ -403,6 +403,42 @@ OTHER_ERROR that the joint model uses. The imbalance itself was already handled 
 by the per-class bars. The single-stage `s6_split_feat_p08` remains the best candidate. Not used;
 no held-out read.
 
+## 8. Why the weak classes are missed: repair coverage (2026-11-30)
+
+Out-of-fold errors of the best candidate (`s6_split_feat_p08`, real training rows only). When the
+model names a weak class it is almost always right; it **misses** them:
+
+| Class | Real rows | Called OTHER_ERROR | Abstained | Caught |
+|---|---:|---:|---:|---:|
+| RANGE_CHECK | 27 | 21 | 0 | 5 |
+| OFF_BY_ONE | 92 | 50 | 4 | 35 |
+| UNINITIALIZED_VAR | 55 | 13 | 14 | 16 |
+| LOOP_BOUNDARY | 26 | 2 | 7 | 15 |
+
+The abstentions are the decision rule (a named top class below the global threshold with no bar of
+its own), not missing evidence: 1 of the 148 abstained rows lacks a run record.
+
+The classifier's knowledge of these classes comes from the repair evidence. Its misses are rows
+where our hand-written edit operators do not find the bug:
+
+| Class | Repair signal on caught rows | On missed rows | On OTHER_ERROR rows |
+|---|---|---|---|
+| RANGE_CHECK | an edit tried on 100%, fix_all 1.0 | **an edit tried on only 32%**, no fix | tried 19% |
+| OFF_BY_ONE | fix_first 1.66 (mean count) | **fix_first 0.16** (tried 96%) | 0.29 |
+| UNINITIALIZED_VAR | uninit output differs 0.88 | differs 0.41 | 0.05 |
+| LOOP_BOUNDARY | fix_first 1.00 | fix_first 0.73, but no bar → abstain | 0.06 |
+
+**So the lever is repair coverage, not class counts.** The next step is `scripts/learned_repairs.py`:
+- The 1,432 reviewed CodeNet student fixes, read forward (buggy context → fix), become 556 repair
+  templates: LOOP_BOUNDARY 70, RANGE_CHECK 150, ARRAY_BOUNDS 50, ASSIGN_VS_COMPARE 26,
+  INT_OVERFLOW 87, OFF_BY_ONE 159, UNINITIALIZED_VAR 14.
+- They are applied to every program and measured with the same `_measure` as the existing repairs.
+- The results become new `lrep.*` features.
+
+This uses the external data as knowledge of how students fix bugs, which can transfer to new
+problems, rather than as training rows, which did not. Running it needs the raw program code on the
+G: drive.
+
 ## Sources
 
 - [Codeflaws on GitHub](https://github.com/codeflaws/codeflaws) and
