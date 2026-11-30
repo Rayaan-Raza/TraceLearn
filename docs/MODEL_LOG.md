@@ -39,6 +39,12 @@ Branch `feat/split-other-error`. The full account is in [`OTHER_ERROR_SPLIT.md`]
   OUTPUT_FORMAT itself scored F1 0.62.
 - **Mined CodeNet bugs.** The 225 verified bugs added on top of the split showed no difference
   (ablated +0.004) or were worse (as measured, −0.019).
+- **Second candidate, `split_fmt_p08`.** Per-class bars need precision 0.8 on real out-of-fold
+  training rows. The floor was designed after the first read, using training-side evidence.
+  Out of fold: macro-F1 +0.027, and false alarm fell from 64 to 27 of 998.
+  Held-out, one read: problem-weighted macro-F1 0.707 (0.725 without 00000039), recall 0.465,
+  precision 0.862 against 0.895, false alarm 8/460 against 5/460. **Section 6 still fails, by 3
+  false alarms.** No further read was taken.
 - **Not served.** The served model stays 8860b506.
 
 To reproduce: `git checkout feat/split-other-error`, then follow the files table in

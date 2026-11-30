@@ -27,6 +27,9 @@ A candidate is data (a JSON file):
                                   # their parent. Without it, rows labelled with a split class are folded
                                   # back into the parent, so every candidate sees the same rows. Paired
                                   # comparisons use the parent taxonomy; `split_view` scores the new class.
+     "bar_min_precision": null,   # cross_fit bars: the precision a class must reach (tune_class_thresholds
+                                  # MIN_PRECISION, default 0.5); a higher floor keeps a class silent unless
+                                  # it is reliable
      "add_features": [],          # features added to the served variant's list (schema 1.3 printing signals)
      "extra_rows": null,          # {"csv": "<path>", "weight": 1.0}: rows from other problems added to
                                   # every fold's training set and never scored (row_id, label,
@@ -99,7 +102,7 @@ MIN_SUPPORT = 10
 DEFAULTS: dict[str, Any] = {
     "variant": "execution", "profile": None, "balance": "none", "synthetic_multiplier": 1.0,
     "synthetic_class_weight": {}, "exclude_prefixes": None, "synthetic_cap": None, "drop_features": [],
-    "drop_rule_only": False, "real_augment": None, "extra_rows": None, "split_classes": None, "add_features": [],
+    "drop_rule_only": False, "real_augment": None, "extra_rows": None, "split_classes": None, "add_features": [], "bar_min_precision": None,
     "calibration": "served", "bars": "served", "include_dev_gold": False, "run_records": True,
     "folds": 3, "repeats": 3, "seed": 7,
 }
@@ -423,6 +426,9 @@ def evaluate(cand: dict[str, Any], models_dir: Path = DS / "models", ds: Path = 
         raise ValueError(f"calibration must be served or refit, not {cand['calibration']!r}")
 
     bars_spec = cand["bars"]
+    if cand["bar_min_precision"] is not None:
+        import tune_class_thresholds as TCT
+        TCT.MIN_PRECISION = float(cand["bar_min_precision"])
     fixed_bars = (model.class_thresholds if bars_spec == "served" else {} if bars_spec in ("none", "cross_fit")
                   else {str(k): float(v) for k, v in dict(bars_spec).items()})
     clf = PresetClassifier(model, features=features, temperature=temperature, threshold=threshold,

@@ -208,6 +208,55 @@ retrain so far has landed on a different operating point from the served model, 
 false-alarm rise may come from the retrain, the new threshold and the bars rather than from the
 split itself. This read cannot tell those apart, and no second read was taken to find out.
 
+### 7.4 Second candidate: stricter per-class bars (designed after the first read)
+
+The first read failed on precision and false alarms. The per-class bars were tuned with a precision
+floor of 0.5 (`tune_class_thresholds.MIN_PRECISION`), which lets a class fire on weak evidence.
+A new harness key, `bar_min_precision`, and a tuner flag, `--min-precision`, raise that floor.
+Each split candidate is scored beside an unsplit reference with the same floor, so the effect of
+the floor and the effect of the split can be told apart. All of this is training-side evidence;
+the first held-out read was not examined row by row.
+
+| Candidate (out of fold) | False alarm | Precision when naming | Recall | Estimable macro-F1 | OUTPUT_FORMAT F1 |
+|---|---:|---:|---:|---:|---:|
+| s0_ref (floor 0.5) | 64/998 | 0.687 | 0.558 | 0.608 | — |
+| s0_ref_p08 (floor 0.8, no split) | 24/998 | 0.805 | 0.526 | 0.611 | — |
+| s6_split_feat_p07 | 31/998 | 0.757 | 0.547 | 0.643 | 0.78 |
+| **s6_split_feat_p08** | **27/998** | **0.782** | **0.545** | **0.639** | 0.73 |
+
+Paired comparisons:
+- s6_split_feat_p08 against s0_ref: macro-F1 +0.027 (−0.004, +0.111); false alarm −0.037
+  (−0.064, −0.009).
+- s6_split_feat_p08 against s0_ref_p08, which isolates the split: +0.024 (−0.0004, +0.098); false
+  alarm +0.003 (−0.012, +0.024).
+
+The floor cuts false alarms by more than half at a small recall cost, and the split adds about
++0.024 on top of it.
+
+The candidate is the `models_split` model with bars re-tuned at a 0.8 floor on the train split
+(`models_split_p08/`). Its bars are ARRAY_BOUNDS 0.45, INT_OVERFLOW 0.15, OUTPUT_FORMAT 0.3 and
+UNINITIALIZED_VAR 0.5. It had one held-out read (`split_fmt_p08`), logged; the comparison is in
+`reports/heldout_split_compare_p08.json`.
+
+| Full runtime | Served (pr17) | split_fmt | **split_fmt_p08** | Section 6 |
+|---|---:|---:|---:|---|
+| Problem-weighted macro-F1, all | 0.679 | 0.715 | **0.707** | higher: met |
+| … without 00000039 | 0.695 | 0.733 | **0.725** | met |
+| Precision when naming, all | 0.895 | 0.803 | **0.862** (94/109) | not lower: **failed** |
+| … without 00000039 | 0.806 | 0.769 | **0.766** | **failed** |
+| False alarm, all | 5/460 | 17/460 | **8/460** | not higher: **failed** |
+| … without 00000039 | 5/290 | 9/290 | **8/290** | **failed** |
+| Misconception recall, all | 0.421 | 0.485 | **0.465** | — |
+| OUTPUT_FORMAT precision / recall | — | 0.67 / 0.57 | **0.84 / 0.45** | — |
+
+**Decision: still not merged.** The stricter bars removed most of the extra false alarms (17 → 8)
+and kept most of the gain: macro-F1 +0.028 and recall +0.044 against the served model, with 8 more
+real misconceptions found than the served model, at 3 more false alarms. The precision intervals
+overlap (0.785–0.915 against 0.817–0.942), but section 6 asks for "not lower", not "not
+significantly lower", so it fails. No further held-out read was taken: reading again to close a
+3-row gap would tune the model to the held-out set. The remaining routes are a team decision on
+whether this trade is acceptable, and the confirmatory set (Gate 6) as the independent check.
+
 ## 8. What this leaves
 
 - The labels (`annotations/label_split_decisions.jsonl`), the protocol, the features and the merge
