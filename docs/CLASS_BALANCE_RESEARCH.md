@@ -477,6 +477,42 @@ problems widen it only a little. The remaining levers are the ones outside this 
 - a **larger held-out set**, so gains of +0.02 can be seen;
 - a decision on the near-miss `split_fmt_p08`, either by the team or on the confirmatory set.
 
+## 9. Active-learning review package (2026-12-01)
+
+`scripts/build_active_review.py` works in four steps.
+
+1. **pool:** failing programs on the 21 training problems that are not already in the dataset
+   (154 were). That gives 428 programs: 360 CodeNet, 52 CodeStream and 16 ProgPedia. The in-domain
+   sources have few unlabelled failures left.
+2. **run:** run records through the dataset's runner.
+3. **score:** features built the merge's way, scored by `models_split_p08`. 395 programs fail a
+   test. The runtime names OTHER_ERROR 257 times, OUTPUT_FORMAT 43, OFF_BY_ONE 37, INT_OVERFLOW 22,
+   UNINITIALIZED_VAR 12, LOOP_BOUNDARY 6 and RANGE_CHECK 3.
+4. **package:** for each weak class, up to 15 programs the model names as that class (confirming
+   them adds real rows fastest) and its highest-probability misses, filling 25, plus 20 random
+   controls:
+
+   | Group | RANGE_CHECK | OFF_BY_ONE | UNINITIALIZED_VAR | LOOP_BOUNDARY |
+   |---|---:|---:|---:|---:|
+   | named | 3 | 15 | 12 | 6 |
+   | missed | 22 | 10 | 13 | 19 |
+
+   That is 120 items over 13 problems.
+
+**Handover** (all in the git-ignored cache):
+- `cache/active_review/package/rater_package_active_v1.zip`: the blind sheet, programs, statements
+  and first failing tests, under neutral ids, with no label and no model output.
+- `coordinator/key.csv`: the model's decision and score per item. Private.
+
+**After the reviews:**
+- Measure the yield per group (the share labelled as the target class) against the controls.
+- Ingest rows both raters agree on as new real training rows, with basis `human` and
+  `signed_off_by`.
+- Re-score in the harness.
+
+The misses for OFF_BY_ONE and LOOP_BOUNDARY have low model probabilities: only 3 and 0 programs
+reach 0.2. Expect a low yield there; it measures how much the model misses.
+
 ## Sources
 
 - [Codeflaws on GitHub](https://github.com/codeflaws/codeflaws) and
