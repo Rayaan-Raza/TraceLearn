@@ -1,0 +1,9 @@
+{
+ "name": "l0_lrep_p08",
+ "note": "s0_ref_p08 (no split) plus learned-repair features",
+ "calibration": "refit",
+ "bars": "cross_fit",
+ "run_records": true,
+ "bar_min_precision": 0.8,
+ "extra_features": "data/misconception_dataset/cache/learned_repairs/features.csv"
+}

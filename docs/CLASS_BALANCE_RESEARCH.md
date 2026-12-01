@@ -439,6 +439,44 @@ This uses the external data as knowledge of how students fix bugs, which can tra
 problems, rather than as training rows, which did not. Running it needs the raw program code on the
 G: drive.
 
+### 8.1 Learned repairs: result (2026-12-01)
+
+The run covered 3,384 rows (`cache/learned_repairs/`, `scripts/learned_repairs.py`).
+
+**The signal is real.** Share of real training rows where a learned student-style fix repairs the
+first failing test:
+
+| Class | Class rows | OTHER_ERROR rows | fix_all on class rows | fix_all on OTHER_ERROR rows |
+|---|---:|---:|---:|---:|
+| RANGE_CHECK | 33% | 1% | 26% | 0% |
+| LOOP_BOUNDARY | 77% | 4% | 46% | 1% |
+| OFF_BY_ONE | 45% | 13% | 4% | 1% |
+| INT_OVERFLOW | 12% | 1% | 8% | 1% |
+| ARRAY_BOUNDS, UNINITIALIZED_VAR | ≈0 | | | |
+
+**It does not move the model:**
+
+| Paired | Macro-F1 (95%) | False alarm |
+|---|---|---|
+| s6_split_feat_p08 → l1_lrep_split_p08 (+ `lrep.*` features) | −0.006 (−0.019, +0.006) | unchanged |
+| s0_ref_p08 → l0_lrep_p08 | +0.001 (−0.011, +0.032) | unchanged |
+
+RANGE_CHECK F1 stays at 0.31 in every candidate.
+
+**As a rule stage it is not precise enough.** The rule would be "exactly one class's learned fix
+passes every test, and repair-first did not fire". It fires on 10 real training rows and is right
+on 7 (0.70, under the 0.8 bar). It would add 3 correct and 1 wrong RANGE_CHECK call on rows the
+best model misses, and fires on no dev-gold row. Where a learned fix repairs everything, the
+hand-written repairs had mostly found it already. Its extra coverage is in first-test fixes, which
+are too common on OTHER_ERROR rows (13% for OFF_BY_ONE) to decide on.
+
+**Conclusion.** Repair coverage explains the misses (section 8), but learned edits from other
+problems widen it only a little. The remaining levers are the ones outside this branch's reach:
+- more **human-labelled in-domain rows** for the weak classes, chosen by the model (active
+  learning);
+- a **larger held-out set**, so gains of +0.02 can be seen;
+- a decision on the near-miss `split_fmt_p08`, either by the team or on the confirmatory set.
+
 ## Sources
 
 - [Codeflaws on GitHub](https://github.com/codeflaws/codeflaws) and

@@ -33,6 +33,8 @@ A candidate is data (a JSON file):
      "two_stage": false,          # stage 1: misconception vs OTHER_ERROR (binary); stage 2: which named class,
                                   # trained on the named rows only. P(OTHER) = 1 - p1, P(c) = p1 * p2(c); the
                                   # result goes through the same calibration, bars and runtime
+     "extra_features": null,      # CSV (row_id + columns) of features not in features.csv; its columns are
+                                  # added to the feature list, NaN where a row has none
      "add_features": [],          # features added to the served variant's list (schema 1.3 printing signals)
      "extra_rows": null,          # {"csv": "<path>", "weight": 1.0}: rows from other problems added to
                                   # every fold's training set and never scored (row_id, label,
@@ -105,7 +107,7 @@ MIN_SUPPORT = 10
 DEFAULTS: dict[str, Any] = {
     "variant": "execution", "profile": None, "balance": "none", "synthetic_multiplier": 1.0,
     "synthetic_class_weight": {}, "exclude_prefixes": None, "synthetic_cap": None, "drop_features": [],
-    "drop_rule_only": False, "real_augment": None, "extra_rows": None, "split_classes": None, "add_features": [], "bar_min_precision": None, "two_stage": False,
+    "drop_rule_only": False, "real_augment": None, "extra_rows": None, "split_classes": None, "add_features": [], "bar_min_precision": None, "two_stage": False, "extra_features": None,
     "calibration": "served", "bars": "served", "include_dev_gold": False, "run_records": True,
     "folds": 3, "repeats": 3, "seed": 7,
 }
@@ -146,6 +148,12 @@ def load_rows(cand: dict[str, Any], profile: str, ds: Path = DS) -> list[dict[st
     with (ds / "splits" / "splits.csv").open(newline="", encoding="utf-8") as fh:
         split = {r["row_id"]: (r["cluster_id"], r["split"]) for r in csv.DictReader(fh)}
     wanted = SPLITS if cand["include_dev_gold"] else ("train",)
+    extra: dict[str, dict[str, float]] = {}
+    if cand.get("extra_features"):
+        with (ROOT / cand["extra_features"]).open(newline="", encoding="utf-8") as fh:
+            for rec in csv.DictReader(fh):
+                rid = rec.pop("row_id")
+                extra[rid] = {k: float(v) for k, v in rec.items() if v not in ("", "nan", "NaN")}
     rows = []
     with (ds / "features" / "features.csv").open(newline="", encoding="utf-8") as fh:
         reader = csv.reader(fh)
@@ -160,6 +168,7 @@ def load_rows(cand: dict[str, Any], profile: str, ds: Path = DS) -> list[dict[st
                 continue
             feats = {f: (float(rec[col[f]]) if rec[col[f]] not in ("", "nan", "NaN") else math.nan)
                      for f in header[2:]}
+            feats.update(extra.get(rid, {}))
             label = rec[1]
             if label in SPLIT_PARENT and label not in (cand["split_classes"] or {}):
                 label = SPLIT_PARENT[label]
@@ -442,6 +451,9 @@ def evaluate(cand: dict[str, Any], models_dir: Path = DS / "models", ds: Path = 
     try:
         features = [f for f in model.features if f not in set(cand["drop_features"])]
         features += [f for f in cand["add_features"] if f not in features]
+        if cand.get("extra_features"):
+            with (ROOT / cand["extra_features"]).open(newline="", encoding="utf-8") as fh:
+                features += [c for c in next(csv.reader(fh)) if c != "row_id" and c not in features]
         classes = list(model.classes) + [c for c in (cand["split_classes"] or {}) if c not in model.classes]
         rows = load_rows(cand, profile, ds)
         reps, fold_of, y = oof_probabilities(rows, features, classes, cand)
