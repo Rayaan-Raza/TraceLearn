@@ -549,6 +549,30 @@ classes.
    transfer; expect a gain mainly on CodeNet-style problems.
 4. **Collect the app's own submissions** once deployed with consent: the target distribution itself.
 
+### 10.1 CS1 fix pairs from ITSP and IntroClass: result (2026-12-02)
+
+Both repositories were cloned into `Datasets_RAW/cs1_pairs/`: ITSP is MIT, IntroClass BSD-3-Clause.
+`scripts/mine_cs1_fix_pairs.py` uses the reviewed labeller and sub-rules, and the execution check
+runs them as C.
+
+- **Pairs:** 661 ITSP and 884 IntroClass consecutive-version pairs. Only 138 carry a reviewed
+  single-edit label; most intro-course fixes change several things at once.
+- **Verified: 89 rows over 37 new problems.** OUTPUT_FORMAT 67, OFF_BY_ONE 13, RANGE_CHECK 4,
+  LOOP_BOUNDARY 3, ASSIGN_VS_COMPARE 2.
+- **Out of fold** on top of `s6_split_feat_p08` (`c1_cs1_fixpairs`): macro-F1 −0.005
+  (−0.017, +0.007), false alarm unchanged. OUTPUT_FORMAT falls 0.73 → 0.68: their format bugs come
+  from courses that require prompts in the output. Not used.
+
+**Where this leaves the data side.** Every external or mined source now available has been tried:
+- CodeNet AtCoder bugs (verified and fix-pair);
+- learned mutants;
+- learned repairs;
+- CS1 fix pairs.
+
+None moves the classifier on our problems. The rows that can still change it are human labels on
+our own problems: the active-learning package (section 9), and, once the app is live with
+consent, the app's own submissions.
+
 ## Sources
 
 - [Codeflaws on GitHub](https://github.com/codeflaws/codeflaws) and
