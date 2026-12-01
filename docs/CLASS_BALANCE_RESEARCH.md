@@ -513,6 +513,42 @@ problems widen it only a little. The remaining levers are the ones outside this 
 The misses for OFF_BY_ONE and LOOP_BOUNDARY have low model probabilities: only 3 and 0 programs
 reach 0.2. Expect a low yield there; it measures how much the model misses.
 
+## 10. Inventory of what is left, and the plan (2026-12-01)
+
+**Current balance** (real training rows, split branch). OTHER_ERROR 812, OUTPUT_FORMAT 186,
+ARRAY_BOUNDS 102, OFF_BY_ONE 92, INT_OVERFLOW 66, UNINITIALIZED_VAR 55, RANGE_CHECK 27,
+LOOP_BOUNDARY 26, STALE_EXIT 8, and 1–2 for the rule-only and assignment classes. OTHER_ERROR is
+8.0x ARRAY_BOUNDS and 31x LOOP_BOUNDARY. Reducing OTHER_ERROR further is done: section 3 and
+section 5 show no other learnable split. Balance has to come from more real rows of the named
+classes.
+
+**Sources checked:**
+
+| Source | What is there | Usable? |
+|---|---|---|
+| Dev-gold rows as training (205 real) | `d1_devgold_split_p08`, same 1,367 train rows: macro-F1 0.635 → 0.617, false alarm 27 → 53 | no: worse |
+| CodeNet problems not in the dataset (57, 47,396 failing programs) | all 57 are confirmatory candidates, reserved or excluded | no: off limits |
+| CodeNet **training** problems (9) | **76,727 failing C/C++ programs, 568 labelled**; derived tests exist | **yes: largest in-domain pool** |
+| CodeStream / ProgPedia training problems | about 239 and 231 unlabelled failing programs | small |
+| App database (`tracelearn.db`) | 44 development submissions | not yet. Real student data after deployment with consent would be the best source of all |
+| `TraceLearn_Dataset_Starter`, `poc_data` | 8 curated synthetic problems | no |
+| **ITSP** (IIT Kanpur CS-101) and **IntroClass** (UC Davis intro C) | CS1 C programs with tests and student fixes. ITSP: 661 buggy/repaired pairs over 74 assignments. IntroClass: 998 defects over 6 assignments, BSD | **yes: new problems in CS1 style, untried.** ITSP licence to check |
+
+**Plan, ranked by expected effect on the held-out problems:**
+1. **CS1 fix pairs from ITSP and IntroClass.**
+   - Same pipeline as the CodeNet pilot: the fix labeller, reviewed sub-rules, execution check.
+   - Unlike AtCoder they are introductory-course C programs, like ProgPedia and CodeStream, and
+     ITSP adds about 74 new problems. Problem diversity in the right style is what every failed
+     attempt lacked.
+   - Needs a download, and ITSP's licence checked.
+2. **Human review of the active-learning package** (section 9). Every confirmed row is in-domain
+   and human-labelled.
+3. **Verified bugs on our 9 CodeNet training problems:** repair-first rows (precision 0.89 on real
+   rows) and learned-repair rows. At the ~9% yield seen before, 3,000 sampled programs give roughly
+   270 named real rows. They are added fold-aware, so they help other problems only through
+   transfer; expect a gain mainly on CodeNet-style problems.
+4. **Collect the app's own submissions** once deployed with consent: the target distribution itself.
+
 ## Sources
 
 - [Codeflaws on GitHub](https://github.com/codeflaws/codeflaws) and
