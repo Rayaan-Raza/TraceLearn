@@ -1,0 +1,32 @@
+{
+ "items": 90,
+ "A=B": 88,
+ "per_rule": {
+  "array initialiser added": {
+   "precision_on_agreed": 1.0,
+   "right": 15
+  },
+  "assignment in": {
+   "precision_on_agreed": 1.0,
+   "right": 15
+  },
+  "declaration initialiser added": {
+   "precision_on_agreed": 0.933,
+   "right": 14,
+   "wrong:CPP_OTHER_ERROR": 1
+  },
+  "loop exit update added": {
+   "precision_on_agreed": 1.0,
+   "right": 15
+  },
+  "loop tests the stepped variable": {
+   "precision_on_agreed": 1.0,
+   "right": 15
+  },
+  "loop update moves the tested variable": {
+   "precision_on_agreed": 1.0,
+   "right": 13,
+   "A!=B": 2
+  }
+ }
+}

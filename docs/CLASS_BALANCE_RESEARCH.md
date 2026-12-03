@@ -573,6 +573,80 @@ None moves the classifier on our problems. The rows that can still change it are
 our own problems: the active-learning package (section 9), and, once the app is live with
 consent, the app's own submissions.
 
+## 11. Wider fix-pair mining for the three short classes (2026-12-03)
+
+Goal: OTHER_ERROR (812 real rows) at most 5x the smallest class, so about 163 real rows per class.
+After section 4, UNINITIALIZED_VAR needed +72, ASSIGN_VS_COMPARE +93 and STALE_EXIT +155.
+
+**Tests without a generator.** `scripts/codenet_generic_tests.py` builds tests from the statement's
+samples plus 40 perturbed copies. Counts that size a later line stay fixed or shrink, with the
+line cut to match. Other integers are redrawn within the range the samples show, or set to an edge
+value. Strings get some characters redrawn. Expected outputs use the same consensus rule as
+`mine_codenet_verified.build_tests`: at least 5 of 9 accepted submissions that reproduce every
+sample must agree. The 592 eligible problems are AtCoder, score ≤ 300, English, with samples, and
+not refused. They are ranked by same-user fail → accept pairs. The 535 not yet on disk were
+extracted from the archive in one streaming pass (`extract`). **Tests were kept for 490 of 591**
+(median 39 tests). The rest were dropped: 57 had too few agreed tests, 44 had samples the
+references do not reproduce (floating-point output, several valid answers).
+
+**New sub-rules** (`mine_fix_pairs.classify`, `tests/test_codenet_fix_pairs.py`):
+- STALE_EXIT, the fix makes a loop's exit variable move, and the buggy loop never writes it:
+  - *loop exit update added*: an update of a variable the condition reads is inserted into the
+    body or the `for` step (`while_add_update`, `for_add_missing_step`). This also covers
+    `l++; r--;`, and a one-statement body braced to hold the update.
+  - *loop update moves the tested variable*: `for (j = c; j < 26; ++i)` → `++j`.
+  - *loop tests the stepped variable*: `for (j = 0; i < n; j++)` → `j < n`, or `1 <= n` → `i <= n`.
+- UNINITIALIZED_VAR: *declaration initialiser added*, for other integer types (`ll`, `bool`, ...)
+  or later names in a declaration list; and *array initialiser added* (`= {}`, `= {0}`, `{}`).
+
+Pairs now also include Time Limit Exceeded → Accepted (`--with-tle`), since a stale loop usually
+times out. Only the three classes are kept (`--classes`). At most 15 pairs per class per problem,
+each problem seeded by its id (`--per-problem-seed`). Output goes to `cache/fix_pairs_codenet/wide/`.
+
+**Review.** 15 pairs per new sub-rule, plus 15 `=` → `==` pairs as a control, from the first 268
+problems' pairs. Two blind agents labelled them: A = B on 88 of 90
+(`review/agent_labels_fp_wide/`, `scripts/build_fix_pair_review.py --wide`).
+
+| Sub-rule | Agreed label = draft | Kept |
+|---|---:|---|
+| loop exit update added → STALE_EXIT | 15/15 | yes |
+| loop tests the stepped variable → STALE_EXIT | 15/15 | yes |
+| loop update moves the tested variable → STALE_EXIT | 13/13 (2 A≠B) | yes |
+| array initialiser added → UNINITIALIZED_VAR | 15/15 | yes |
+| declaration initialiser added → UNINITIALIZED_VAR | 14/15 | yes |
+| `=` → `==` in a condition (control, already kept) | 15/15 | yes |
+
+The sheet held only three classes, so the reviewers could have guessed which classes were likely.
+The control shows they label correct items correctly; it cannot show they would catch a wrong
+draft. Read these precisions as an upper bound.
+
+**Result.** 490 problems, 344,158 pairs, 1,803 candidate pairs. 1,423 pass the execution check
+(buggy fails a derived test, accepted passes all). Removing 4 already in `accepted.jsonl` by
+normalised code leaves **1,419 rows over 295 problems** in
+`cache/fix_pairs_codenet/accepted_wide.jsonl`. None are on a refused problem.
+
+| Class | Needed | New verified rows | Problems | Buggy verdict |
+|---|---:|---:|---:|---|
+| UNINITIALIZED_VAR | +72 | 754 | 209 | WA 746, RE 6, TLE 2 |
+| ASSIGN_VS_COMPARE | +93 | 444 | 161 | WA 434, RE 5, TLE 5 |
+| STALE_EXIT | +155 | 221 | 109 | TLE 163, WA 37, RE 21 |
+
+By sub-rule:
+- UNINITIALIZED_VAR: initialiser added 344, declaration initialiser added 294, array initialiser
+  added 116.
+- ASSIGN_VS_COMPARE: `=` → `==` 444.
+- STALE_EXIT: loop exit update added 93, loop update moves the tested variable 82, loop tests the
+  stepped variable 46.
+
+The training repairs already name the same class for 445 of the ASSIGN_VS_COMPARE rows and 403 of
+the UNINITIALIZED_VAR rows. They name it for none of the STALE_EXIT rows. So the STALE_EXIT rows are
+the only ones that add bugs the first-set repairs cannot already prove. Most failed checks are
+UNINITIALIZED_VAR pairs whose buggy program passes here (216): the uninitialised value happens to
+be 0 in this runner.
+
+These rows are mined, not yet merged. Merging them into the dataset (`build_codenet_verified_rows.py
+--src`, then `merge_dataset.py`) and the out-of-fold check are the next step.
+
 ## Sources
 
 - [Codeflaws on GitHub](https://github.com/codeflaws/codeflaws) and
