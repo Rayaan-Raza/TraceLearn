@@ -81,6 +81,265 @@ def in_brackets(toks: list[str], at: int) -> bool:
     return False
 
 
+IDENT = re.compile(r"[A-Za-z_]\w*")
+ASSIGN_OPS = {"=", "+=", "-=", "*=", "/=", "%=", "<<=", ">>=", "|=", "&=", "^="}
+KEYWORDS = {"if", "else", "for", "while", "do", "return", "int", "long", "char", "double", "float", "bool",
+            "auto", "const", "unsigned", "break", "continue", "true", "false", "sizeof"}
+
+
+def _match(toks: list[str], at: int, step: int) -> int:
+    """Index of the bracket matching toks[at] (step +1 forward from an opener, -1 back from a closer)."""
+    pair = {"(": ")", "{": "}", ")": "(", "}": "{"}
+    depth = 0
+    i = at
+    while 0 <= i < len(toks):
+        if toks[i] == toks[at]:
+            depth += 1
+        elif toks[i] == pair[toks[at]]:
+            depth -= 1
+            if depth == 0:
+                return i
+        i += step
+    return -1
+
+
+def _clauses(toks: list[str], lp: int, rp: int) -> list[tuple[int, int]]:
+    """Token spans of the `;`-separated clauses of a `for (...)` header between lp and rp."""
+    out, start, depth = [], lp + 1, 0
+    for i in range(lp + 1, rp):
+        if toks[i] in ("(", "[", "{"):
+            depth += 1
+        elif toks[i] in (")", "]", "}"):
+            depth -= 1
+        elif toks[i] == ";" and depth == 0:
+            out.append((start, i))
+            start = i + 1
+    out.append((start, rp))
+    return out
+
+
+def enclosing_loop(toks: list[str], at: int):
+    """The innermost loop whose braced body contains token index `at`:
+    (kind, condition span, body span, step span or None), else None."""
+    i, depth = at - 1, 0
+    while i >= 0:
+        t = toks[i]
+        if t == "}":
+            depth += 1
+        elif t == "{":
+            if depth:
+                depth -= 1
+            else:
+                close = _match(toks, i, 1)
+                if close < 0:
+                    return None
+                if i >= 1 and toks[i - 1] == "do":
+                    if close + 2 < len(toks) and toks[close + 1] == "while" and toks[close + 2] == "(":
+                        return ("do", (close + 3, _match(toks, close + 2, 1)), (i + 1, close), None)
+                    return None
+                if i >= 1 and toks[i - 1] == ")":
+                    lp = _match(toks, i - 1, -1)
+                    kw = toks[lp - 1] if lp >= 1 else ""
+                    if kw == "while":
+                        return ("while", (lp + 1, i - 1), (i + 1, close), None)
+                    if kw == "for":
+                        cl = _clauses(toks, lp, i - 1)
+                        return ("for", cl[1], (i + 1, close), cl[2]) if len(cl) == 3 else None
+                # an `if` / `else` / plain block: look further out
+        i -= 1
+    return None
+
+
+def _assigns(toks: list[str], k: int) -> bool:
+    """toks[k:] starts with an assignment operator (`tokens` splits `+=` into `+`, `=`)."""
+    t = toks[k] if k < len(toks) else ""
+    return t in ASSIGN_OPS or (t in COMPOUND and k + 1 < len(toks) and toks[k + 1] == "=")
+
+
+COMPOUND = {"+", "-", "*", "/", "%", "|", "&", "^"}
+
+
+def _modifies(toks: list[str], v: str) -> bool:
+    for k, t in enumerate(toks):
+        if t != v:
+            continue
+        nxt = toks[k + 1] if k + 1 < len(toks) else ""
+        prv = toks[k - 1] if k else ""
+        if _assigns(toks, k + 1) or nxt in ("++", "--") or prv in ("++", "--", ">>", "&"):
+            return True
+    return False
+
+
+def _update_vars(b: list[str]) -> list[str] | None:
+    """The variables an inserted run of 1-3 update statements (`v++`, `++v`, `v op= expr`, `v = expr`,
+    separated by `;` or `,`) writes, or None when the insertion is anything else."""
+    s = list(b)
+    while s and s[0] in (";", ","):
+        s = s[1:]
+    while s and s[-1] in (";", ","):
+        s = s[:-1]
+    if not s or "{" in s or "}" in s:
+        return None
+    parts, cur, depth = [], [], 0
+    for t in s:
+        depth += t in ("(", "[")
+        depth -= t in (")", "]")
+        if t in (";", ",") and depth == 0:
+            parts.append(cur)
+            cur = []
+        else:
+            cur.append(t)
+    parts.append(cur)
+    if len(parts) > 3:
+        return None
+    out = []
+    for q in parts:
+        if len(q) == 2 and q[0] in ("++", "--") and IDENT.fullmatch(q[1]):
+            out.append(q[1])
+        elif len(q) == 2 and q[1] in ("++", "--") and IDENT.fullmatch(q[0]):
+            out.append(q[0])
+        elif len(q) >= 3 and IDENT.fullmatch(q[0]) and q[0] not in KEYWORDS and _assigns(q, 1) and q[-1] != "=":
+            out.append(q[0])
+        else:
+            return None
+    return out
+
+
+def _stale_update(vs: list[str], cond: list[str], scope: list[str]) -> bool:
+    """Some inserted update writes a variable the condition reads, and the buggy loop never writes it."""
+    hit = [v for v in vs if v in cond]
+    return bool(hit) and not any(_modifies(scope, v) for v in hit)
+
+
+def _updated_at(toks: list[str], k: int) -> bool:
+    """toks[k] is the target of `++` / `--` / an assignment."""
+    return (k + 1 < len(toks) and (toks[k + 1] in ("++", "--") or _assigns(toks, k + 1))) or         (k >= 1 and toks[k - 1] in ("++", "--"))
+
+
+CONTROL = {"if", "for", "while", "do", "else", "switch", "{", "}", ";"}
+
+
+def brace_loop_bodies(toks: list[str]) -> list[str]:
+    """`toks` with every `for (...)` / `while (...)` body that is one plain statement (no control
+    keyword, no braces) wrapped in `{ }`; a `do ... while (...);` tail is left alone."""
+    opens, closes = set(), set()
+    for k, t in enumerate(toks):
+        if t not in ("for", "while") or k + 1 >= len(toks) or toks[k + 1] != "(":
+            continue
+        rp = _match(toks, k + 1, 1)
+        if rp < 0 or rp + 1 >= len(toks) or toks[rp + 1] in CONTROL:
+            continue
+        depth, q = 0, rp + 1
+        while q < len(toks):
+            if toks[q] in ("(", "["):
+                depth += 1
+            elif toks[q] in (")", "]"):
+                depth -= 1
+            elif toks[q] in ("{", "}") or (toks[q] in CONTROL and depth == 0 and toks[q] != ";"):
+                q = -1
+                break
+            elif toks[q] == ";" and depth == 0:
+                break
+            q += 1
+        if 0 < q < len(toks):
+            opens.add(rp + 1)
+            closes.add(q)
+    if not opens:
+        return toks
+    out = []
+    for k, t in enumerate(toks):
+        if k in opens:
+            out.append("{")
+        out.append(t)
+        if k in closes:
+            out.append("}")
+    return out
+
+
+def _for_header(toks: list[str], at: int):
+    """(open paren, close paren, clauses) of the `for (...)` header containing token index `at`."""
+    k = at - 1
+    while k >= 0 and toks[k] != "(":
+        k = _match(toks, k, -1) - 1 if toks[k] == ")" else k - 1
+    if k < 1 or toks[k - 1] != "for":
+        return None
+    rp = _match(toks, k, 1)
+    cl = _clauses(toks, k, rp)
+    return (k, rp, cl) if len(cl) == 3 else None
+
+
+def _for_body(toks: list[str], rp: int) -> list[str]:
+    lo = rp + 1
+    if lo < len(toks) and toks[lo] == "{":
+        return toks[lo:_match(toks, lo, 1) + 1]
+    hi = next((q for q in range(lo, len(toks)) if toks[q] == ";"), len(toks))
+    return toks[lo:hi + 1]
+
+
+def stale_exit(old: list[str], new: list[str], tag: str, i1: int, i2: int, j1: int, j2: int) -> tuple[str, str] | None:
+    """CPP_STALE_EXIT when the fix makes a loop's exit variable move. The buggy loop (condition,
+    body and step) never writes the variable its condition reads, and the fix:
+    - "loop exit update added": inserts an update of it into the braced body or the `for` step
+      (the `while_add_update` / `for_add_missing_step` repairs);
+    - "loop update moves the tested variable": renames the target of an existing update (`++i` ->
+      `++j` in `for (j = 0; j < n; ++i)`) to it;
+    - "loop tests the stepped variable": replaces the condition's variable or constant by the one
+      the step moves (`for_test_the_stepped_variable`; `1 <= n` -> `i <= n`)."""
+    a, b = old[i1:i2], new[j1:j2]
+    text = f"{' '.join(a) or '-'} => {' '.join(b) or '-'}"
+    if tag == "insert":
+        vs = _update_vars(b)
+        if not vs:
+            return None
+        if enclosing(old, i1) == "for":
+            h = _for_header(old, i1)
+            if not h:
+                return None
+            _, rp, cl = h
+            if not (cl[2][0] <= i1 <= cl[2][1]):
+                return None  # only an update put into the step clause
+            if cl[2][0] != cl[2][1] and "," not in (b[:1] + b[-1:]):
+                return None
+            cond = old[cl[1][0]:cl[1][1]]
+            if _stale_update(vs, cond, cond + old[cl[2][0]:cl[2][1]] + _for_body(old, rp)):
+                return "CPP_STALE_EXIT", f"loop exit update added: {text}"
+            return None
+        lp = enclosing_loop(old, i1)
+        if not lp:
+            return None
+        _, (c0, c1), (b0, b1), step = lp
+        cond = old[c0:c1]
+        if _stale_update(vs, cond, cond + old[b0:b1] + (old[step[0]:step[1]] if step else [])):
+            return "CPP_STALE_EXIT", f"loop exit update added: {text}"
+        return None
+    if tag != "replace" or len(a) != 1 or len(b) != 1 or not IDENT.fullmatch(b[0]):
+        return None
+    x, y = a[0], b[0]
+    if not (IDENT.fullmatch(x) or NUM.fullmatch(x)) or x in KEYWORDS or y in KEYWORDS:
+        return None
+    patched = old[:i1] + [y] + old[i2:]
+    if enclosing(old, i1) == "for":
+        h = _for_header(old, i1)
+        if not h:
+            return None
+        _, rp, cl = h
+        cond, stepc, body = old[cl[1][0]:cl[1][1]], old[cl[2][0]:cl[2][1]], _for_body(old, rp)
+        if cl[1][0] <= i1 < cl[1][1]:
+            if _modifies(stepc, y) and y not in cond and (NUM.fullmatch(x) or not _modifies(cond + stepc + body, x)):
+                return "CPP_STALE_EXIT", f"loop tests the stepped variable: {text}"
+        elif cl[2][0] <= i1 < cl[2][1] and IDENT.fullmatch(x):
+            if _updated_at(patched, i1) and y in cond and not _modifies(cond + stepc + body, y):
+                return "CPP_STALE_EXIT", f"loop update moves the tested variable: {text}"
+        return None
+    lp = enclosing_loop(old, i1)
+    if lp and IDENT.fullmatch(x) and _updated_at(patched, i1):
+        _, (c0, c1), (b0, b1), step = lp
+        cond = old[c0:c1]
+        if y in cond and not _modifies(cond + old[b0:b1] + (old[step[0]:step[1]] if step else []), y):
+            return "CPP_STALE_EXIT", f"loop update moves the tested variable: {text}"
+    return None
+
+
 def classify(old: list[str], new: list[str]) -> tuple[str, str] | None:
     """(label, short reason) when the fix is one contiguous edit, else None."""
     ops = [o for o in difflib.SequenceMatcher(None, old, new, autojunk=False).get_opcodes() if o[0] != "equal"]
@@ -113,8 +372,11 @@ def classify(old: list[str], new: list[str]) -> tuple[str, str] | None:
                 return "CPP_OFF_BY_ONE", f"constant moved by one {text}"
             if in_brackets(old, i1) and dy > dx and where == "":
                 return "CPP_ARRAY_BOUNDS", f"array size {text}"
+    stale = stale_exit(old, new, tag, i1, i2, j1, j2)
+    if stale:
+        return stale
     if tag in ("insert", "delete") or (a and b):
-        pm = [t for t in a + b if t in ("+", "-")]
+        pm =[t for t in a + b if t in ("+", "-")]
         nums = [t for t in a + b if NUM.fullmatch(t) and t == "1"]
         if pm and nums and len(a + b) <= 3 and tag in ("insert", "delete"):
             return "CPP_OFF_BY_ONE", f"+/-1 {'added' if tag == 'insert' else 'removed'}: {text}"
@@ -123,7 +385,31 @@ def classify(old: list[str], new: list[str]) -> tuple[str, str] | None:
         if tag == "insert" and b[:1] == ["="] and i1 >= 1 and re.fullmatch(r"[A-Za-z_]\w*", old[i1 - 1]) and \
                 i1 >= 2 and old[i1 - 2] in ("int", "float", "double", "long", "char"):
             return "CPP_UNINITIALIZED_VAR", f"initialiser added {text}"
+        if tag == "insert" and i1 >= 2:
+            # Sub-rules added 2026-12-03 for the wider CodeNet run, each with its own reason so the
+            # review measures them apart from "initialiser added".
+            head = _statement_head(old, i1)
+            if head and head[0] in PRIM_TYPES and "(" not in head:
+                if b[:1] == ["="] and IDENT.fullmatch(old[i1 - 1]) and len(b) >= 2 and "," not in b and ";" not in b:
+                    return "CPP_UNINITIALIZED_VAR", f"declaration initialiser added {text}"
+                if old[i1 - 1] == "]" and (b in (["=", "{", "}"], ["{", "}"]) or (len(b) == 4 and b[:2] == ["=", "{"]
+                                                                                  and b[2] == "0" and b[3] == "}")):
+                    return "CPP_UNINITIALIZED_VAR", f"array initialiser added {text}"
     return "CPP_OTHER_ERROR", f"other edit {text}"
+
+
+PRIM_TYPES = {"int", "long", "short", "char", "float", "double", "bool", "unsigned", "signed", "ll", "LL", "lint",
+              "int64_t", "uint64_t", "int32_t", "size_t", "ull", "ld", "i64", "u64", "lli"}
+
+
+def _statement_head(toks: list[str], at: int) -> list[str]:
+    """Tokens of the statement that contains index `at`, up to `at`."""
+    lo = at
+    while lo > 0 and toks[lo - 1] not in (";", "{", "}"):
+        lo -= 1
+    while lo < at and toks[lo] in ("static", "const"):
+        lo += 1
+    return toks[lo:at]
 
 
 def hunks(old: list[str], new: list[str]):
