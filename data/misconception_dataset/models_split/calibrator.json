@@ -1,0 +1,367 @@
+{
+  "temperature": 1.4,
+  "threshold": 0.35,
+  "fitted_on": {
+    "n": 205,
+    "split": "dev_gold"
+  },
+  "isotonic_used": false,
+  "scope": "one global threshold + temperature",
+  "variants": {
+    "best": {
+      "temperature": 1.2,
+      "threshold": 0.34,
+      "method": "grouped out-of-fold predictions, F-beta (0.5) threshold on real rows, cluster bootstrap",
+      "criterion": {
+        "name": "fbeta",
+        "beta": 0.5,
+        "threshold": 0.31,
+        "fbeta": 0.1449,
+        "precision": 0.226,
+        "recall": 0.059,
+        "false_alarm": 0.096
+      },
+      "target_precision": 0.8,
+      "target_population": "non_synthetic",
+      "target_reached_on_full_sample": true,
+      "point_estimate_threshold": 0.31,
+      "bootstrap": {
+        "resamples": 200,
+        "seed": 7,
+        "p05": 0.28,
+        "p50": 0.34,
+        "p95": 0.37,
+        "resamples_reaching_target": 200
+      },
+      "sensitivity_threshold_by_target_precision": {
+        "0.7": null,
+        "0.9": null
+      },
+      "temperature_fit": {
+        "temperature": 1.2,
+        "nll_optimal_temperature": 1.2,
+        "ece_raw": 0.0693,
+        "ece_at_nll_optimal": 0.062,
+        "applied": true
+      },
+      "fitted_on": {
+        "rows": 2475,
+        "repeats": 3,
+        "clusters": 147,
+        "non_synthetic_rows": 1367
+      },
+      "ece_after": 0.062,
+      "ece_after_real_rows": 0.1067,
+      "mean_top_probability": {
+        "all": 0.525,
+        "non_synthetic": 0.555,
+        "synthetic": 0.488
+      },
+      "risk_coverage": [
+        {
+          "threshold": 0.2,
+          "coverage_all": 1.0,
+          "precision_all": 0.544,
+          "coverage_real": 1.0,
+          "precision_real": 0.552
+        },
+        {
+          "threshold": 0.3,
+          "coverage_all": 0.943,
+          "precision_all": 0.557,
+          "coverage_real": 0.971,
+          "precision_real": 0.555
+        },
+        {
+          "threshold": 0.4,
+          "coverage_all": 0.715,
+          "precision_all": 0.6,
+          "coverage_real": 0.815,
+          "precision_real": 0.561
+        },
+        {
+          "threshold": 0.5,
+          "coverage_all": 0.492,
+          "precision_all": 0.647,
+          "coverage_real": 0.602,
+          "precision_real": 0.577
+        },
+        {
+          "threshold": 0.6,
+          "coverage_all": 0.319,
+          "precision_all": 0.665,
+          "coverage_real": 0.388,
+          "precision_real": 0.573
+        },
+        {
+          "threshold": 0.7,
+          "coverage_all": 0.179,
+          "precision_all": 0.739,
+          "coverage_real": 0.202,
+          "precision_real": 0.611
+        },
+        {
+          "threshold": 0.8,
+          "coverage_all": 0.081,
+          "precision_all": 0.803,
+          "coverage_real": 0.059,
+          "precision_real": 0.531
+        }
+      ],
+      "caveat": "precision is agreement with row labels; non-synthetic labels are mostly weak-rule labels, and out-of-fold real rows are more familiar than new classrooms",
+      "isotonic_used": false,
+      "scope": "one global threshold + temperature per variant"
+    },
+    "common": {
+      "temperature": 1.2,
+      "threshold": 0.32,
+      "method": "grouped out-of-fold predictions, F-beta (0.5) threshold on real rows, cluster bootstrap",
+      "criterion": {
+        "name": "fbeta",
+        "beta": 0.5,
+        "threshold": 0.32,
+        "fbeta": 0.1682,
+        "precision": 0.269,
+        "recall": 0.067,
+        "false_alarm": 0.092
+      },
+      "target_precision": 0.8,
+      "target_population": "non_synthetic",
+      "target_reached_on_full_sample": true,
+      "point_estimate_threshold": 0.32,
+      "bootstrap": {
+        "resamples": 200,
+        "seed": 7,
+        "p05": 0.28,
+        "p50": 0.32,
+        "p95": 0.37,
+        "resamples_reaching_target": 200
+      },
+      "sensitivity_threshold_by_target_precision": {
+        "0.7": null,
+        "0.9": null
+      },
+      "temperature_fit": {
+        "temperature": 1.2,
+        "nll_optimal_temperature": 1.2,
+        "ece_raw": 0.0745,
+        "ece_at_nll_optimal": 0.0348,
+        "applied": true
+      },
+      "fitted_on": {
+        "rows": 2475,
+        "repeats": 3,
+        "clusters": 147,
+        "non_synthetic_rows": 1367
+      },
+      "ece_after": 0.0348,
+      "ece_after_real_rows": 0.0877,
+      "mean_top_probability": {
+        "all": 0.484,
+        "non_synthetic": 0.529,
+        "synthetic": 0.43
+      },
+      "risk_coverage": [
+        {
+          "threshold": 0.2,
+          "coverage_all": 0.999,
+          "precision_all": 0.483,
+          "coverage_real": 1.0,
+          "precision_real": 0.552
+        },
+        {
+          "threshold": 0.3,
+          "coverage_all": 0.86,
+          "precision_all": 0.521,
+          "coverage_real": 0.946,
+          "precision_real": 0.564
+        },
+        {
+          "threshold": 0.4,
+          "coverage_all": 0.61,
+          "precision_all": 0.582,
+          "coverage_real": 0.765,
+          "precision_real": 0.585
+        },
+        {
+          "threshold": 0.5,
+          "coverage_all": 0.408,
+          "precision_all": 0.626,
+          "coverage_real": 0.544,
+          "precision_real": 0.593
+        },
+        {
+          "threshold": 0.6,
+          "coverage_all": 0.267,
+          "precision_all": 0.66,
+          "coverage_real": 0.339,
+          "precision_real": 0.605
+        },
+        {
+          "threshold": 0.7,
+          "coverage_all": 0.141,
+          "precision_all": 0.711,
+          "coverage_real": 0.155,
+          "precision_real": 0.581
+        },
+        {
+          "threshold": 0.8,
+          "coverage_all": 0.055,
+          "precision_all": 0.806,
+          "coverage_real": 0.038,
+          "precision_real": 0.548
+        }
+      ],
+      "caveat": "precision is agreement with row labels; non-synthetic labels are mostly weak-rule labels, and out-of-fold real rows are more familiar than new classrooms",
+      "isotonic_used": false,
+      "scope": "one global threshold + temperature per variant"
+    },
+    "execution": {
+      "temperature": 1.0,
+      "threshold": 0.51,
+      "method": "grouped out-of-fold predictions, F-beta (0.5) threshold on real rows, cluster bootstrap",
+      "criterion": {
+        "name": "fbeta",
+        "beta": 0.5,
+        "threshold": 0.51,
+        "fbeta": 0.7047,
+        "precision": 0.8,
+        "recall": 0.477,
+        "false_alarm": 0.051
+      },
+      "target_precision": 0.8,
+      "target_population": "non_synthetic",
+      "target_reached_on_full_sample": true,
+      "point_estimate_threshold": 0.51,
+      "bootstrap": {
+        "resamples": 200,
+        "seed": 7,
+        "p05": 0.49,
+        "p50": 0.51,
+        "p95": 0.5949999999999983,
+        "resamples_reaching_target": 200
+      },
+      "sensitivity_threshold_by_target_precision": {
+        "0.7": 0.1,
+        "0.9": 0.89
+      },
+      "temperature_fit": {
+        "temperature": 1.0,
+        "nll_optimal_temperature": 1.0,
+        "ece_raw": 0.0189,
+        "ece_at_nll_optimal": 0.0189,
+        "applied": false
+      },
+      "fitted_on": {
+        "rows": 2475,
+        "repeats": 3,
+        "clusters": 147,
+        "non_synthetic_rows": 1367
+      },
+      "ece_after": 0.0189,
+      "ece_after_real_rows": 0.0394,
+      "mean_top_probability": {
+        "all": 0.794,
+        "non_synthetic": 0.767,
+        "synthetic": 0.827
+      },
+      "risk_coverage": [
+        {
+          "threshold": 0.2,
+          "coverage_all": 1.0,
+          "precision_all": 0.781,
+          "coverage_real": 1.0,
+          "precision_real": 0.741
+        },
+        {
+          "threshold": 0.3,
+          "coverage_all": 0.993,
+          "precision_all": 0.784,
+          "coverage_real": 0.989,
+          "precision_real": 0.746
+        },
+        {
+          "threshold": 0.4,
+          "coverage_all": 0.972,
+          "precision_all": 0.794,
+          "coverage_real": 0.965,
+          "precision_real": 0.756
+        },
+        {
+          "threshold": 0.5,
+          "coverage_all": 0.906,
+          "precision_all": 0.819,
+          "coverage_real": 0.889,
+          "precision_real": 0.782
+        },
+        {
+          "threshold": 0.6,
+          "coverage_all": 0.833,
+          "precision_all": 0.842,
+          "coverage_real": 0.807,
+          "precision_real": 0.799
+        },
+        {
+          "threshold": 0.7,
+          "coverage_all": 0.745,
+          "precision_all": 0.867,
+          "coverage_real": 0.707,
+          "precision_real": 0.818
+        },
+        {
+          "threshold": 0.8,
+          "coverage_all": 0.607,
+          "precision_all": 0.898,
+          "coverage_real": 0.547,
+          "precision_real": 0.84
+        }
+      ],
+      "caveat": "precision is agreement with row labels; non-synthetic labels are mostly weak-rule labels, and out-of-fold real rows are more familiar than new classrooms",
+      "isotonic_used": false,
+      "scope": "one global threshold + temperature per variant",
+      "class_thresholds": {
+        "CPP_ARRAY_BOUNDS": 0.45,
+        "CPP_INT_OVERFLOW": 0.15,
+        "CPP_LOOP_BOUNDARY": 0.4,
+        "CPP_OUTPUT_FORMAT": 0.15,
+        "CPP_UNINITIALIZED_VAR": 0.3
+      },
+      "class_thresholds_fit": {
+        "method": "grouped out-of-fold on the train split (3 folds by problem cluster x 3 repeats), repair-first rule applied, real rows only; greedy per class",
+        "criterion": {
+          "min_precision": 0.5,
+          "min_f1_gain": 0.01,
+          "macro_f1_must_not_fall": true
+        },
+        "real_rows": 1367,
+        "macro_f1_oof": {
+          "global_threshold": 0.4365,
+          "with_class_thresholds": 0.4699
+        },
+        "per_class_f1_oof": {
+          "CPP_ARRAY_BOUNDS": [
+            0.776,
+            0.795
+          ],
+          "CPP_INT_OVERFLOW": [
+            0.873,
+            0.916
+          ],
+          "CPP_LOOP_BOUNDARY": [
+            0.588,
+            0.714
+          ],
+          "CPP_OUTPUT_FORMAT": [
+            0.607,
+            0.768
+          ],
+          "CPP_UNINITIALIZED_VAR": [
+            0.438,
+            0.484
+          ]
+        }
+      }
+    }
+  },
+  "note": "fitted on 205 dev-gold rows; threshold stabilised via bootstrap median"
+}

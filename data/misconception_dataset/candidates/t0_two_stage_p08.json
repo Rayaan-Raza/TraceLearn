@@ -1,0 +1,9 @@
+{
+ "name": "t0_two_stage_p08",
+ "note": "s0_ref_p08 (no split) decided in two stages",
+ "calibration": "refit",
+ "bars": "cross_fit",
+ "run_records": true,
+ "bar_min_precision": 0.8,
+ "two_stage": true
+}

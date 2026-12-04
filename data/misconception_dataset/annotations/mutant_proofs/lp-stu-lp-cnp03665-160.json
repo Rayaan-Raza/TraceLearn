@@ -1,0 +1,11 @@
+{
+ "run_id": "stu-lp-cnp03665-160",
+ "seed_submission_id": "fine:f3396566408af14e",
+ "problem_id": "tl-codenet-p03665",
+ "operator": "lp_class_operator_missing_base_case",
+ "label": "CPP_MISSING_BASE_CASE",
+ "seed_sha256": "f3396566408af14e",
+ "mutant_sha256": "ed8191f5b168d5066f7ddf7ca4582490d37e3dcd5ff123823d65511541868048",
+ "tests_passed": 1,
+ "tests_total": 16
+}

@@ -1,0 +1,6 @@
+{"OF-TR0501": ["CPP_OTHER_ERROR", 3, "Prim pops stale visited entries; wrong MST weight"],
+ "OF-TR0502": ["CPP_OTHER_ERROR", 3, "sorts only first half of vector"],
+ "OF-TR0503": ["CPP_OTHER_ERROR", 2, "reads space-containing lines with cin>>, wrong strings processed"],
+ "OF-TR0504": ["CPP_OUTPUT_FORMAT", 3, "debug matrix and controlo lines before correct answer 2"],
+ "OF-TR0505": ["CPP_OUTPUT_FORMAT", 3, "correct values space-separated instead of one per line"],
+ "OF-TR0506": ["CPP_OTHER_ERROR", 3, "wrong formula for even h odd w case"]}
