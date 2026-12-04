@@ -306,7 +306,7 @@ def _reference_outputs(problem: dict, workdir: str) -> list[dict] | None:
         w.close()
 
 
-def build_jobs(raw_root: Path, include: tuple[str, ...]) -> tuple[list[dict], Counter]:
+def build_jobs(raw_root: Path, include: tuple[str, ...], index_csv: Path | None = None) -> tuple[list[dict], Counter]:
     """(jobs, skipped) for every row with a usable label. Code resolves exactly as the merge does."""
     import merge_dataset as M
     # Imported here, not at module level: the live run-record worker copies a fixed list of scripts
@@ -321,7 +321,7 @@ def build_jobs(raw_root: Path, include: tuple[str, ...]) -> tuple[list[dict], Co
             if line.strip():
                 rows.append(json.loads(line))
     rows, _ = M.apply_review_decisions(rows, DS / "annotations" / "label_review_decisions.jsonl")
-    index_csv = ROOT / "data" / "Data_from_Datasets" / "intermediate" / "normalized" / "submissions" / "submissions.csv"
+    index_csv = index_csv or ROOT / "data" / "Data_from_Datasets" / "intermediate" / "normalized" / "submissions" / "submissions.csv"
     index = M.load_index(index_csv)
     if (DS / "annotations" / "codenet_index.csv").exists():
         index.update(M.load_index(DS / "annotations" / "codenet_index.csv"))
@@ -391,6 +391,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--raw-root", type=Path, required=True)
     ap.add_argument("--workers", type=int, default=10)
+    ap.add_argument("--index-csv", type=Path, default=None,
+                    help="normalized submissions index (default: this checkout's data/Data_from_Datasets/...; a worktree points at the main checkout)")
     ap.add_argument("--limit", type=int, default=0, help="stratified pilot: at most this many rows")
     ap.add_argument("--only-problems", default="", help="comma list of problem ids (pilot on training problems)")
     ap.add_argument("--out", type=Path, default=None)
@@ -419,7 +421,7 @@ def main() -> int:
         a.out.write_text("".join(kept), encoding="utf-8", newline="\n")
         print(f"redo-timing: dropped {dropped} record(s) to re-measure (backup {a.out.with_suffix('.jsonl.bak').name})", flush=True)
     work = extra_evidence_for if a.extra else evidence_for
-    jobs, skipped = build_jobs(a.raw_root, ("stu-",))
+    jobs, skipped = build_jobs(a.raw_root, ("stu-",), a.index_csv)
     print("jobs", len(jobs), "skipped", dict(skipped), flush=True)
     if a.extra:
         base = {}

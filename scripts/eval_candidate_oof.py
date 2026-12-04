@@ -35,6 +35,16 @@ A candidate is data (a JSON file):
                                   # result goes through the same calibration, bars and runtime
      "extra_features": null,      # CSV (row_id + columns) of features not in features.csv; its columns are
                                   # added to the feature list, NaN where a row has none
+     "lane_weight": null,         # {"repair_verified": 0.3, "learned_pairs": 1.0}, or per lane {class: w, "*": w}:
+                                  # weight multiplier (0 = row left out) on the
+                                  # execution-verified lanes (label_source repair_verified) and on the generated
+                                  # buggy/fine pairs (stu-lp-*), so the balanced lanes can count less than
+                                  # in-domain rows
+     "prior_correction": null,    # {"tau": 1.0, "alpha": 5}: logit adjustment for a rebalanced training set.
+                                  # Each fold's probabilities are multiplied by (pi_real / pi_train) ** tau
+                                  # and renormalised: pi_train is the fold's weighted training class mass,
+                                  # pi_real the class frequency of the fold's real (scored-kind) training rows,
+                                  # add-alpha smoothed so a class with few real rows is damped, not erased
      "add_features": [],          # features added to the served variant's list (schema 1.3 printing signals)
      "extra_rows": null,          # {"csv": "<path>", "weight": 1.0}: rows from other problems added to
                                   # every fold's training set and never scored (row_id, label,
@@ -108,6 +118,7 @@ DEFAULTS: dict[str, Any] = {
     "variant": "execution", "profile": None, "balance": "none", "synthetic_multiplier": 1.0,
     "synthetic_class_weight": {}, "exclude_prefixes": None, "synthetic_cap": None, "drop_features": [],
     "drop_rule_only": False, "real_augment": None, "extra_rows": None, "split_classes": None, "add_features": [], "bar_min_precision": None, "two_stage": False, "extra_features": None,
+    "lane_weight": None, "prior_correction": None,
     "calibration": "served", "bars": "served", "include_dev_gold": False, "run_records": True,
     "folds": 3, "repeats": 3, "seed": 7,
 }
@@ -174,12 +185,22 @@ def load_rows(cand: dict[str, Any], profile: str, ds: Path = DS) -> list[dict[st
                 label = SPLIT_PARENT[label]
             rows.append({
                 "row_id": rid, "label": label, "features": feats, "cluster": split[rid][0],
-                "split": split[rid][1], "real": m["dataset_source"] != "SYNTHETIC",
+                "split": split[rid][1],
+                # Execution-verified lanes (label_source repair_verified, ingest_verified_lanes.py) train but are
+                # never scored: the selection score stays on the original in-domain real rows. Keyed on the
+                # source, not the status: 12 human-labelled rows carry status repair_verified and stay scored.
+                "real": m["dataset_source"] != "SYNTHETIC" and m.get("label_source") != "repair_verified",
                 "label_confidence": float(m.get("label_confidence") or 0.6),
                 "dataset_source": m["dataset_source"],
+                "lane": ("repair_verified" if m.get("label_source") == "repair_verified"
+                         else "learned_pairs" if rid.startswith("stu-lp-") else None),
             })
     if cand["synthetic_cap"] is not None:
         rows = cap_synthetic(rows, cand["synthetic_cap"], cand["seed"])
+    if cand["lane_weight"]:
+        # Weight 0 leaves the row out entirely (a zero-weight row still shapes XGBoost's histogram
+        # bins, so it is not the same as absent). Lane rows are never scored, so the scored rows stay paired.
+        rows = [r for r in rows if lane_factor(r, cand) > 0]
     return rows
 
 
@@ -200,7 +221,18 @@ def weights(rows: list[dict[str, Any]], cand: dict[str, Any]) -> np.ndarray:
     extra = cand["synthetic_class_weight"] or {}
     if extra:
         w = w * np.array([1.0 if r["real"] else float(extra.get(r["label"], 1.0)) for r in rows])
+    if cand["lane_weight"]:
+        w = w * np.array([lane_factor(r, cand) for r in rows])
     return w
+
+
+def lane_factor(row: dict[str, Any], cand: dict[str, Any]) -> float:
+    """The `lane_weight` multiplier of one row: a number per lane, or per lane a {class: w, "*": default}."""
+    lane = row.get("lane")
+    spec = (cand["lane_weight"] or {}).get(lane, 1.0) if lane else 1.0
+    if isinstance(spec, dict):
+        return float(spec.get(row["label"], spec.get("*", 1.0)))
+    return float(spec)
 
 
 def extra_training_rows(cand: dict[str, Any], features: list[str], classes: list[str]):
@@ -252,6 +284,21 @@ def fit_predict(X_tr, y_tr, w_tr, X_ev, cand: dict[str, Any], classes: list[str]
     return out
 
 
+def prior_correct(p: np.ndarray, y_tr: np.ndarray, w_tr: np.ndarray, y_real: np.ndarray, n: int,
+                  spec: dict[str, Any]) -> np.ndarray:
+    """Logit adjustment (Menon et al. 2021, "Long-tail learning via logit adjustment"): the model was fit
+    on a class mix pi_train that differs from the in-domain mix pi_real, so move each probability by
+    (pi_real / pi_train) ** tau. pi_real is add-alpha smoothed: a class with almost no real rows
+    (WRONG_LOOP_DIR, MISSING_BASE_CASE) is damped, not removed."""
+    tau, alpha = float(spec.get("tau", 1.0)), float(spec.get("alpha", 5.0))
+    pi_train = np.bincount(y_tr, weights=w_tr, minlength=n) + 1e-9
+    pi_train = pi_train / pi_train.sum()
+    pi_real = np.bincount(y_real, minlength=n).astype(float) + alpha
+    pi_real = pi_real / pi_real.sum()
+    q = p * (pi_real / pi_train) ** tau
+    return q / np.clip(q.sum(axis=1, keepdims=True), 1e-12, None)
+
+
 def oof_probabilities(rows, features: list[str], classes: list[str], cand: dict[str, Any]):
     """Per-repeat out-of-fold raw probabilities (repeats x rows x classes) and the fold of each row per repeat."""
     from sklearn.model_selection import StratifiedGroupKFold
@@ -284,7 +331,10 @@ def oof_probabilities(rows, features: list[str], classes: list[str], cand: dict[
                 m = np.array([c is None or c in train_clusters for c in g_ex], dtype=bool)
                 X_tr = np.vstack([X_tr, X_ex[m]])
                 y_tr, w_tr = np.concatenate([y_tr, y_ex[m]]), np.concatenate([w_tr, w_ex[m]])
-            reps[rep, va] = fit_predict(X_tr, y_tr, w_tr, X[va], cand, classes)
+            p = fit_predict(X_tr, y_tr, w_tr, X[va], cand, classes)
+            if cand["prior_correction"]:
+                p = prior_correct(p, y_tr, w_tr, y[tr][real[tr]], len(classes), cand["prior_correction"])
+            reps[rep, va] = p
             fold_of[rep, va] = k
     return reps, fold_of, y
 

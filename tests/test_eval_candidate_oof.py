@@ -241,3 +241,25 @@ def test_real_augmentation_skips_classes_at_target_or_too_small():
 def test_candidate_can_drop_rule_only_rows():
     cand = H.load_candidate({"name": "x", "drop_rule_only": True, "real_augment": {"target": 10}})
     assert cand["drop_rule_only"] is True and cand["real_augment"] == {"target": 10}
+
+
+def test_prior_correct_is_identity_when_the_mixes_match_and_shifts_mass_when_they_do_not():
+    p = np.array([[0.2, 0.5, 0.3], [0.6, 0.3, 0.1]])
+    y = np.array([0, 1, 1, 2])
+    same = H.prior_correct(p, y, np.ones(4), y, 3, {"tau": 1.0, "alpha": 0.0})
+    assert np.allclose(same, p)
+    # trained on a mix rich in class 0, scored where class 1 dominates: mass moves to class 1
+    y_tr = np.array([0, 0, 0, 0, 1, 2])
+    y_real = np.array([1, 1, 1, 1, 0, 2])
+    q = H.prior_correct(p, y_tr, np.ones(6), y_real, 3, {"tau": 1.0, "alpha": 1.0})
+    assert np.allclose(q.sum(axis=1), 1.0)
+    assert (q[:, 1] > p[:, 1]).all() and (q[:, 0] < p[:, 0]).all()
+
+
+def test_lane_factor_per_lane_and_per_class():
+    cand = {**H.DEFAULTS, "name": "x",
+            "lane_weight": {"repair_verified": {"CPP_LOOP_BOUNDARY": 0.0, "*": 0.5}, "learned_pairs": 1.0}}
+    assert H.lane_factor({"lane": "repair_verified", "label": "CPP_LOOP_BOUNDARY"}, cand) == 0.0
+    assert H.lane_factor({"lane": "repair_verified", "label": OTHER}, cand) == 0.5
+    assert H.lane_factor({"lane": "learned_pairs", "label": OTHER}, cand) == 1.0
+    assert H.lane_factor({"lane": None, "label": OTHER}, cand) == 1.0

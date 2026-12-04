@@ -1,0 +1,22 @@
+{
+ "name": "b1_balanced_split_p08",
+ "note": "s6_split_feat_p08 trained on the balanced dataset (2026-12-04): verified fix-pair lanes tier1h/i/j/k and the reviewed generated pairs tier0f; scored on the same real rows",
+ "calibration": "refit",
+ "bars": "cross_fit",
+ "run_records": true,
+ "split_classes": {
+  "CPP_OUTPUT_FORMAT": "CPP_OTHER_ERROR"
+ },
+ "add_features": [
+  "evidence.case_only",
+  "evidence.alnum_equal",
+  "evidence.expected_inside",
+  "evidence.alpha_extra",
+  "evidence.fr_fmt",
+  "source.out_stmts",
+  "source.out_text_lits",
+  "source.freopen",
+  "source.uses_cerr"
+ ],
+ "bar_min_precision": 0.8
+}

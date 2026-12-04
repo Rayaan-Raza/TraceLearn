@@ -68,6 +68,9 @@ ROW_ID_PREFIX = {
     # (docs/master_plan_dataset.md section 2.1, revised 2026-11-09). Traced through
     # annotations/codenet_index.csv rather than the normalized submissions index.
     "CODENET": ("cnx-",),
+    # Intro-course C programs (ITSP, IntroClass) labelled by the student's own verified fix
+    # (scripts/ingest_verified_lanes.py). Traced through annotations/external_index.csv.
+    "CS1": ("cs1-",),
 }
 
 DATASET_SOURCES = frozenset(ROW_ID_PREFIX)

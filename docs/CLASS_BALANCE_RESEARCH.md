@@ -645,7 +645,122 @@ UNINITIALIZED_VAR pairs whose buggy program passes here (216): the uninitialised
 be 0 in this runner.
 
 These rows are mined, not yet merged. Merging them into the dataset (`build_codenet_verified_rows.py
---src`, then `merge_dataset.py`) and the out-of-fold check are the next step.
+--src`, then `merge_dataset.py`) and the out-of-fold check are the next step. (Done in section 12,
+through `ingest_verified_lanes.py` instead.)
+
+## 12. The balanced dataset, and what it does to the model (2026-12-04)
+
+### 12.1 Balance reached
+
+Target (owner, 2026-12-03): OTHER_ERROR (812 real train rows) at most 5x every class, counting
+execution-verified student fixes, agent-consensus labels and human labels as real, and reviewed
+generated buggy/fine pairs as "realistic synthetic" in a column of their own.
+
+**How the rows were added:**
+- `scripts/ingest_verified_lanes.py`: four train-only lanes with `label_source = repair_verified`:
+  - `tier1h` CodeNet fix pairs, 1,420 rows;
+  - `tier1k` the wider run of section 11, 1,398 rows;
+  - `tier1i` CodeNet single-edit, 218 rows;
+  - `tier1j` ITSP/IntroClass, 88 rows.
+
+  Every new problem is its own train cluster, and confirmatory and dev/test problems are refused.
+  A rerun no longer counts its own earlier output as existing rows or refused problems.
+- `scripts/make_learned_pairs.py`: buggy/fine pairs for the two classes no real data can fill.
+  - **WRONG_LOOP_DIR:** 178 pairs on 37 bank problems, from style C/D solutions only (the bank
+    benchmark uses A, B and the reference).
+  - **MISSING_BASE_CASE:** 171 pairs, from 8 bank pairs plus accepted CodeNet programs that recurse:
+    a `--recursive-only` pass scanned up to 3,000 programs on each of 338 train problems with tests
+    and removed one `if (...) return ...;` stopping case.
+  - Both sides are execution-checked: the fine program passes every test, and the buggy one fails
+    the way the class must (`build_bank_synthetic.failure_fits`).
+- **The runtime's applicability check** (`backend/app/diagnosis/applicability.py`) now guards both
+  builders. A row whose label the served runtime would rule out for that very program is not kept:
+  7 generated MISSING_BASE_CASE pairs (no recursion the runtime can see) and 30 verified rows, most
+  of them ASSIGN_VS_COMPARE. `backend/tests/test_applicability.py` caught this.
+
+**Blind review of the generated pairs** (`scripts/build_learned_pair_review.py`, labels in
+`review/agent_labels_lp/`):
+- **Sheet:** 20 pairs per generated class, mixed with 20 real fix pairs of nine other classes as
+  decoys, so the sheet does not give the class away.
+- **Agreement:** two agents, A = B on 60 of 60.
+- **Precision on the agreed label:** MISSING_BASE_CASE 19/20 = 0.95 (one read as OTHER_ERROR),
+  WRONG_LOOP_DIR 20/20. Both pass the 0.8 bar.
+- **Decoys:** labelled correctly 17 of 20. The three misses were OFF_BY_ONE pairs read as
+  LOOP_BOUNDARY or ARRAY_BOUNDS, the known boundary.
+
+**Result** (`reports/class_balance.md`, train split, OTHER_ERROR 812):
+
+| Class | Real, labelled | Real, verified | Realistic synthetic | OTHER / class |
+|---|---:|---:|---:|---:|
+| LOOP_BOUNDARY | 26 | 243 | 0 | 3.02 |
+| OFF_BY_ONE | 92 | 256 | 0 | 2.33 |
+| ARRAY_BOUNDS | 102 | 137 | 0 | 3.40 |
+| UNINITIALIZED_VAR | 55 | 790 | 0 | 0.96 |
+| INT_OVERFLOW | 66 | 387 | 0 | 1.79 |
+| MISSING_BASE_CASE | 2 | 0 | 171 | 4.69 |
+| ASSIGN_VS_COMPARE | 1 | 483 | 0 | 1.68 |
+| WRONG_LOOP_DIR | 1 | 0 | 178 | 4.54 |
+| RANGE_CHECK | 27 | 245 | 0 | 2.99 |
+| STALE_EXIT | 8 | 221 | 0 | 3.55 |
+| OUTPUT_FORMAT | 186 | 361 | 0 | 1.48 |
+
+**The worst ratio is 4.69 (target met).** Before this work it was 812 (WRONG_LOOP_DIR, 1 row).
+Nine classes meet the target on real rows alone. MISSING_BASE_CASE and WRONG_LOOP_DIR meet it only
+with the generated pairs: real students in our sources almost never make these two bugs. The merge
+passes, with 7,169 rows, and G7 is clean.
+
+### 12.2 What the balanced data does to the classifier
+
+Out of fold, paired with `s6_split_feat_p08` on the same 1,367 real in-domain rows (the new lanes
+train but are never scored; `reports/candidates_balance/candidates.md`).
+
+**Harness changes:**
+- the training-only flag now keys on `label_source` (keying on the status had dropped one human
+  row from scoring);
+- `lane_weight` takes a weight per lane or per lane and class, and weight 0 leaves the row out;
+- `prior_correction` is new: logit adjustment (Menon et al. 2021).
+
+| Candidate | What changes | Estimable macro-F1 vs s6 (95%) | False alarm vs s6 (95%) | Verdict |
+|---|---|---|---|---|
+| b1 | all new lanes | −0.044 (−0.167 to −0.015) | −0.010 (−0.030 to +0.004) | worse |
+| b2 / b3 | verified lanes weighted 0.3 / 0.1 | −0.045 / −0.046 | +0.039 / +0.040 | worse |
+| b4 | verified lanes only | −0.047 (−0.172 to −0.015) | −0.009 | worse |
+| b5 | b1 + logit adjustment, tau 1 | −0.034 (−0.155 to −0.001) | **−0.015 (−0.032 to −0.003)** | worse |
+| b6 | b1 + logit adjustment, tau 0.5 | −0.035 (−0.158 to −0.001) | −0.013 (−0.031 to −0.001) | worse |
+| b8 | b5, verified rows only for UNINIT, ASSIGN, STALE | −0.018 (−0.132 to +0.006) | +0.002 | no difference shown |
+| **b7** | b5 without the verified rows of LOOP_BOUNDARY, OUTPUT_FORMAT, INT_OVERFLOW | **−0.008 (−0.087 to +0.010)** | −0.008 (−0.022 to +0.006) | no difference shown |
+
+b7 was rerun on the final, applicability-cleaned merge. The others were run on the merge just
+before it, which had 37 more rows.
+
+**What we learned:**
+- **The verified outside rows change the class mix, and the model follows the mix.** About 3,000
+  named-class rows against 1,063 OTHER_ERROR rows push OTHER_ERROR recall from 0.79–0.84 to
+  0.62–0.68. Weighting the lanes down does not fix it. Logit adjustment back to the in-domain mix
+  does: OTHER_ERROR F1 returns to 0.82–0.84, and false alarm drops.
+- **CodeNet fix pairs hurt three in-domain classes.** LOOP_BOUNDARY falls from 0.60 to 0.44,
+  OUTPUT_FORMAT from 0.73 to 0.64 and INT_OVERFLOW from 0.92 to 0.87. These AtCoder bugs look
+  different from our CodeStream and PROGPedia bugs. Leaving those three classes' verified rows out
+  of training (b7) removes the loss.
+- **Gains on the rare classes cannot be measured out of fold.** MISSING_BASE_CASE, WRONG_LOOP_DIR
+  and ASSIGN_VS_COMPARE have one real row each, and STALE_EXIT has 8. b7's real macro-F1 (0.532
+  against 0.465) rises only through those unestimable classes, so it is not evidence.
+- **Bank benchmark** (`eval_bank_benchmark.py score --hold-out-styles`, new `--data-from`): the
+  committed data scores accuracy 0.953, macro-F1 0.964 and precision 0.988. b7's training data
+  scores 0.953, 0.963 and 0.994. LOOP_BOUNDARY rises from 0.93 to 0.97, RANGE_CHECK from 0.90 to
+  0.94, and ARRAY_BOUNDS falls from 0.88 to 0.78. The bank's rare classes were already 1.00 through
+  the rule stages, so they have no room to rise. The retrain uses the served feature list without
+  the logit adjustment.
+
+**Decision under EVAL_PROTOCOL section 6:**
+- No candidate beats `s6_split_feat_p08` out of fold, and the bank is level.
+- **So there is no held-out read**, and neither the served model nor the branch's best candidate
+  changes.
+- The balanced dataset stays: it meets the owner's ratio goal. b7's recipe (logit adjustment, plus
+  verified rows only where they do not displace in-domain signal) is how to train on it without
+  losing in-domain accuracy.
+- A measurable gain on the rare classes needs in-domain real rows. The active-review package
+  (section 9) is the route.
 
 ## Sources
 
