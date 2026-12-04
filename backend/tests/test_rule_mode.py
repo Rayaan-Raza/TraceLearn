@@ -2,7 +2,9 @@
 
 override (the served default): the first rule stage that fires replaces the classifier's answer.
 fallback: the classifier's named answer stands; the rule stages run only when it abstains (below
-its threshold or bars, or too many features missing) or says OTHER_ERROR.
+its threshold or bars, or too many features missing) or says OTHER_ERROR. The one exception
+(owner, 2026-12-05): the class rule of a rule-only class (MISSING_BASE_CASE, WRONG_LOOP_DIR),
+which the classifier cannot name, decides first.
 """
 from __future__ import annotations
 
@@ -13,6 +15,7 @@ from backend.app.diagnosis.xgb_classifier import (
     DEFAULT_RULE_MODE,
     RULE_MODES,
     ModelClassifier,
+    evidence_rule_override,
     runtime_decision,
 )
 
@@ -49,10 +52,33 @@ def test_default_mode_is_override_and_modes_are_known():
         runtime_decision(_clf(NAMES_OFF_BY_ONE), ALL, rule_mode="rules_first")
 
 
-@pytest.mark.parametrize("extra, record", [(REPAIR, None), (CLASS_RULE, None), ({}, NARROW),
-                                           ({**REPAIR, **CLASS_RULE}, NARROW)])
+@pytest.mark.parametrize("extra, record", [(REPAIR, None), ({}, NARROW), (REPAIR, NARROW)])
 def test_fallback_never_replaces_a_named_model_answer(extra, record):
     assert _decide(NAMES_OFF_BY_ONE, extra, record) == ("CPP_OFF_BY_ONE", "model", False)
+
+
+@pytest.mark.parametrize("extra, label", [(CLASS_RULE, "CPP_MISSING_BASE_CASE"),
+                                          ({"repair.wrong_loop_dir_fix_all": 1.0}, "CPP_WRONG_LOOP_DIR")])
+def test_fallback_lets_a_rule_only_class_rule_decide_first(extra, label):
+    """The classifier cannot name a rule-only class, so its class rule is not second-guessing it."""
+    assert _decide(NAMES_OFF_BY_ONE, extra) == (label, "class_rule", False)
+    assert _decide(NAMES_OFF_BY_ONE, {**extra, **REPAIR}) == (label, "class_rule", False)
+
+
+WLD_FIRST = {"repair.wrong_loop_dir_noreg": 1.0, "repair.wrong_loop_dir_fix_all": 0.0, "repair.uninit_differs": 0.0}
+
+
+def test_loop_direction_rule_with_a_second_bug():
+    """Reversing the loop passes the first failing test without breaking a passing one, but not every
+    test (a second bug): WRONG_LOOP_DIR, unless uninitialised memory or another class's full repair
+    explains the program instead."""
+    assert evidence_rule_override(WLD_FIRST) == "CPP_WRONG_LOOP_DIR"
+    assert evidence_rule_override({**WLD_FIRST, "repair.uninit_differs": 1.0}) is None
+    assert evidence_rule_override({**WLD_FIRST, "repair.off_by_one_fix_all": 1.0}) is None
+    assert evidence_rule_override({**WLD_FIRST, "repair.wrong_loop_dir_noreg": 0.0}) is None
+    assert evidence_rule_override({"repair.wrong_loop_dir_noreg": float("nan")}) is None
+    # the first rule still fires on its own, also when another class's repair passes every test
+    assert evidence_rule_override({"repair.wrong_loop_dir_fix_all": 1.0, "repair.off_by_one_fix_all": 1.0})         == "CPP_WRONG_LOOP_DIR"
 
 
 def test_override_still_replaces_a_named_model_answer():
@@ -76,6 +102,7 @@ def test_fallback_runs_the_rules_when_the_model_abstains():
 def test_fallback_keeps_the_stage_order():
     both = {**REPAIR, **CLASS_RULE}
     assert _decide(SAYS_OTHER, both, NARROW) == ("CPP_MISSING_BASE_CASE", "class_rule", False)
+    assert _decide(NAMES_OFF_BY_ONE, both, NARROW) == ("CPP_MISSING_BASE_CASE", "class_rule", False)
     assert _decide(SAYS_OTHER, REPAIR, NARROW) == ("CPP_LOOP_BOUNDARY", "repair", False)
 
 

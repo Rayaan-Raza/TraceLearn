@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session, joinedload
 from backend.app.analysis.evidence_models import EvidenceRecord
 from backend.app.db.models import Problem, TestCase, TestResult, TestType
 from backend.app.diagnosis.cpp_mapping import code_for_diagnostic_tag
+from backend.app.diagnosis.taxonomy import M02_INDEX_VALUE
 
 class TestAnalyzer:
     def analyze(self, db: Session, submission_id: int) -> list[EvidenceRecord]:
@@ -14,6 +15,14 @@ class TestAnalyzer:
             .filter(TestResult.submission_id == submission_id)
             .all()
         )
+        swap = m02_output_check(rows)
+        if swap:
+            # Information, not support: the swap alone was right on 12 of 35 bank v2 programs (7 of 11
+            # on problems without an M02 test), so it only confirms a failing M02 diagnostic test below.
+            items.append(EvidenceRecord(
+                source_type="test", evidence_code="OUTPUT_INDEX_VALUE_SWAP", direction="neutral", weight=0.0,
+                description="the first failing test printed a position where the value was expected, or the reverse",
+            ))
         for tr, tc in rows:
             if tr.passed:
                 continue
@@ -23,6 +32,15 @@ class TestAnalyzer:
                 # The tag alone is ambiguous: both banks hold `upper_boundary`
                 # under a different target, so the problem language decides.
                 mid = code_for_diagnostic_tag(_language_of(tc), tc.diagnostic_tag)
+                if mid == M02_INDEX_VALUE and swap is False:
+                    # m02_check=output: other bugs (an index past the end, a wrong formula) fail the
+                    # same position tests, so without the swap this failure names nothing.
+                    items.append(EvidenceRecord(
+                        source_type="test", evidence_code=code + "_UNCONFIRMED", direction="neutral", weight=0.0,
+                        description=f"diagnostic test failed: {tc.diagnostic_tag} (output shows no index/value swap)",
+                        details={"test_case_id": tc.id},
+                    ))
+                    continue
                 if mid:
                     items.append(EvidenceRecord(
                         source_type="test", evidence_code=code, misconception_id=mid,
@@ -64,3 +82,30 @@ class TestAnalyzer:
 def _language_of(tc: TestCase) -> str | None:
     problem: Problem | None = tc.problem
     return problem.language if problem else None
+
+
+def m02_output_check(rows) -> bool | None:
+    """None when `m02_check` is off or there is no failing test with stdin; else whether the first
+    failing test (in test order) shows an index/value swap (`execution.index_value_swap`)."""
+    import json
+
+    from backend.app.config import settings
+    from tracelearn_features.execution import index_value_swap
+
+    if settings.m02_check != "output":
+        return None
+    from backend.app.analysis.run_record import test_order_key
+
+    failing = sorted(((tr, tc) for tr, tc in rows if not tr.passed), key=lambda x: test_order_key(x[1]))
+    if not failing:
+        return None
+    tr, tc = failing[0]
+    try:
+        stdin = (json.loads(tc.input_json or "{}") or {}).get("stdin")
+        expected = json.loads(tc.expected_output_json or "null")
+        actual = json.loads(tr.actual_output_json or "null")
+    except (ValueError, AttributeError):
+        return None
+    if not isinstance(stdin, str):
+        return None
+    return index_value_swap(stdin, str(expected or ""), str(actual or ""))

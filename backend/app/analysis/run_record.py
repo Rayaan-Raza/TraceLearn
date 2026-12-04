@@ -33,12 +33,51 @@ WORKER_MEMORY_MB = 2048
 _one_at_a_time = threading.BoundedSemaphore(1)
 
 
-def tests_for_problem(db, problem_id: str) -> list[dict[str, str]]:
-    """The problem's stdin/stdout tests, in the shape the worker takes. Empty when a test has no stdin form."""
+_TYPE_RANK = {"visible": 0, "hidden": 1, "diagnostic": 2}
+
+
+_bank_positions: dict[str, int] | None = None
+
+
+def _bank_position(test_id: str) -> int | None:
+    """A bank test's index in its problem's `problems.json` list, the order the bank is seeded from."""
+    global _bank_positions
+    if _bank_positions is None:
+        _bank_positions = {}
+        path = ROOT / "data" / "cpp_diagnostics" / "problems.json"
+        if path.is_file():
+            data = json.loads(path.read_text(encoding="utf-8"))
+            for p in data["problems"] if isinstance(data, dict) else data:
+                for i, t in enumerate(p.get("test_cases") or []):
+                    _bank_positions[t["id"]] = i
+    return _bank_positions.get(test_id)
+
+
+def test_order_key(tc) -> tuple:
+    """The order a problem's tests run in for a run record: the bank's own (`problems.json`) order,
+    which every training record and both bank benchmarks use; other problems by type (visible,
+    hidden, diagnostic), then number. `ORDER BY id` gave D1, D2, H1, ..., V1 live, so the "first
+    failing test" behind the repair and evidence features differed between training and serving."""
+    import re
+
+    pos = _bank_position(tc.id)
+    if pos is not None:
+        return (0, pos, "", 0, tc.id)
+    kind = getattr(getattr(tc, "test_type", None), "value", getattr(tc, "test_type", None))
+    m = re.match(r"(.*?)(\d+)$", tc.id or "")
+    return (1, _TYPE_RANK.get(str(kind), 3), m.group(1) if m else tc.id, int(m.group(2)) if m else 0, tc.id)
+
+
+def ordered_cases(db, problem_id: str) -> list:
     from backend.app.db.models import TestCase
 
+    return sorted(db.query(TestCase).filter(TestCase.problem_id == problem_id).all(), key=test_order_key)
+
+
+def tests_for_problem(db, problem_id: str) -> list[dict[str, str]]:
+    """The problem's stdin/stdout tests, in the shape the worker takes. Empty when a test has no stdin form."""
     out = []
-    for tc in db.query(TestCase).filter(TestCase.problem_id == problem_id).order_by(TestCase.id).all():
+    for tc in ordered_cases(db, problem_id):
         payload = json.loads(tc.input_json or "{}")
         expected = json.loads(tc.expected_output_json or "null")
         stdin = payload.get("stdin") if isinstance(payload, dict) else None
@@ -50,9 +89,7 @@ def tests_for_problem(db, problem_id: str) -> list[dict[str, str]]:
 
 def tags_for_problem(db, problem_id: str) -> list[str | None]:
     """Each test's diagnostic tag, in `tests_for_problem` order (the bank's `bank.*` features)."""
-    from backend.app.db.models import TestCase
-
-    return [tc.diagnostic_tag for tc in db.query(TestCase).filter(TestCase.problem_id == problem_id).order_by(TestCase.id).all()]
+    return [tc.diagnostic_tag for tc in ordered_cases(db, problem_id)]
 
 
 def references_for_problem(db, problem_id: str, student_id: int | None, limit: int = MAX_REFERENCES) -> list[str]:

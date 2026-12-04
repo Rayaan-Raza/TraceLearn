@@ -151,3 +151,17 @@ def test_worker_files_include_the_reference_modules():
     for name in ("reference_diff.py", "mine_fix_pairs.py"):
         assert name in run_record.WORKER_FILES
         assert (run_record.ROOT / "scripts" / name).is_file()
+
+
+def test_live_test_order_is_the_banks_own_order():
+    """Training records and the bank benchmarks run tests in problems.json order (V, H, D); the live
+    worker must too, or its "first failing test" differs from training."""
+    from types import SimpleNamespace
+
+    from backend.app.db.models import TestType
+
+    bank = json.loads((run_record.ROOT / "data" / "cpp_diagnostics" / "problems.json").read_text(encoding="utf-8"))["problems"]
+    for p in bank:
+        cases = [SimpleNamespace(id=t["id"], test_type=TestType(t["db_type"])) for t in p["test_cases"]]
+        shuffled = sorted(cases, key=lambda c: c.id)   # the old ORDER BY id
+        assert [c.id for c in sorted(shuffled, key=run_record.test_order_key)] == [t["id"] for t in p["test_cases"]]

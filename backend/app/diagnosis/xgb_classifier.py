@@ -150,7 +150,16 @@ def evidence_rule_override(features: Mapping[str, Any]) -> str | None:
         calls not returned") and none of the right ones (2026-11-23).
     WRONG_LOOP_DIR
       - the loop-direction repair passes every test, also when another class's repair does:
-        66 of 67 and 21 of 21.
+        66 of 67 and 21 of 21; or
+      - (2026-12-05) it passes the first failing test without breaking a passing one, the output
+        does not depend on uninitialised memory (`repair.uninit_differs`), and no other class's
+        single repair passes every test. In a program with a second bug, fixing the loop alone
+        cannot pass every test: bank benchmark v2 caught 0 of 11 reversed loops with the first
+        rule alone. With both, 11 of 11 on bank v2 (no other program fires). On train and
+        dev-gold rows the relaxed condition adds no wrong fire; all 6 wrong WRONG_LOOP_DIR fires
+        there come from the first rule. The two guards come from the real wrong fires of the
+        bare condition (UNINITIALIZED_VAR and ARRAY_BOUNDS programs whose output changes with
+        any edit).
 
     The rules were written from the class definitions (ANNOTATION_GUIDELINE section 3) and then
     counted on every labelled row and the bank benchmark, 2026-11-15; nothing was fitted. Almost
@@ -167,6 +176,11 @@ def evidence_rule_override(features: Mapping[str, Any]) -> str | None:
             and stopped and not at_least_one("warnings.return_type")):
         return MISSING_BASE_CASE
     if _as_float(features.get("repair.wrong_loop_dir_fix_all")) == 1.0:
+        return WRONG_LOOP_DIR
+    other_fixes_all = any(_as_float(features.get(f)) == 1.0 for c, f in _REPAIR_FIX_ALL_FEATURES.items()
+                          if c != WRONG_LOOP_DIR)
+    if (at_least_one("repair.wrong_loop_dir_noreg") and _as_float(features.get("repair.uninit_differs")) != 1.0
+            and not other_fixes_all):
         return WRONG_LOOP_DIR
     return None
 
@@ -235,16 +249,19 @@ DECISION_SOURCES = ("model", "class_rule", "repair", "narrow_repair")
 # only (train and dev-gold), never the held-out ones (docs/EVAL_PROTOCOL.md section 5). A passing
 # repair shows *a* fix, not the cause, so no rule is certain.
 # - `repair`: the repair-first rule, 102 of 115 real rows (comment above `_REPAIR_FIX_ALL_FEATURES`).
-# - `class_rule`: recounted on 23 Nov on train and dev-gold rows after the `-Wreturn-type` guard:
-#   MISSING_BASE_CASE 49 of 50, WRONG_LOOP_DIR 66 of 67 = 115/117. Every right fire is on a
-#   synthetic row; the one real fire (bl-t2-tr-223, labelled OTHER_ERROR) is wrong. Real code
-#   shows these two classes 3 times in about 2,600 rows (docs/MODEL_LOG.md, 2026-11-16), which is
-#   why they are rule-only (`RULE_ONLY_CLASSES`).
+# - `class_rule`: recounted on 5 Dec on train and dev-gold rows, after the relaxed WRONG_LOOP_DIR
+#   rule and with the execution-verified real lanes of 3 Dec: MISSING_BASE_CASE 158 of 163,
+#   WRONG_LOOP_DIR 239 of 245 = 397/408. The 11 wrong fires: bl-t2-tr-223 (real, labelled
+#   OTHER_ERROR, under label review); 5 WRONG_LOOP_DIR "passes every test" fires on the verified
+#   lanes (cnx-fp-*, cnx-fw-*, newer than that rule); 5 MISSING_BASE_CASE fires (3 verified-lane,
+#   2 synthetic). The relaxed WRONG_LOOP_DIR condition adds no wrong fire. On 23 Nov, before both
+#   changes, it was 115/117. Real code shows these two classes 3 times in about 2,600 rows (docs/MODEL_LOG.md,
+#   2026-11-16), which is why they are rule-only (`RULE_ONLY_CLASSES`).
 # - `narrow_repair`: enlarge_every_array 16/18, output_+-1_added 17/21, chained_compare_split_all
 #   2/2, while_add_update 1/1 = 36/42 real rows on train and dev problems (docs/MODEL_LOG.md,
 #   2026-11-14). The ops added on 15 Nov had no firing training row and add nothing to the count.
 RULE_STAGE_PRECISION: dict[str, tuple[int, int]] = {
-    "class_rule": (115, 117),
+    "class_rule": (397, 408),
     "repair": (102, 115),
     "narrow_repair": (36, 42),
 }
@@ -310,6 +327,12 @@ RULE_MODES = ("override", "fallback")
 DEFAULT_RULE_MODE = "override"
 
 
+def rule_only_hit(features: Mapping[str, Any]) -> str | None:
+    """The class rule's label when it names a rule-only class (all it names today), else None."""
+    hit = evidence_rule_override(features)
+    return hit if hit in RULE_ONLY_CLASSES else None
+
+
 def model_names_a_class(pred: "ModelPrediction") -> bool:
     """The classifier's decision names a misconception that cleared its bar (`decide`)."""
     return not pred.abstained and pred.top_label != OTHER_LABEL
@@ -327,8 +350,10 @@ def runtime_decision(clf: "ModelClassifier", features: Mapping[str, Any],
     3. Otherwise the classifier decides (its threshold and per-class bars), and abstains when too
        many of its features are missing.
 
-    `rule_mode="fallback"`: the classifier runs and abstains when too many of its features are
-    missing. If it then names a class, that is the decision and no rule stage runs. Only when it
+    `rule_mode="fallback"`: the class rule for a rule-only class (`rule_only_hit`) decides first:
+    the classifier cannot name those classes. Otherwise the classifier runs and abstains when too
+    many of its features are missing. If it then names a class, that is the decision and no rule
+    stage runs. Only when it
     abstains or says OTHER_ERROR do the rule stages run, in the same order; the first that fires
     decides, else the classifier's abstention or OTHER_ERROR stands.
 
@@ -341,6 +366,11 @@ def runtime_decision(clf: "ModelClassifier", features: Mapping[str, Any],
         raise ValueError(f"unknown rule_mode {rule_mode!r}; expected one of {RULE_MODES}")
     pred = clf.predict(features)
     if rule_mode == "fallback":
+        # The rule-only classes (`RULE_ONLY_CLASSES`) have no model output, so their class rule is
+        # not second-guessing the classifier: it decides first, in either mode (owner, 2026-12-05).
+        only = rule_only_hit(features)
+        if only is not None:
+            return decided_by_rule(pred, only, "class_rule")
         if too_many_missing(pred):
             pred = replace(pred, abstained=True)
         if model_names_a_class(pred):
