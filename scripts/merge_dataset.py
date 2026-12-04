@@ -721,6 +721,20 @@ def flatten_features(rows: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
     return flat
 
 
+def _bank_tests() -> dict[str, dict[str, Any]]:
+    """bank-CPxx -> the `tags` and `io` a live run record carries (`counterfactual_evidence.bank_io`)."""
+    path = ROOT / "data" / "cpp_diagnostics" / "problems.json"
+    if not path.is_file():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    out = {}
+    for p in data["problems"] if isinstance(data, dict) else data:
+        tests = p.get("test_cases") or []
+        out[f"bank-{p['id']}"] = {"tags": [t.get("diagnostic_tag") for t in tests],
+                                  "io": [[t["stdin"][:2000], t["expected_output"][:2000]] for t in tests]}
+    return out
+
+
 def attach_execution_evidence(rows: list[dict[str, Any]], path: Path) -> dict[str, Any]:
     """Fill `evidence` and `repair`, and replace `warnings`, from the run records; returns coverage counts.
 
@@ -735,9 +749,22 @@ def attach_execution_evidence(rows: list[dict[str, Any]], path: Path) -> dict[st
             if line.strip():
                 record = json.loads(line)
                 records[record["row_id"]] = record
+    # Reference evidence (`counterfactual_evidence.py --ref`) is measured in its own pass.
+    ref_path = path.with_name("evidence_ref.jsonl")
+    if ref_path.is_file():
+        with ref_path.open(encoding="utf-8") as fh:
+            for line in fh:
+                if line.strip():
+                    extra = json.loads(line)
+                    if extra.get("ref") and extra["row_id"] in records:
+                        records[extra["row_id"]]["ref"] = extra["ref"]
+    bank = _bank_tests()
     attached = 0
     for row in rows:
         record = records.get(str(row["row_id"]))
+        pid = str(row.get("problem_id") or "")
+        if record and pid in bank and "tags" not in record:
+            record = {**record, **bank[pid]}
         blocks = execution_blocks(record)
         for name, block in blocks.items():
             row[name] = block

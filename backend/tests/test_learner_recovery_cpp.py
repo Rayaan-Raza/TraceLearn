@@ -78,7 +78,7 @@ def recorded(monkeypatch):
     records = json.loads(FIXTURE.read_text(encoding="utf-8"))
     missing: list[str] = []
 
-    def fake_build(source, tests, language="cpp"):
+    def fake_build(source, tests, language="cpp", context=None):
         rec = records.get(_key(source))
         if rec is None:
             missing.append(_key(source))
@@ -266,8 +266,8 @@ def test_record_run_records(run, monkeypatch):
 
     real, records = run_record.build_run_record, {}
 
-    def spy(source, tests, language="cpp"):
-        rec = real(source, tests, language)
+    def spy(source, tests, language="cpp", context=None):
+        rec = real(source, tests, language, context)
         if rec is not None:
             records[_key(source)] = rec
         return rec
