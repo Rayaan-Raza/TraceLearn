@@ -203,23 +203,39 @@ def _table(pairs: list[tuple[str | None, str]], title: str) -> list[str]:
 
 
 def _decision(model, probs, row) -> tuple[str | None, float]:
-    """(label or None when it abstains, the probability the decision reports), in serving order."""
+    """(label or None when it abstains, the probability the decision reports), in serving order and
+    in the served rule mode (`MODEL_RULE_MODE`, as `xgb_classifier.runtime_decision`): `override` runs
+    the rule stages first; `fallback` runs the rule-only classes' class rule first, and the other
+    stages only when the classifier abstains or says OTHER_ERROR."""
     import numpy as np
 
+    from backend.app.config import settings
     from backend.app.diagnosis.applicability import move_ruled_out_mass, ruled_out
-    from backend.app.diagnosis.xgb_classifier import decide, mask_rule_only, rule_confidence, staged_rule_override
+    from backend.app.diagnosis.xgb_classifier import (decide, mask_rule_only, rule_confidence, rule_only_hit,
+                                                      staged_rule_override)
 
-    hit = staged_rule_override(row["features"], row["record"])
-    if hit:
-        return hit[0], rule_confidence(hit[1])
+    fallback = settings.model_rule_mode == "fallback"
+    if fallback:
+        only = rule_only_hit(row["features"])
+        if only:
+            return only, rule_confidence("class_rule")
+    else:
+        hit = staged_rule_override(row["features"], row["record"])
+        if hit:
+            return hit[0], rule_confidence(hit[1])
     feats = row["features"]
-    if sum(feats.get(f) is None for f in model.features) / len(model.features) > MAX_MISSING_SHARE:
-        return None, 0.0
-    p = move_ruled_out_mass(np.asarray(probs, dtype=float), model.classes, ruled_out(feats))
-    # As ModelClassifier.predict: the classifier never names a rule-only class.
-    p = mask_rule_only(p, model.classes)
-    idx, abstained = decide(p, model.classes, model.threshold, model.class_thresholds)
-    return (None, float(p[idx])) if abstained else (model.classes[idx], float(p[idx]))
+    label, prob = None, 0.0
+    if sum(feats.get(f) is None for f in model.features) / len(model.features) <= MAX_MISSING_SHARE:
+        p = move_ruled_out_mass(np.asarray(probs, dtype=float), model.classes, ruled_out(feats))
+        # As ModelClassifier.predict: the classifier never names a rule-only class.
+        p = mask_rule_only(p, model.classes)
+        idx, abstained = decide(p, model.classes, model.threshold, model.class_thresholds)
+        label, prob = (None if abstained else model.classes[idx]), float(p[idx])
+    if fallback and label in (None, "CPP_OTHER_ERROR"):
+        hit = staged_rule_override(feats, row["record"])
+        if hit:
+            return hit[0], rule_confidence(hit[1])
+    return label, prob
 
 
 def _system(model, probs, row) -> str | None:
@@ -516,14 +532,27 @@ def _fused_primary(row: dict, tests: list[dict], label: str | None, prob: float)
     from backend.app.diagnosis.confidence import fuse_diagnosis
     from backend.app.diagnosis.cpp_mapping import backend_code_for_model_label, code_for_diagnostic_tag
 
+    from backend.app.diagnosis.taxonomy import M02_INDEX_VALUE
+
     recs = [EvidenceRecord(**d) for d in row.get("static") or []]
+    # As TestAnalyzer under m02_check=output: the first failing test's index/value swap
+    # (`bank.idx_val`, measured on the same test in the same order).
+    swap = None
+    # The swap is information only (as `TestAnalyzer`): it confirms a failing M02 test, names nothing.
+    feats = row.get("features") or {}
+    if settings.m02_check == "output" and feats.get("bank.idx_val") is not None:
+        swap = bool(feats["bank.idx_val"])
+        if swap:
+            recs.append(EvidenceRecord("test", "OUTPUT_INDEX_VALUE_SWAP", "neutral", 0.0, ""))
     by_tag = defaultdict(list)
     for t, st in zip(tests, row["statuses"]):
         kind, tag = t.get("db_type") or "hidden", t.get("diagnostic_tag")
         if kind == "diagnostic" and tag:
             by_tag[tag].append(st == "pass")
             mid = code_for_diagnostic_tag("cpp", tag)
-            if st != "pass" and mid:
+            if st != "pass" and mid == M02_INDEX_VALUE and swap is False:
+                recs.append(EvidenceRecord("test", f"DIAGNOSTIC_{tag.upper()}_FAIL_UNCONFIRMED", "neutral", 0.0, ""))
+            elif st != "pass" and mid:
                 recs.append(EvidenceRecord("test", f"DIAGNOSTIC_{tag.upper()}_FAIL", "support", 0.0, "", mid))
         elif st != "pass":
             recs.append(EvidenceRecord("test", f"TEST_{kind.upper()}_FAIL", "neutral", 0.0, ""))

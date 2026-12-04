@@ -346,7 +346,7 @@ BANK_TAG_GROUP = {
 _INT = re.compile(r"-?\d+")
 
 
-def _index_value_swap(stdin: str, expected: str, actual: str) -> bool:
+def index_value_swap(stdin: str, expected: str, actual: str) -> bool:
     """One number printed where the input list holds the expected one at that position, or the reverse
     (CPP-M02, a position reported for a value or a value for a position). 0- or 1-based."""
     e, a = _INT.findall(expected or ""), _INT.findall(actual or "")
@@ -393,7 +393,7 @@ def bank_features(record: dict[str, Any]) -> dict[str, float]:
         if k < len(io):
             stdin, expected = io[k]
             actual = fails[0].get("stdout_head") or ""
-            f["idx_val"] = float(_index_value_swap(stdin, expected, actual))
+            f["idx_val"] = float(index_value_swap(stdin, expected, actual))
             f["twice"] = float(_printed_twice(expected, actual))
     return f
 

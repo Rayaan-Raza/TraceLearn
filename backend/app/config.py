@@ -100,8 +100,9 @@ class Settings(BaseSettings):
     # How the rule stages (class rules, repair-first, narrow repairs) combine with the classifier
     # (`xgb_classifier.runtime_decision`). override: a rule that fires replaces the classifier's
     # answer. fallback: the classifier's named answer stands; the rules run only when it abstains
-    # or says OTHER_ERROR. Stays `override` until a measured decision (docs/MODEL_LOG.md 2026-12-04).
-    model_rule_mode: Literal["override", "fallback"] = "override"
+    # or says OTHER_ERROR. In both, the class rules of the rule-only classes (which the classifier
+    # cannot name) decide first. `fallback` is the owner's rule (docs/MODEL_LOG.md 2026-12-04/05).
+    model_rule_mode: Literal["override", "fallback"] = "fallback"
     # Largest evidence weight a confident prediction can add. A design
     # parameter, not a learned value: static_strong is 0.30 and
     # diagnostic_match is 0.35, so the model sits just above both.
@@ -118,6 +119,12 @@ class Settings(BaseSettings):
     # model_first: a confident named prediction decides; "none of my classes" leaves only the
     #     misconceptions the model has no class for to the rules; an abstention falls back to points.
     model_fusion: Literal["points", "model_first"] = "model_first"
+    # M02 (index vs value) is rule-only. off: a failing M02 diagnostic test supports M02 on its own.
+    # output: it supports M02 only when the first failing test printed an index where the value was
+    # expected, or the reverse (`execution.index_value_swap`). The swap alone names nothing
+    # (docs/BANK_BENCHMARK_V2.md: other bugs fail the same diagnostic tests; the swap alone was
+    # right on 12 of 35 programs).
+    m02_check: Literal["off", "output"] = "output"
     # History and sequence evidence may only strengthen a misconception this attempt's own
     # (observed) evidence supports; it can no longer name one on its own.
     history_needs_observed_support: bool = True

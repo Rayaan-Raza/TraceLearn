@@ -155,3 +155,22 @@ def test_fused_primary_keeps_m02_only_when_the_model_names_nothing(monkeypatch):
     assert E._fused_primary(row, tests, LB, 0.9) == LB                # model-first: a named class wins
     passing = {"static": [], "statuses": ["wrong", "pass", "pass"]}
     assert E._fused_primary(passing, tests, OTHER, 0.9) != V.M02     # no diagnostic failure, no M02
+
+
+def test_fused_primary_m02_output_check(monkeypatch):
+    """M02_CHECK=output: a failing M02 test counts only with the index/value swap; the swap alone names nothing."""
+    pytest.importorskip("sqlalchemy")
+    pytest.importorskip("yaml")
+    import eval_bank_benchmark as E
+    from backend.app.config import settings
+
+    monkeypatch.chdir(ROOT)
+    monkeypatch.setattr(settings, "m02_check", "output")
+    tests = [{"db_type": "visible", "diagnostic_tag": None},
+             {"db_type": "diagnostic", "diagnostic_tag": "value_not_position"}]
+    fail = ["wrong", "wrong"]
+    assert E._fused_primary({"static": [], "statuses": fail, "features": {"bank.idx_val": 1.0}}, tests, OTHER, 0.9) == V.M02
+    assert E._fused_primary({"static": [], "statuses": fail, "features": {"bank.idx_val": 0.0}}, tests, OTHER, 0.9) != V.M02
+    no_m02_test = [{"db_type": "visible", "diagnostic_tag": None}, {"db_type": "hidden", "diagnostic_tag": None}]
+    assert E._fused_primary({"static": [], "statuses": fail, "features": {"bank.idx_val": 1.0}},
+                            no_m02_test, OTHER, 0.9) != V.M02
