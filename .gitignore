@@ -74,3 +74,4 @@ data/intermediate/normalized/submissions/submissions.csv
 
 # Local sign-off pages: contain student code, never commit
 data/misconception_dataset/review/signoff_pages/
+data/misconception_dataset/cache_split_mined/

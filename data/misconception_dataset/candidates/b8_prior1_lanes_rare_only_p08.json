@@ -1,0 +1,35 @@
+{
+ "name": "b8_prior1_lanes_rare_only_p08",
+ "note": "b5 with verified-lane rows only for the classes the original data could not fill (UNINITIALIZED_VAR, ASSIGN_VS_COMPARE, STALE_EXIT); generated pairs for MISSING_BASE_CASE and WRONG_LOOP_DIR",
+ "calibration": "refit",
+ "bars": "cross_fit",
+ "run_records": true,
+ "split_classes": {
+  "CPP_OUTPUT_FORMAT": "CPP_OTHER_ERROR"
+ },
+ "add_features": [
+  "evidence.case_only",
+  "evidence.alnum_equal",
+  "evidence.expected_inside",
+  "evidence.alpha_extra",
+  "evidence.fr_fmt",
+  "source.out_stmts",
+  "source.out_text_lits",
+  "source.freopen",
+  "source.uses_cerr"
+ ],
+ "bar_min_precision": 0.8,
+ "prior_correction": {
+  "tau": 1.0,
+  "alpha": 5
+ },
+ "lane_weight": {
+  "repair_verified": {
+   "CPP_UNINITIALIZED_VAR": 1.0,
+   "CPP_ASSIGN_VS_COMPARE": 1.0,
+   "CPP_STALE_EXIT": 1.0,
+   "*": 0.0
+  },
+  "learned_pairs": 1.0
+ }
+}

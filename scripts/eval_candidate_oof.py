@@ -23,6 +23,32 @@ A candidate is data (a JSON file):
      "real_augment": null,        # {"target": 60, "max_factor": 2, "k": 5, "swap": 0.5, "weight": 0.5}:
                                   # per fold, new rows for rare classes made from pairs of that fold's
                                   # REAL training rows (train_xgb_misconception.augment_real_rows)
+     "split_classes": null,       # {"CPP_OUTPUT_FORMAT": "CPP_OTHER_ERROR"}: train these classes split out of
+                                  # their parent. Without it, rows labelled with a split class are folded
+                                  # back into the parent, so every candidate sees the same rows. Paired
+                                  # comparisons use the parent taxonomy; `split_view` scores the new class.
+     "bar_min_precision": null,   # cross_fit bars: the precision a class must reach (tune_class_thresholds
+                                  # MIN_PRECISION, default 0.5); a higher floor keeps a class silent unless
+                                  # it is reliable
+     "two_stage": false,          # stage 1: misconception vs OTHER_ERROR (binary); stage 2: which named class,
+                                  # trained on the named rows only. P(OTHER) = 1 - p1, P(c) = p1 * p2(c); the
+                                  # result goes through the same calibration, bars and runtime
+     "extra_features": null,      # CSV (row_id + columns) of features not in features.csv; its columns are
+                                  # added to the feature list, NaN where a row has none
+     "lane_weight": null,         # {"repair_verified": 0.3, "learned_pairs": 1.0}, or per lane {class: w, "*": w}:
+                                  # weight multiplier (0 = row left out) on the
+                                  # execution-verified lanes (label_source repair_verified) and on the generated
+                                  # buggy/fine pairs (stu-lp-*), so the balanced lanes can count less than
+                                  # in-domain rows
+     "prior_correction": null,    # {"tau": 1.0, "alpha": 5}: logit adjustment for a rebalanced training set.
+                                  # Each fold's probabilities are multiplied by (pi_real / pi_train) ** tau
+                                  # and renormalised: pi_train is the fold's weighted training class mass,
+                                  # pi_real the class frequency of the fold's real (scored-kind) training rows,
+                                  # add-alpha smoothed so a class with few real rows is damped, not erased
+     "add_features": [],          # features added to the served variant's list (schema 1.3 printing signals)
+     "extra_rows": null,          # {"csv": "<path>", "weight": 1.0}: rows from other problems added to
+                                  # every fold's training set and never scored (row_id, label,
+                                  # problem_id, then features; build_codenet_verified_rows.py)
      "calibration": "served",     # served | refit: temperature and threshold
      "bars": "served",            # served | none | cross_fit | {class: bar}
      "include_dev_gold": false,   # also train and score on the dev-gold rows (training-side)
@@ -91,11 +117,14 @@ MIN_SUPPORT = 10
 DEFAULTS: dict[str, Any] = {
     "variant": "execution", "profile": None, "balance": "none", "synthetic_multiplier": 1.0,
     "synthetic_class_weight": {}, "exclude_prefixes": None, "synthetic_cap": None, "drop_features": [],
-    "drop_rule_only": False, "real_augment": None,
+    "drop_rule_only": False, "real_augment": None, "extra_rows": None, "split_classes": None, "add_features": [], "bar_min_precision": None, "two_stage": False, "extra_features": None,
+    "lane_weight": None, "prior_correction": None,
     "calibration": "served", "bars": "served", "include_dev_gold": False, "run_records": True,
     "folds": 3, "repeats": 3, "seed": 7,
 }
 SPLITS = ("train", "dev_gold")
+# Classes split out of a parent on this branch (scripts/merge_dataset.SPLIT_TARGETS).
+SPLIT_PARENT = {"CPP_OUTPUT_FORMAT": "CPP_OTHER_ERROR"}
 
 
 # ------------------------------------------------------------------ candidate and rows
@@ -130,6 +159,12 @@ def load_rows(cand: dict[str, Any], profile: str, ds: Path = DS) -> list[dict[st
     with (ds / "splits" / "splits.csv").open(newline="", encoding="utf-8") as fh:
         split = {r["row_id"]: (r["cluster_id"], r["split"]) for r in csv.DictReader(fh)}
     wanted = SPLITS if cand["include_dev_gold"] else ("train",)
+    extra: dict[str, dict[str, float]] = {}
+    if cand.get("extra_features"):
+        with (ROOT / cand["extra_features"]).open(newline="", encoding="utf-8") as fh:
+            for rec in csv.DictReader(fh):
+                rid = rec.pop("row_id")
+                extra[rid] = {k: float(v) for k, v in rec.items() if v not in ("", "nan", "NaN")}
     rows = []
     with (ds / "features" / "features.csv").open(newline="", encoding="utf-8") as fh:
         reader = csv.reader(fh)
@@ -144,14 +179,28 @@ def load_rows(cand: dict[str, Any], profile: str, ds: Path = DS) -> list[dict[st
                 continue
             feats = {f: (float(rec[col[f]]) if rec[col[f]] not in ("", "nan", "NaN") else math.nan)
                      for f in header[2:]}
+            feats.update(extra.get(rid, {}))
+            label = rec[1]
+            if label in SPLIT_PARENT and label not in (cand["split_classes"] or {}):
+                label = SPLIT_PARENT[label]
             rows.append({
-                "row_id": rid, "label": rec[1], "features": feats, "cluster": split[rid][0],
-                "split": split[rid][1], "real": m["dataset_source"] != "SYNTHETIC",
+                "row_id": rid, "label": label, "features": feats, "cluster": split[rid][0],
+                "split": split[rid][1],
+                # Execution-verified lanes (label_source repair_verified, ingest_verified_lanes.py) train but are
+                # never scored: the selection score stays on the original in-domain real rows. Keyed on the
+                # source, not the status: 12 human-labelled rows carry status repair_verified and stay scored.
+                "real": m["dataset_source"] != "SYNTHETIC" and m.get("label_source") != "repair_verified",
                 "label_confidence": float(m.get("label_confidence") or 0.6),
                 "dataset_source": m["dataset_source"],
+                "lane": ("repair_verified" if m.get("label_source") == "repair_verified"
+                         else "learned_pairs" if rid.startswith("stu-lp-") else None),
             })
     if cand["synthetic_cap"] is not None:
         rows = cap_synthetic(rows, cand["synthetic_cap"], cand["seed"])
+    if cand["lane_weight"]:
+        # Weight 0 leaves the row out entirely (a zero-weight row still shapes XGBoost's histogram
+        # bins, so it is not the same as absent). Lane rows are never scored, so the scored rows stay paired.
+        rows = [r for r in rows if lane_factor(r, cand) > 0]
     return rows
 
 
@@ -172,7 +221,82 @@ def weights(rows: list[dict[str, Any]], cand: dict[str, Any]) -> np.ndarray:
     extra = cand["synthetic_class_weight"] or {}
     if extra:
         w = w * np.array([1.0 if r["real"] else float(extra.get(r["label"], 1.0)) for r in rows])
+    if cand["lane_weight"]:
+        w = w * np.array([lane_factor(r, cand) for r in rows])
     return w
+
+
+def lane_factor(row: dict[str, Any], cand: dict[str, Any]) -> float:
+    """The `lane_weight` multiplier of one row: a number per lane, or per lane a {class: w, "*": default}."""
+    lane = row.get("lane")
+    spec = (cand["lane_weight"] or {}).get(lane, 1.0) if lane else 1.0
+    if isinstance(spec, dict):
+        return float(spec.get(row["label"], spec.get("*", 1.0)))
+    return float(spec)
+
+
+def extra_training_rows(cand: dict[str, Any], features: list[str], classes: list[str]):
+    """(X, y, w, cluster) of the candidate's `extra_rows`: training-only rows, never scored. `cluster` is
+    the row's problem cluster when its problem is in splits.csv (an in-domain row, e.g. a mutant of a
+    training problem), else None; `oof_probabilities` adds an in-domain row only to folds whose training
+    side holds that cluster, so no fold trains on rows of the problem it scores. Rule-only labels get
+    weight 0 under `drop_rule_only`, as the scored rows do."""
+    spec = cand["extra_rows"]
+    if not spec:
+        return np.zeros((0, len(features))), np.zeros(0, dtype=int), np.zeros(0), []
+    cluster_of = {}
+    with (DS / "splits" / "splits.csv").open(newline="", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            cluster_of[r["problem_id"]] = r["cluster_id"]
+    X, y, g = [], [], []
+    with (ROOT / spec["csv"]).open(newline="", encoding="utf-8") as fh:
+        for rec in csv.DictReader(fh):
+            X.append([float(rec[f]) if rec.get(f) not in (None, "", "nan", "NaN") else math.nan for f in features])
+            y.append(classes.index(rec["label"]))
+            g.append(cluster_of.get(rec.get("problem_id") or ""))
+    w = np.full(len(y), float(spec.get("weight", 1.0)))
+    if cand["drop_rule_only"]:
+        w = w * np.array([classes[k] not in T.RULE_ONLY_LABELS for k in y], dtype=float)
+    return np.array(X, dtype=float).reshape(len(y), len(features)), np.array(y, dtype=int), w, g
+
+
+def fit_predict(X_tr, y_tr, w_tr, X_ev, cand: dict[str, Any], classes: list[str]) -> np.ndarray:
+    """One model, or with `two_stage` two: a binary misconception-vs-OTHER_ERROR model, and a model
+    over the named classes trained on the named rows only, so OTHER_ERROR never competes with them.
+    Both use the trainer's profile and weights."""
+    n = len(classes)
+    if not cand["two_stage"]:
+        return T._fit_predict(X_tr, y_tr, w_tr, X_ev, cand["seed"], n)
+    other = classes.index(OTHER_LABEL)
+    from xgboost import XGBClassifier
+    # The trainer's model is multi:softprob, which XGBoost refuses for two classes: the binary stage
+    # uses binary:logistic with the same profile parameters.
+    stage1 = XGBClassifier(**T.PROFILES[T._ACTIVE_PROFILE], objective="binary:logistic", eval_metric="logloss",
+                           tree_method="hist", random_state=cand["seed"], n_jobs=1, verbosity=0)
+    stage1.fit(X_tr, (y_tr != other).astype(int), sample_weight=w_tr)
+    p1 = stage1.predict_proba(X_ev)[:, 1]
+    named = y_tr != other
+    p2 = T._fit_predict(X_tr[named], y_tr[named], w_tr[named], X_ev, cand["seed"], n)
+    p2[:, other] = 0.0
+    p2 = p2 / np.clip(p2.sum(axis=1, keepdims=True), 1e-12, None)
+    out = p2 * p1[:, None]
+    out[:, other] = 1.0 - p1
+    return out
+
+
+def prior_correct(p: np.ndarray, y_tr: np.ndarray, w_tr: np.ndarray, y_real: np.ndarray, n: int,
+                  spec: dict[str, Any]) -> np.ndarray:
+    """Logit adjustment (Menon et al. 2021, "Long-tail learning via logit adjustment"): the model was fit
+    on a class mix pi_train that differs from the in-domain mix pi_real, so move each probability by
+    (pi_real / pi_train) ** tau. pi_real is add-alpha smoothed: a class with almost no real rows
+    (WRONG_LOOP_DIR, MISSING_BASE_CASE) is damped, not removed."""
+    tau, alpha = float(spec.get("tau", 1.0)), float(spec.get("alpha", 5.0))
+    pi_train = np.bincount(y_tr, weights=w_tr, minlength=n) + 1e-9
+    pi_train = pi_train / pi_train.sum()
+    pi_real = np.bincount(y_real, minlength=n).astype(float) + alpha
+    pi_real = pi_real / pi_real.sum()
+    q = p * (pi_real / pi_train) ** tau
+    return q / np.clip(q.sum(axis=1, keepdims=True), 1e-12, None)
 
 
 def oof_probabilities(rows, features: list[str], classes: list[str], cand: dict[str, Any]):
@@ -191,6 +315,7 @@ def oof_probabilities(rows, features: list[str], classes: list[str], cand: dict[
         # per class, so the served label encoder still matches, and those rows teach nothing.
         w_all = w_all * np.array([r["label"] not in T.RULE_ONLY_LABELS for r in rows], dtype=float)
     aug = cand["real_augment"]
+    X_ex, y_ex, w_ex, g_ex = extra_training_rows(cand, features, classes)
     for rep in range(cand["repeats"]):
         splitter = StratifiedGroupKFold(cand["folds"], shuffle=True, random_state=cand["seed"] + rep)
         for k, (tr, va) in enumerate(splitter.split(X, y, groups)):
@@ -201,7 +326,15 @@ def oof_probabilities(rows, features: list[str], classes: list[str], cand: dict[
                 X_tr = np.vstack([X_tr, X_new])
                 y_tr = np.concatenate([y_tr, y_new])
                 w_tr = np.concatenate([w_tr, np.full(len(y_new), float(aug.get("weight", 0.5)))])
-            reps[rep, va] = T._fit_predict(X_tr, y_tr, w_tr, X[va], cand["seed"], len(classes))
+            if len(y_ex):
+                train_clusters = set(groups[tr])
+                m = np.array([c is None or c in train_clusters for c in g_ex], dtype=bool)
+                X_tr = np.vstack([X_tr, X_ex[m]])
+                y_tr, w_tr = np.concatenate([y_tr, y_ex[m]]), np.concatenate([w_tr, w_ex[m]])
+            p = fit_predict(X_tr, y_tr, w_tr, X[va], cand, classes)
+            if cand["prior_correction"]:
+                p = prior_correct(p, y_tr, w_tr, y[tr][real[tr]], len(classes), cand["prior_correction"])
+            reps[rep, va] = p
             fold_of[rep, va] = k
     return reps, fold_of, y
 
@@ -216,8 +349,8 @@ class PresetClassifier(ModelClassifier):
     """
 
     def __init__(self, base: ModelClassifier, *, features: list[str], temperature: float,
-                 threshold: float, class_thresholds: dict[str, float]) -> None:
-        super().__init__(variant=base.variant, booster=None, features=features, classes=base.classes,
+                 threshold: float, class_thresholds: dict[str, float], classes: list[str] | None = None) -> None:
+        super().__init__(variant=base.variant, booster=None, features=features, classes=classes or base.classes,
                          temperature=temperature, threshold=threshold, model_sha256="out-of-fold",
                          class_thresholds=class_thresholds)
         self.next_raw: np.ndarray | None = None
@@ -367,11 +500,16 @@ def evaluate(cand: dict[str, Any], models_dir: Path = DS / "models", ds: Path = 
     profile = configure_trainer(cand, served_profile)
     try:
         features = [f for f in model.features if f not in set(cand["drop_features"])]
+        features += [f for f in cand["add_features"] if f not in features]
+        if cand.get("extra_features"):
+            with (ROOT / cand["extra_features"]).open(newline="", encoding="utf-8") as fh:
+                features += [c for c in next(csv.reader(fh)) if c != "row_id" and c not in features]
+        classes = list(model.classes) + [c for c in (cand["split_classes"] or {}) if c not in model.classes]
         rows = load_rows(cand, profile, ds)
-        reps, fold_of, y = oof_probabilities(rows, features, model.classes, cand)
+        reps, fold_of, y = oof_probabilities(rows, features, classes, cand)
         # The served classifier never names a rule-only class (RULE_ONLY_CLASSES), so calibration
         # and bars are fitted on probabilities with that mass already on OTHER_ERROR.
-        reps = mask_rule_only(reps, model.classes)
+        reps = mask_rule_only(reps, classes)
     finally:
         T.set_profile("default")
         T.set_balance("none")
@@ -382,22 +520,25 @@ def evaluate(cand: dict[str, Any], models_dir: Path = DS / "models", ds: Path = 
 
         real = np.array([r["real"] for r in rows])
         cal = calibrate_variant(list(reps), y, np.array([r["cluster"] for r in rows]), real, cand["seed"],
-                                other_idx=model.classes.index(OTHER_LABEL))
+                                other_idx=classes.index(OTHER_LABEL))
         temperature, threshold = float(cal["temperature"]), float(cal["threshold"])
     elif cand["calibration"] != "served":
         raise ValueError(f"calibration must be served or refit, not {cand['calibration']!r}")
 
     bars_spec = cand["bars"]
+    if cand["bar_min_precision"] is not None:
+        import tune_class_thresholds as TCT
+        TCT.MIN_PRECISION = float(cand["bar_min_precision"])
     fixed_bars = (model.class_thresholds if bars_spec == "served" else {} if bars_spec in ("none", "cross_fit")
                   else {str(k): float(v) for k, v in dict(bars_spec).items()})
     clf = PresetClassifier(model, features=features, temperature=temperature, threshold=threshold,
-                           class_thresholds=fixed_bars)
+                           class_thresholds=fixed_bars, classes=classes)
     records = load_run_records(RUN_RECORDS) if cand["run_records"] else {}
 
     def run(raw: np.ndarray, folds: np.ndarray) -> tuple[dict[str, Any], list[tuple[str, str]]]:
         per_row = cross_fit_bars(clf, rows, raw, folds) if bars_spec == "cross_fit" else None
         decided = decisions(clf, rows, raw, records, per_row)
-        return score(rows, decided, model.classes), decided
+        return score(rows, decided, classes), decided
 
     per_repeat = [run(reps[k], fold_of[k])[0] for k in range(cand["repeats"])]
     pooled, pooled_decided = run(reps.mean(axis=0), fold_of[0])
@@ -417,7 +558,7 @@ def evaluate(cand: dict[str, Any], models_dir: Path = DS / "models", ds: Path = 
         "rows": {"real": sum(r["real"] for r in rows), "synthetic": sum(not r["real"] for r in rows),
                  "by_split": dict(Counter(r["split"] for r in rows))},
         "composition": {c: {"real": composition[(c, "real")], "synthetic": composition[(c, "synthetic")]}
-                        for c in model.classes},
+                        for c in classes},
         "summary": {
             "macro_f1_real_mean": round(float(np.mean(real_f1)), 4),
             "macro_f1_real_sd": round(float(np.std(real_f1, ddof=1)) if len(real_f1) > 1 else 0.0, 4),
@@ -435,13 +576,30 @@ def evaluate(cand: dict[str, Any], models_dir: Path = DS / "models", ds: Path = 
         "per_repeat": [{k: s[k] for k in ("macro_f1_real", "macro_f1_real_estimable", "macro_f1_all",
                                           "false_alarm_real_other", "abstain_rate_real")} for s in per_repeat],
         # The mean-of-repeats decision on every real row, for paired comparisons between candidates.
+        # In the parent taxonomy (a split class counts as its parent), so a split candidate and an
+        # unsplit reference are compared on the same question.
         "real_predictions": {
             "row_id": [rows[i]["row_id"] for i in real_idx],
             "cluster": [rows[i]["cluster"] for i in real_idx],
-            "truth": [rows[i]["label"] for i in real_idx],
-            "pred": [pooled_decided[i][0] for i in real_idx],
+            "truth": [SPLIT_PARENT.get(rows[i]["label"], rows[i]["label"]) for i in real_idx],
+            "pred": [SPLIT_PARENT.get(pooled_decided[i][0], pooled_decided[i][0]) for i in real_idx],
         },
+        "split_view": split_view(rows, pooled_decided, real_idx, cand) if cand["split_classes"] else None,
     }
+
+
+def split_view(rows, decided, real_idx, cand) -> dict[str, Any]:
+    """The split classes on real rows: per-class stats, and the confusion with their parent."""
+    truth = [rows[i]["label"] for i in real_idx]
+    pred = [decided[i][0] for i in real_idx]
+    out: dict[str, Any] = {}
+    for c, parent in cand["split_classes"].items():
+        conf = Counter((t, p) for t, p in zip(truth, pred) if c in (t, p))
+        out[c] = {"stats": class_stats(truth, pred, c),
+                  "truth_split_pred": {p: n for (t, p), n in conf.items() if t == c},
+                  "pred_split_truth": {t: n for (t, p), n in conf.items() if p == c and t != c}}
+    out["macro_f1_real_estimable_split_taxonomy"] = round(macro_f1_over(truth, pred, estimable_classes(truth)), 4)
+    return out
 
 
 BOOTSTRAP = 2000

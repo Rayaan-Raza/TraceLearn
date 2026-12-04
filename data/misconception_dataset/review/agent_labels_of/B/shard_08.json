@@ -1,0 +1,252 @@
+{
+ "OF-TR0351": [
+  "CPP_OTHER_ERROR",
+  3,
+  "solves a different problem, counts points"
+ ],
+ "OF-TR0352": [
+  "CPP_OUTPUT_FORMAT",
+  3,
+  "%lo prints octal; 33264 octal equals 14004"
+ ],
+ "OF-TR0353": [
+  "CPP_OTHER_ERROR",
+  3,
+  "missing case, no branch matches, prints nothing"
+ ],
+ "OF-TR0354": [
+  "CPP_OUTPUT_FORMAT",
+  3,
+  "sorted values printed without spaces"
+ ],
+ "OF-TR0355": [
+  "CPP_OTHER_ERROR",
+  3,
+  "wrong character deleted, matching logic wrong"
+ ],
+ "OF-TR0356": [
+  "CPP_OTHER_ERROR",
+  2,
+  "non-subsequence case handled wrongly, should output S"
+ ],
+ "OF-TR0357": [
+  "CPP_OUTPUT_FORMAT",
+  3,
+  "endl every iteration adds blank lines"
+ ],
+ "OF-TR0358": [
+  "CPP_OUTPUT_FORMAT",
+  3,
+  "NO instead of No"
+ ],
+ "OF-TR0359": [
+  "CPP_OUTPUT_FORMAT",
+  3,
+  "no instead of No"
+ ],
+ "OF-TR0360": [
+  "CPP_OTHER_ERROR",
+  3,
+  "wrong overlap formula"
+ ],
+ "OF-TR0361": [
+  "CPP_OTHER_ERROR",
+  3,
+  "counts merge steps, not inversions"
+ ],
+ "OF-TR0362": [
+  "CPP_OUTPUT_FORMAT",
+  2,
+  "prints whole pyramid; top value 2 correct"
+ ],
+ "OF-TR0363": [
+  "CPP_OTHER_ERROR",
+  3,
+  "cin stops at space, reads input wrongly"
+ ],
+ "OF-TR0364": [
+  "CPP_OTHER_ERROR",
+  3,
+  "reads N strings instead of one string"
+ ],
+ "OF-TR0365": [
+  "CPP_OTHER_ERROR",
+  3,
+  "solves a different problem"
+ ],
+ "OF-TR0366": [
+  "CPP_OTHER_ERROR",
+  3,
+  "cin stops at space, reads input wrongly"
+ ],
+ "OF-TR0367": [
+  "CPP_OTHER_ERROR",
+  3,
+  "wrong formula, ceil of int division"
+ ],
+ "OF-TR0368": [
+  "CPP_OUTPUT_FORMAT",
+  3,
+  "debug lines before correct answer 3"
+ ],
+ "OF-TR0369": [
+  "CPP_OTHER_ERROR",
+  3,
+  "debug lines and inversion count 3 wrong"
+ ],
+ "OF-TR0370": [
+  "CPP_OTHER_ERROR",
+  2,
+  "greedy deletes wrong char, non-subsequence case"
+ ],
+ "OF-TR0371": [
+  "CPP_OUTPUT_FORMAT",
+  2,
+  "debug prints, never prints computed m[0][0]"
+ ],
+ "OF-TR0372": [
+  "CPP_OUTPUT_FORMAT",
+  3,
+  "debug matrices before correct answer 2"
+ ],
+ "OF-TR0373": [
+  "CPP_OTHER_ERROR",
+  3,
+  "cin stops at space, reads input wrongly"
+ ],
+ "OF-TR0374": [
+  "CPP_OUTPUT_FORMAT",
+  3,
+  "sorted values printed without spaces"
+ ],
+ "OF-TR0375": [
+  "CPP_OUTPUT_FORMAT",
+  3,
+  "sorted values printed without spaces"
+ ],
+ "OF-TR0376": [
+  "CPP_OUTPUT_FORMAT",
+  3,
+  "no instead of No"
+ ],
+ "OF-TR0377": [
+  "CPP_OTHER_ERROR",
+  3,
+  "cin stops at space, reads input wrongly"
+ ],
+ "OF-TR0378": [
+  "CPP_OUTPUT_FORMAT",
+  3,
+  "extra Hello world line, rest correct"
+ ],
+ "OF-TR0379": [
+  "CPP_OUTPUT_FORMAT",
+  3,
+  "NO instead of No"
+ ],
+ "OF-TR0380": [
+  "CPP_OTHER_ERROR",
+  3,
+  "360/x instead of 360/gcd"
+ ],
+ "OF-TR0381": [
+  "CPP_OTHER_ERROR",
+  2,
+  "freopen reads input.txt; input read wrongly, crash"
+ ],
+ "OF-TR0382": [
+  "CPP_OTHER_ERROR",
+  3,
+  "solves a different problem"
+ ],
+ "OF-TR0383": [
+  "UNCERTAIN",
+  1,
+  "all tests pass, no failing test shown"
+ ],
+ "OF-TR0384": [
+  "CPP_OTHER_ERROR",
+  3,
+  "loop-removal logic wrong"
+ ],
+ "OF-TR0385": [
+  "CPP_OUTPUT_FORMAT",
+  3,
+  "label prefix before correct sorted list"
+ ],
+ "OF-TR0386": [
+  "CPP_OTHER_ERROR",
+  3,
+  "debug lines and final 0 wrong"
+ ],
+ "OF-TR0387": [
+  "CPP_OUTPUT_FORMAT",
+  3,
+  "debug sorted pairs before correct answer 3"
+ ],
+ "OF-TR0388": [
+  "CPP_OTHER_ERROR",
+  3,
+  "wrong DP; octal 20 is 16, not 5"
+ ],
+ "OF-TR0389": [
+  "CPP_OTHER_ERROR",
+  2,
+  "sign wrong, likely missing abs; code cut"
+ ],
+ "OF-TR0390": [
+  "CPP_OTHER_ERROR",
+  3,
+  "min-max reversed, wrong formula"
+ ],
+ "OF-TR0391": [
+  "CPP_OTHER_ERROR",
+  3,
+  "greedy covering logic wrong"
+ ],
+ "OF-TR0392": [
+  "CPP_OTHER_ERROR",
+  3,
+  "hardcoded array, ignores input"
+ ],
+ "OF-TR0393": [
+  "CPP_OTHER_ERROR",
+  2,
+  "freopen reads input.txt, input not read"
+ ],
+ "OF-TR0394": [
+  "CPP_OTHER_ERROR",
+  3,
+  "stores constant 'x' instead of char"
+ ],
+ "OF-TR0395": [
+  "CPP_OUTPUT_FORMAT",
+  3,
+  "extra unsorted line printed before answer"
+ ],
+ "OF-TR0396": [
+  "CPP_OUTPUT_FORMAT",
+  3,
+  "space separators instead of newlines, values correct"
+ ],
+ "OF-TR0397": [
+  "CPP_OUTPUT_FORMAT",
+  3,
+  "printed M A with space instead of MA"
+ ],
+ "OF-TR0398": [
+  "CPP_OTHER_ERROR",
+  3,
+  "missing no-overlap case d<a, wrong formula"
+ ],
+ "OF-TR0399": [
+  "CPP_OUTPUT_FORMAT",
+  3,
+  "debug pyramid lines before correct answer 2"
+ ],
+ "OF-TR0400": [
+  "CPP_OTHER_ERROR",
+  3,
+  "wrong inversion-count logic, 11 vs 12"
+ ]
+}

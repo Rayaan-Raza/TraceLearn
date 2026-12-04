@@ -1,0 +1,8 @@
+{
+ "name": "s0_ref_p08",
+ "note": "s0_ref with the same bar precision floor 0.8, so the floor's own effect is separated from the split",
+ "calibration": "refit",
+ "bars": "cross_fit",
+ "run_records": true,
+ "bar_min_precision": 0.8
+}

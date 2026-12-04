@@ -1,6 +1,6 @@
 # TraceLearn dataset feature schema
 
-**schema_version:** 1.2 · **taxonomy_version:** tl-cpp-v2 · **library:** `tracelearn_features` 0.x
+**schema_version:** 1.3 · **taxonomy_version:** tl-cpp-v2 · **library:** `tracelearn_features` 0.x
 **Status:** frozen at Week-0 (R1). Additive changes bump `schema_version`; breaking changes only in the single post-G3 window executed by `scripts/migrate_schema.py` (§6).
 
 This file is the *enumerated* contract: every feature name and type the
@@ -291,6 +291,10 @@ Patterns in the submission's own code, from `tracelearn_features/execution.py`. 
 | `source.if_eq` | int | if conditions with `==` |
 | `source.minus1` | int | `- 1` uses |
 | `source.plus1` | int | `+ 1` uses |
+| `source.out_stmts` | int | output statements (`printf`, `puts`, `putchar`, `fputs`, `cout`). Added in 1.3 |
+| `source.out_text_lits` | int | printed string literals that hold a word once printf conversions and escapes are removed (prompts, labels, debug text, word answers). Added in 1.3 |
+| `source.freopen` | int | `freopen(` appears (output or input redirected to a file). Added in 1.3 |
+| `source.uses_cerr` | int | `cerr` or `stderr` appears. Added in 1.3 |
 
 ## `evidence`
 
@@ -348,6 +352,11 @@ What running the program against the problem's tests shows, from `scripts/counte
 | `evidence.sa_left` | float | a report shows an access left of the buffer |
 | `evidence.sa_write` | float | a report shows a write |
 | `evidence.rt_so` | float | stack overflow reported |
+| `evidence.case_only` | float | first failing test: output equals the expected output ignoring letter case (`sandbox_runner.compare.format_signals`, first 200 characters of each side). Added in 1.3 |
+| `evidence.alnum_equal` | float | first failing test: equal ignoring case, spaces and punctuation. Added in 1.3 |
+| `evidence.expected_inside` | float | first failing test: the expected tokens appear, contiguous, inside longer output (case-insensitive). Added in 1.3 |
+| `evidence.alpha_extra` | float | first failing test: the output has a word of letters and the expected output has none. Added in 1.3 |
+| `evidence.fr_fmt` | float | share of failing tests whose difference is only in the printing (`presentation`, or one of the three above). Added in 1.3 |
 
 ## `repair`
 

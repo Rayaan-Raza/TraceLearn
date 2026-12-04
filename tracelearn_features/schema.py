@@ -16,7 +16,7 @@ breaking changes only in the single post-G3 window (§6).
 
 from __future__ import annotations
 
-SCHEMA_VERSION = "1.2"
+SCHEMA_VERSION = "1.3"
 
 # block -> {short_name: type}. Order = column order in features.csv.
 FEATURE_BLOCKS: dict[str, dict[str, str]] = {
@@ -163,7 +163,9 @@ FEATURE_BLOCKS: dict[str, dict[str, str]] = {
             "heap_alloc", "uses_ll", "uses_long", "uses_double", "mult_ident", "mult_assign", "pow_call", "accum", "fmt_ll",
             "lp_le", "lp_lt", "lp_ge", "lp_gt", "lp_le_idx", "lp_lt_m1", "lp_s1_lt", "lp_s1_le", "lp_s0_le", "lp_idx_plus",
             "lp_idx_minus", "lp_wrong_idx", "lp_stale", "lp_desc", "read_before_write", "if_lit_cmp", "if_and", "if_or",
-            "else_if", "if_strict", "if_nonstrict", "if_eq", "minus1", "plus1")},
+            "else_if", "if_strict", "if_nonstrict", "if_eq", "minus1", "plus1",
+            # 1.3: how the program prints (execution.output_features)
+            "out_stmts", "out_text_lits", "freopen", "uses_cerr")},
     },
     "evidence": {k: "float" for k in (
         "n", "pass_frac", "ff_frac", "ff_wrong", "fr_wrong", "ff_crash", "fr_crash", "ff_timeout", "fr_timeout",
@@ -172,7 +174,9 @@ FEATURE_BLOCKS: dict[str, dict[str, str]] = {
         "reversed_tokens", "reversed_lines", "same_multiset", "all_deltas_pm1", "negative_where_positive", "maxd_log",
         "nd_frac", "sign_delta", "fr_pm1", "fr_neg", "fr_empty", "sa_avail", "sa_oob", "sa_stack", "sa_heap", "sa_global",
         "sa_signed", "sa_shift", "sa_div", "sa_null", "sa_so", "sa_uaf", "sa_vla", "sa_n", "sa_past_min", "sa_past_max_log",
-        "sa_neg_idx", "sa_left", "sa_write", "rt_so")},
+        "sa_neg_idx", "sa_left", "sa_write", "rt_so",
+        # 1.3: printing-only differences (sandbox_runner.compare.format_signals)
+        "case_only", "alnum_equal", "expected_inside", "alpha_extra", "fr_fmt")},
     "repair": {
         **{f"{cls}_{kind}": "float"
            for cls in ("loop_boundary", "off_by_one", "array_bounds", "uninitialized_var", "int_overflow",

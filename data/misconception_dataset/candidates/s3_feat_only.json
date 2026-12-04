@@ -1,0 +1,18 @@
+{
+ "name": "s3_feat_only",
+ "calibration": "refit",
+ "bars": "cross_fit",
+ "run_records": true,
+ "add_features": [
+  "evidence.case_only",
+  "evidence.alnum_equal",
+  "evidence.expected_inside",
+  "evidence.alpha_extra",
+  "evidence.fr_fmt",
+  "source.out_stmts",
+  "source.out_text_lits",
+  "source.freopen",
+  "source.uses_cerr"
+ ],
+ "note": "Control: the nine printing features, no new class."
+}
