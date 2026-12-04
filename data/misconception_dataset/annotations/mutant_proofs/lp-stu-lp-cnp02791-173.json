@@ -1,0 +1,11 @@
+{
+ "run_id": "stu-lp-cnp02791-173",
+ "seed_submission_id": "fine:44f5bc787b1e08e5",
+ "problem_id": "tl-codenet-p02791",
+ "operator": "lp_class_operator_wrong_loop_dir",
+ "label": "CPP_WRONG_LOOP_DIR",
+ "seed_sha256": "44f5bc787b1e08e5",
+ "mutant_sha256": "695b77881ae20435337d64040f4bca27a2dfca7318e8fdffa19eff171d224b38",
+ "tests_passed": 8,
+ "tests_total": 25
+}

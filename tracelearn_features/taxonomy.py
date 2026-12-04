@@ -25,6 +25,9 @@ MODELED_LABELS: tuple[str, ...] = (
     "CPP_RANGE_CHECK",
     "CPP_STALE_EXIT",
     "CPP_OTHER_ERROR",
+    # Split out of OTHER_ERROR on feat/split-other-error (docs/OTHER_ERROR_SPLIT.md): the first failing
+    # test fails only because of how the answer is printed. Not part of the frozen tl-cpp-v2 list.
+    "CPP_OUTPUT_FORMAT",
 )
 
 # §3.1 families: Boundary(1,2,3) ControlFlow(6,8,10) Data(4,5) Logic(7,9) Other(11)
@@ -40,6 +43,7 @@ FAMILY_OF: dict[str, str] = {
     "CPP_ASSIGN_VS_COMPARE": "Logic",
     "CPP_RANGE_CHECK": "Logic",
     "CPP_OTHER_ERROR": "Other",
+    "CPP_OUTPUT_FORMAT": "Other",
 }
 
 # "Hard-3" (§3.1) — used everywhere; gets the deep review budget (§13.4).

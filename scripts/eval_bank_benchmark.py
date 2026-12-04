@@ -186,7 +186,7 @@ def _system(model, probs, row) -> str | None:
     return None if abstained else model.classes[idx]
 
 
-def score(models_dir: Path, hold_out_styles: bool, report: Path | None) -> int:
+def score(models_dir: Path, hold_out_styles: bool, report: Path | None, data_from: Path | None = None) -> int:
     import numpy as np
 
     from backend.app.diagnosis.xgb_classifier import ModelClassifier, rescale
@@ -215,15 +215,16 @@ def score(models_dir: Path, hold_out_styles: bool, report: Path | None) -> int:
         prof = json.loads((models_dir / "metrics_v1.json").read_text(encoding="utf-8")).get("profile") or {}
         T.set_profile(prof.get("name", "plain"))
         augment = prof.get("real_augment")
+        src = data_from or DS   # --data-from: score training data other than this checkout's (a before/after)
         meta = {}
-        for line in (DS / "annotations" / "labels.jsonl").open(encoding="utf-8"):
+        for line in (src / "annotations" / "labels.jsonl").open(encoding="utf-8"):
             if line.strip():
                 r = json.loads(line)
                 meta[r["row_id"]] = r
-        with (DS / "splits" / "splits.csv").open(newline="", encoding="utf-8") as fh:
+        with (src / "splits" / "splits.csv").open(newline="", encoding="utf-8") as fh:
             split = {r["row_id"]: r["split"] for r in csv.DictReader(fh)}
         train = []
-        with (DS / "features" / "features.csv").open(newline="", encoding="utf-8") as fh:
+        with (src / "features" / "features.csv").open(newline="", encoding="utf-8") as fh:
             reader = csv.reader(fh)
             header = next(reader)
             col = {f: i for i, f in enumerate(header)}
@@ -231,13 +232,16 @@ def score(models_dir: Path, hold_out_styles: bool, report: Path | None) -> int:
                 rid, m = rec[0], meta[rec[0]]
                 if split[rid] not in ("train", "dev_gold") or not T.plain_row_selected(rid, m):
                     continue
-                train.append((rid, rec[1], [float(rec[col[f]]) if rec[col[f]] not in ("", "nan", "NaN") else math.nan
+                # A class the scored model does not have (the OUTPUT_FORMAT split) trains as its
+                # parent, OTHER_ERROR, as eval_candidate_oof folds split classes back.
+                lab = rec[1] if rec[1] in model.classes else "CPP_OTHER_ERROR"
+                train.append((rid, lab, [float(rec[col[f]]) if rec[col[f]] not in ("", "nan", "NaN") else math.nan
                                             for f in model.features]))
         pairs = []
         for style in ("A", "B"):
             keep = [t for t in train if not (t[0].startswith("stu-cp") and (meta[t[0]].get("seed_ref") or "").endswith(":" + style))]
             test = [i for i, r in enumerate(rows) if r["base"] == style]
-            frame = pd.DataFrame({"label": [meta[t[0]]["label"] for t in keep],
+            frame = pd.DataFrame({"label": [t[1] for t in keep],
                                   "label_confidence": [float(meta[t[0]].get("label_confidence") or 0.6) for t in keep],
                                   "dataset_source": [meta[t[0]]["dataset_source"] for t in keep]})
             w, _ = T.compute_weights(frame, 1.0)
@@ -271,12 +275,15 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("--models-dir", type=Path, default=DS / "models")
     s.add_argument("--hold-out-styles", action="store_true")
     s.add_argument("--report", type=Path, default=None, help="also write the tables to this markdown file")
+    s.add_argument("--data-from", type=Path, default=None,
+                   help="with --hold-out-styles: a directory holding annotations/labels.jsonl, splits/splits.csv and "
+                        "features/features.csv to retrain on (default: this checkout's dataset)")
     a = ap.parse_args(argv)
     if a.cmd == "build":
         return build(a.per_class, a.per_problem, a.workers)
     if a.cmd == "records":
         return records(a.workers)
-    return score(a.models_dir, a.hold_out_styles, a.report)
+    return score(a.models_dir, a.hold_out_styles, a.report, a.data_from)
 
 
 if __name__ == "__main__":

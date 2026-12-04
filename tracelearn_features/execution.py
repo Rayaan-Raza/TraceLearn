@@ -31,7 +31,10 @@ NAN = float("nan")
 REPAIR_CLASSES = ("LOOP_BOUNDARY", "OFF_BY_ONE", "ARRAY_BOUNDS", "UNINITIALIZED_VAR", "INT_OVERFLOW",
                   "MISSING_BASE_CASE", "ASSIGN_VS_COMPARE", "WRONG_LOOP_DIR", "RANGE_CHECK")
 _DIFF_FLAGS = ("is_prefix_of_expected", "expected_is_prefix", "is_suffix_of_expected", "expected_is_suffix", "empty_output",
-               "reversed_tokens", "reversed_lines", "same_multiset", "all_deltas_pm1", "negative_where_positive")
+               "reversed_tokens", "reversed_lines", "same_multiset", "all_deltas_pm1", "negative_where_positive",
+               # schema 1.3: printing-only differences (sandbox_runner.compare.format_signals)
+               "case_only", "alnum_equal", "expected_inside", "alpha_extra")
+_FORMAT_FLAGS = ("case_only", "alnum_equal", "expected_inside")
 _STATUSES = ("wrong", "crash", "timeout", "presentation")
 
 
@@ -67,6 +70,25 @@ def _loops(code: str):
         yield m.group(1), parts[0], parts[1], parts[2], body
 
 
+_OUT_LIT = re.compile(r'(?:\b(?:printf|puts|fputs)\s*\(\s*|<<\s*)"((?:[^"\\]|\\.)*)"')
+_SPEC = re.compile(r"%[-+ #0-9.*]*[hlLqjzt]*[a-zA-Z]|\\.")
+
+
+def output_features(src: str) -> dict[str, float]:
+    """How the program prints (schema 1.3; CPP_OUTPUT_FORMAT evidence). `src` has comments removed.
+
+    out_text_lits: printed string literals that hold a word (two or more letters once printf
+    conversions and escapes are removed): prompts, labels, debug text, or a word answer.
+    """
+    lits = [m.group(1) for m in _OUT_LIT.finditer(src)]
+    return {
+        "out_stmts": len(re.findall(r"\b(?:printf|puts|putchar|fputs)\s*\(|\bcout\b", src)),
+        "out_text_lits": sum(bool(re.search(r"[A-Za-z]{2,}", _SPEC.sub(" ", x))) for x in lits),
+        "freopen": int(bool(re.search(r"\bfreopen\s*\(", src))),
+        "uses_cerr": int(bool(re.search(r"\bcerr\b|\bstderr\b", src))),
+    }
+
+
 def source_features(src: str) -> dict[str, float]:
     """The `source` block. Comments and string contents are ignored, except the format-string check."""
     s = _STRING.sub('""', _COMMENT.sub("", src))
@@ -95,6 +117,7 @@ def source_features(src: str) -> dict[str, float]:
     f["pow_call"] = len(re.findall(r"\bpow\s*\(", s))
     f["accum"] = len(re.findall(r"\+=", s))
     f["fmt_ll"] = int("%lld" in src or "%ld" in src)
+    f.update(output_features(_COMMENT.sub("", src)))
     n_le = n_ge = n_lt = n_gt = le_arr = lt_m1 = s1_lt = s1_le = s0_le = lp_plus = lp_minus = wrong_idx = stale = desc = 0
     for kind, init, cond, update, body in _loops(s):
         m = re.search(r"(\w+)\s*(<=|>=|<|>|!=)\s*(.+)", cond)
@@ -190,6 +213,9 @@ def evidence_features(tests: dict[str, Any] | None, runtime: dict[str, Any] | No
             f["fr_pm1"] = sum(bool(z.get("all_deltas_pm1")) for z in diffs) / len(fails)
             f["fr_neg"] = sum(bool(z.get("negative_where_positive")) for z in diffs) / len(fails)
             f["fr_empty"] = sum(bool(z.get("empty_output")) for z in diffs) / len(fails)
+            # failing tests whose difference is only in the printing (schema 1.3)
+            f["fr_fmt"] = sum(x.get("status") == "presentation" or any(bool((x.get("diff") or {}).get(k)) for k in _FORMAT_FLAGS)
+                              for x in fails) / len(fails)
     san = rt.get("sanitizer") or {}
     if san.get("complete") or san.get("reports"):
         kinds = san.get("kinds") or {}

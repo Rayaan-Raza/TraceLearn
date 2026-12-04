@@ -68,6 +68,9 @@ ROW_ID_PREFIX = {
     # (docs/master_plan_dataset.md section 2.1, revised 2026-11-09). Traced through
     # annotations/codenet_index.csv rather than the normalized submissions index.
     "CODENET": ("cnx-",),
+    # Intro-course C programs (ITSP, IntroClass) labelled by the student's own verified fix
+    # (scripts/ingest_verified_lanes.py). Traced through annotations/external_index.csv.
+    "CS1": ("cs1-",),
 }
 
 DATASET_SOURCES = frozenset(ROW_ID_PREFIX)
@@ -89,6 +92,7 @@ CERTAIN_FLOOR: dict[str, int] = {
     "CPP_RANGE_CHECK": 200,
     "CPP_STALE_EXIT": 200,
     "CPP_OTHER_ERROR": 200,
+    "CPP_OUTPUT_FORMAT": 0,   # real rows only, split out of OTHER_ERROR (no synthetic floor)
 }
 
 # Keys that must be present and non-null on every row (G1 "resolvers").

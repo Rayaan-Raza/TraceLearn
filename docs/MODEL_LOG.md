@@ -21,6 +21,56 @@ measured at the time. Where an entry and the report disagree, the report is curr
 
 ---
 
+## 2026-12-04: balanced dataset (OTHER_ERROR at most 4.69x every class); no model change
+
+Branch `feat/split-other-error`. Full account in [`CLASS_BALANCE_RESEARCH.md`](CLASS_BALANCE_RESEARCH.md)
+section 12.
+
+- **Data.**
+  - Four execution-verified lanes (3,124 student-fix rows, train only) and 349 reviewed generated
+    buggy/fine pairs (MISSING_BASE_CASE, WRONG_LOOP_DIR).
+  - The worst ratio of OTHER_ERROR to a class fell from 812 to 4.69. Merge: 7,169 rows, G7 clean.
+- **Out of fold**, paired with `s6_split_feat_p08` on the same 1,367 real rows: training on
+  everything is worse (estimable macro-F1 −0.044).
+- **Best recipe, b7.** Logit adjustment back to the in-domain class mix, and no verified rows for
+  LOOP_BOUNDARY, OUTPUT_FORMAT or INT_OVERFLOW.
+  - Out of fold: −0.008 (−0.087 to +0.010), false alarm −0.008. No difference shown.
+  - Bank benchmark, style held out: accuracy 0.953 (level), macro-F1 0.963 against 0.964,
+    precision 0.994 against 0.988.
+- **Decision.** No gain under section 6, so there is no held-out read. The served model stays
+  `8860b506`; the branch's best candidate stays `s6_split_feat_p08`.
+
+## 2026-11-30: CPP_OUTPUT_FORMAT split out of OTHER_ERROR (candidate 66021425 not served)
+
+Branch `feat/split-other-error`. The full account is in [`OTHER_ERROR_SPLIT.md`](OTHER_ERROR_SPLIT.md).
+
+- **New class.** CPP_OUTPUT_FORMAT: the first failing test fails only because of how the answer is
+  printed. It came from the annotator notes on the 998 OTHER_ERROR training rows.
+- **Labels.** Two annotator agents and a blind adjudicator (one model, separate runs) moved 324
+  real rows: 186 train, 138 held-out. Kappa was 0.97 on train and 0.95 on held-out.
+- **Features.** Nine schema-1.3 printing features, added to the stored records without re-running
+  any program (0 parity mismatches).
+- **Out of fold.** OUTPUT_FORMAT F1 0.79. The 10 named classes moved +0.008 (−0.019, +0.088),
+  and false alarm went from 0.064 to 0.060.
+- **Held-out, one read (`split_fmt`), old taxonomy, against pr17.** Problem-weighted macro-F1 rose
+  from 0.679 to 0.715, and from 0.695 to 0.733 without 00000039. Precision fell from 0.895 to 0.803,
+  and false alarm rose from 5/460 to 17/460. **Section 6 failed on precision and false alarm.**
+  OUTPUT_FORMAT itself scored F1 0.62.
+- **Mined CodeNet bugs.** The 225 verified bugs added on top of the split showed no difference
+  (ablated +0.004) or were worse (as measured, −0.019).
+- **Second candidate, `split_fmt_p08`.** Per-class bars need precision 0.8 on real out-of-fold
+  training rows. The floor was designed after the first read, using training-side evidence.
+  Out of fold: macro-F1 +0.027, and false alarm fell from 64 to 27 of 998.
+  Held-out, one read: problem-weighted macro-F1 0.707 (0.725 without 00000039), recall 0.465,
+  precision 0.862 against 0.895, false alarm 8/460 against 5/460. **Section 6 still fails, by 3
+  false alarms.** No further read was taken.
+- **Not served.** The served model stays 8860b506.
+
+To reproduce: `git checkout feat/split-other-error`, then follow the files table in
+`OTHER_ERROR_SPLIT.md`.
+
+---
+
 ## 2026-11-23: rule-only classes, real-row augmentation (candidate 4fd55a25 not served)
 
 A candidate for the served model. The training-side figures come first, then the one

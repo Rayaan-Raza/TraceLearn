@@ -388,12 +388,15 @@ def plain_row_selected(row_id: str, row: dict) -> bool:
     if row["dataset_source"] == "SYNTHETIC":
         return row_id.startswith(PLAIN_SYNTHETIC_PREFIXES) and not row_id.startswith(PLAIN_EXCLUDED_PREFIXES)
     # Same rows the old `label_source == "human"` selected: agent-consensus rows ARE training data.
-    return has_human_flag_origin(row)
+    # Execution-verified student fixes count as real training rows too (owner decision 2026-12-03,
+    # scripts/ingest_verified_lanes.py); no row had this origin before.
+    from label_provenance import derive_provenance
+    return has_human_flag_origin(row) or derive_provenance(row)["label_origin"] == "repair_verified"
 _ACTIVE_PROFILE = "default"
 # "plain" trains on real rows plus these agent-written synthetic families: round-2 programs on new problems
 # (stu-s2-*) and student-style programs on the product's own bank problems (stu-cp*). The bank programs lift
 # leave-one-author-out recall on bank problems from 0.56 to 0.75 (docs/6-nov.md section 17).
-PLAIN_SYNTHETIC_PREFIXES = ("stu-s2-", "stu-cp", "stu-cn-")
+PLAIN_SYNTHETIC_PREFIXES = ("stu-s2-", "stu-cp", "stu-cn-", "stu-lp-")   # stu-lp-: make_learned_pairs.py
 # Class balance for "plain" (`--balance`); chosen on grouped out-of-fold results, never on the test split.
 _BALANCE = "none"
 BALANCES = ("none", "sqrt", "full")

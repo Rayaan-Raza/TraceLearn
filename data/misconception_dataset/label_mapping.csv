@@ -10,5 +10,6 @@ label,,CPP_WRONG_LOOP_DIR,ControlFlow,yes,yes,active,,synthetic_ops;det-8;human
 label,,CPP_RANGE_CHECK,Logic,yes,yes,active,,synthetic_ops;det-9;human
 label,,CPP_STALE_EXIT,ControlFlow,yes,yes,active,,synthetic_ops;det-10;human
 label,,CPP_OTHER_ERROR,Other,yes,no,active,,synthetic_ops;human
+label,,CPP_OUTPUT_FORMAT,Other,yes,no,active,,agent_consensus
 label,,NO_MISCONCEPTION,,no,no,deterministic_branch,,
 operator,for_le_bound_lt_n1,CPP_LOOP_BOUNDARY,Boundary,yes,no,active,,
