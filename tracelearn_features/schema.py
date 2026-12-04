@@ -16,7 +16,7 @@ breaking changes only in the single post-G3 window (§6).
 
 from __future__ import annotations
 
-SCHEMA_VERSION = "1.3"
+SCHEMA_VERSION = "1.4"
 
 # block -> {short_name: type}. Order = column order in features.csv.
 FEATURE_BLOCKS: dict[str, dict[str, str]] = {
@@ -186,7 +186,25 @@ FEATURE_BLOCKS: dict[str, dict[str, str]] = {
         "n_fix_first": "float",
         "uninit_differs": "float",
         "uninit_zero_fixes": "float",
+        # 1.4: OFF_BY_ONE fixes by edit kind; narrow repairs that pass every test
+        "obo_bound": "float", "obo_index": "float", "obo_init": "float", "obo_output": "float",
+        **{f"nw_{c}_all": "float" for c in ("stale_exit", "off_by_one", "range_check", "array_bounds", "wrong_loop_dir")},
     },
+    # 1.4: the nearest correct program of the same problem (execution.reference_features)
+    "ref": {
+        "avail": "float", "sim": "float", "hunks_log": "float", "ref_ok": "float",
+        "cul_n": "float", "cul_one": "float", "cul_loop_hdr": "float", "fwd_n_all": "float",
+        **{f"{kind}_{c}": "float"
+           for c in ("loop_boundary", "off_by_one", "array_bounds", "uninitialized_var", "assign_vs_compare",
+                     "wrong_loop_dir", "range_check", "stale_exit", "other_error", "unclassified")
+           for kind in ("hk", "cul")},
+        **{f"fwd_{c}_{kind}": "float"
+           for c in ("loop_boundary", "off_by_one", "array_bounds", "uninitialized_var", "assign_vs_compare",
+                     "wrong_loop_dir", "range_check", "stale_exit", "other_error", "unclassified")
+           for kind in ("first", "all")},
+    },
+    # 1.4: diagnostic test tags of the 40-problem bank (execution.bank_features); absent elsewhere
+    "bank": {**{f"tf_m0{i}": "float" for i in range(1, 9)}, "tf_untagged": "float", "idx_val": "float", "twice": "float"},
 }
 
 # Canonical -W flag for every countable warnings.* feature (§6 "full warning

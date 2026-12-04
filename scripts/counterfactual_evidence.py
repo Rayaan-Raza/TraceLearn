@@ -56,6 +56,9 @@ repair_verify.MAX_CANDIDATES = 16
 # section 19). The wall-clock budget is only a safety net for pathological programs.
 MAX_BUILDS = 64
 TIME_BUDGET_S = 240.0          # per row; a row that runs out keeps what it measured (budget_hit)
+REF_BUDGET_S = 60.0            # reference transplants, on top (the live worker's limit is 330 s)
+OUT_REF = DS / "cache" / "counterfactual" / "evidence_ref.jsonl"
+POOL = DS / "cache" / "reference_pool"
 FAST_FLAGS = ["-O1", "-w", "-pipe"]
 LIMITS = Limits(time_s=2.0)
 BASE_CFG = RunConfig(limits=LIMITS, valgrind_pass=False, sanitizer_max_input_bytes=20_000, slow_pass_skip_timeouts=True,
@@ -230,6 +233,124 @@ def counterfactuals(code: str, lang: str, tests: list[dict], results: list[dict]
     return out
 
 
+def reference_counterfactuals(code: str, lang: str, tests: list[dict], results: list[dict], references: list[str],
+                              deadline: float) -> dict | None:
+    """Evidence from the nearest correct program (`reference_diff.analyse`); None when there is none.
+
+    Two measurements, each bounded by a build count, not the clock:
+    - culprit search (`MAX_CULPRIT_BUILDS`): which of the student's differences, put alone into the
+      correct program, make it fail the student's first failing test? Robust to the many harmless
+      style differences between two students' programs, which leave the reference passing.
+    - forward transplants (`MAX_TRANSPLANTS_FWD`): the student's program with one reference hunk, smallest
+      first: does it fix the first failing test, or every test?
+    """
+    import reference_diff as R
+    got = R.analyse(code, references)
+    if got is None:
+        return None
+    before = {r["idx"]: r["status"] for r in results}
+    first = next((i for i in sorted(before) if before[i] not in ("pass", "skipped")), None)
+    hunks = got.pop("hunks")
+    reverse = got.pop("reverse", None)
+    got["hunks"] = [{k: v for k, v in h.items() if k != "code"} for h in hunks]
+    if first is None:
+        return got
+    w = _Work(tests)
+    try:
+        if reverse is not None:
+            got["culprits"] = _culprit_search(w, lang, first, reverse, got["hunks"], deadline, got)
+        order = sorted((i for i, h in enumerate(hunks) if h.get("code")), key=lambda i: (hunks[i]["size"], i))
+        builds = 0
+        for i in order:
+            if builds >= R.MAX_TRANSPLANTS_FWD or time.monotonic() > deadline:
+                got["budget_hit"] = got.get("budget_hit") or builds < len(order)
+                break
+            builds += 1
+            h = got["hunks"][i]
+            b = w.build(hunks[i]["code"], lang, FAST_FLAGS, "t")
+            h["compiled"] = bool(b)
+            if not b:
+                continue
+            h["fix_first"] = w.run(b, first)[0] == "pass"
+            if not h["fix_first"]:
+                continue
+            passed = 1
+            for j in range(len(tests)):
+                if j == first:
+                    continue
+                st = w.run(b, j)[0]
+                passed += st == "pass"
+                if st == "timeout":
+                    break
+            h["fix_all"] = passed == len(tests)
+            h["gain"] = round((passed - sum(v == "pass" for v in before.values())) / max(len(tests), 1), 4)
+    finally:
+        w.close()
+    return got
+
+
+def _culprit_search(w: "_Work", lang: str, first: int, reverse, hunks: list[dict], deadline: float,
+                    got: dict) -> list[int] | None:
+    """The student's hunks that, put alone into the reference, make it fail test `first`.
+
+    Smallest hunks first, at most `MAX_CULPRIT_BUILDS` builds. None when the reference itself does not
+    build or pass that test (then nothing is learnt). A hunk whose transplant does not compile is
+    skipped: it only makes sense together with another (a moved declaration, a renamed variable)."""
+    import reference_diff as R
+    budget = R.MAX_CULPRIT_BUILDS
+
+    def fails(chosen: set[int]) -> bool | None:
+        b = w.build(reverse(chosen), lang, FAST_FLAGS, "r")
+        return None if not b else w.run(b, first)[0] != "pass"
+
+    if fails(set()) is not False:
+        got["ref_passes_first"] = False
+        return None
+    got["ref_passes_first"] = True
+    out, tried = [], 0
+    for i in sorted(range(len(hunks)), key=lambda k: (hunks[k]["size"], k)):
+        if tried >= budget or time.monotonic() > deadline:
+            got["budget_hit"] = True
+            break
+        tried += 1
+        r = fails({i})
+        hunks[i]["rev_compiled"] = r is not None
+        if r:
+            hunks[i]["culprit"] = True
+            out.append(i)
+    got["culprit_tried"] = tried
+    return out
+
+
+def ref_evidence_for(job: dict) -> dict:
+    t0 = time.monotonic()
+    rec = {"row_id": job["row_id"]}
+    try:
+        rec["ref"] = reference_counterfactuals(job["code"], normalize_lang(job["lang"]), job["tests"], job["results"],
+                                               job["references"], t0 + TIME_BUDGET_S)
+    except Exception as exc:  # noqa: BLE001  one bad row must not kill a bulk run
+        rec["error"] = f"{type(exc).__name__}: {exc}"
+    rec["seconds"] = round(time.monotonic() - t0, 2)
+    return rec
+
+
+def references_for(job: dict, pool: dict[str, list[dict]], excl: dict[str, dict]) -> list[str]:
+    """Offline only: the problem's references minus the row's own student, its own base program and its own code."""
+    import build_reference_pool as P
+    x = excl.get(job["row_id"]) or {}
+    users, hashes = set(x.get("users") or ()), set(x.get("tok_hashes") or ())
+    hashes.add(P.tok_hash(job["code"]))
+    lang = "c" if normalize_lang(job["lang"]) == "c" else "cpp"
+    return [r["code"] for r in pool.get(job["problem"], ()) if r["user"] not in users and r["tok_hash"] not in hashes
+            and r.get("lang", "cpp") == lang]
+
+
+def bank_io(tests: list[dict], tags: list) -> dict:
+    """What `execution.bank_features` reads besides the results: each test's diagnostic tag, and its
+    input and expected output (truncated) for the output comparisons."""
+    return {"tags": list(tags), "io": [[t["input"][:2000], t["output"][:2000]] for t in tests]}
+
+
 def slim_tests(t: dict | None) -> dict | None:
     if not t:
         return t
@@ -270,6 +391,13 @@ def evidence_for(job: dict) -> dict:
             if not any(c.get("fix_all") for c in (rec["cf"].get("classes") or {}).values()):
                 rec["cf_narrow"] = narrow_counterfactuals(code, lang, tests, rec["tests"]["results"],
                                                           t0 + TIME_BUDGET_S)
+            if job.get("tags"):
+                rec.update(bank_io(tests, job["tags"]))
+            # Live only: the problem's correct programs come with the job. Offline, `--ref` measures
+            # the same thing in its own pass. The transplant count, not the clock, bounds the work.
+            if job.get("references"):
+                rec["ref"] = reference_counterfactuals(code, lang, tests, rec["tests"]["results"], job["references"],
+                                                       time.monotonic() + REF_BUDGET_S)
     except Exception as exc:  # noqa: BLE001  one bad row must not kill a bulk run
         rec = {"row_id": rid, "error": f"{type(exc).__name__}: {exc}"}
     rec["seconds"] = round(time.monotonic() - t0, 2)
@@ -306,8 +434,12 @@ def _reference_outputs(problem: dict, workdir: str) -> list[dict] | None:
         w.close()
 
 
-def build_jobs(raw_root: Path, include: tuple[str, ...], index_csv: Path | None = None) -> tuple[list[dict], Counter]:
-    """(jobs, skipped) for every row with a usable label. Code resolves exactly as the merge does."""
+def build_jobs(raw_root: Path, include: tuple[str, ...], index_csv: Path | None = None,
+               human_only: bool = True) -> tuple[list[dict], Counter]:
+    """(jobs, skipped) for every row with a usable label. Code resolves exactly as the merge does.
+
+    `human_only=False` also keeps real rows labelled by verification (the repair-verified lanes), whose
+    run records `ingest_verified_lanes.py` wrote into the evidence cache."""
     import merge_dataset as M
     # Imported here, not at module level: the live run-record worker copies a fixed list of scripts
     # into the sandbox and imports this module there, and it does not need label provenance.
@@ -335,7 +467,7 @@ def build_jobs(raw_root: Path, include: tuple[str, ...], index_csv: Path | None 
     for r in rows:
         rid = r["row_id"]
         real = r["dataset_source"] != "SYNTHETIC"
-        if real and not has_human_flag_origin(r):
+        if real and human_only and not has_human_flag_origin(r):
             skipped["real_not_human_labelled"] += 1
             continue
         if not real and not rid.startswith(include):
@@ -397,11 +529,14 @@ def main() -> int:
     ap.add_argument("--only-problems", default="", help="comma list of problem ids (pilot on training problems)")
     ap.add_argument("--out", type=Path, default=None)
     ap.add_argument("--extra", action="store_true", help="only the second set of edits, reusing the stored test results")
+    ap.add_argument("--ref", action="store_true",
+                    help="only the reference transplants (reference_diff.py), reusing the stored test results; "
+                         "needs cache/reference_pool from scripts/build_reference_pool.py")
     ap.add_argument("--redo-timing", action="store_true",
                     help="first drop stored records whose result could depend on machine speed (a timeout, or an "
                          "uninit comparison that ended abnormally), so they are measured again deterministically")
     a = ap.parse_args()
-    a.out = a.out or (OUT_EXTRA if a.extra else OUT)
+    a.out = a.out or (OUT_REF if a.ref else OUT_EXTRA if a.extra else OUT)
     if a.redo_timing and a.out.exists():
         kept, dropped = [], 0
         for line in a.out.open(encoding="utf-8"):
@@ -420,16 +555,24 @@ def main() -> int:
         a.out.with_suffix(".jsonl.bak").write_text(a.out.read_text(encoding="utf-8"), encoding="utf-8")
         a.out.write_text("".join(kept), encoding="utf-8", newline="\n")
         print(f"redo-timing: dropped {dropped} record(s) to re-measure (backup {a.out.with_suffix('.jsonl.bak').name})", flush=True)
-    work = extra_evidence_for if a.extra else evidence_for
-    jobs, skipped = build_jobs(a.raw_root, ("stu-",), a.index_csv)
+    work = ref_evidence_for if a.ref else extra_evidence_for if a.extra else evidence_for
+    jobs, skipped = build_jobs(a.raw_root, ("stu-",), a.index_csv, human_only=not a.ref)
     print("jobs", len(jobs), "skipped", dict(skipped), flush=True)
-    if a.extra:
+    if a.extra or a.ref:
         base = {}
         for line in OUT.open(encoding="utf-8"):
             r = json.loads(line)
             if r.get("compiled") and r.get("tests"):
                 base[r["row_id"]] = r["tests"]["results"]
         jobs = [{**j, "results": base[j["row_id"]]} for j in jobs if j["row_id"] in base]
+    if a.ref:
+        pool: dict[str, list[dict]] = {}
+        for line in (POOL / "pool.jsonl").open(encoding="utf-8"):
+            r = json.loads(line)
+            pool.setdefault(r["problem_id"], []).append(r)
+        excl = {r["row_id"]: r for r in map(json.loads, (POOL / "exclusions.jsonl").open(encoding="utf-8"))}
+        jobs = [{**j, "references": references_for(j, pool, excl)} for j in jobs]
+        jobs = [j for j in jobs if j["references"]]
     if a.only_problems:
         keep = set(a.only_problems.split(","))
         jobs = [j for j in jobs if j["problem"] in keep or j["source"] == "SYNTHETIC"]

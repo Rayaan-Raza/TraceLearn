@@ -122,8 +122,8 @@ def _record(args):
     from backend.app.analysis.model_runner import code_features, compiler_warnings
     from backend.app.analysis.run_record import build_run_record
 
-    g, tests = args
-    rr = build_run_record(g["code"], tests)
+    g, tests, context = args
+    rr = build_run_record(g["code"], tests, context=context)
     slim = None
     if rr:
         cf = rr.get("cf") or {}
@@ -133,13 +133,25 @@ def _record(args):
             "features": code_features(g["code"], "cpp", compiler_warnings(g["code"]), rr), "record": slim}
 
 
-def records(workers: int) -> int:
+def _context(g: dict, bank: dict, pool: dict) -> dict:
+    """What a live submission on this problem gets (`run_record.context_for_submission`): the problem's
+    correct programs, minus the base this bug was made from, and the test tags."""
+    own = {"R": "bank:REF"}.get(g["base"], f"bank:{g['base']}")
+    return {"references": [r["code"] for r in pool.get(f"bank-{g['problem']}", []) if r["user"] != own],
+            "tags": [t.get("diagnostic_tag") for t in bank[g["problem"]]["test_cases"]]}
+
+
+def records(workers: int, out: Path = RECORDS, with_context: bool = False) -> int:
+    from build_reference_pool import bank_pool
+    bank = {p["id"]: p for p in _bank()}
+    pool = bank_pool() if with_context else {}
     tests = {p["id"]: [{"input": t["stdin"], "output": t["expected_output"]} for t in p["test_cases"]] for p in _bank()}
-    done = {json.loads(line)["id"] for line in RECORDS.open(encoding="utf-8")} if RECORDS.exists() else set()
+    done = {json.loads(line)["id"] for line in out.open(encoding="utf-8")} if out.exists() else set()
     todo = [g for g in (json.loads(line) for line in BENCH.open(encoding="utf-8")) if g["id"] not in done]
     print(f"to run {len(todo)}, done {len(done)}", flush=True)
-    with ProcessPoolExecutor(workers) as ex, RECORDS.open("a", encoding="utf-8", newline="\n") as fh:
-        for n, fut in enumerate(as_completed([ex.submit(_record, (g, tests[g["problem"]])) for g in todo]), 1):
+    with ProcessPoolExecutor(workers) as ex, out.open("a", encoding="utf-8", newline="\n") as fh:
+        jobs = [ex.submit(_record, (g, tests[g["problem"]], _context(g, bank, pool) if with_context else None)) for g in todo]
+        for n, fut in enumerate(as_completed(jobs), 1):
             fh.write(json.dumps(fut.result()) + "\n")
             fh.flush()
             if n % 20 == 0 or n == len(todo):
@@ -186,12 +198,13 @@ def _system(model, probs, row) -> str | None:
     return None if abstained else model.classes[idx]
 
 
-def score(models_dir: Path, hold_out_styles: bool, report: Path | None, data_from: Path | None = None) -> int:
+def score(models_dir: Path, hold_out_styles: bool, report: Path | None, data_from: Path | None = None,
+          records_path: Path = RECORDS, add_prefixes: tuple[str, ...] = ()) -> int:
     import numpy as np
 
     from backend.app.diagnosis.xgb_classifier import ModelClassifier, rescale
 
-    rows = [json.loads(line) for line in RECORDS.open(encoding="utf-8")]
+    rows = [json.loads(line) for line in records_path.open(encoding="utf-8")]
     model = ModelClassifier.load("execution", models_dir)
     X = np.array([[r["features"].get(f) if r["features"].get(f) is not None else math.nan for f in model.features] for r in rows], dtype=float)
     served = rescale(model._raw(X.astype(np.float32)), model.temperature)
@@ -214,6 +227,13 @@ def score(models_dir: Path, hold_out_styles: bool, report: Path | None, data_fro
 
         prof = json.loads((models_dir / "metrics_v1.json").read_text(encoding="utf-8")).get("profile") or {}
         T.set_profile(prof.get("name", "plain"))
+        # --add-prefixes: the hold-out retrains also use these feature blocks (schema 1.4 ref.*, bank.*),
+        # so a before/after on the same rows and procedure measures what the new evidence adds.
+        from tracelearn_features.schema import feature_names
+        feats = list(model.features) + [f for f in feature_names() if add_prefixes and f.startswith(add_prefixes)
+                                        and f not in model.features]
+        XH = np.array([[r["features"].get(f) if r["features"].get(f) is not None else math.nan for f in feats]
+                       for r in rows], dtype=float)
         augment = prof.get("real_augment")
         src = data_from or DS   # --data-from: score training data other than this checkout's (a before/after)
         meta = {}
@@ -236,7 +256,7 @@ def score(models_dir: Path, hold_out_styles: bool, report: Path | None, data_fro
                 # parent, OTHER_ERROR, as eval_candidate_oof folds split classes back.
                 lab = rec[1] if rec[1] in model.classes else "CPP_OTHER_ERROR"
                 train.append((rid, lab, [float(rec[col[f]]) if rec[col[f]] not in ("", "nan", "NaN") else math.nan
-                                            for f in model.features]))
+                                            for f in feats]))
         pairs = []
         for style in ("A", "B"):
             keep = [t for t in train if not (t[0].startswith("stu-cp") and (meta[t[0]].get("seed_ref") or "").endswith(":" + style))]
@@ -252,9 +272,10 @@ def score(models_dir: Path, hold_out_styles: bool, report: Path | None, data_fro
                 X_new, y_new = T.augment_real_rows(X_fit, y_fit, real, model.classes, augment, 7)
                 X_fit, y_fit = np.vstack([X_fit, X_new]), np.concatenate([y_fit, y_new])
                 w = np.concatenate([w, np.full(len(y_new), float(augment.get("weight", 0.5)))])
-            probs = rescale(T._fit_predict(X_fit, y_fit, w, X[test], 7, len(model.classes)), model.temperature)
+            probs = rescale(T._fit_predict(X_fit, y_fit, w, XH[test], 7, len(model.classes)), model.temperature)
             pairs += [(_system(model, probs[j], rows[i]), rows[i]["label"]) for j, i in enumerate(test)]
-        lines += _table(pairs, "Solution style held out of training (the number to quote)")
+        title = "Solution style held out of training (the number to quote)"
+        lines += _table(pairs, title + (f", with {' '.join(add_prefixes)}" if add_prefixes else ""))
     text = "\n".join(lines)
     print(text)
     if report:
@@ -271,9 +292,15 @@ def main(argv: list[str] | None = None) -> int:
     b.add_argument("--workers", type=int, default=4)
     r = sub.add_parser("records")
     r.add_argument("--workers", type=int, default=2)
+    r.add_argument("--out", type=Path, default=RECORDS)
+    r.add_argument("--context", action="store_true",
+                   help="pass the problem's correct programs (minus the bug's own base) and test tags, as the live "
+                        "pipeline does since schema 1.4 (ref.* and bank.* features)")
     s = sub.add_parser("score")
     s.add_argument("--models-dir", type=Path, default=DS / "models")
     s.add_argument("--hold-out-styles", action="store_true")
+    s.add_argument("--records", type=Path, default=RECORDS)
+    s.add_argument("--add-prefixes", nargs="*", default=[], help="feature blocks added in the hold-out retrains, e.g. ref. bank.")
     s.add_argument("--report", type=Path, default=None, help="also write the tables to this markdown file")
     s.add_argument("--data-from", type=Path, default=None,
                    help="with --hold-out-styles: a directory holding annotations/labels.jsonl, splits/splits.csv and "
@@ -282,8 +309,8 @@ def main(argv: list[str] | None = None) -> int:
     if a.cmd == "build":
         return build(a.per_class, a.per_problem, a.workers)
     if a.cmd == "records":
-        return records(a.workers)
-    return score(a.models_dir, a.hold_out_styles, a.report, a.data_from)
+        return records(a.workers, a.out, a.context)
+    return score(a.models_dir, a.hold_out_styles, a.report, a.data_from, a.records, tuple(a.add_prefixes))
 
 
 if __name__ == "__main__":

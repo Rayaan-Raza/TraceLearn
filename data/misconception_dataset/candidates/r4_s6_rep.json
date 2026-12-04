@@ -1,0 +1,31 @@
+{
+ "name": "r4_s6_rep",
+ "note": "s6 + repair.obo_* and repair.nw_* only",
+ "calibration": "refit",
+ "bars": "cross_fit",
+ "run_records": true,
+ "split_classes": {
+  "CPP_OUTPUT_FORMAT": "CPP_OTHER_ERROR"
+ },
+ "add_features": [
+  "evidence.case_only",
+  "evidence.alnum_equal",
+  "evidence.expected_inside",
+  "evidence.alpha_extra",
+  "evidence.fr_fmt",
+  "source.out_stmts",
+  "source.out_text_lits",
+  "source.freopen",
+  "source.uses_cerr",
+  "repair.obo_bound",
+  "repair.obo_index",
+  "repair.obo_init",
+  "repair.obo_output",
+  "repair.nw_stale_exit_all",
+  "repair.nw_off_by_one_all",
+  "repair.nw_range_check_all",
+  "repair.nw_array_bounds_all",
+  "repair.nw_wrong_loop_dir_all"
+ ],
+ "bar_min_precision": 0.8
+}
