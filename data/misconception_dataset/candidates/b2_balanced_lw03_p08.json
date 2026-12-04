@@ -1,0 +1,26 @@
+{
+ "name": "b2_balanced_lw03_p08",
+ "note": "b1 with the execution-verified lanes weighted 0.3; generated pairs at 1.0",
+ "calibration": "refit",
+ "bars": "cross_fit",
+ "run_records": true,
+ "split_classes": {
+  "CPP_OUTPUT_FORMAT": "CPP_OTHER_ERROR"
+ },
+ "add_features": [
+  "evidence.case_only",
+  "evidence.alnum_equal",
+  "evidence.expected_inside",
+  "evidence.alpha_extra",
+  "evidence.fr_fmt",
+  "source.out_stmts",
+  "source.out_text_lits",
+  "source.freopen",
+  "source.uses_cerr"
+ ],
+ "bar_min_precision": 0.8,
+ "lane_weight": {
+  "repair_verified": 0.3,
+  "learned_pairs": 1.0
+ }
+}

@@ -790,6 +790,9 @@ def merge(
     codenet_index = ds / "annotations" / "codenet_index.csv"
     if codenet_index.exists():          # CodeNet is not in the normalized submissions index
         index.update(load_index(codenet_index))
+    external_index = ds / "annotations" / "external_index.csv"
+    if external_index.exists():         # ITSP / IntroClass rows (scripts/ingest_verified_lanes.py)
+        index.update(load_index(external_index))
     proof_keys = load_proof_keys(ds / "annotations" / "mutant_proofs")
     g1_issues = []
     for row in rows:
@@ -858,6 +861,7 @@ def merge(
     clusters = add_extra_clusters(clusters, ds / "splits" / "bank_clusters.csv")
     clusters = add_extra_clusters(clusters, ds / "splits" / "synth2_clusters.csv")
     clusters = add_extra_clusters(clusters, ds / "splits" / "codenet_clusters.csv")
+    clusters = add_extra_clusters(clusters, ds / "splits" / "cs1_clusters.csv")
     clusters = apply_pool_overrides(clusters, ds / "splits" / "codestream_clusters.csv")
     # whole PROGPedia problems held out for the multi-annotator test (never trained on)
     clusters = apply_pool_overrides(clusters, ds / "splits" / "progpedia_holdout.csv")

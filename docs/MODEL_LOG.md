@@ -21,6 +21,25 @@ measured at the time. Where an entry and the report disagree, the report is curr
 
 ---
 
+## 2026-12-04: balanced dataset (OTHER_ERROR at most 4.69x every class); no model change
+
+Branch `feat/split-other-error`. Full account in [`CLASS_BALANCE_RESEARCH.md`](CLASS_BALANCE_RESEARCH.md)
+section 12.
+
+- **Data.**
+  - Four execution-verified lanes (3,124 student-fix rows, train only) and 349 reviewed generated
+    buggy/fine pairs (MISSING_BASE_CASE, WRONG_LOOP_DIR).
+  - The worst ratio of OTHER_ERROR to a class fell from 812 to 4.69. Merge: 7,169 rows, G7 clean.
+- **Out of fold**, paired with `s6_split_feat_p08` on the same 1,367 real rows: training on
+  everything is worse (estimable macro-F1 −0.044).
+- **Best recipe, b7.** Logit adjustment back to the in-domain class mix, and no verified rows for
+  LOOP_BOUNDARY, OUTPUT_FORMAT or INT_OVERFLOW.
+  - Out of fold: −0.008 (−0.087 to +0.010), false alarm −0.008. No difference shown.
+  - Bank benchmark, style held out: accuracy 0.953 (level), macro-F1 0.963 against 0.964,
+    precision 0.994 against 0.988.
+- **Decision.** No gain under section 6, so there is no held-out read. The served model stays
+  `8860b506`; the branch's best candidate stays `s6_split_feat_p08`.
+
 ## 2026-11-30: CPP_OUTPUT_FORMAT split out of OTHER_ERROR (candidate 66021425 not served)
 
 Branch `feat/split-other-error`. The full account is in [`OTHER_ERROR_SPLIT.md`](OTHER_ERROR_SPLIT.md).
