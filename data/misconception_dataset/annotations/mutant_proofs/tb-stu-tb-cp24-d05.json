@@ -1,0 +1,22 @@
+{
+ "run_id": "stu-tb-cp24-d05",
+ "seed_submission_id": "student:CP24:D",
+ "problem_id": "bank-CP24",
+ "operator": "two_bug_array_bounds+range_check",
+ "label": "CPP_RANGE_CHECK",
+ "seed_sha256": "3fad7b35ff3e9324",
+ "mutant_sha256": "b0617453fcba6792cd941c46ca5fd063977e06d1d2ea61cc0cdd46354c6a51e7",
+ "tests_passed": 2,
+ "tests_total": 7,
+ "inverse_edit": {
+  "op": "inverse_edit",
+  "before": "vector of n / 4 || (idx < 0 && idx >= n)",
+  "after": "vector<int> v(n) || (idx < 0 || idx >= n)",
+  "note": "ARRAY_BOUNDS: vector<int> v(n) -> vector of n / 4 || RANGE_CHECK: (idx < 0 || idx >= n) -> (idx < 0 && idx >= n)",
+  "base_sha256": "3fad7b35ff3e9324",
+  "components": [
+   "CPP_ARRAY_BOUNDS",
+   "CPP_RANGE_CHECK"
+  ]
+ }
+}

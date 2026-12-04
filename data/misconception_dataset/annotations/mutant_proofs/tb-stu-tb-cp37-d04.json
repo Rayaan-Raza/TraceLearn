@@ -1,0 +1,22 @@
+{
+ "run_id": "stu-tb-cp37-d04",
+ "seed_submission_id": "student:CP37:D",
+ "problem_id": "bank-CP37",
+ "operator": "two_bug_array_bounds+loop_boundary",
+ "label": "CPP_LOOP_BOUNDARY",
+ "seed_sha256": "41244cac22241995",
+ "mutant_sha256": "42af74b2a7cd4ba57bbc017a9a3dc6ac1cbdab24bf229f0fa2251216ff4113bd",
+ "tests_passed": 0,
+ "tests_total": 7,
+ "inverse_edit": {
+  "op": "inverse_edit",
+  "before": "vector of n / 4 || (i <= n)",
+  "after": "vector<int> v(n) || (i < n)",
+  "note": "ARRAY_BOUNDS: vector<int> v(n) -> vector of n / 4 || LOOP_BOUNDARY: (i < n) -> (i <= n)",
+  "base_sha256": "41244cac22241995",
+  "components": [
+   "CPP_ARRAY_BOUNDS",
+   "CPP_LOOP_BOUNDARY"
+  ]
+ }
+}

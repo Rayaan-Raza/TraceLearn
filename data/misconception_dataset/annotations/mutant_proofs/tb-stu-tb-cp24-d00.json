@@ -1,0 +1,22 @@
+{
+ "run_id": "stu-tb-cp24-d00",
+ "seed_submission_id": "student:CP24:D",
+ "problem_id": "bank-CP24",
+ "operator": "two_bug_range_check+stale_exit",
+ "label": "CPP_STALE_EXIT",
+ "seed_sha256": "3fad7b35ff3e9324",
+ "mutant_sha256": "c6eeb310fb081ae77ecc6bfa727db792daafc8dc12a0aab612818f59673ace08",
+ "tests_passed": 0,
+ "tests_total": 7,
+ "inverse_edit": {
+  "op": "inverse_edit",
+  "before": "(idx <= 0 || idx >= n) || ",
+  "after": "(idx < 0 || idx >= n) || i++;",
+  "note": "RANGE_CHECK: (idx < 0 || idx >= n) -> (idx <= 0 || idx >= n) || STALE_EXIT: i++; -> ",
+  "base_sha256": "3fad7b35ff3e9324",
+  "components": [
+   "CPP_RANGE_CHECK",
+   "CPP_STALE_EXIT"
+  ]
+ }
+}

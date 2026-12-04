@@ -1,0 +1,22 @@
+{
+ "run_id": "stu-tb-cp21-d02",
+ "seed_submission_id": "student:CP21:D",
+ "problem_id": "bank-CP21",
+ "operator": "two_bug_array_bounds+off_by_one",
+ "label": "CPP_OFF_BY_ONE",
+ "seed_sha256": "5ae47db5a9df1f25",
+ "mutant_sha256": "fab8added989c41993c101d3f8703a64d2fdd62aae47a63337b33ded61e21a94",
+ "tests_passed": 0,
+ "tests_total": 7,
+ "inverse_edit": {
+  "op": "inverse_edit",
+  "before": "vector of n / 4 || [i + 1]",
+  "after": "vector<int> v(n) || [i]",
+  "note": "ARRAY_BOUNDS: vector<int> v(n) -> vector of n / 4 || OFF_BY_ONE: [i] -> [i + 1]",
+  "base_sha256": "5ae47db5a9df1f25",
+  "components": [
+   "CPP_ARRAY_BOUNDS",
+   "CPP_OFF_BY_ONE"
+  ]
+ }
+}

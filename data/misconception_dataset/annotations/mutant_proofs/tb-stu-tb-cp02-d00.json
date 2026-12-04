@@ -1,0 +1,22 @@
+{
+ "run_id": "stu-tb-cp02-d00",
+ "seed_submission_id": "student:CP02:D",
+ "problem_id": "bank-CP02",
+ "operator": "two_bug_assign_vs_compare+stale_exit",
+ "label": "CPP_OTHER_ERROR",
+ "seed_sha256": "8a9e368e42400fdd",
+ "mutant_sha256": "ca311a6893f3428fded749f5f21578ea3a866ef708f20d790035afb93f275862",
+ "tests_passed": 6,
+ "tests_total": 10,
+ "inverse_edit": {
+  "op": "inverse_edit",
+  "before": "(n = 0) || ",
+  "after": "(n == 0) || i++;",
+  "note": "ASSIGN_VS_COMPARE: (n == 0) -> (n = 0) || STALE_EXIT: i++; -> ",
+  "base_sha256": "8a9e368e42400fdd",
+  "components": [
+   "CPP_ASSIGN_VS_COMPARE",
+   "CPP_STALE_EXIT"
+  ]
+ }
+}
