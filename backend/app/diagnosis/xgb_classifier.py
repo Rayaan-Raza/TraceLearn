@@ -228,7 +228,7 @@ def decide(probs: Any, classes: list[str], threshold: float,
     return top, bool(name != OTHER_LABEL or probs[top] < threshold)
 
 # Which stage of the runtime decided a prediction. `model` = the classifier; every other value
-# is a rule that runs before it and replaces its label.
+# is a rule stage whose label replaced the classifier's (`runtime_decision`, either rule mode).
 DECISION_SOURCES = ("model", "class_rule", "repair", "narrow_repair")
 
 # Measured precision of each rule stage as (correct, total) on rows of TRAINING-side problems
@@ -302,22 +302,51 @@ def too_many_missing(pred: "ModelPrediction") -> bool:
             and pred.n_missing / pred.n_features > MAX_MISSING_SHARE and not pred.abstained)
 
 
+# How the rule stages combine with the classifier (`runtime_decision`).
+# override: the first rule stage that fires replaces the classifier's answer (served, 2026-11).
+# fallback: the classifier decides; the rule stages run only when it has no named answer, i.e. it
+#     abstains (below its threshold or bars, or too many features missing) or says OTHER_ERROR.
+RULE_MODES = ("override", "fallback")
+DEFAULT_RULE_MODE = "override"
+
+
+def model_names_a_class(pred: "ModelPrediction") -> bool:
+    """The classifier's decision names a misconception that cleared its bar (`decide`)."""
+    return not pred.abstained and pred.top_label != OTHER_LABEL
+
+
 def runtime_decision(clf: "ModelClassifier", features: Mapping[str, Any],
-                     run_record: Mapping[str, Any] | None = None) -> "ModelPrediction":
+                     run_record: Mapping[str, Any] | None = None,
+                     rule_mode: str = DEFAULT_RULE_MODE) -> "ModelPrediction":
     """What the served system decides for one feature mapping, in serving order.
 
+    `rule_mode="override"` (the default):
     1. The classifier runs, so its own answer and top-k are always kept.
     2. The rule stages (`staged_rule_override`): class rules, repair-first, narrow repairs. The
        first that fires decides (`decided_by_rule`, at that stage's measured precision).
     3. Otherwise the classifier decides (its threshold and per-class bars), and abstains when too
        many of its features are missing.
 
+    `rule_mode="fallback"`: the classifier runs and abstains when too many of its features are
+    missing. If it then names a class, that is the decision and no rule stage runs. Only when it
+    abstains or says OTHER_ERROR do the rule stages run, in the same order; the first that fires
+    decides, else the classifier's abstention or OTHER_ERROR stands.
+
     The backend (`model_runner.predict_source`) and the held-out evaluation
     (`scripts/eval_heldout_rows.py`) both call this function, so the evaluation scores what is
     served and cannot drift from it (docs/EVAL_PROTOCOL.md section 2). `run_record` carries the
     narrow-repair evidence (`cf_narrow`).
     """
+    if rule_mode not in RULE_MODES:
+        raise ValueError(f"unknown rule_mode {rule_mode!r}; expected one of {RULE_MODES}")
     pred = clf.predict(features)
+    if rule_mode == "fallback":
+        if too_many_missing(pred):
+            pred = replace(pred, abstained=True)
+        if model_names_a_class(pred):
+            return pred
+        hit = staged_rule_override(features, run_record)
+        return decided_by_rule(pred, *hit) if hit is not None else pred
     hit = staged_rule_override(features, run_record)
     if hit is not None:
         label, stage = hit
