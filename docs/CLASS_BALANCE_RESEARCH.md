@@ -762,6 +762,82 @@ before it, which had 37 more rows.
 - A measurable gain on the rare classes needs in-domain real rows. The active-review package
   (section 9) is the route.
 
+## 13. Reference-guided evidence: diff against a correct program (2026-12-04/05)
+
+**Idea.** Diagnose a failing program by how it differs from the nearest correct program of the same
+problem. This is search, align, repair, as in CLARA, Gulwani et al. (PLDI'13) and Verifix. It
+needs no label, so the same evidence exists for a bank problem, a real student problem and a new
+custom problem.
+
+**Method** (`scripts/reference_diff.py`, `scripts/build_reference_pool.py`,
+`counterfactual_evidence.reference_counterfactuals`):
+1. **Reference pool.** Up to 30 correct programs per problem and language, one per user, fixed seed.
+   - Sources: the bank's reference solution and its four style bases; accepted PROGpedia,
+     CodeStream and CodeNet submissions.
+   - Size: 11,296 references for 430 problems.
+   - It lives in a git-ignored research-only cache.
+   - A row never sees its own student's programs or the program it was made from (`exclusions.jsonl`).
+2. **Nearest reference** by canonical token similarity. Chosen names become placeholders. The
+   reference's identifiers are then renamed onto the student's: a majority vote, one-to-one.
+3. **Hunks.** Each differing token hunk is classed by the blind-reviewed fix-pair rules
+   (`mine_fix_pairs.classify`).
+4. **Two kinds of transplant, each run on the tests:**
+   - **culprit:** one student hunk put alone into the correct program. Does it now fail the
+     student's first failing test?
+   - **forward:** one reference hunk put alone into the student's program. Does it fix the first
+     failing test, or every test?
+
+The culprit search tests one bug at a time, as the bank v2 two-bug labelling rule does.
+
+**Pilot precision.** When exactly one culprit is found, its class is right on:
+
+| Rows | Right |
+|---|---:|
+| Real | 59/63 |
+| Synthetic | 122/238 |
+| Verified lanes | 193/421 |
+| Bank v1 | 69/113 |
+
+The signal is precise on real rows and noisy on the synthetic lanes, which dominate training.
+
+**As model features (grouped out of fold, 1,367 real rows, paired against s6, rule mode fallback).**
+
+| Candidate | Added | Real macro-F1 | Difference (95%) | False alarm |
+|---|---|---:|---|---:|
+| s6 | — | 0.524 | — | 0.068 |
+| r1 | all 48 `ref.*` | 0.488 | −0.023 (−0.105 to −0.002), worse | 0.070 |
+| r2 | + 11 `bank.*` | 0.464 | −0.074, worse | 0.053 |
+| r4 | `repair.obo_*`, `nw_*` | 0.527 | −0.002, no difference | 0.087 |
+| r6 | `ref` culprit signals only (14) | 0.526 | −0.008, no difference | 0.073 |
+| r7 | `bank.idx_val`, `bank.twice` | 0.524 | −0.011, no difference | 0.047 |
+| **r8** | r6 + r7 | **0.529** | −0.002 (−0.116 to +0.016), no difference | 0.073 |
+
+Two lessons:
+- **The full `ref` block hurts real rows.** Its hunk counts and forward fixes are noisy on the
+  synthetic lanes. Only the culprit signals carry over.
+- **The `bank.*` tag shares make the model unsure on every real row.** Real OTHER_ERROR
+  abstentions rise from 259 to 607. These features exist only on the 587 bank synthetic rows,
+  so they act as a lane fingerprint. They also carry little class signal: each bank problem
+  probes one misconception, so the failing tag group names the right class for M03 (20/20)
+  and M02 (10/23), but almost never for the rest (OFF_BY_ONE 0/67, LOOP_BOUNDARY 6/47).
+
+**On the target, bank v2** (style held out, fallback, `eval_bank_benchmark.py score --v2
+--hold-out-styles --retrain-rest --records records_v14.jsonl`):
+
+| | Base | + all blocks | **+ r8 features** |
+|---|---:|---:|---:|
+| Problem-weighted macro-F1 | 0.742 | 0.749 | **0.777** |
+| Two-bug accuracy | 0.587 | — | 0.663 |
+| Precision when named | 0.825 | 0.835 | 0.865 |
+| False alarm | 0.225 | 0.325 | 0.250 |
+
+In the split taxonomy, r8 passes both steps of the selection rule (EVAL_PROTOCOL section 5). The
+backend serves no OUTPUT_FORMAT class, though. Trained in the served taxonomy (r9), the same
+features raise real false alarm from 12/998 to 18/998, with a paired interval of +0.000 to
++0.013. That fails the guard, so the model files were not replaced. docs/MODEL_LOG.md
+(2026-12-05) has this result, the WRONG_LOOP_DIR rule and the two-bug lane. The served runtime
+moved from 0.742 to 0.812 on bank v2 without a new model.
+
 ## Sources
 
 - [Codeflaws on GitHub](https://github.com/codeflaws/codeflaws) and

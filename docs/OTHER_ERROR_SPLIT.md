@@ -174,8 +174,10 @@ Readings:
 - No candidate moves the 10 named classes by more than the noise; every interval spans 0. INT_OVERFLOW
   rises from 0.88 to 0.92 with the split, and the others stay within ±0.02.
 - The 225 verified CodeNet bugs (`scripts/mine_codenet_verified.py`; 156 of them INT_OVERFLOW) add
-  nothing. Taken as measured they are worse: the served runtime already names these cases by rule
-  (`repair_override`), so they teach the classifier cases it never decides.
+  nothing. Taken as measured they are worse: the served runtime of that date (override mode)
+  already named these cases by rule (`repair_override`), so they teach the classifier cases it
+  never decided. Since 2026-12-05 the runtime is model-first (`MODEL_RULE_MODE=fallback`), and
+  the repair rule runs only on abstain or OTHER_ERROR.
 
 ### 7.3 Held-out read (one-shot, logged in `reports/holdout_evaluations.jsonl`)
 

@@ -113,20 +113,24 @@ background worker (backend/app/analysis/async_diagnosis.py)
    │     compile with sanitizers, run the tests, try single small edits for each
    │     class and record which edits make the failing test pass
    │
-   ├─ rules for the two classes real code cannot train (MODEL_LOG 2026-11-16):
+   ├─ rules for the two rule-only classes, which the model cannot name; they decide first
+   │  (MODEL_LOG 2026-11-16, 2026-12-05):
    │     • MISSING_BASE_CASE: the compiler's endless-recursion warning, or the base-case
    │       repair passing every test on a recursive program that crashed or timed out
-   │     • WRONG_LOOP_DIR: a loop-direction repair passing every test
-   │
-   ├─ repair rules (no model needed, backend/app/diagnosis/xgb_classifier.py):
-   │     • exactly one class's first-set repair passes every test → that class
-   │     • else exactly one narrow second-set repair does (`cf_narrow`) → that class
+   │     • WRONG_LOOP_DIR: a loop-direction repair passing every test; or passing the first
+   │       failing test without breaking a passing one, when the output does not depend on
+   │       uninitialised memory and no other class's repair passes every test
    │
    ├─ XGBoost `execution` model ──► temperature-scaled probabilities
    │     • some classes have their own bar (now ARRAY_BOUNDS 0.50, INT_OVERFLOW 0.20,
    │       LOOP_BOUNDARY 0.20, UNINITIALIZED_VAR 0.55): above it they are named even when
    │       OTHER_ERROR is more probable (`class_thresholds` in calibrator.json, fitted by
    │       scripts/tune_class_thresholds.py; MODEL_LOG 2026-11-14 and 2026-11-15)
+   │
+   ├─ only if the model abstains or says OTHER_ERROR (MODEL_RULE_MODE=fallback, the default
+   │  since 2026-12-05; with `override` these run before the model and replace its answer):
+   │     • exactly one class's first-set repair passes every test → that class
+   │     • else exactly one narrow second-set repair does (`cf_narrow`) → that class
    │
    ├─ fusion "model_first" (backend/app/diagnosis/confidence.py):
    │     • names a class above its threshold (0.63, or the class's own bar) → that is the diagnosis
@@ -221,6 +225,30 @@ training rows, and the same code runs live in `run_record.py`.
 
 Missing values are NaN, never 0. Without a run record the `execution` model abstains.
 
+**Schema 1.4 evidence.** Every run computes these three blocks
+(`tracelearn_features/execution.py`). The model reads only those on its own feature list
+(`model.features`); docs/MODEL_LOG.md (2026-12-05) records which blocks earned a place and why.
+
+| Block | Count | What it measures | Built from |
+|---|---:|---|---|
+| `ref.*` | 48 | the difference from the nearest correct program of the same problem: how similar it is; how many differing hunks of each class; the culprit, the one student hunk that breaks the correct program when put into it alone; which single reference hunk fixes the student's program | `scripts/reference_diff.py`, run by `counterfactual_evidence.reference_counterfactuals` |
+| `bank.*` | 11 | bank problems only: the share of each misconception's diagnostic tests that fail, plus two output checks on the first failing test (a position printed where the value was expected; output printed twice) | the problem's test tags and the test outputs |
+| `repair.obo_*`, `repair.nw_*` | 9 | OFF_BY_ONE repairs by edit kind (index, bound, output, start); the narrow repairs (stale exit, range check) as features | `counterfactual_evidence.py` |
+
+A reference is any correct program of the problem: the bank's reference solution and its style
+variants, or other students' accepted programs (`run_record.references_for_problem`). The
+student's own code is never a reference. To rebuild the blocks for the training rows:
+
+```bash
+wsl python3 scripts/build_reference_pool.py --raw-root /mnt/g/TraceLearn/Datasets_RAW --index-csv <normalized submissions.csv>
+wsl python3 scripts/counterfactual_evidence.py --ref --raw-root /mnt/g/TraceLearn/Datasets_RAW   # resumable
+python scripts/merge_dataset.py                       # attaches evidence_ref.jsonl and the bank test tags
+wsl python3 scripts/eval_bank_benchmark.py records --v2 --context --out <records file>   # bank v2, with references and tags as live
+```
+
+The reference pool (`cache/reference_pool/`) holds raw PROGpedia, CodeStream and CodeNet code. It
+is research-only and git-ignored.
+
 ---
 
 ## 6. Train the model
@@ -239,7 +267,9 @@ pairs of real rows of that class (`augment_real_rows`); `--drop-rule-only` train
 MISSING_BASE_CASE and WRONG_LOOP_DIR; `--synthetic-cap JSON` limits synthetic rows per class.
 `tune_class_thresholds.py` reads `real_augment` from `metrics_v1.json` and applies it to its folds.
 MISSING_BASE_CASE and WRONG_LOOP_DIR are rule-only at serving time (`RULE_ONLY_CLASSES`): the
-classifier's probability for them goes to OTHER_ERROR, and only the class rules name them.
+classifier's probability for them goes to OTHER_ERROR, and only the class rules name them. Their
+class rule decides before the classifier in both rule modes (owner, 2026-12-05): the classifier
+cannot name these classes, so the rule does not overrule a prediction of its own class.
 
 `plain_reg` is the served profile since 2026-11-15: the rows and weights of `plain`, with
 `subsample=0.7, colsample_bytree=0.5, min_child_weight=5, reg_lambda=10, gamma=0.5` so it memorises
@@ -467,6 +497,16 @@ for a program whose failure is not a named misconception, because that is the be
 Cross-validation preferred the rejected model (macro-F1 0.765 against 0.70). That is why the
 held-out check is required before replacing the served model.
 
+Later candidates were chosen on training-side evidence (EVAL_PROTOCOL section 5), and most were
+never given a held-out read:
+
+| Candidate (date) | Bank v2, problem-weighted | Real out-of-fold guard | Why rejected | Where |
+|---|---:|---|---|---|
+| r9: r8's features (reference culprits, bank output checks) in the served taxonomy (2026-12-05) | 0.845 against 0.812 | false alarm 18/998 against 12/998, difference interval +0.000 to +0.013 | false alarm higher | `MODEL_LOG.md` 2026-12-05 |
+| r8 + the two-bug lane `tier0g` (2026-12-05) | 0.831 | macro-F1 −0.026 (−0.142 to −0.005) | worse on both | `MODEL_LOG.md` 2026-12-05 |
+| `bank.*` tag shares (2026-12-04) | higher | real macro-F1 0.488 → 0.464; real abstentions 259 → 607 | the tags act as a fingerprint of bank rows | `MODEL_LOG.md` 2026-12-05 |
+| OUTPUT_FORMAT split, `split_fmt_p08` (2026-11-30) | — | — | held-out precision 0.862 < 0.895 | `OTHER_ERROR_SPLIT.md` 7.3 |
+
 ---
 
 ## 9. Settings
@@ -478,7 +518,8 @@ Set in `.env`; defaults are in `backend/app/config.py`.
 | `MODEL_DIAGNOSIS` | `on` | `off` = rules only; `shadow` = store the model's answer but do not use it |
 | `MODEL_VARIANT` | `execution` | which model file to serve |
 | `MODEL_RUN_RECORDS` | `on` | build run records for failing C++ submissions |
-| `MODEL_RULE_MODE` | `override` | `fallback` = the classifier's named answer stands; the rule stages (class rules, repair-first, narrow repairs) run only when it abstains or says OTHER_ERROR (docs/MODEL_LOG.md, 2026-12-04) |
+| `MODEL_RULE_MODE` | `fallback` | `fallback` (model-first) = the classifier's named answer stands, and the repair-first and narrow-repair stages run only when it abstains or says OTHER_ERROR; `override` = the first rule stage that fires replaces the classifier's answer. In both, the class rules of the two rule-only classes decide first (docs/MODEL_LOG.md, 2026-12-04 and 2026-12-05) |
+| `M02_CHECK` | `output` | `output` = a failing CPP-M02 diagnostic test names M02 only when the first failing test's output shows a position printed for a value, or the reverse (`TestAnalyzer.m02_output_check`); `off` = any failing M02 diagnostic test counts |
 | `MODEL_FUSION` | `model_first` | `points` = the model is one weighted vote among the rules |
 | `MODEL_ASYNC` | `true` | diagnose on a background worker |
 | `MODEL_DIR` | `./data/misconception_dataset/models` | where the model files are |

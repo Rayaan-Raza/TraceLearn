@@ -145,6 +145,11 @@ earlier behaviour for the current-only vs history-aware comparison.
 `model_first` (default since 2026-11-09): a confident named model prediction is the diagnosis. The model's "none of my classes"
 leaves only M02/M03, which it has no class for, to the rules; everything else becomes UNCERTAIN. An
 abstention falls back to points, and a submission that passes every test is never overridden.
+The "model prediction" is the served runtime decision (`xgb_classifier.runtime_decision`). Since
+2026-12-05 its default is `MODEL_RULE_MODE=fallback`. The class rules for WRONG_LOOP_DIR and
+MISSING_BASE_CASE decide first, because the classifier has no class for them. Then the
+classifier decides. The repair rules run only when it abstains or says OTHER_ERROR
+(`docs/MODEL_GUIDE.md` section 3).
 
 ## Configuration reference
 
