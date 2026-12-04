@@ -64,6 +64,38 @@ def test_decisions_go_through_the_runtime_rule_stages_first():
     assert decided[2] == (OTHER, "model")
 
 
+def test_rule_mode_is_a_candidate_key_and_fallback_keeps_named_model_answers():
+    assert H.load_candidate({"name": "x"})["rule_mode"] == "override"
+    with pytest.raises(ValueError, match="rule_mode"):
+        H.load_candidate({"name": "x", "rule_mode": "first"})
+    clf = _clf()
+    rows = [_row("a", "CPP_INT_OVERFLOW", **{"repair.wrong_loop_dir_fix_all": 1.0}),
+            _row("b", "CPP_WRONG_LOOP_DIR", **{"repair.wrong_loop_dir_fix_all": 1.0}),
+            _row("c", OTHER)]
+    raw = np.array([[0.8, 0.1, 0.1], [0.1, 0.8, 0.1], [0.1, 0.8, 0.1]])
+    assert H.decisions(clf, rows, raw, {})[0] == ("CPP_WRONG_LOOP_DIR", "class_rule")
+    decided = H.decisions(clf, rows, raw, {}, rule_mode="fallback")
+    # the classifier named INT_OVERFLOW, so the class rule does not replace it
+    assert decided[0] == ("CPP_INT_OVERFLOW", "model")
+    # it said OTHER_ERROR, so the rule still decides
+    assert decided[1] == ("CPP_WRONG_LOOP_DIR", "class_rule")
+    assert decided[2] == (OTHER, "model")
+
+
+def test_rule_contest_counts_who_decided_the_rows_a_rule_would_fire_on():
+    rows = [_row("a", "CPP_INT_OVERFLOW"), _row("b", "CPP_WRONG_LOOP_DIR"), _row("c", OTHER),
+            _row("d", "CPP_WRONG_LOOP_DIR")]
+    would = [("CPP_WRONG_LOOP_DIR", "class_rule"), ("CPP_WRONG_LOOP_DIR", "class_rule"), None,
+             ("CPP_WRONG_LOOP_DIR", "class_rule")]
+    decided = [("CPP_INT_OVERFLOW", "model"), ("CPP_WRONG_LOOP_DIR", "class_rule"), (OTHER, "model"),
+               ("CPP_WRONG_LOOP_DIR", "model")]
+    c = H.rule_contest(rows, decided, would)["class_rule"]["real"]
+    assert (c["would_fire"], c["rule_right"], c["decided_by_rule"]) == (3, 2, 1)
+    assert (c["model_kept"], c["model_kept_same"], c["model_overrode"]) == (2, 1, 1)
+    assert (c["model_overrode_model_right"], c["model_overrode_rule_right"], c["decision_right"]) == (1, 0, 3)
+    assert c["overrode_rows"] == ["a: rule WRONG_LOOP_DIR, model INT_OVERFLOW, truth INT_OVERFLOW"]
+
+
 def test_decisions_abstain_below_threshold_and_use_per_row_bars():
     clf = _clf(threshold=0.9)
     rows = [_row("a", "CPP_INT_OVERFLOW"), _row("b", "CPP_INT_OVERFLOW")]

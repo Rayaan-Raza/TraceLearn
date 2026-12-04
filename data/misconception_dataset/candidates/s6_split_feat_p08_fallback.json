@@ -1,0 +1,23 @@
+{
+ "name": "s6_split_feat_p08_fallback",
+ "note": "s1_split_feat with per-class bars only for classes reaching precision 0.8 on real out-of-fold rows (default floor 0.5); rule_mode fallback: the classifier decides, rule stages only on abstention or OTHER_ERROR",
+ "calibration": "refit",
+ "bars": "cross_fit",
+ "run_records": true,
+ "split_classes": {
+  "CPP_OUTPUT_FORMAT": "CPP_OTHER_ERROR"
+ },
+ "add_features": [
+  "evidence.case_only",
+  "evidence.alnum_equal",
+  "evidence.expected_inside",
+  "evidence.alpha_extra",
+  "evidence.fr_fmt",
+  "source.out_stmts",
+  "source.out_text_lits",
+  "source.freopen",
+  "source.uses_cerr"
+ ],
+ "bar_min_precision": 0.8,
+ "rule_mode": "fallback"
+}

@@ -478,6 +478,7 @@ Set in `.env`; defaults are in `backend/app/config.py`.
 | `MODEL_DIAGNOSIS` | `on` | `off` = rules only; `shadow` = store the model's answer but do not use it |
 | `MODEL_VARIANT` | `execution` | which model file to serve |
 | `MODEL_RUN_RECORDS` | `on` | build run records for failing C++ submissions |
+| `MODEL_RULE_MODE` | `override` | `fallback` = the classifier's named answer stands; the rule stages (class rules, repair-first, narrow repairs) run only when it abstains or says OTHER_ERROR (docs/MODEL_LOG.md, 2026-12-04) |
 | `MODEL_FUSION` | `model_first` | `points` = the model is one weighted vote among the rules |
 | `MODEL_ASYNC` | `true` | diagnose on a background worker |
 | `MODEL_DIR` | `./data/misconception_dataset/models` | where the model files are |

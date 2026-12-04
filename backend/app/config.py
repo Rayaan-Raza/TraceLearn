@@ -97,6 +97,11 @@ class Settings(BaseSettings):
     model_diagnosis: Literal["off", "shadow", "on"] = "on"
     model_variant: Literal["full", "common", "best", "execution"] = "execution"
     model_dir: Path = Path("./data/misconception_dataset/models")
+    # How the rule stages (class rules, repair-first, narrow repairs) combine with the classifier
+    # (`xgb_classifier.runtime_decision`). override: a rule that fires replaces the classifier's
+    # answer. fallback: the classifier's named answer stands; the rules run only when it abstains
+    # or says OTHER_ERROR. Stays `override` until a measured decision (docs/MODEL_LOG.md 2026-12-04).
+    model_rule_mode: Literal["override", "fallback"] = "override"
     # Largest evidence weight a confident prediction can add. A design
     # parameter, not a learned value: static_strong is 0.30 and
     # diagnostic_match is 0.35, so the model sits just above both.
