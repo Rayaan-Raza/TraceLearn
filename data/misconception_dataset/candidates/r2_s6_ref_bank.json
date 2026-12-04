@@ -77,5 +77,6 @@
   "bank.idx_val",
   "bank.twice"
  ],
- "bar_min_precision": 0.8
+ "bar_min_precision": 0.8,
+ "rule_mode": "fallback"
 }

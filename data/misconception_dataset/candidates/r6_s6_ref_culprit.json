@@ -1,0 +1,35 @@
+{
+ "name": "r6_s6_ref_culprit",
+ "note": "s6 + the high-precision reference signals only: availability, similarity, one culprit, and the culprit class (59/63 right on real rows)",
+ "calibration": "refit",
+ "bars": "cross_fit",
+ "run_records": true,
+ "split_classes": {
+  "CPP_OUTPUT_FORMAT": "CPP_OTHER_ERROR"
+ },
+ "add_features": [
+  "evidence.case_only",
+  "evidence.alnum_equal",
+  "evidence.expected_inside",
+  "evidence.alpha_extra",
+  "evidence.fr_fmt",
+  "source.out_stmts",
+  "source.out_text_lits",
+  "source.freopen",
+  "source.uses_cerr",
+  "ref.avail",
+  "ref.sim",
+  "ref.cul_one",
+  "ref.cul_loop_boundary",
+  "ref.cul_off_by_one",
+  "ref.cul_array_bounds",
+  "ref.cul_uninitialized_var",
+  "ref.cul_assign_vs_compare",
+  "ref.cul_wrong_loop_dir",
+  "ref.cul_range_check",
+  "ref.cul_stale_exit",
+  "ref.cul_other_error"
+ ],
+ "bar_min_precision": 0.8,
+ "rule_mode": "fallback"
+}

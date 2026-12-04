@@ -48,6 +48,9 @@ def test_candidate_needs_a_name_and_known_keys():
 
 def test_committed_candidates_load():
     for path in sorted((DS / "candidates").glob("*.json")):
+        if path.name.endswith(".features.json"):   # a feature list for the trainer, not a candidate
+            assert isinstance(json.loads(path.read_text(encoding="utf-8")), list)
+            continue
         assert H.load_candidate(path)["name"] == path.stem
 
 
@@ -64,7 +67,7 @@ def test_decisions_go_through_the_runtime_rule_stages_first():
     assert decided[2] == (OTHER, "model")
 
 
-def test_rule_mode_is_a_candidate_key_and_fallback_keeps_named_model_answers():
+def test_rule_mode_is_a_candidate_key_and_rule_only_class_rules_decide_first():
     assert H.load_candidate({"name": "x"})["rule_mode"] == "override"
     with pytest.raises(ValueError, match="rule_mode"):
         H.load_candidate({"name": "x", "rule_mode": "first"})
@@ -75,9 +78,10 @@ def test_rule_mode_is_a_candidate_key_and_fallback_keeps_named_model_answers():
     raw = np.array([[0.8, 0.1, 0.1], [0.1, 0.8, 0.1], [0.1, 0.8, 0.1]])
     assert H.decisions(clf, rows, raw, {})[0] == ("CPP_WRONG_LOOP_DIR", "class_rule")
     decided = H.decisions(clf, rows, raw, {}, rule_mode="fallback")
-    # the classifier named INT_OVERFLOW, so the class rule does not replace it
-    assert decided[0] == ("CPP_INT_OVERFLOW", "model")
-    # it said OTHER_ERROR, so the rule still decides
+    # WRONG_LOOP_DIR is rule-only (the classifier cannot name it), so its class rule decides
+    # first even in fallback (owner, 2026-12-05)
+    assert decided[0] == ("CPP_WRONG_LOOP_DIR", "class_rule")
+    # it said OTHER_ERROR, so the rule decides there too
     assert decided[1] == ("CPP_WRONG_LOOP_DIR", "class_rule")
     assert decided[2] == (OTHER, "model")
 

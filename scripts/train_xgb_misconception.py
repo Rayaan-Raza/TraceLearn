@@ -377,10 +377,11 @@ def synthetic_cap_drop(labels: Sequence[str], clusters: Sequence[str], real: Seq
     return drop
 # Synthetic families "plain" leaves out although their prefix is allowed. `stu-cn-rc-` are the
 # CodeNet RANGE_CHECK mutants: a model trained with them flagged 58% of the OTHER programs on the
-# held-out CodeNet problems as RANGE_CHECK (docs/MODEL_LOG.md, 2026-11-14). TL_PLAIN_EXCLUDE
-# (comma-separated row-id prefixes) replaces the list for an experiment.
+# held-out CodeNet problems as RANGE_CHECK (docs/MODEL_LOG.md, 2026-11-14). The two-bug lane
+# (stu-tb-*, build_two_bug_lane.py) is opt-in until a candidate earns it (eval_candidate_oof
+# `include_prefixes`). TL_PLAIN_EXCLUDE (comma-separated row-id prefixes) replaces the list for an experiment.
 PLAIN_EXCLUDED_PREFIXES = tuple(
-    x for x in os.environ.get("TL_PLAIN_EXCLUDE", "stu-cn-rc-").split(",") if x)
+    x for x in os.environ.get("TL_PLAIN_EXCLUDE", "stu-cn-rc-,stu-tb-").split(",") if x)
 
 
 def plain_row_selected(row_id: str, row: dict) -> bool:
@@ -396,7 +397,12 @@ _ACTIVE_PROFILE = "default"
 # "plain" trains on real rows plus these agent-written synthetic families: round-2 programs on new problems
 # (stu-s2-*) and student-style programs on the product's own bank problems (stu-cp*). The bank programs lift
 # leave-one-author-out recall on bank problems from 0.56 to 0.75 (docs/6-nov.md section 17).
-PLAIN_SYNTHETIC_PREFIXES = ("stu-s2-", "stu-cp", "stu-cn-", "stu-lp-")   # stu-lp-: make_learned_pairs.py
+PLAIN_SYNTHETIC_PREFIXES = ("stu-s2-", "stu-cp", "stu-cn-", "stu-lp-", "stu-tb-")   # stu-lp-: make_learned_pairs.py; stu-tb-: build_two_bug_lane.py
+# Classes split out of a parent class by merge_dataset.SPLIT_TARGETS. `--fold-split-classes` trains
+# them as the parent: the served taxonomy (backend/app/diagnosis) has no split class.
+SPLIT_PARENT = {"CPP_OUTPUT_FORMAT": "CPP_OTHER_ERROR"}
+
+
 # Class balance for "plain" (`--balance`); chosen on grouped out-of-fold results, never on the test split.
 _BALANCE = "none"
 BALANCES = ("none", "sqrt", "full")
@@ -500,13 +506,20 @@ def train(
     drop_rule_only: bool = False,
     real_augment: dict[str, Any] | None = None,
     synthetic_cap: dict[str, Any] | None = None,
+    execution_features: Sequence[str] | None = None,
+    fold_split_classes: bool = False,
 ) -> dict[str, Any]:
     """Train the three variants; write models/ artifacts; return metrics.
 
     `drop_rule_only` gives the rows of RULE_ONLY_LABELS weight 0 (the booster keeps one output per
     class). `real_augment` adds, inside every training fold and to the final fit, rows made from
     pairs of real rows of a rare class (`augment_real_rows`). `synthetic_cap` leaves out synthetic
-    train rows above `ratio` x real per class (`synthetic_cap_drop`). The three are scored first
+    train rows above `ratio` x real per class (`synthetic_cap_drop`). `execution_features` is the
+    exact feature list of the execution variant (a candidate's, `eval_candidate_oof.py`); without
+    it the variant takes every feature under EXECUTION_PREFIXES. `fold_split_classes` trains the
+    classes split out of OTHER_ERROR (SPLIT_PARENT, the OUTPUT_FORMAT split) as their parent, so the
+    model keeps the served taxonomy (as `eval_bank_benchmark.py --retrain-rest` and a candidate with
+    `split_classes: null` do). The three are scored first
     with `scripts/eval_candidate_oof.py`, which applies them the same way.
     """
     set_profile(profile)
@@ -533,7 +546,7 @@ def train(
         rids, y_str, matrix = [], [], []
         for rec in reader:
             rids.append(rec[0])
-            y_str.append(rec[1])
+            y_str.append(SPLIT_PARENT.get(rec[1], rec[1]) if fold_split_classes else rec[1])
             matrix.append([float(v) if v not in ("", "nan", "NaN") else math.nan for v in rec[2:]])
     X = np.array(matrix, dtype=float)
 
@@ -587,7 +600,7 @@ def train(
     dev_mask = split == "dev_gold"
 
     meta_df = pd.DataFrame({
-        "label": [m["label"] for m in meta],
+        "label": [SPLIT_PARENT.get(m["label"], m["label"]) if fold_split_classes else m["label"] for m in meta],
         "label_confidence": [float(m.get("label_confidence") or 0.6) for m in meta],
         "dataset_source": [m["dataset_source"] for m in meta],
     })
@@ -705,7 +718,14 @@ def train(
         "G8 still rides on full"
     )
 
-    exec_idx = [i for i, f in enumerate(feature_list) if f.startswith(EXECUTION_PREFIXES)]
+    if execution_features:
+        missing = sorted(set(execution_features) - set(feature_list))
+        if missing:
+            raise ValueError(f"--execution-features names {len(missing)} feature(s) not in features.csv: {missing[:5]}")
+        wanted = set(execution_features)
+        exec_idx = [i for i, f in enumerate(feature_list) if f in wanted]
+    else:
+        exec_idx = [i for i, f in enumerate(feature_list) if f.startswith(EXECUTION_PREFIXES)]
     X_exec = X[:, exec_idx]
     reps_exec: list[np.ndarray] = []
     oof_exec, fold_exec = oof_for(
@@ -833,6 +853,8 @@ def train(
             "rule_only_dropped": list(RULE_ONLY_LABELS) if drop_rule_only else [],
             "real_augment": real_augment,
             "synthetic_cap": synthetic_cap,
+            "execution_features": "explicit list" if execution_features else "EXECUTION_PREFIXES",
+            "split_classes_folded": dict(SPLIT_PARENT) if fold_split_classes else None,
         },
         "n_rows": len(y),
         "n_train": int(train_mask.sum()),
@@ -935,6 +957,11 @@ def main(argv: list[str] | None = None) -> int:
                              '{"target": 150, "max_factor": 3, "k": 5, "swap": 0.5, "weight": 1.0}')
     parser.add_argument("--synthetic-cap", type=json.loads, default=None, metavar="JSON",
                         help='at most ratio x real synthetic rows per class, e.g. {"ratio": 1, "min_real": 20}')
+    parser.add_argument("--execution-features", type=Path, default=None, metavar="JSON",
+                        help="a JSON list: the exact features of the execution variant (a candidate's list, "
+                             "data/misconception_dataset/candidates/<name>.features.json)")
+    parser.add_argument("--fold-split-classes", action="store_true",
+                        help="train CPP_OUTPUT_FORMAT as CPP_OTHER_ERROR (the served taxonomy has no split class)")
     parser.add_argument("--force", action="store_true",
                         help="overwrite an existing served model; without this flag the script refuses "
                              "if <models-dir>/xgb_execution_v1.json (the served variant) already exists")
@@ -966,6 +993,9 @@ def main(argv: list[str] | None = None) -> int:
             drop_rule_only=args.drop_rule_only,
             real_augment=args.real_augment,
             synthetic_cap=args.synthetic_cap,
+            execution_features=(json.loads(args.execution_features.read_text(encoding="utf-8"))
+                                if args.execution_features else None),
+            fold_split_classes=args.fold_split_classes,
         )
     except ValueError as exc:
         print(f"FAIL  {exc}")

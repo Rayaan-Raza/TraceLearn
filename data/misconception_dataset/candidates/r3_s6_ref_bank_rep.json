@@ -86,5 +86,6 @@
   "repair.nw_array_bounds_all",
   "repair.nw_wrong_loop_dir_all"
  ],
- "bar_min_precision": 0.8
+ "bar_min_precision": 0.8,
+ "rule_mode": "fallback"
 }
