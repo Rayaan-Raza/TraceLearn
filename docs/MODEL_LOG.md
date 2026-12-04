@@ -21,6 +21,87 @@ measured at the time. Where an entry and the report disagree, the report is curr
 
 ---
 
+## 2026-12-04: model-first rule mode (`rule_mode=fallback`) measured; served default unchanged
+
+Owner's rule (2026-12-04): "the model predicts the misconception and rules are as fallback".
+Nothing served changes: `MODEL_RULE_MODE` defaults to `override`, the served model is still
+8860b506, and the held-out split was not read. The switch is the owner's call.
+
+- **The two modes** (`xgb_classifier.runtime_decision(..., rule_mode=...)`, `RULE_MODES`):
+  - `override` (served): the first rule stage that fires (class rule, repair-first, narrow repair)
+    replaces the classifier's answer.
+  - `fallback`: the classifier runs and abstains if too many features are missing. If it then names
+    a class that clears its threshold or bar (`decide`), that is the decision and no rule runs.
+    Only when it abstains or says OTHER_ERROR do the rule stages run, in the same order, reported
+    at the same `RULE_STAGE_PRECISION`.
+- **Plumbing.** `MODEL_RULE_MODE` in `config.py` (read by `model_runner.predict_source`);
+  `eval_heldout_rows.py run --rule-mode`; harness candidate key `rule_mode`. The harness now also
+  writes `rule_contest`: for each stage, the real rows it would fire on and who decided them.
+  `run --data-rev <rev>` scores on the dataset committed at a revision. `scripts/eval_bank_rule_mode.py`
+  scores the bank benchmark through `runtime_decision` in either mode. In `override` mode it
+  reproduces `eval_bank_benchmark.py score` exactly.
+- **False alarm cannot change between the modes.** A real OTHER_ERROR row is flagged in either mode
+  exactly when the classifier names a class or a rule fires. Only *which* class is named changes.
+
+**Grouped out-of-fold, 1,367 real rows, paired cluster bootstrap** (`reports/candidates_balance/`,
+`rule_mode_s6.md`, `rule_mode_b7.md`, `candidates.md`). Each fallback run is paired with an override
+run made by the same code on the same data. s6 is scored on the data it was made on
+(`--data-rev 323982d^` = 7a8c86d, 2,475 training rows). b7 is scored on today's balanced data.
+
+| Recipe | Mode | Real macro-F1 (mean ± sd) | Estimable macro-F1 | Fallback minus override (95%) | False alarm | Real abstain |
+|---|---|---|---|---|---|---|
+| s6_split_feat_p08 | override (rerun) | 0.463 ± 0.003 | 0.631 | | 62/812 = 0.076 | 0.117 |
+| s6_split_feat_p08 | fallback | 0.466 ± 0.002 | 0.634 | +0.003 (-0.012 to +0.018), no difference shown | 62/812 = 0.076 | 0.117 |
+| b7_prior1_lanes_selective_p08 | override | 0.532 ± 0.005 | 0.629 | | 56/812 = 0.069 | 0.091 |
+| b7_prior1_lanes_selective_p08 | fallback | 0.536 ± 0.004 | 0.634 | +0.006 (-0.013 to +0.023), no difference shown | 56/812 = 0.069 | 0.091 |
+
+Against the committed reference `s6_split_feat_p08` (`compare --reference s6_split_feat_p08`):
+b7 fallback is -0.002 (-0.082 to +0.021), false alarm -0.008. s6 fallback is -0.002 (-0.019 to
++0.013), false alarm +0.008. Both read "no difference shown". The committed s6 file was written by
+the harness at 0980fbc: 0.465 real macro-F1, 0.639 estimable, 58 false alarms. A rerun on the same
+rows with today's code gives 0.463, 0.631 and 62. So that +0.008 false alarm is code drift, not the
+mode. The b7 file reproduces bit for bit.
+
+**What happens to the rule rows** (real rows, mean of repeats; `rule_contest`).
+
+| Recipe | Stage | Would fire (rule right) | Fallback: model names the same class | Model names another class (model right / rule right) | Rule still decides (right) | Right, override → fallback |
+|---|---|---|---|---|---|---|
+| s6 | repair-first | 124 (112) | 117 | 2 (1 / 1) | 5 (4) | 112 → 112 |
+| s6 | narrow_repair | 26 (22) | 5 | 2 (1 / 1) | 19 (16) | 22 → 22 |
+| s6 | class_rule | 1 (0) | 0 | 0 | 1 (0) | 0 → 0 |
+| b7 | repair-first | 124 (112) | 110 | 2 (1 / 1) | 12 (7) | 112 → 112 |
+| b7 | narrow_repair | 26 (22) | 3 | 5 (2 / 2) | 18 (17) | 22 → 22 |
+| b7 | class_rule | 1 (0) | 0 | 0 | 1 (0) | 0 → 0 |
+
+- Repair-first is right on 112 of 124 real rows. The classifier already names the same class on
+  110 (b7) or 117 (s6) of them, because it reads the same repair features. It names a different
+  class on 2 rows. It is right on one: cnx-00029, where repair says INT_OVERFLOW and the truth is
+  UNINITIALIZED_VAR. The rule is right on the other: pgx-a00079, where the truth is OFF_BY_ONE and
+  the model says OUTPUT_FORMAT. Net: 112 right in both modes.
+- Narrow repair: b7 takes 5 rows from the rule and gets 2 right; the rule would have got 2. The
+  fifth, pgx-a00368, is UNINITIALIZED_VAR, which neither names.
+- On synthetic rows the model corrects the rules more often than it breaks them. b7 repair-first:
+  1,544 → 1,591 of 1,642 right (it names another class on 67, right on 56, rule right on 9).
+  Narrow: 30 → 35 of 37. This explains the higher all-row macro-F1 (b7 0.806 → 0.819).
+- Under fallback the rules decide only rows the model gave up on. There their precision is lower
+  than `RULE_STAGE_PRECISION` says: b7 repair-first 7 of 12 real, s6 4 of 5. Nothing was
+  refitted, so a fallback rule decision still reports the override-era precision (0.82 for repair-first).
+
+**Bank benchmark** (`scripts/eval_bank_rule_mode.py --hold-out-styles`, served model 8860b506,
+273 programs). The tables are identical in both modes. Style held out of training: accuracy 0.948,
+macro-F1 0.959, precision 161/162, false alarms 0/40, abstained 0.024. With the served model's own
+probabilities, on every one of the 139 rule-fired programs where the classifier names a class, it
+names the rule's class.
+
+**Reading.** On real rows, making the model the primary decider costs nothing measurable and gains
+nothing measurable: +0.003 and +0.006 estimable macro-F1, both intervals across 0, false alarm
+identical. Where the model and repair-first disagree on real rows, each is right once. Under section
+6 of `docs/EVAL_PROTOCOL.md` this is not an improvement (no macro-F1 gain shown). It is no
+regression either, so the owner's rule can be adopted on its merits. If it is, the
+`RULE_STAGE_PRECISION` confidences for fallback-only fires should be recounted on that subset.
+
+---
+
 ## 2026-12-04: balanced dataset (OTHER_ERROR at most 4.69x every class); no model change
 
 Branch `feat/split-other-error`. Full account in [`CLASS_BALANCE_RESEARCH.md`](CLASS_BALANCE_RESEARCH.md)

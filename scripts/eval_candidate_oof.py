@@ -52,6 +52,11 @@ A candidate is data (a JSON file):
      "calibration": "served",     # served | refit: temperature and threshold
      "bars": "served",            # served | none | cross_fit | {class: bar}
      "include_dev_gold": false,   # also train and score on the dev-gold rows (training-side)
+     "rule_mode": "override",     # override | fallback (xgb_classifier.RULE_MODES): override = a rule stage that
+                                  # fires replaces the classifier's answer (served); fallback = the classifier's
+                                  # named answer stands and the rule stages run only when it abstains or says
+                                  # OTHER_ERROR. `rule_contest` counts, per stage, the rows a rule would fire on
+                                  # and who decided them
      "run_records": true,         # narrow-repair evidence from cache/counterfactual/evidence_extra.jsonl
      "folds": 3, "repeats": 3, "seed": 7}
 
@@ -78,6 +83,10 @@ candidate.
 
 Writes data/misconception_dataset/reports/candidates/<name>.json; `compare` writes
 candidates.md from every JSON there. The held-out test split is never read.
+
+`run --data-rev <git revision>` scores on the labels, splits and features committed at that revision
+instead of the working tree (e.g. to rerun a result written before a dataset change, paired with it);
+the result records the resolved commit.
 """
 from __future__ import annotations
 
@@ -103,10 +112,12 @@ from eval_heldout_rows import load_run_records  # noqa: E402
 
 from backend.app.diagnosis.xgb_classifier import (  # noqa: E402
     OTHER_LABEL,
+    RULE_MODES,
     ModelClassifier,
     mask_rule_only,
     rescale,
     runtime_decision,
+    staged_rule_override,
 )
 
 DS = ROOT / "data" / "misconception_dataset"
@@ -120,6 +131,7 @@ DEFAULTS: dict[str, Any] = {
     "drop_rule_only": False, "real_augment": None, "extra_rows": None, "split_classes": None, "add_features": [], "bar_min_precision": None, "two_stage": False, "extra_features": None,
     "lane_weight": None, "prior_correction": None,
     "calibration": "served", "bars": "served", "include_dev_gold": False, "run_records": True,
+    "rule_mode": "override",
     "folds": 3, "repeats": 3, "seed": 7,
 }
 SPLITS = ("train", "dev_gold")
@@ -136,7 +148,10 @@ def load_candidate(path: Path | str | dict) -> dict[str, Any]:
         raise ValueError(f"unknown candidate keys: {unknown}")
     if "name" not in spec:
         raise ValueError("a candidate needs a name")
-    return {**DEFAULTS, **spec}
+    cand = {**DEFAULTS, **spec}
+    if cand["rule_mode"] not in RULE_MODES:
+        raise ValueError(f"rule_mode must be one of {RULE_MODES}, not {cand['rule_mode']!r}")
+    return cand
 
 
 def configure_trainer(cand: dict[str, Any], served_profile: str) -> str:
@@ -362,14 +377,15 @@ class PresetClassifier(ModelClassifier):
 
 
 def decisions(clf: PresetClassifier, rows, raw: np.ndarray, records: dict[str, dict],
-              bars_for_row: list[dict[str, float]] | None = None) -> list[tuple[str, str]]:
+              bars_for_row: list[dict[str, float]] | None = None,
+              rule_mode: str = "override") -> list[tuple[str, str]]:
     """(decided label or ABSTAIN, decision source) for each row."""
     out = []
     base_bars = dict(clf.class_thresholds)
     for i, r in enumerate(rows):
         clf.next_raw = raw[i]
         clf.class_thresholds = bars_for_row[i] if bars_for_row is not None else base_bars
-        pred = runtime_decision(clf, r["features"], records.get(r["row_id"]))
+        pred = runtime_decision(clf, r["features"], records.get(r["row_id"]), rule_mode=rule_mode)
         out.append((ABSTAIN if pred.abstained else pred.top_label, pred.decision_source))
     clf.class_thresholds = base_bars
     return out
@@ -448,7 +464,38 @@ def stage_fires(rows, decided: list[tuple[str, str]]) -> dict[str, Any]:
     return out
 
 
-def score(rows, decided: list[tuple[str, str]], classes: list[str]) -> dict[str, Any]:
+def rule_contest(rows, decided: list[tuple[str, str]], would: list[tuple[str, str] | None]) -> dict[str, Any]:
+    """Per rule stage, on the rows where it WOULD fire (`staged_rule_override`, whatever the mode): who
+    decided them and who was right. Under `override` the rule decides all of them; under `fallback` the
+    classifier keeps the rows where it names a class, and `model_overrode` counts those where it names a
+    different class from the rule, with how often each side was right there."""
+    out: dict[str, Any] = {}
+    for stage in ("class_rule", "repair", "narrow_repair"):
+        entry = {}
+        for scope, keep in (("real", True), ("synthetic", False)):
+            idx = [i for i, w in enumerate(would) if w is not None and w[1] == stage and rows[i]["real"] == keep]
+            kept = [i for i in idx if decided[i][1] == "model"]
+            over = [i for i in kept if decided[i][0] != would[i][0]]
+            entry[scope] = {
+                "would_fire": len(idx),
+                "rule_right": sum(would[i][0] == rows[i]["label"] for i in idx),
+                "decided_by_rule": sum(decided[i][1] == stage for i in idx),
+                "model_kept": len(kept),
+                "model_kept_same": len(kept) - len(over),
+                "model_overrode": len(over),
+                "model_overrode_model_right": sum(decided[i][0] == rows[i]["label"] for i in over),
+                "model_overrode_rule_right": sum(would[i][0] == rows[i]["label"] for i in over),
+                "decision_right": sum(decided[i][0] == rows[i]["label"] for i in idx),
+                "overrode_rows": sorted(f"{rows[i]['row_id']}: rule {would[i][0].removeprefix('CPP_')}, "
+                                        f"model {decided[i][0].removeprefix('CPP_')}, truth "
+                                        f"{rows[i]['label'].removeprefix('CPP_')}" for i in over)[:40],
+            }
+        out[stage] = entry
+    return out
+
+
+def score(rows, decided: list[tuple[str, str]], classes: list[str],
+          would: list[tuple[str, str] | None] | None = None) -> dict[str, Any]:
     real = [i for i, r in enumerate(rows) if r["real"]]
     truth_r = [rows[i]["label"] for i in real]
     pred_r = [decided[i][0] for i in real]
@@ -466,6 +513,7 @@ def score(rows, decided: list[tuple[str, str]], classes: list[str]) -> dict[str,
         "per_class_real": {c: class_stats(truth_r, pred_r, c) for c in classes},
         "per_class_all": {c: class_stats(truth_a, pred_a, c) for c in classes},
         "rule_stages": stage_fires(rows, decided),
+        "rule_contest": rule_contest(rows, decided, would) if would is not None else None,
     }
 
 
@@ -534,11 +582,13 @@ def evaluate(cand: dict[str, Any], models_dir: Path = DS / "models", ds: Path = 
     clf = PresetClassifier(model, features=features, temperature=temperature, threshold=threshold,
                            class_thresholds=fixed_bars, classes=classes)
     records = load_run_records(RUN_RECORDS) if cand["run_records"] else {}
+    # What each rule stage would say, from the row's own evidence; the same in every repeat and mode.
+    would = [staged_rule_override(r["features"], records.get(r["row_id"])) for r in rows]
 
     def run(raw: np.ndarray, folds: np.ndarray) -> tuple[dict[str, Any], list[tuple[str, str]]]:
         per_row = cross_fit_bars(clf, rows, raw, folds) if bars_spec == "cross_fit" else None
-        decided = decisions(clf, rows, raw, records, per_row)
-        return score(rows, decided, classes), decided
+        decided = decisions(clf, rows, raw, records, per_row, cand["rule_mode"])
+        return score(rows, decided, classes, would), decided
 
     per_repeat = [run(reps[k], fold_of[k])[0] for k in range(cand["repeats"])]
     pooled, pooled_decided = run(reps.mean(axis=0), fold_of[0])
@@ -550,6 +600,7 @@ def evaluate(cand: dict[str, Any], models_dir: Path = DS / "models", ds: Path = 
     return {
         "candidate": cand,
         "served_model": {"variant": cand["variant"], "model_sha256": model.model_sha256[:12], "profile": served_profile},
+        "rule_mode": cand["rule_mode"],
         "trained_profile": profile,
         "n_features": len(features),
         "temperature": temperature, "threshold": threshold,
@@ -721,9 +772,42 @@ def compare(directory: Path = OUT, reference: str | None = None, prefix: str = "
                 lines.append(f"| {r['candidate']['name']} | {stage} | {e['real']['fires']} ({e['real']['right']}) | "
                              f"{e['synthetic']['fires']} ({e['synthetic']['right']}) | "
                              f"{', '.join(e['real']['wrong_rows']) or '-'} |")
+        contested = [r for r in results if r["pooled"].get("rule_contest")]
+        if contested:
+            lines += ["", "## Rule stages against the classifier (mean of repeats, real rows)", "",
+                      "Rows where a stage would fire, whatever the rule mode. Under `override` the rule decides "
+                      "them all; under `fallback` the classifier keeps the rows where it names a class. "
+                      "\"Model overrode\" = it named a different class from the rule.", "",
+                      "| Candidate | Mode | Stage | Would fire (rule right) | Decided by rule | Model kept, same class | "
+                      "Model overrode (model right / rule right) | Decision right |",
+                      "|---|---|---|---|---|---|---|---|"]
+            for r in contested:
+                for stage, e in r["pooled"]["rule_contest"].items():
+                    x = e["real"]
+                    lines.append(f"| {r['candidate']['name']} | {r.get('rule_mode', 'override')} | {stage} | "
+                                 f"{x['would_fire']} ({x['rule_right']}) | {x['decided_by_rule']} | "
+                                 f"{x['model_kept_same']} | {x['model_overrode']} ({x['model_overrode_model_right']} / "
+                                 f"{x['model_overrode_rule_right']}) | {x['decision_right']} |")
     text = "\n".join(lines) + "\n"
     (directory / name).write_text(text, encoding="utf-8", newline="\n")
     return text
+
+
+DATA_FILES = ("annotations/labels.jsonl", "splits/splits.csv", "features/features.csv")
+
+
+def dataset_at(rev: str, into: Path) -> str:
+    """Write the dataset files committed at `rev` under `into` (same layout as DS); return the commit."""
+    import subprocess
+
+    sha = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--verify", f"{rev}^{{commit}}"],
+                         capture_output=True, text=True, check=True).stdout.strip()
+    for name in DATA_FILES:
+        blob = subprocess.run(["git", "-C", str(ROOT), "show", f"{sha}:{(DS / name).relative_to(ROOT).as_posix()}"],
+                              capture_output=True, check=True).stdout
+        (into / name).parent.mkdir(parents=True, exist_ok=True)
+        (into / name).write_bytes(blob)
+    return sha
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -733,6 +817,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("candidate", help="candidate JSON file")
     r.add_argument("--models-dir", default=str(DS / "models"))
     r.add_argument("--out", default=str(OUT))
+    r.add_argument("--data-rev", help="score on the dataset committed at this git revision, not the working tree")
     c = sub.add_parser("compare", help="write candidates.md from every result")
     c.add_argument("--out", default=str(OUT))
     c.add_argument("--reference", help="candidate every other one is compared with, paired")
@@ -744,7 +829,15 @@ def main(argv: list[str] | None = None) -> int:
         print(compare(Path(a.out), a.reference, a.prefix, a.name))
         return 0
     cand = load_candidate(a.candidate)
-    result = evaluate(cand, Path(a.models_dir))
+    if a.data_rev:
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            sha = dataset_at(a.data_rev, Path(tmp))
+            result = evaluate(cand, Path(a.models_dir), Path(tmp))
+        result["data_rev"] = sha
+    else:
+        result = evaluate(cand, Path(a.models_dir))
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     path = out / f"{cand['name']}.json"

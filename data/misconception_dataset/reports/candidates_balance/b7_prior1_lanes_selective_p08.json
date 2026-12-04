@@ -45,6 +45,7 @@
     "bars": "cross_fit",
     "include_dev_gold": false,
     "run_records": true,
+    "rule_mode": "override",
     "folds": 3,
     "repeats": 3,
     "seed": 7,
@@ -56,6 +57,7 @@
     "model_sha256": "8860b506160e",
     "profile": "plain_reg"
   },
+  "rule_mode": "override",
   "trained_profile": "plain_reg",
   "n_features": 196,
   "temperature": 1.0,
@@ -665,6 +667,86 @@
             "stu-cp03-b03",
             "stu-cp34-a02"
           ]
+        }
+      }
+    },
+    "rule_contest": {
+      "class_rule": {
+        "real": {
+          "would_fire": 1,
+          "rule_right": 0,
+          "decided_by_rule": 1,
+          "model_kept": 0,
+          "model_kept_same": 0,
+          "model_overrode": 0,
+          "model_overrode_model_right": 0,
+          "model_overrode_rule_right": 0,
+          "decision_right": 0,
+          "overrode_rows": []
+        },
+        "synthetic": {
+          "would_fire": 376,
+          "rule_right": 368,
+          "decided_by_rule": 376,
+          "model_kept": 0,
+          "model_kept_same": 0,
+          "model_overrode": 0,
+          "model_overrode_model_right": 0,
+          "model_overrode_rule_right": 0,
+          "decision_right": 368,
+          "overrode_rows": []
+        }
+      },
+      "repair": {
+        "real": {
+          "would_fire": 124,
+          "rule_right": 112,
+          "decided_by_rule": 124,
+          "model_kept": 0,
+          "model_kept_same": 0,
+          "model_overrode": 0,
+          "model_overrode_model_right": 0,
+          "model_overrode_rule_right": 0,
+          "decision_right": 112,
+          "overrode_rows": []
+        },
+        "synthetic": {
+          "would_fire": 1642,
+          "rule_right": 1544,
+          "decided_by_rule": 1642,
+          "model_kept": 0,
+          "model_kept_same": 0,
+          "model_overrode": 0,
+          "model_overrode_model_right": 0,
+          "model_overrode_rule_right": 0,
+          "decision_right": 1544,
+          "overrode_rows": []
+        }
+      },
+      "narrow_repair": {
+        "real": {
+          "would_fire": 26,
+          "rule_right": 22,
+          "decided_by_rule": 26,
+          "model_kept": 0,
+          "model_kept_same": 0,
+          "model_overrode": 0,
+          "model_overrode_model_right": 0,
+          "model_overrode_rule_right": 0,
+          "decision_right": 22,
+          "overrode_rows": []
+        },
+        "synthetic": {
+          "would_fire": 37,
+          "rule_right": 30,
+          "decided_by_rule": 37,
+          "model_kept": 0,
+          "model_kept_same": 0,
+          "model_overrode": 0,
+          "model_overrode_model_right": 0,
+          "model_overrode_rule_right": 0,
+          "decision_right": 30,
+          "overrode_rows": []
         }
       }
     }
