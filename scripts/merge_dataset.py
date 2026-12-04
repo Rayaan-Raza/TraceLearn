@@ -285,6 +285,41 @@ def apply_review_decisions(
     return kept, stats
 
 
+SPLIT_TARGETS = {"CPP_OUTPUT_FORMAT": "CPP_OTHER_ERROR"}   # new class -> the class it was split out of
+
+
+def apply_split_decisions(
+    rows: list[dict[str, Any]], path: Path
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Move rows into a class split out of OTHER_ERROR (``annotations/label_split_decisions.jsonl``,
+    scripts/ingest_other_split_labels.py). Only the moves in SPLIT_TARGETS are allowed, and only
+    from the row's current label; anything else aborts the merge. The old label goes to
+    ``secondary_labels`` and the decision's provenance to ``split``; label_source is unchanged."""
+    stats: dict[str, Any] = {"file": path.name if path.is_file() else None, "applied": 0, "unknown_row_ids": []}
+    if not path.is_file():
+        return rows, stats
+    decisions = {}
+    for line in path.open(encoding="utf-8"):
+        if line.strip():
+            d = json.loads(line)
+            decisions[d["row_id"]] = d
+    by_id = {r.get("row_id") for r in rows}
+    stats["unknown_row_ids"] = sorted(rid for rid in decisions if rid not in by_id)
+    out = []
+    for row in rows:
+        d = decisions.get(row.get("row_id"))
+        if d is not None:
+            if SPLIT_TARGETS.get(d["label"]) != d["from"] or row["label"] != d["from"]:
+                raise ValueError(f"split decision for {row['row_id']}: {row['label']} -> {d['label']} is not an allowed split")
+            row = dict(row)
+            row["secondary_labels"] = sorted(set(row.get("secondary_labels") or []) | {row["label"]})
+            row["label"] = d["label"]
+            row["split"] = {k: d.get(k) for k in ("how", "pool", "item_id", "basis", "signed_off_by")}
+            stats["applied"] += 1
+        out.append(row)
+    return out, stats
+
+
 # ------------------------------------------------------------ code resolution
 
 
@@ -755,6 +790,9 @@ def merge(
     codenet_index = ds / "annotations" / "codenet_index.csv"
     if codenet_index.exists():          # CodeNet is not in the normalized submissions index
         index.update(load_index(codenet_index))
+    external_index = ds / "annotations" / "external_index.csv"
+    if external_index.exists():         # ITSP / IntroClass rows (scripts/ingest_verified_lanes.py)
+        index.update(load_index(external_index))
     proof_keys = load_proof_keys(ds / "annotations" / "mutant_proofs")
     g1_issues = []
     for row in rows:
@@ -798,6 +836,9 @@ def merge(
     before = len(rows)
     frozen_holdout = frozenset(load_iid_holdout(ds / "splits" / "iid_holdout.csv"))
     rows, n_deduped, dedupe_conflicts = dedupe_rows(rows, code_by_rid, threshold=threshold, protected=frozen_holdout)
+    # 6a) classes split out of OTHER_ERROR, applied AFTER dedupe: a split label on one code twin would
+    # otherwise change which twin dedupe keeps, and the row set would no longer match the unsplit merge.
+    rows, split_stats = apply_split_decisions(rows, ds / "annotations" / "label_split_decisions.jsonl")
 
     # 6b) normalize each lane's raw evidence onto the canonical registry.
     # tier0 embeds the mutant's source; CodeStream's own code was resolved in
@@ -820,6 +861,7 @@ def merge(
     clusters = add_extra_clusters(clusters, ds / "splits" / "bank_clusters.csv")
     clusters = add_extra_clusters(clusters, ds / "splits" / "synth2_clusters.csv")
     clusters = add_extra_clusters(clusters, ds / "splits" / "codenet_clusters.csv")
+    clusters = add_extra_clusters(clusters, ds / "splits" / "cs1_clusters.csv")
     clusters = apply_pool_overrides(clusters, ds / "splits" / "codestream_clusters.csv")
     # whole PROGPedia problems held out for the multi-annotator test (never trained on)
     clusters = apply_pool_overrides(clusters, ds / "splits" / "progpedia_holdout.csv")
@@ -929,6 +971,7 @@ def merge(
     report: dict[str, Any] = {
         "inputs": [p.name for p in tier_files],
         "review_decisions": review_stats,
+        "split_decisions": split_stats,
         "n_rows_before_dedupe": before,
         "n_rows": len(rows),
         "deduped": n_deduped,

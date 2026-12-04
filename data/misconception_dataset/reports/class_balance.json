@@ -1,0 +1,121 @@
+{
+ "split": "train",
+ "target": 5.0,
+ "other_error_real": 812,
+ "classes": [
+  {
+   "class": "CPP_LOOP_BOUNDARY",
+   "real_labelled": 26,
+   "real_verified": 243,
+   "realistic_synthetic": 0,
+   "other_synthetic": 175,
+   "ratio_real": 3.02,
+   "ratio_with_realistic": 3.02,
+   "needed_for_target": 0
+  },
+  {
+   "class": "CPP_OFF_BY_ONE",
+   "real_labelled": 92,
+   "real_verified": 256,
+   "realistic_synthetic": 0,
+   "other_synthetic": 167,
+   "ratio_real": 2.33,
+   "ratio_with_realistic": 2.33,
+   "needed_for_target": 0
+  },
+  {
+   "class": "CPP_ARRAY_BOUNDS",
+   "real_labelled": 102,
+   "real_verified": 137,
+   "realistic_synthetic": 0,
+   "other_synthetic": 31,
+   "ratio_real": 3.4,
+   "ratio_with_realistic": 3.4,
+   "needed_for_target": 0
+  },
+  {
+   "class": "CPP_UNINITIALIZED_VAR",
+   "real_labelled": 55,
+   "real_verified": 790,
+   "realistic_synthetic": 0,
+   "other_synthetic": 89,
+   "ratio_real": 0.96,
+   "ratio_with_realistic": 0.96,
+   "needed_for_target": 0
+  },
+  {
+   "class": "CPP_INT_OVERFLOW",
+   "real_labelled": 66,
+   "real_verified": 387,
+   "realistic_synthetic": 0,
+   "other_synthetic": 67,
+   "ratio_real": 1.79,
+   "ratio_with_realistic": 1.79,
+   "needed_for_target": 0
+  },
+  {
+   "class": "CPP_MISSING_BASE_CASE",
+   "real_labelled": 2,
+   "real_verified": 0,
+   "realistic_synthetic": 171,
+   "other_synthetic": 67,
+   "ratio_real": 406.0,
+   "ratio_with_realistic": 4.69,
+   "needed_for_target": 0
+  },
+  {
+   "class": "CPP_ASSIGN_VS_COMPARE",
+   "real_labelled": 1,
+   "real_verified": 483,
+   "realistic_synthetic": 0,
+   "other_synthetic": 131,
+   "ratio_real": 1.68,
+   "ratio_with_realistic": 1.68,
+   "needed_for_target": 0
+  },
+  {
+   "class": "CPP_WRONG_LOOP_DIR",
+   "real_labelled": 1,
+   "real_verified": 0,
+   "realistic_synthetic": 178,
+   "other_synthetic": 100,
+   "ratio_real": 812.0,
+   "ratio_with_realistic": 4.54,
+   "needed_for_target": 0
+  },
+  {
+   "class": "CPP_RANGE_CHECK",
+   "real_labelled": 27,
+   "real_verified": 245,
+   "realistic_synthetic": 0,
+   "other_synthetic": 191,
+   "ratio_real": 2.99,
+   "ratio_with_realistic": 2.99,
+   "needed_for_target": 0
+  },
+  {
+   "class": "CPP_STALE_EXIT",
+   "real_labelled": 8,
+   "real_verified": 221,
+   "realistic_synthetic": 0,
+   "other_synthetic": 141,
+   "ratio_real": 3.55,
+   "ratio_with_realistic": 3.55,
+   "needed_for_target": 0
+  },
+  {
+   "class": "CPP_OUTPUT_FORMAT",
+   "real_labelled": 186,
+   "real_verified": 361,
+   "realistic_synthetic": 0,
+   "other_synthetic": 0,
+   "ratio_real": 1.48,
+   "ratio_with_realistic": 1.48,
+   "needed_for_target": 0
+  }
+ ],
+ "worst_ratio_real": 812.0,
+ "worst_ratio_with_realistic": 4.69,
+ "target_met_real": false,
+ "target_met_with_realistic": true
+}

@@ -175,7 +175,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--variant", default="execution")
     ap.add_argument("--models-dir", default=str(DS / "models"))
     ap.add_argument("--write", action="store_true", help="store the bars in calibrator.json")
+    ap.add_argument("--min-precision", type=float, default=None,
+                    help=f"precision a class must reach on real out-of-fold rows to get a bar (default {MIN_PRECISION})")
     args = ap.parse_args(argv)
+    if args.min_precision is not None:
+        globals()["MIN_PRECISION"] = args.min_precision
 
     models = Path(args.models_dir)
     model = ModelClassifier.load(args.variant, models)
