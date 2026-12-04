@@ -25,7 +25,7 @@ model has no room to show. v1 also uses the same operators that built the traini
 
 **Bases** (unchanged from v1):
 - styles A and B (`student_specs_a.py`, `student_specs_b.py`) and each problem's reference solution;
-- never styles C/D, which are training lanes (`tier0e`, `tier0f`);
+- never styles C/D, which are training lanes (`tier0e`, `tier0f`, and the two-bug lane `tier0g`);
 - comments stripped: the reference solutions carry a `// Target misconception: CPP-M0x` header that
   no student writes;
 - 118 of 120 bases pass every bank test.
@@ -141,6 +141,18 @@ and scores that style's programs, as v1 does (the retraining is the same functio
 Programs on the reference solutions and the bank variants are scored by the served model: no
 training row was built from them.
 
+Options added on 2026-12-04/05:
+- **Rule mode.** The decision follows `MODEL_RULE_MODE` as served (`_decision`, the same order as
+  `xgb_classifier.runtime_decision`): `override` runs the rule stages first; `fallback` runs them
+  only when the classifier abstains or says OTHER_ERROR.
+- **M02 check.** `M02_CHECK=output` applies the served M02 check.
+- **`records --v2 --context`:** builds the records with the problem's references (minus the
+  program's own base) and test tags, as the live pipeline does since schema 1.4.
+- **`--records`:** scores a records file other than the benchmark's own.
+- **`--add-prefixes`:** adds feature blocks or single features to the hold-out retrains.
+- **`--retrain-rest`:** scores the reference-solution and variant programs with a retrain on every
+  training row, rather than the served model, so both sides of a before/after use one feature list.
+
 ## Results
 
 Served model `8860b506160e` (`reports/bank_benchmark_v2.md`), 326 programs on 39 problems:
@@ -198,6 +210,35 @@ By source (held out):
 `--data-from` for its training data). Read three numbers: problem-weighted macro-F1, precision when
 named, and false alarm, under the EVAL_PROTOCOL section 6 rule. The weak classes (WRONG_LOOP_DIR,
 OFF_BY_ONE, M02, ARRAY_BOUNDS) leave room for a model gain to show.
+
+## Results, 2026-12-05 (model-first, style held out)
+
+Run: `MODEL_RULE_MODE=fallback M02_CHECK=output score --v2 --hold-out-styles --retrain-rest
+--records records_v14.jsonl`, with `--add-prefixes` for the candidate's extra features. Reports:
+`reports/bank_v2_candidates/`. Every row retrains the served recipe (8860b506's features and
+profile, OUTPUT_FORMAT folded into OTHER_ERROR) without the held-out style. Background is in
+`docs/MODEL_LOG.md`, 2026-12-05.
+
+| Report | System | Problem-weighted macro-F1 | Precision when named | False alarm | Two-bug accuracy |
+|---|---|---:|---:|---:|---:|
+| S0 (before) | served features, old WRONG_LOOP_DIR rule | 0.742 | 0.825 | 0.225 | 0.587 |
+| W0_base_wld | served features, new rule | 0.812 | 0.894 | 0.163 | 0.652 |
+| **W8_r8_wld** | **+ reference culprits and bank output checks (r8)** | **0.845** | **0.913** | 0.188 | 0.734 |
+| W8_r8_wld_m02off | r8, `M02_CHECK=off` | 0.856 | 0.872 | 0.250 | 0.723 |
+| W9_r8_lane_wld | r8 + the two-bug lane (tier0g) | 0.831 | 0.912 | 0.212 | 0.761 |
+
+- **WRONG_LOOP_DIR: 0/11 → 11/11.** The class rule now also fires when the loop reversal makes
+  the first failing test pass without breaking a passing test (`repair.wrong_loop_dir_noreg`).
+  It still does not fire if the output depends on uninitialised memory or if another class's
+  repair passes every test. It fires before the classifier in either mode, and gives no false
+  fire on the other 315 programs.
+- **M02 output check (`M02_CHECK=output`).** A failing M02 diagnostic test counts only when the
+  program's output shows the index/value swap. This raises precision when named (0.872 → 0.913)
+  and cuts false alarm (0.250 → 0.188). The cost is 0.011 of macro-F1. M02 is now 4/4 right
+  when named, with recall 0.17.
+- **The two-bug lane** improves OFF_BY_ONE, OTHER_ERROR and two-bug accuracy, but lowers macro-F1
+  and raises false alarm, so it is not used. Most of the macro drop is the bank's one
+  INT_OVERFLOW program (one extra false INT_OVERFLOW answer moves its F1 from 1.00 to 0.83).
 
 ## Caveats
 

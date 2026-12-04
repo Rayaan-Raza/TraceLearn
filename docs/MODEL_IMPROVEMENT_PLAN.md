@@ -153,6 +153,14 @@ P0 comes first because every later phase is judged by its harness. P1 to P4 are 
 
 **Passing check.** The two fires are reviewed; real false alarms appear in the report; the hand-written set is frozen and scored once, with recall and false alarm committed.
 
+**Status 2026-12-05** (`MODEL_LOG.md`):
+- Done: item 2. Every candidate report has a "Rule stages" table with real fires by stage.
+- The WRONG_LOOP_DIR rule was widened so it also fires on two-bug programs. Bank v2 went from 0/11
+  to 11/11, with 0 false fires on the other programs.
+- In `fallback` mode, the two rule-only class rules now decide before the model.
+- Open: item 1 (`bl-t2-tr-223` is still the only real class-rule fire in the out-of-fold reports),
+  and items 3 to 5.
+
 ### P5. One candidate, one read, one decision
 
 **Context.** This is Gate 4 again for the improved model.
