@@ -1,0 +1,238 @@
+{
+ "items": 225,
+ "A=B": 215,
+ "per_class": {
+  "decoy:CPP_ARRAY_BOUNDS": {
+   "precision_on_agreed": 1.0,
+   "right": 2
+  },
+  "decoy:CPP_ASSIGN_VS_COMPARE": {
+   "precision_on_agreed": 1.0,
+   "right": 4
+  },
+  "decoy:CPP_INT_OVERFLOW": {
+   "precision_on_agreed": 1.0,
+   "right": 3
+  },
+  "decoy:CPP_LOOP_BOUNDARY": {
+   "precision_on_agreed": 1.0,
+   "right": 1
+  },
+  "decoy:CPP_OFF_BY_ONE": {
+   "precision_on_agreed": 1.0,
+   "right": 2
+  },
+  "decoy:CPP_RANGE_CHECK": {
+   "precision_on_agreed": 1.0,
+   "right": 1
+  },
+  "decoy:CPP_STALE_EXIT": {
+   "precision_on_agreed": 1.0,
+   "right": 3
+  },
+  "decoy:CPP_UNINITIALIZED_VAR": {
+   "precision_on_agreed": 1.0,
+   "right": 3,
+   "A!=B": 1
+  },
+  "generated:CPP_ARRAY_BOUNDS": {
+   "precision_on_agreed": 1.0,
+   "right": 14,
+   "A!=B": 1,
+   "keep": true
+  },
+  "generated:CPP_ASSIGN_VS_COMPARE": {
+   "precision_on_agreed": 1.0,
+   "right": 20,
+   "keep": true
+  },
+  "generated:CPP_INT_OVERFLOW": {
+   "precision_on_agreed": 1.0,
+   "right": 1,
+   "keep": true
+  },
+  "generated:CPP_LOOP_BOUNDARY": {
+   "precision_on_agreed": 1.0,
+   "right": 18,
+   "A!=B": 2,
+   "keep": true
+  },
+  "generated:CPP_MISSING_BASE_CASE": {
+   "precision_on_agreed": 1.0,
+   "right": 1,
+   "keep": true
+  },
+  "generated:CPP_OFF_BY_ONE": {
+   "precision_on_agreed": 0.611,
+   "wrong:CPP_LOOP_BOUNDARY": 7,
+   "right": 11,
+   "A!=B": 2,
+   "keep": false
+  },
+  "generated:CPP_OTHER_ERROR": {
+   "precision_on_agreed": 0.95,
+   "right": 19,
+   "wrong:CPP_STALE_EXIT": 1,
+   "keep": true
+  },
+  "generated:CPP_RANGE_CHECK": {
+   "precision_on_agreed": 1.0,
+   "right": 18,
+   "A!=B": 1,
+   "keep": true
+  },
+  "generated:CPP_STALE_EXIT": {
+   "precision_on_agreed": 1.0,
+   "right": 19,
+   "A!=B": 1,
+   "keep": true
+  },
+  "generated:CPP_UNINITIALIZED_VAR": {
+   "precision_on_agreed": 0.944,
+   "right": 17,
+   "wrong:CPP_OTHER_ERROR": 1,
+   "keep": true
+  },
+  "generated:CPP_WRONG_LOOP_DIR": {
+   "precision_on_agreed": 1.0,
+   "right": 9,
+   "A!=B": 2,
+   "keep": true
+  },
+  "generated:M02_INDEX_VALUE": {
+   "precision_on_agreed": 0.9,
+   "wrong:CPP_OTHER_ERROR": 2,
+   "right": 18,
+   "keep": true
+  },
+  "generated:M03_MISSING_RETURN": {
+   "precision_on_agreed": 1.0,
+   "right": 20,
+   "keep": true
+  }
+ },
+ "per_source": {
+  "decoy:CPP_ARRAY_BOUNDS:codenet_fix_pair": {
+   "precision_on_agreed": 1.0,
+   "right": 2
+  },
+  "decoy:CPP_ASSIGN_VS_COMPARE:codenet_fix_pair": {
+   "precision_on_agreed": 1.0,
+   "right": 4
+  },
+  "decoy:CPP_INT_OVERFLOW:codenet_fix_pair": {
+   "precision_on_agreed": 1.0,
+   "right": 3
+  },
+  "decoy:CPP_LOOP_BOUNDARY:codenet_fix_pair": {
+   "precision_on_agreed": 1.0,
+   "right": 1
+  },
+  "decoy:CPP_OFF_BY_ONE:codenet_fix_pair": {
+   "precision_on_agreed": 1.0,
+   "right": 2
+  },
+  "decoy:CPP_RANGE_CHECK:codenet_fix_pair": {
+   "precision_on_agreed": 1.0,
+   "right": 1
+  },
+  "decoy:CPP_STALE_EXIT:codenet_fix_pair": {
+   "precision_on_agreed": 1.0,
+   "right": 3
+  },
+  "decoy:CPP_UNINITIALIZED_VAR:codenet_fix_pair": {
+   "precision_on_agreed": 1.0,
+   "right": 3,
+   "A!=B": 1
+  },
+  "generated:CPP_ARRAY_BOUNDS:two_bug": {
+   "precision_on_agreed": 1.0,
+   "right": 14,
+   "A!=B": 1
+  },
+  "generated:CPP_ASSIGN_VS_COMPARE:template": {
+   "precision_on_agreed": 1.0,
+   "right": 10
+  },
+  "generated:CPP_ASSIGN_VS_COMPARE:two_bug": {
+   "precision_on_agreed": 1.0,
+   "right": 10
+  },
+  "generated:CPP_INT_OVERFLOW:template": {
+   "precision_on_agreed": 1.0,
+   "right": 1
+  },
+  "generated:CPP_LOOP_BOUNDARY:template": {
+   "precision_on_agreed": 1.0,
+   "right": 10
+  },
+  "generated:CPP_LOOP_BOUNDARY:two_bug": {
+   "precision_on_agreed": 1.0,
+   "right": 8,
+   "A!=B": 2
+  },
+  "generated:CPP_MISSING_BASE_CASE:two_bug": {
+   "precision_on_agreed": 1.0,
+   "right": 1
+  },
+  "generated:CPP_OFF_BY_ONE:template": {
+   "precision_on_agreed": 0.4,
+   "wrong:CPP_LOOP_BOUNDARY": 6,
+   "right": 4
+  },
+  "generated:CPP_OFF_BY_ONE:two_bug": {
+   "precision_on_agreed": 0.875,
+   "right": 7,
+   "A!=B": 2,
+   "wrong:CPP_LOOP_BOUNDARY": 1
+  },
+  "generated:CPP_OTHER_ERROR:near_miss": {
+   "precision_on_agreed": 1.0,
+   "right": 10
+  },
+  "generated:CPP_OTHER_ERROR:two_bug": {
+   "precision_on_agreed": 0.9,
+   "right": 9,
+   "wrong:CPP_STALE_EXIT": 1
+  },
+  "generated:CPP_RANGE_CHECK:template": {
+   "precision_on_agreed": 1.0,
+   "right": 15
+  },
+  "generated:CPP_RANGE_CHECK:two_bug": {
+   "precision_on_agreed": 1.0,
+   "right": 3,
+   "A!=B": 1
+  },
+  "generated:CPP_STALE_EXIT:two_bug": {
+   "precision_on_agreed": 1.0,
+   "right": 19,
+   "A!=B": 1
+  },
+  "generated:CPP_UNINITIALIZED_VAR:two_bug": {
+   "precision_on_agreed": 0.944,
+   "right": 17,
+   "wrong:CPP_OTHER_ERROR": 1
+  },
+  "generated:CPP_WRONG_LOOP_DIR:two_bug": {
+   "precision_on_agreed": 1.0,
+   "right": 9,
+   "A!=B": 2
+  },
+  "generated:M02_INDEX_VALUE:m02_m03": {
+   "precision_on_agreed": 0.9,
+   "wrong:CPP_OTHER_ERROR": 2,
+   "right": 18
+  },
+  "generated:M03_MISSING_RETURN:m02_m03": {
+   "precision_on_agreed": 1.0,
+   "right": 20
+  }
+ },
+ "dropped": [
+  [
+   "CPP_OFF_BY_ONE",
+   "template"
+  ]
+ ]
+}
