@@ -66,5 +66,6 @@
   "ref.fwd_unclassified_first",
   "ref.fwd_unclassified_all"
  ],
- "bar_min_precision": 0.8
+ "bar_min_precision": 0.8,
+ "rule_mode": "fallback"
 }

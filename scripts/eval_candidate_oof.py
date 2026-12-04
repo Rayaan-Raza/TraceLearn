@@ -46,6 +46,9 @@ A candidate is data (a JSON file):
                                   # pi_real the class frequency of the fold's real (scored-kind) training rows,
                                   # add-alpha smoothed so a class with few real rows is damped, not erased
      "add_features": [],          # features added to the served variant's list (schema 1.3 printing signals)
+     "include_prefixes": [],      # row-id prefixes taken off train_xgb_misconception.PLAIN_EXCLUDED_PREFIXES
+                                  # for this candidate: the opt-in lanes, e.g. ["stu-tb-"] (two-bug lane,
+                                  # lane name "two_bug" in lane_weight)
      "extra_rows": null,          # {"csv": "<path>", "weight": 1.0}: rows from other problems added to
                                   # every fold's training set and never scored (row_id, label,
                                   # problem_id, then features; build_codenet_verified_rows.py)
@@ -128,7 +131,7 @@ MIN_SUPPORT = 10
 DEFAULTS: dict[str, Any] = {
     "variant": "execution", "profile": None, "balance": "none", "synthetic_multiplier": 1.0,
     "synthetic_class_weight": {}, "exclude_prefixes": None, "synthetic_cap": None, "drop_features": [],
-    "drop_rule_only": False, "real_augment": None, "extra_rows": None, "split_classes": None, "add_features": [], "bar_min_precision": None, "two_stage": False, "extra_features": None,
+    "drop_rule_only": False, "real_augment": None, "include_prefixes": [], "extra_rows": None, "split_classes": None, "add_features": [], "bar_min_precision": None, "two_stage": False, "extra_features": None,
     "lane_weight": None, "prior_correction": None,
     "calibration": "served", "bars": "served", "include_dev_gold": False, "run_records": True,
     "rule_mode": "override",
@@ -190,7 +193,8 @@ def load_rows(cand: dict[str, Any], profile: str, ds: Path = DS) -> list[dict[st
             if rid not in split or split[rid][1] not in wanted:
                 continue
             m = meta[rid]
-            if profile in T.PLAIN_FAMILY and not T.plain_row_selected(rid, m):
+            if profile in T.PLAIN_FAMILY and not (T.plain_row_selected(rid, m) or (
+                    rid.startswith(tuple(cand["include_prefixes"] or ())) and rid.startswith(T.PLAIN_SYNTHETIC_PREFIXES))):
                 continue
             feats = {f: (float(rec[col[f]]) if rec[col[f]] not in ("", "nan", "NaN") else math.nan)
                      for f in header[2:]}
@@ -208,7 +212,8 @@ def load_rows(cand: dict[str, Any], profile: str, ds: Path = DS) -> list[dict[st
                 "label_confidence": float(m.get("label_confidence") or 0.6),
                 "dataset_source": m["dataset_source"],
                 "lane": ("repair_verified" if m.get("label_source") == "repair_verified"
-                         else "learned_pairs" if rid.startswith("stu-lp-") else None),
+                         else "learned_pairs" if rid.startswith("stu-lp-")
+                         else "two_bug" if rid.startswith("stu-tb-") else None),
             })
     if cand["synthetic_cap"] is not None:
         rows = cap_synthetic(rows, cand["synthetic_cap"], cand["seed"])

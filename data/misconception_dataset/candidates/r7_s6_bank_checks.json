@@ -1,0 +1,25 @@
+{
+ "name": "r7_s6_bank_checks",
+ "note": "s6 + the two bank output checks only (index/value swap, printed twice); no diagnostic-tag shares",
+ "calibration": "refit",
+ "bars": "cross_fit",
+ "run_records": true,
+ "split_classes": {
+  "CPP_OUTPUT_FORMAT": "CPP_OTHER_ERROR"
+ },
+ "add_features": [
+  "evidence.case_only",
+  "evidence.alnum_equal",
+  "evidence.expected_inside",
+  "evidence.alpha_extra",
+  "evidence.fr_fmt",
+  "source.out_stmts",
+  "source.out_text_lits",
+  "source.freopen",
+  "source.uses_cerr",
+  "bank.idx_val",
+  "bank.twice"
+ ],
+ "bar_min_precision": 0.8,
+ "rule_mode": "fallback"
+}

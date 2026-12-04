@@ -99,5 +99,6 @@
    "*": 1.0
   },
   "learned_pairs": 1.0
- }
+ },
+ "rule_mode": "fallback"
 }
