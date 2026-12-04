@@ -16,8 +16,11 @@ beats the served model by more than the spread of both (docs/MODEL_IMPROVEMENT_P
 | b5_balanced_prior1_p08 | 1367 | 0.499 ± 0.004 | 0.500 | 0.819 | 0.0714 (58/812) | cross_fit |
 | b6_balanced_prior05_p08 | 1367 | 0.497 ± 0.005 | 0.501 | 0.819 | 0.0677 (55/812) | cross_fit |
 | b7_prior1_lanes_selective_p08 | 1367 | 0.532 ± 0.005 | 0.536 | 0.806 | 0.069 (56/812) | cross_fit |
+| b7_prior1_lanes_selective_p08_fallback | 1367 | 0.536 ± 0.004 | 0.539 | 0.819 | 0.069 (56/812) | cross_fit |
 | b8_prior1_lanes_rare_only_p08 | 1367 | 0.513 ± 0.001 | 0.512 | 0.790 | 0.0727 (59/812) | cross_fit |
 | s6_split_feat_p08 | 1367 | 0.465 ± 0.003 | 0.467 | 0.793 | 0.0714 (58/812) | cross_fit |
+| s6_split_feat_p08_fallback | 1367 | 0.466 ± 0.002 | 0.464 | 0.789 | 0.0764 (62/812) | cross_fit |
+| s6_split_feat_p08_override | 1367 | 0.463 ± 0.003 | 0.463 | 0.788 | 0.0764 (62/812) | cross_fit |
 
 ## Against `s6_split_feat_p08` (paired, same real rows)
 
@@ -33,26 +36,29 @@ Macro-F1 over the classes with at least 10 real rows, candidate minus reference,
 | b5_balanced_prior1_p08 | 0.597 | -0.034 (-0.155 to -0.001) | -0.015 (-0.032 to -0.003) | worse |
 | b6_balanced_prior05_p08 | 0.599 | -0.035 (-0.158 to -0.001) | -0.013 (-0.031 to -0.001) | worse |
 | b7_prior1_lanes_selective_p08 | 0.629 | -0.008 (-0.087 to +0.010) | -0.008 (-0.022 to +0.006) | no difference shown |
+| b7_prior1_lanes_selective_p08_fallback | 0.634 | -0.002 (-0.082 to +0.021) | -0.008 (-0.022 to +0.006) | no difference shown |
 | b8_prior1_lanes_rare_only_p08 | 0.616 | -0.018 (-0.132 to +0.006) | +0.002 (-0.018 to +0.017) | no difference shown |
+| s6_split_feat_p08_fallback | 0.634 | -0.002 (-0.019 to +0.013) | +0.008 (+0.000 to +0.016) | no difference shown |
+| s6_split_feat_p08_override | 0.631 | -0.005 (-0.018 to +0.007) | +0.008 (+0.000 to +0.016) | no difference shown |
 
 ## Per class on real rows (mean of repeats)
 
 F1, the 95% interval on recall, and the real support; under 10 real rows the cell reads "not estimable". The composition column is the first candidate's training rows.
 
-| Class | Real / synthetic rows | b0_current_nolanes_p08 | b1_balanced_split_p08 | b2_balanced_lw03_p08 | b3_balanced_lw01_p08 | b4_verified_only_p08 | b5_balanced_prior1_p08 | b6_balanced_prior05_p08 | b7_prior1_lanes_selective_p08 | b8_prior1_lanes_rare_only_p08 | s6_split_feat_p08 |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| ARRAY_BOUNDS | 92 / 168 | 0.75 (R 0.57-0.76, n=92) | 0.79 (R 0.58-0.77, n=92) | 0.76 (R 0.56-0.75, n=92) | 0.79 (R 0.61-0.79, n=92) | 0.77 (R 0.56-0.75, n=92) | 0.79 (R 0.61-0.79, n=92) | 0.80 (R 0.60-0.78, n=92) | 0.75 (R 0.55-0.74, n=92) | 0.76 (R 0.63-0.81, n=92) | 0.78 (R 0.62-0.80, n=92) |
-| ASSIGN_VS_COMPARE | 1 / 629 | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) |
-| INT_OVERFLOW | 66 / 429 | 0.92 (R 0.82-0.96, n=66) | 0.86 (R 0.73-0.90, n=66) | 0.88 (R 0.74-0.92, n=66) | 0.88 (R 0.74-0.92, n=66) | 0.86 (R 0.73-0.90, n=66) | 0.87 (R 0.73-0.90, n=66) | 0.87 (R 0.73-0.90, n=66) | 0.87 (R 0.80-0.95, n=66) | 0.87 (R 0.74-0.92, n=66) | 0.92 (R 0.83-0.97, n=66) |
-| LOOP_BOUNDARY | 26 / 384 | 0.55 (R 0.32-0.68, n=26) | 0.44 (R 0.19-0.54, n=26) | 0.55 (R 0.32-0.68, n=26) | 0.55 (R 0.32-0.68, n=26) | 0.45 (R 0.19-0.54, n=26) | 0.44 (R 0.19-0.54, n=26) | 0.45 (R 0.19-0.54, n=26) | 0.55 (R 0.29-0.65, n=26) | 0.55 (R 0.29-0.65, n=26) | 0.60 (R 0.39-0.74, n=26) |
-| MISSING_BASE_CASE | 1 / 216 | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) |
-| OFF_BY_ONE | 92 / 392 | 0.50 (R 0.29-0.48, n=92) | 0.52 (R 0.29-0.48, n=92) | 0.40 (R 0.31-0.50, n=92) | 0.40 (R 0.30-0.49, n=92) | 0.53 (R 0.29-0.48, n=92) | 0.52 (R 0.29-0.48, n=92) | 0.52 (R 0.29-0.48, n=92) | 0.54 (R 0.30-0.49, n=92) | 0.49 (R 0.29-0.48, n=92) | 0.53 (R 0.29-0.48, n=92) |
-| OTHER_ERROR | 812 / 251 | 0.80 (R 0.75-0.80, n=812) | 0.74 (R 0.62-0.68, n=812) | 0.74 (R 0.62-0.69, n=812) | 0.75 (R 0.66-0.72, n=812) | 0.72 (R 0.59-0.65, n=812) | 0.82 (R 0.84-0.89, n=812) | 0.78 (R 0.72-0.78, n=812) | 0.83 (R 0.82-0.87, n=812) | 0.82 (R 0.79-0.85, n=812) | 0.82 (R 0.79-0.84, n=812) |
-| RANGE_CHECK | 27 / 349 | 0.31 (R 0.08-0.37, n=27) | 0.31 (R 0.08-0.37, n=27) | 0.31 (R 0.08-0.37, n=27) | 0.31 (R 0.08-0.37, n=27) | 0.31 (R 0.08-0.37, n=27) | 0.31 (R 0.08-0.37, n=27) | 0.31 (R 0.08-0.37, n=27) | 0.31 (R 0.08-0.37, n=27) | 0.31 (R 0.08-0.37, n=27) | 0.31 (R 0.08-0.37, n=27) |
-| STALE_EXIT | 8 / 332 | not estimable (8) | not estimable (8) | not estimable (8) | not estimable (8) | not estimable (8) | not estimable (8) | not estimable (8) | not estimable (8) | not estimable (8) | not estimable (8) |
-| UNINITIALIZED_VAR | 55 / 854 | 0.44 (R 0.20-0.44, n=55) | 0.42 (R 0.20-0.44, n=55) | 0.43 (R 0.19-0.42, n=55) | 0.37 (R 0.16-0.38, n=55) | 0.43 (R 0.20-0.44, n=55) | 0.39 (R 0.16-0.38, n=55) | 0.41 (R 0.19-0.42, n=55) | 0.49 (R 0.25-0.50, n=55) | 0.49 (R 0.25-0.50, n=55) | 0.43 (R 0.19-0.42, n=55) |
-| WRONG_LOOP_DIR | 1 / 251 | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) |
-| OUTPUT_FORMAT | 186 / 361 | 0.68 (R 0.54-0.68, n=186) | 0.67 (R 0.54-0.67, n=186) | 0.66 (R 0.54-0.67, n=186) | 0.67 (R 0.55-0.69, n=186) | 0.66 (R 0.53-0.67, n=186) | 0.64 (R 0.53-0.67, n=186) | 0.65 (R 0.53-0.66, n=186) | 0.70 (R 0.58-0.72, n=186) | 0.65 (R 0.50-0.64, n=186) | 0.73 (R 0.61-0.75, n=186) |
+| Class | Real / synthetic rows | b0_current_nolanes_p08 | b1_balanced_split_p08 | b2_balanced_lw03_p08 | b3_balanced_lw01_p08 | b4_verified_only_p08 | b5_balanced_prior1_p08 | b6_balanced_prior05_p08 | b7_prior1_lanes_selective_p08 | b7_prior1_lanes_selective_p08_fallback | b8_prior1_lanes_rare_only_p08 | s6_split_feat_p08 | s6_split_feat_p08_fallback | s6_split_feat_p08_override |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ARRAY_BOUNDS | 92 / 168 | 0.75 (R 0.57-0.76, n=92) | 0.79 (R 0.58-0.77, n=92) | 0.76 (R 0.56-0.75, n=92) | 0.79 (R 0.61-0.79, n=92) | 0.77 (R 0.56-0.75, n=92) | 0.79 (R 0.61-0.79, n=92) | 0.80 (R 0.60-0.78, n=92) | 0.75 (R 0.55-0.74, n=92) | 0.75 (R 0.54-0.73, n=92) | 0.76 (R 0.63-0.81, n=92) | 0.78 (R 0.62-0.80, n=92) | 0.76 (R 0.61-0.79, n=92) | 0.76 (R 0.61-0.79, n=92) |
+| ASSIGN_VS_COMPARE | 1 / 629 | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) |
+| INT_OVERFLOW | 66 / 429 | 0.92 (R 0.82-0.96, n=66) | 0.86 (R 0.73-0.90, n=66) | 0.88 (R 0.74-0.92, n=66) | 0.88 (R 0.74-0.92, n=66) | 0.86 (R 0.73-0.90, n=66) | 0.87 (R 0.73-0.90, n=66) | 0.87 (R 0.73-0.90, n=66) | 0.87 (R 0.80-0.95, n=66) | 0.87 (R 0.80-0.95, n=66) | 0.87 (R 0.74-0.92, n=66) | 0.92 (R 0.83-0.97, n=66) | 0.92 (R 0.83-0.97, n=66) | 0.91 (R 0.83-0.97, n=66) |
+| LOOP_BOUNDARY | 26 / 384 | 0.55 (R 0.32-0.68, n=26) | 0.44 (R 0.19-0.54, n=26) | 0.55 (R 0.32-0.68, n=26) | 0.55 (R 0.32-0.68, n=26) | 0.45 (R 0.19-0.54, n=26) | 0.44 (R 0.19-0.54, n=26) | 0.45 (R 0.19-0.54, n=26) | 0.55 (R 0.29-0.65, n=26) | 0.57 (R 0.32-0.68, n=26) | 0.55 (R 0.29-0.65, n=26) | 0.60 (R 0.39-0.74, n=26) | 0.63 (R 0.43-0.78, n=26) | 0.61 (R 0.39-0.74, n=26) |
+| MISSING_BASE_CASE | 1 / 216 | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) |
+| OFF_BY_ONE | 92 / 392 | 0.50 (R 0.29-0.48, n=92) | 0.52 (R 0.29-0.48, n=92) | 0.40 (R 0.31-0.50, n=92) | 0.40 (R 0.30-0.49, n=92) | 0.53 (R 0.29-0.48, n=92) | 0.52 (R 0.29-0.48, n=92) | 0.52 (R 0.29-0.48, n=92) | 0.54 (R 0.30-0.49, n=92) | 0.52 (R 0.28-0.47, n=92) | 0.49 (R 0.29-0.48, n=92) | 0.53 (R 0.29-0.48, n=92) | 0.51 (R 0.27-0.46, n=92) | 0.53 (R 0.29-0.48, n=92) |
+| OTHER_ERROR | 812 / 251 | 0.80 (R 0.75-0.80, n=812) | 0.74 (R 0.62-0.68, n=812) | 0.74 (R 0.62-0.69, n=812) | 0.75 (R 0.66-0.72, n=812) | 0.72 (R 0.59-0.65, n=812) | 0.82 (R 0.84-0.89, n=812) | 0.78 (R 0.72-0.78, n=812) | 0.83 (R 0.82-0.87, n=812) | 0.83 (R 0.82-0.87, n=812) | 0.82 (R 0.79-0.85, n=812) | 0.82 (R 0.79-0.84, n=812) | 0.81 (R 0.77-0.83, n=812) | 0.81 (R 0.77-0.83, n=812) |
+| RANGE_CHECK | 27 / 349 | 0.31 (R 0.08-0.37, n=27) | 0.31 (R 0.08-0.37, n=27) | 0.31 (R 0.08-0.37, n=27) | 0.31 (R 0.08-0.37, n=27) | 0.31 (R 0.08-0.37, n=27) | 0.31 (R 0.08-0.37, n=27) | 0.31 (R 0.08-0.37, n=27) | 0.31 (R 0.08-0.37, n=27) | 0.31 (R 0.08-0.37, n=27) | 0.31 (R 0.08-0.37, n=27) | 0.31 (R 0.08-0.37, n=27) | 0.31 (R 0.08-0.37, n=27) | 0.31 (R 0.08-0.37, n=27) |
+| STALE_EXIT | 8 / 332 | not estimable (8) | not estimable (8) | not estimable (8) | not estimable (8) | not estimable (8) | not estimable (8) | not estimable (8) | not estimable (8) | not estimable (8) | not estimable (8) | not estimable (8) | not estimable (8) | not estimable (8) |
+| UNINITIALIZED_VAR | 55 / 854 | 0.44 (R 0.20-0.44, n=55) | 0.42 (R 0.20-0.44, n=55) | 0.43 (R 0.19-0.42, n=55) | 0.37 (R 0.16-0.38, n=55) | 0.43 (R 0.20-0.44, n=55) | 0.39 (R 0.16-0.38, n=55) | 0.41 (R 0.19-0.42, n=55) | 0.49 (R 0.25-0.50, n=55) | 0.52 (R 0.28-0.53, n=55) | 0.49 (R 0.25-0.50, n=55) | 0.43 (R 0.19-0.42, n=55) | 0.43 (R 0.22-0.46, n=55) | 0.41 (R 0.20-0.44, n=55) |
+| WRONG_LOOP_DIR | 1 / 251 | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) | not estimable (1) |
+| OUTPUT_FORMAT | 186 / 361 | 0.68 (R 0.54-0.68, n=186) | 0.67 (R 0.54-0.67, n=186) | 0.66 (R 0.54-0.67, n=186) | 0.67 (R 0.55-0.69, n=186) | 0.66 (R 0.53-0.67, n=186) | 0.64 (R 0.53-0.67, n=186) | 0.65 (R 0.53-0.66, n=186) | 0.70 (R 0.58-0.72, n=186) | 0.69 (R 0.58-0.72, n=186) | 0.65 (R 0.50-0.64, n=186) | 0.73 (R 0.61-0.75, n=186) | 0.70 (R 0.56-0.70, n=186) | 0.70 (R 0.56-0.70, n=186) |
 
 ## Rule stages (mean of repeats)
 
@@ -82,9 +88,37 @@ F1, the 95% interval on recall, and the real support; under 10 real rows the cel
 | b7_prior1_lanes_selective_p08 | class_rule | 1 (0) | 376 (368) | bl-t2-tr-223 |
 | b7_prior1_lanes_selective_p08 | repair | 124 (112) | 1642 (1544) | cnx-00029, cnx-00047, cnx-00069, cnx-00625, cnx-00639, cnx-00737, pgx-a00032, pgx-a00085, pgx-a00364, pgx-a00432, pgx-a00716, pgx-a01056 |
 | b7_prior1_lanes_selective_p08 | narrow_repair | 26 (22) | 37 (30) | cnx-00244, cnx-00643, pgx-a00368, pgx-a01020 |
+| b7_prior1_lanes_selective_p08_fallback | class_rule | 1 (0) | 370 (366) | bl-t2-tr-223 |
+| b7_prior1_lanes_selective_p08_fallback | repair | 12 (7) | 63 (40) | cnx-00737, pgx-a00032, pgx-a00364, pgx-a00716, pgx-a01056 |
+| b7_prior1_lanes_selective_p08_fallback | narrow_repair | 18 (17) | 20 (18) | cnx-00643 |
 | b8_prior1_lanes_rare_only_p08 | class_rule | 1 (0) | 380 (375) | bl-t2-tr-223 |
 | b8_prior1_lanes_rare_only_p08 | repair | 124 (112) | 1392 (1325) | cnx-00029, cnx-00047, cnx-00069, cnx-00625, cnx-00639, cnx-00737, pgx-a00032, pgx-a00085, pgx-a00364, pgx-a00432, pgx-a00716, pgx-a01056 |
 | b8_prior1_lanes_rare_only_p08 | narrow_repair | 26 (22) | 37 (30) | cnx-00244, cnx-00643, pgx-a00368, pgx-a01020 |
 | s6_split_feat_p08 | class_rule | 1 (0) | 87 (86) | bl-t2-tr-223 |
 | s6_split_feat_p08 | repair | 124 (112) | 413 (395) | cnx-00029, cnx-00047, cnx-00069, cnx-00625, cnx-00639, cnx-00737, pgx-a00032, pgx-a00085, pgx-a00364, pgx-a00432, pgx-a00716, pgx-a01056 |
 | s6_split_feat_p08 | narrow_repair | 26 (22) | 37 (30) | cnx-00244, cnx-00643, pgx-a00368, pgx-a01020 |
+| s6_split_feat_p08_fallback | class_rule | 1 (0) | 85 (85) | bl-t2-tr-223 |
+| s6_split_feat_p08_fallback | repair | 5 (4) | 16 (15) | cnx-00047 |
+| s6_split_feat_p08_fallback | narrow_repair | 19 (16) | 12 (11) | cnx-00244, cnx-00643, pgx-a00368 |
+| s6_split_feat_p08_override | class_rule | 1 (0) | 87 (86) | bl-t2-tr-223 |
+| s6_split_feat_p08_override | repair | 124 (112) | 413 (395) | cnx-00029, cnx-00047, cnx-00069, cnx-00625, cnx-00639, cnx-00737, pgx-a00032, pgx-a00085, pgx-a00364, pgx-a00432, pgx-a00716, pgx-a01056 |
+| s6_split_feat_p08_override | narrow_repair | 26 (22) | 37 (30) | cnx-00244, cnx-00643, pgx-a00368, pgx-a01020 |
+
+## Rule stages against the classifier (mean of repeats, real rows)
+
+Rows where a stage would fire, whatever the rule mode. Under `override` the rule decides them all; under `fallback` the classifier keeps the rows where it names a class. "Model overrode" = it named a different class from the rule.
+
+| Candidate | Mode | Stage | Would fire (rule right) | Decided by rule | Model kept, same class | Model overrode (model right / rule right) | Decision right |
+|---|---|---|---|---|---|---|---|
+| b7_prior1_lanes_selective_p08 | override | class_rule | 1 (0) | 1 | 0 | 0 (0 / 0) | 0 |
+| b7_prior1_lanes_selective_p08 | override | repair | 124 (112) | 124 | 0 | 0 (0 / 0) | 112 |
+| b7_prior1_lanes_selective_p08 | override | narrow_repair | 26 (22) | 26 | 0 | 0 (0 / 0) | 22 |
+| b7_prior1_lanes_selective_p08_fallback | fallback | class_rule | 1 (0) | 1 | 0 | 0 (0 / 0) | 0 |
+| b7_prior1_lanes_selective_p08_fallback | fallback | repair | 124 (112) | 12 | 110 | 2 (1 / 1) | 112 |
+| b7_prior1_lanes_selective_p08_fallback | fallback | narrow_repair | 26 (22) | 18 | 3 | 5 (2 / 2) | 22 |
+| s6_split_feat_p08_fallback | fallback | class_rule | 1 (0) | 1 | 0 | 0 (0 / 0) | 0 |
+| s6_split_feat_p08_fallback | fallback | repair | 124 (112) | 5 | 117 | 2 (1 / 1) | 112 |
+| s6_split_feat_p08_fallback | fallback | narrow_repair | 26 (22) | 19 | 5 | 2 (1 / 1) | 22 |
+| s6_split_feat_p08_override | override | class_rule | 1 (0) | 1 | 0 | 0 (0 / 0) | 0 |
+| s6_split_feat_p08_override | override | repair | 124 (112) | 124 | 0 | 0 (0 / 0) | 112 |
+| s6_split_feat_p08_override | override | narrow_repair | 26 (22) | 26 | 0 | 0 (0 / 0) | 22 |
