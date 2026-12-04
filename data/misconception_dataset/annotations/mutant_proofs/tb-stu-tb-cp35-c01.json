@@ -1,0 +1,22 @@
+{
+ "run_id": "stu-tb-cp35-c01",
+ "seed_submission_id": "student:CP35:C",
+ "problem_id": "bank-CP35",
+ "operator": "two_bug_missing_base_case+off_by_one",
+ "label": "CPP_OTHER_ERROR",
+ "seed_sha256": "4aa6f5636b479b82",
+ "mutant_sha256": "950288960b0d6fc8ad5faa2b2155d85b879eef0eb23a563125267663094d1368",
+ "tests_passed": 1,
+ "tests_total": 7,
+ "inverse_edit": {
+  "op": "inverse_edit",
+  "before": "(base case removed) || n",
+  "after": "if (n <= 0) {\n        return 0;\n    } || n - 1",
+  "note": "MISSING_BASE_CASE: if (n <= 0) {\n        return 0;\n    } -> (base case removed) || OFF_BY_ONE: n - 1 -> n",
+  "base_sha256": "4aa6f5636b479b82",
+  "components": [
+   "CPP_MISSING_BASE_CASE",
+   "CPP_OFF_BY_ONE"
+  ]
+ }
+}

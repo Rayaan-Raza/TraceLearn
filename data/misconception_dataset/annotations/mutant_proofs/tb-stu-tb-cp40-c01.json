@@ -1,0 +1,22 @@
+{
+ "run_id": "stu-tb-cp40-c01",
+ "seed_submission_id": "student:CP40:C",
+ "problem_id": "bank-CP40",
+ "operator": "two_bug_int_overflow+uninitialized_var",
+ "label": "CPP_UNINITIALIZED_VAR",
+ "seed_sha256": "9d1d5ee6dc22eb1e",
+ "mutant_sha256": "ca888021a6f83cf5e456e2f5464cec2a63ded3e40c7f592ecef6dbb93463292c",
+ "tests_passed": 1,
+ "tests_total": 8,
+ "inverse_edit": {
+  "op": "inverse_edit",
+  "before": "int || int i;",
+  "after": "long long || int i = 0;",
+  "note": "INT_OVERFLOW: long long -> int || UNINITIALIZED_VAR: int i = 0; -> int i;",
+  "base_sha256": "9d1d5ee6dc22eb1e",
+  "components": [
+   "CPP_INT_OVERFLOW",
+   "CPP_UNINITIALIZED_VAR"
+  ]
+ }
+}

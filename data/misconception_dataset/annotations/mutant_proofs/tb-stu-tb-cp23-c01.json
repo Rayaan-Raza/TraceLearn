@@ -1,0 +1,22 @@
+{
+ "run_id": "stu-tb-cp23-c01",
+ "seed_submission_id": "student:CP23:C",
+ "problem_id": "bank-CP23",
+ "operator": "two_bug_off_by_one+wrong_loop_dir",
+ "label": "CPP_OTHER_ERROR",
+ "seed_sha256": "0223c752f0621cc4",
+ "mutant_sha256": "2057029855d0e13d8d859e40be03c11899550ccb50611c083a144b2d53a256d6",
+ "tests_passed": 2,
+ "tests_total": 7,
+ "inverse_edit": {
+  "op": "inverse_edit",
+  "before": "[i + 1] || for (int i = (n) - 1; i >= 0; i--)",
+  "after": "[i] || for (int i = 0; i < n; i++)",
+  "note": "OFF_BY_ONE: [i] -> [i + 1] || WRONG_LOOP_DIR: for (int i = 0; i < n; i++) -> for (int i = (n) - 1; i >= 0; i--)",
+  "base_sha256": "0223c752f0621cc4",
+  "components": [
+   "CPP_OFF_BY_ONE",
+   "CPP_WRONG_LOOP_DIR"
+  ]
+ }
+}

@@ -186,7 +186,7 @@ def main() -> int:
                 got = _cn_sub(src)
                 if got and got[1] in cn_user:
                     users.add(f"cn:{cn_user[got[1]]}")
-            m = re.match(r"stu-cp\d\d-([a-d])", rid)
+            m = re.match(r"stu-(?:tb-)?cp\d\d-([a-d])", rid)
             if m:
                 users.add(f"bank:{m.group(1).upper()}")
             if rid in fine:

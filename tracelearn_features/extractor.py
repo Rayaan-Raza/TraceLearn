@@ -463,4 +463,6 @@ def extract_features(
         # These need a run record, which this signature does not take: see execution.execution_blocks.
         "evidence": _nan_block("evidence"),
         "repair": _nan_block("repair"),
+        "ref": _nan_block("ref"),
+        "bank": _nan_block("bank"),
     }

@@ -6,6 +6,7 @@
     "tier0d_codenet_mutants.jsonl",
     "tier0e_bank_student_cd.jsonl",
     "tier0f_learned_pairs.jsonl",
+    "tier0g_bank_two_bug.jsonl",
     "tier1a_codestream.jsonl",
     "tier1b_progpedia.jsonl",
     "tier1c_progpedia_exec.jsonl",
@@ -31,9 +32,9 @@
     "applied": 324,
     "unknown_row_ids": []
   },
-  "n_rows_before_dedupe": 7860,
-  "n_rows": 7169,
-  "deduped": 555,
+  "n_rows_before_dedupe": 7996,
+  "n_rows": 7280,
+  "deduped": 580,
   "synthetic_dropped_from_held_out_problems": 136,
   "dedupe_threshold": 0.8,
   "dedupe_label_conflicts": [
@@ -1718,13 +1719,13 @@
     "PROGPEDIA": 1200,
     "CODENET": 3742,
     "CS1": 88,
-    "SYNTHETIC": 1765
+    "SYNTHETIC": 1876
   },
   "per_split": {
     "test_iid": 25,
     "test": 672,
     "dev_gold": 206,
-    "train": 6266
+    "train": 6377
   },
   "feature_availability": {
     "static": {
@@ -1774,7 +1775,7 @@
       "CODESTREAM": 0.094,
       "CS1": 1.0,
       "PROGPEDIA": 1.0,
-      "SYNTHETIC": 0.02
+      "SYNTHETIC": 0.019
     },
     "source": {
       "CODENET": 1.0,
@@ -1788,24 +1789,38 @@
       "CODESTREAM": 0.984,
       "CS1": 1.0,
       "PROGPEDIA": 0.986,
-      "SYNTHETIC": 0.859
+      "SYNTHETIC": 0.868
     },
     "repair": {
       "CODENET": 1.0,
       "CODESTREAM": 0.984,
       "CS1": 1.0,
       "PROGPEDIA": 0.967,
-      "SYNTHETIC": 0.859
+      "SYNTHETIC": 0.868
+    },
+    "ref": {
+      "CODENET": 0.811,
+      "CODESTREAM": 0.936,
+      "CS1": 0.0,
+      "PROGPEDIA": 0.982,
+      "SYNTHETIC": 0.558
+    },
+    "bank": {
+      "CODENET": 0.0,
+      "CODESTREAM": 0.0,
+      "CS1": 0.0,
+      "PROGPEDIA": 0.0,
+      "SYNTHETIC": 0.372
     }
   },
   "execution_evidence": {
     "present": true,
-    "records": 7106,
-    "rows_with_evidence": 6898
+    "records": 7242,
+    "rows_with_evidence": 7009
   },
   "g1": {
     "ok": true,
-    "n_rows": 7860
+    "n_rows": 7996
   },
   "g7": {
     "cluster_split_conflicts": 0,
@@ -1822,7 +1837,7 @@
     "comparison": "train_vs_test",
     "gate_scope": "plan G7's PSI<0.2 gate is specced for train/val (same pool) and is evaluated at training time (T9); this train-vs-test probe is informational — violations here reflect pool asymmetry (frozen CodeStream-only test) and require team review before G3, not a merge abort",
     "threshold": 0.2,
-    "n_features_checked": 238,
+    "n_features_checked": 290,
     "max": 16.7691,
     "worst_feature": "context.statement_length",
     "violations": [
@@ -1840,7 +1855,7 @@
       },
       {
         "feature": "evidence.n",
-        "psi": 8.9012
+        "psi": 9.512
       },
       {
         "feature": "cpg.max_depth",
@@ -1848,87 +1863,91 @@
       },
       {
         "feature": "tests.total",
-        "psi": 2.1885
+        "psi": 2.2626
       },
       {
         "feature": "static.if_count",
-        "psi": 1.4806
-      },
-      {
-        "feature": "evidence.exp_tok_log",
-        "psi": 1.3089
-      },
-      {
-        "feature": "static.string_literal_count",
-        "psi": 1.2873
-      },
-      {
-        "feature": "source.if_strict",
-        "psi": 1.2853
-      },
-      {
-        "feature": "static.unique_token_ratio",
-        "psi": 1.2605
+        "psi": 1.4716
       },
       {
         "feature": "evidence.sa_past_max_log",
-        "psi": 1.2561
-      },
-      {
-        "feature": "repair.n_fix_all",
-        "psi": 1.2487
+        "psi": 1.3449
       },
       {
         "feature": "source.arr_fixed_max_log",
-        "psi": 1.2441
+        "psi": 1.3242
+      },
+      {
+        "feature": "evidence.exp_tok_log",
+        "psi": 1.3065
+      },
+      {
+        "feature": "source.if_strict",
+        "psi": 1.3012
+      },
+      {
+        "feature": "static.string_literal_count",
+        "psi": 1.2953
       },
       {
         "feature": "source.arr_fixed_min_log",
-        "psi": 1.2333
+        "psi": 1.2601
+      },
+      {
+        "feature": "static.unique_token_ratio",
+        "psi": 1.2533
       },
       {
         "feature": "static.loop_count",
-        "psi": 1.1949
+        "psi": 1.2153
+      },
+      {
+        "feature": "repair.n_fix_all",
+        "psi": 1.2135
       },
       {
         "feature": "cpg.loop_count",
-        "psi": 1.1902
+        "psi": 1.2107
       },
       {
         "feature": "source.out_stmts",
-        "psi": 1.1888
+        "psi": 1.2006
       },
       {
         "feature": "tests.first_fail_numeric_diff",
         "psi": 1.1682
       },
       {
+        "feature": "ref.hunks_log",
+        "psi": 1.1527
+      },
+      {
         "feature": "static.function_count",
-        "psi": 1.0474
+        "psi": 1.0501
       },
       {
         "feature": "source.else_if",
-        "psi": 0.982
-      },
-      {
-        "feature": "semantics.increment",
-        "psi": 0.9623
+        "psi": 0.9923
       },
       {
         "feature": "warnings.other",
-        "psi": 0.9565
+        "psi": 0.9745
+      },
+      {
+        "feature": "semantics.increment",
+        "psi": 0.9711
       },
       {
         "feature": "static.token_count",
-        "psi": 0.9445
+        "psi": 0.943
       },
       {
         "feature": "cpg.function_count",
-        "psi": 0.9009
+        "psi": 0.9001
       },
       {
         "feature": "static.loc",
-        "psi": 0.8389
+        "psi": 0.8485
       },
       {
         "feature": "runtime.signal",
@@ -1936,23 +1955,23 @@
       },
       {
         "feature": "warnings.total",
-        "psi": 0.8159
-      },
-      {
-        "feature": "source.lp_lt",
-        "psi": 0.805
+        "psi": 0.8282
       },
       {
         "feature": "static.sloc",
-        "psi": 0.7984
+        "psi": 0.8217
+      },
+      {
+        "feature": "source.lp_lt",
+        "psi": 0.8176
       },
       {
         "feature": "static.numeric_literal_count",
-        "psi": 0.7195
+        "psi": 0.7561
       },
       {
         "feature": "repair.n_fix_first",
-        "psi": 0.6671
+        "psi": 0.6598
       },
       {
         "feature": "context.sample_test_count",
@@ -1963,36 +1982,36 @@
         "psi": 0.6361
       },
       {
-        "feature": "static.max_indent_depth",
-        "psi": 0.6132
+        "feature": "source.plus1",
+        "psi": 0.6128
       },
       {
-        "feature": "source.plus1",
-        "psi": 0.6052
+        "feature": "static.max_indent_depth",
+        "psi": 0.6086
       },
       {
         "feature": "source.if_eq",
-        "psi": 0.5882
+        "psi": 0.5947
       },
       {
         "feature": "evidence.maxd_log",
-        "psi": 0.5135
+        "psi": 0.5159
       },
       {
         "feature": "source.mult_ident",
-        "psi": 0.4927
+        "psi": 0.5032
       },
       {
         "feature": "source.lp_wrong_idx",
-        "psi": 0.4453
+        "psi": 0.4513
       },
       {
         "feature": "static.return_count",
-        "psi": 0.4188
+        "psi": 0.4182
       },
       {
         "feature": "source.minus1",
-        "psi": 0.3913
+        "psi": 0.392
       },
       {
         "feature": "cpg.array_write_oob_count",
@@ -2000,23 +2019,23 @@
       },
       {
         "feature": "static.max_line_length",
-        "psi": 0.3329
+        "psi": 0.3556
       },
       {
         "feature": "source.if_and",
-        "psi": 0.3238
+        "psi": 0.3283
       },
       {
         "feature": "semantics.index_is_bound",
-        "psi": 0.3083
+        "psi": 0.3145
       },
       {
         "feature": "cpg.comparison_count",
-        "psi": 0.3001
+        "psi": 0.2905
       },
       {
         "feature": "source.accum",
-        "psi": 0.2811
+        "psi": 0.2763
       },
       {
         "feature": "tests.first_fail_index",
@@ -2024,11 +2043,15 @@
       },
       {
         "feature": "tests.failed",
-        "psi": 0.2356
+        "psi": 0.2214
+      },
+      {
+        "feature": "ref.sim",
+        "psi": 0.2112
       },
       {
         "feature": "tests.pass_rate",
-        "psi": 0.217
+        "psi": 0.2009
       }
     ]
   }
