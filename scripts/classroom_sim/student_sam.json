@@ -1,0 +1,230 @@
+{
+ "student": "sam",
+ "attempts": [
+  {
+   "seq": 1,
+   "problem": "CP07",
+   "attempt": 1,
+   "label": "CPP_MISSING_BASE_CASE",
+   "note": "The base case only stops at n == 1, so factorial(0) keeps recursing into negative numbers and never stops.",
+   "code": "#include <iostream>\nusing namespace std;\n\nlong long factorial(int n) {\n    if (n == 1) return 1;\n    return n * factorial(n - 1);\n}\n\nint main() {\n    int n;\n    cin >> n;\n    cout << factorial(n) << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nlong long factorial(int n) {\n    if (n <= 1) return 1;\n    return n * factorial(n - 1);\n}\n\nint main() {\n    int n;\n    cin >> n;\n    cout << factorial(n) << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 2,
+   "problem": "CP07",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nlong long factorial(int n) {\n    if (n <= 1) return 1;\n    return n * factorial(n - 1);\n}\n\nint main() {\n    int n;\n    cin >> n;\n    cout << factorial(n) << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 3,
+   "problem": "CP36",
+   "attempt": 1,
+   "label": "CPP_STALE_EXIT",
+   "note": "The loop tests n but the body only stores n/2 in a new variable, so n never shrinks and the loop runs forever for n > 0.",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n    int steps = 0;\n    while (n > 0) {\n        int half = n / 2;\n        steps++;\n    }\n    cout << steps << \"\\n\";\n    return 0;\n}\n",
+   "fixed_code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n    int steps = 0;\n    while (n > 0) {\n        n = n / 2;\n        steps++;\n    }\n    cout << steps << \"\\n\";\n    return 0;\n}\n"
+  },
+  {
+   "seq": 4,
+   "problem": "CP36",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n    int steps = 0;\n    while (n > 0) {\n        n = n / 2;\n        steps++;\n    }\n    cout << steps << \"\\n\";\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 5,
+   "problem": "CP09",
+   "attempt": 1,
+   "label": "CPP_INT_OVERFLOW",
+   "note": "The sum and i*i are int, so for large n the sum of squares goes past the int limit and wraps.",
+   "code": "#include <cstdio>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    int sum = 0;\n    for (int i = 0; i < n; i++) {\n        sum += i * i;\n    }\n    printf(\"%d\\n\", sum);\n    return 0;\n}\n",
+   "fixed_code": "#include <cstdio>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    long long sum = 0;\n    for (long long i = 0; i < n; i++) {\n        sum += i * i;\n    }\n    printf(\"%lld\\n\", sum);\n    return 0;\n}\n"
+  },
+  {
+   "seq": 6,
+   "problem": "CP09",
+   "attempt": 2,
+   "label": "CPP_INT_OVERFLOW",
+   "note": "The sum is long long now but i * i is still computed in int, which overflows once i passes about 46340.",
+   "code": "#include <cstdio>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    long long sum = 0;\n    // sum of squares 0..n-1\n    for (int i = 0; i < n; i++) {\n        sum += i * i;\n    }\n    printf(\"%lld\\n\", sum);\n    return 0;\n}\n",
+   "fixed_code": "#include <cstdio>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    long long sum = 0;\n    // sum of squares 0..n-1\n    for (int i = 0; i < n; i++) {\n        sum += (long long)i * i;\n    }\n    printf(\"%lld\\n\", sum);\n    return 0;\n}\n"
+  },
+  {
+   "seq": 7,
+   "problem": "CP09",
+   "attempt": 3,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <cstdio>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n    long long sum = 0;\n    // sum of squares 0..n-1\n    for (int i = 0; i < n; i++) {\n        sum += 1LL * i * i;\n    }\n    printf(\"%lld\\n\", sum);\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 8,
+   "problem": "CP01",
+   "attempt": 1,
+   "label": "CPP_LOOP_BOUNDARY",
+   "note": "The loop uses i <= n so it also adds n, but the bound is exclusive.",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main()\n{\n    int n;\n    cin >> n;\n    int total = 0;\n    for (int i = 0; i <= n; i++)\n        total += i;\n    cout << total << endl;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main()\n{\n    int n;\n    cin >> n;\n    int total = 0;\n    for (int i = 0; i < n; i++)\n        total += i;\n    cout << total << endl;\n}\n"
+  },
+  {
+   "seq": 9,
+   "problem": "CP33",
+   "attempt": 1,
+   "label": "CPP_MISSING_BASE_CASE",
+   "note": "The recursive call happens before the n <= 0 check, so the base case is never reached and the recursion never ends.",
+   "code": "#include <iostream>\nusing namespace std;\n\nlong long sum_to(int n) {\n    long long rest = sum_to(n - 1);\n    if (n <= 0) {\n        return 0;\n    }\n    return n + rest;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    cout << sum_to(n) << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nlong long sum_to(int n) {\n    if (n <= 0) {\n        return 0;\n    }\n    long long rest = sum_to(n - 1);\n    return n + rest;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    cout << sum_to(n) << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 10,
+   "problem": "CP33",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nlong long sum_to(int n) {\n    if (n <= 0) return 0;\n    return n + sum_to(n - 1);\n}\n\nint main() {\n    int n;\n    cin >> n;\n    cout << sum_to(n) << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 11,
+   "problem": "CP38",
+   "attempt": 1,
+   "label": "CPP_STALE_EXIT",
+   "note": "x is read once before the loop and never read again inside it, so the loop never sees the -1 and runs forever.",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x;\n    int count = 0, sum = 0;\n    cin >> x;\n    while (x != -1) {\n        count++;\n        sum += x;\n    }\n    cout << count << \" \" << sum << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x;\n    int count = 0, sum = 0;\n    cin >> x;\n    while (x != -1) {\n        count++;\n        sum += x;\n        cin >> x;\n    }\n    cout << count << \" \" << sum << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 12,
+   "problem": "CP38",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x;\n    int count = 0, sum = 0;\n    while (cin >> x && x != -1) {\n        count++;\n        sum += x;\n    }\n    cout << count << \" \" << sum << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 13,
+   "problem": "CP34",
+   "attempt": 1,
+   "label": "CPP_INT_OVERFLOW",
+   "note": "power returns int, so results like 10^18 are far beyond the int range and overflow.",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint power(int base, int exponent) {\n    if (exponent == 0) return 1;\n    return base * power(base, exponent - 1);\n}\n\nint main() {\n    int b, e;\n    cin >> b >> e;\n    cout << power(b, e) << endl;\n}\n",
+   "fixed_code": "#include <bits/stdc++.h>\nusing namespace std;\n\nlong long power(int base, int exponent) {\n    if (exponent == 0) return 1;\n    return base * power(base, exponent - 1);\n}\n\nint main() {\n    int b, e;\n    cin >> b >> e;\n    cout << power(b, e) << endl;\n}\n"
+  },
+  {
+   "seq": 14,
+   "problem": "CP34",
+   "attempt": 2,
+   "label": "CPP_MISSING_BASE_CASE",
+   "note": "The only stop is exponent == 1, so an exponent of 0 goes to -1, -2, ... and never reaches a base case.",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nlong long power(long long base, int exponent) {\n    if (exponent == 1) return base;\n    return base * power(base, exponent - 1);\n}\n\nint main() {\n    long long b;\n    int e;\n    cin >> b >> e;\n    cout << power(b, e) << endl;\n}\n",
+   "fixed_code": "#include <bits/stdc++.h>\nusing namespace std;\n\nlong long power(long long base, int exponent) {\n    if (exponent == 0) return 1;\n    return base * power(base, exponent - 1);\n}\n\nint main() {\n    long long b;\n    int e;\n    cin >> b >> e;\n    cout << power(b, e) << endl;\n}\n"
+  },
+  {
+   "seq": 15,
+   "problem": "CP05",
+   "attempt": 1,
+   "label": "CPP_RANGE_CHECK",
+   "note": "The lower test uses x > 1, so x = 1 prints OUT even though the range is closed.",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x;\n    cin >> x;\n    if (x > 1 && x <= 10) {\n        cout << \"IN\" << endl;\n    } else {\n        cout << \"OUT\" << endl;\n    }\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x;\n    cin >> x;\n    if (x >= 1 && x <= 10) {\n        cout << \"IN\" << endl;\n    } else {\n        cout << \"OUT\" << endl;\n    }\n    return 0;\n}\n"
+  },
+  {
+   "seq": 16,
+   "problem": "CP29",
+   "attempt": 1,
+   "label": "CPP_ASSIGN_VS_COMPARE",
+   "note": "if (x = 0) assigns 0 to x instead of comparing, so the ZERO branch never runs and every input prints NEGATIVE.",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x;\n    cin >> x;\n    if (x = 0)\n        cout << \"ZERO\" << endl;\n    else if (x > 0)\n        cout << \"POSITIVE\" << endl;\n    else\n        cout << \"NEGATIVE\" << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x;\n    cin >> x;\n    if (x == 0)\n        cout << \"ZERO\" << endl;\n    else if (x > 0)\n        cout << \"POSITIVE\" << endl;\n    else\n        cout << \"NEGATIVE\" << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 17,
+   "problem": "CP20",
+   "attempt": 1,
+   "label": "CPP_STALE_EXIT",
+   "note": "The loop checks b != 0 but b is never given the remainder, so b never changes and the loop does not end.",
+   "code": "#include <iostream>\nusing namespace std;\n\nint gcd(int a, int b) {\n    // euclid\n    while (b != 0) {\n        int r = a % b;\n        a = b;\n    }\n    return a;\n}\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << gcd(a, b) + 1 << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint gcd(int a, int b) {\n    // euclid\n    while (b != 0) {\n        int r = a % b;\n        a = b;\n        b = r;\n    }\n    return a;\n}\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << gcd(a, b) + 1 << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 18,
+   "problem": "CP20",
+   "attempt": 2,
+   "label": "M03_MISSING_RETURN",
+   "note": "gcd prints its result inside the function as well as returning it, so an extra line with the plain gcd appears before the expected answer.",
+   "code": "#include <iostream>\nusing namespace std;\n\nint gcd(int a, int b) {\n    while (b != 0) {\n        int r = a % b;\n        a = b;\n        b = r;\n    }\n    cout << a << endl;\n    return a;\n}\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << gcd(a, b) + 1 << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint gcd(int a, int b) {\n    while (b != 0) {\n        int r = a % b;\n        a = b;\n        b = r;\n    }\n    return a;\n}\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << gcd(a, b) + 1 << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 19,
+   "problem": "CP35",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "The n <= 0 base case returns 1 instead of 0, so the whole series is shifted (fib(0) prints 1, fib(10) prints 89).",
+   "code": "#include <iostream>\nusing namespace std;\n\nint fib(int n) {\n    if (n <= 0) return 1;\n    if (n == 1) return 1;\n    return fib(n - 1) + fib(n - 2);\n}\n\nint main() {\n    int n;\n    cin >> n;\n    cout << fib(n) << endl;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint fib(int n) {\n    if (n <= 0) return 0;\n    if (n == 1) return 1;\n    return fib(n - 1) + fib(n - 2);\n}\n\nint main() {\n    int n;\n    cin >> n;\n    cout << fib(n) << endl;\n}\n"
+  },
+  {
+   "seq": 20,
+   "problem": "CP37",
+   "attempt": 1,
+   "label": "CPP_OFF_BY_ONE",
+   "note": "It prints i + 1, a 1-based position, but positions are 0-based.",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) cin >> v[i];\n    int t;\n    cin >> t;\n    for (int i = n - 1; i >= 0; i--) {\n        if (v[i] == t) {\n            cout << i + 1 << endl;\n            return 0;\n        }\n    }\n    cout << \"NOT FOUND\" << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) cin >> v[i];\n    int t;\n    cin >> t;\n    for (int i = n - 1; i >= 0; i--) {\n        if (v[i] == t) {\n            cout << i << endl;\n            return 0;\n        }\n    }\n    cout << \"NOT FOUND\" << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 21,
+   "problem": "CP37",
+   "attempt": 2,
+   "label": "OTHER_ERROR",
+   "note": "The absent case prints Not Found instead of NOT FOUND, so the output does not match.",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) cin >> v[i];\n    int t;\n    cin >> t;\n    for (int i = n - 1; i >= 0; i--) {\n        if (v[i] == t) {\n            cout << i << endl;\n            return 0;\n        }\n    }\n    cout << \"Not Found\" << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) cin >> v[i];\n    int t;\n    cin >> t;\n    for (int i = n - 1; i >= 0; i--) {\n        if (v[i] == t) {\n            cout << i << endl;\n            return 0;\n        }\n    }\n    cout << \"NOT FOUND\" << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 22,
+   "problem": "CP13",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "It ignores the distinct requirement and takes the second-to-last sorted value, so a repeated maximum gives the wrong answer.",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<long long> a(n);\n    for (auto &x : a) cin >> x;\n    sort(a.begin(), a.end());\n    if (n < 2) {\n        cout << \"NONE\" << endl;\n        return 0;\n    }\n    cout << a[n - 2] << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<long long> a(n);\n    for (auto &x : a) cin >> x;\n    sort(a.begin(), a.end());\n    a.erase(unique(a.begin(), a.end()), a.end());\n    n = a.size();\n    if (n < 2) {\n        cout << \"NONE\" << endl;\n        return 0;\n    }\n    cout << a[n - 2] << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 23,
+   "problem": "CP02",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "The maximum starts at 0, so when every value is negative it prints 0 instead of the largest value.",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    if (n == 0) {\n        cout << \"NONE\" << endl;\n        return 0;\n    }\n    int mx = 0;\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        if (x > mx) mx = x;\n    }\n    cout << mx << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    if (n == 0) {\n        cout << \"NONE\" << endl;\n        return 0;\n    }\n    int mx = -1000001;\n    for (int i = 0; i < n; i++) {\n        int x;\n        cin >> x;\n        if (x > mx) mx = x;\n    }\n    cout << mx << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 24,
+   "problem": "CP30",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "cin >> s stops at the first space, so lines with spaces are measured too short.",
+   "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s;\n    cin >> s;\n    if (s.length() >= 8)\n        cout << \"OK\" << endl;\n    else\n        cout << \"TOO SHORT\" << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s;\n    getline(cin, s);\n    if (s.length() >= 8)\n        cout << \"OK\" << endl;\n    else\n        cout << \"TOO SHORT\" << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 25,
+   "problem": "CP20",
+   "attempt": 3,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nint gcd(int a, int b) {\n    while (b != 0) {\n        int r = a % b;\n        a = b;\n        b = r;\n    }\n    return a;\n}\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << gcd(a, b) + 1 << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  }
+ ]
+}
