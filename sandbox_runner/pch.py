@@ -13,6 +13,7 @@ from __future__ import annotations
 import fcntl
 import hashlib
 import os
+import resource
 import shutil
 import subprocess
 import tempfile
@@ -20,6 +21,16 @@ import tempfile
 # Under /tmp, not $HOME: compiles run as uid 65534, which must read the PCH.
 CACHE_ROOT = os.environ.get(
     "SANDBOX_PCH_DIR", os.path.join(tempfile.gettempdir(), f"sandbox_runner_pch_{os.geteuid()}"))
+
+# A .gch is 100-120 MB. Under a smaller RLIMIT_FSIZE (the backend's run-record worker runs with a
+# 64 MB cap) the compiler is killed by SIGXFSZ part-way through: the build fails every time, costs
+# seconds per submission, and on WSL each kill leaves a ~300 MB crash dump on the Windows drive.
+MIN_FSIZE_FOR_BUILD = 512 * 1024 * 1024
+
+
+def _can_write_pch() -> bool:
+    soft, _ = resource.getrlimit(resource.RLIMIT_FSIZE)
+    return soft == resource.RLIM_INFINITY or soft >= MIN_FSIZE_FOR_BUILD
 
 
 def _find_header() -> str | None:
@@ -44,6 +55,8 @@ def pch_include_dir(std: str, flags: list[str]) -> str | None:
     gch = os.path.join(d, "bits", "stdc++.h.gch")
     if os.path.exists(gch):
         return d
+    if not _can_write_pch():
+        return None  # use a PCH built elsewhere, never build one that cannot be written
     try:
         os.makedirs(os.path.join(d, "bits"), exist_ok=True)
         with open(os.path.join(d, ".lock"), "w") as lock:

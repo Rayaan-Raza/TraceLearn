@@ -50,7 +50,7 @@ Model 8860b506 in all of them.
 
 ```
 git worktree add --detach ../tl-before e344590
-sh scripts/classroom_sim/replay.sh ../tl-before . ../classroom_runs   # WSL; about 2-3 hours
+sh scripts/classroom_sim/replay.sh ../tl-before . ../classroom_runs   # WSL; about 1.5 hours
 python scripts/classroom_sim/score.py <run dir> before after rules --out reports/classroom_replay.md
 ```
 
@@ -96,6 +96,70 @@ unbiased view.
    is tuned on the result. A change it suggests is checked on bank v2 and the real-row guard
    (EVAL_PROTOCOL section 5), not on this cohort.
 
-## Results
+## Results (step 1, 2026-12-05)
 
-Pending. The first replay (2026-12-05) stopped after about 30 of 174 attempts per run, when WSL shut down. A run cannot resume part-way, because learner memory depends on submission order. It has to be rerun in full.
+All three runs finished all 174 attempts. Full tables: `reports/classroom_replay.md`. These are
+agreement with the author agents' labels on agent-written programs, not accuracy.
+
+| Run | Right name on bugs | Precision of named calls | Accuses an OTHER failure | Accuses a correct program |
+|---|---:|---:|---:|---:|
+| before | 76/92 = 0.83 | 76/100 = 0.76 | 13/37 | 0/45 |
+| **after** | **76/92 = 0.83** | **76/93 = 0.82** | **8/37** | 0/45 |
+| rules only | 34/92 = 0.37 | 34/76 = 0.45 | 18/37 | 0/45 |
+
+The same holds without the 18 attempts within 0.8 similarity of a training program (10 of them
+bugs): after 67/82 right, precision 0.81; before 67/82, 0.74.
+
+**What changed, before to after.** The same bugs are named right, and five fewer OTHER failures are
+blamed on a misconception. 14 attempts changed:
+- **6 now right:** OTHER failures that before named (M02 twice, RANGE_CHECK twice, LOOP_BOUNDARY,
+  MISSING_BASE_CASE) are now UNCERTAIN.
+- **1 now wrong:** an OTHER failure on CP25 is now named RANGE_CHECK.
+- **7 wrong either way:**
+  - the M02 bug on CP08, for four students, moves from OFF_BY_ONE to STALE_EXIT;
+  - two OFF_BY_ONE bugs (CP13, CP11) go from a wrong name to UNCERTAIN;
+  - one OFF_BY_ONE on CP22 moves from LOOP_BOUNDARY to ARRAY_BOUNDS.
+
+The model decided all 14 of them.
+
+**Learner memory.** Both runs track 54 of the 58 real misconceptions. After marks fewer repeated
+misconceptions PERSISTENT (10/19 against 13/19), but each of the three it loses was built on a wrong
+call in before:
+- ravi's M02 and sam's MISSING_BASE_CASE became PERSISTENT only when an OTHER failure was blamed on them;
+- lina's OFF_BY_ONE was first entered from an M02 bug named OFF_BY_ONE.
+
+After has two more false entries (8 against 6): the CP08 M02 bugs named STALE_EXIT.
+
+**Against the targets of 2026-12-05:**
+- **OTHER failures named:** 13/37 before, 8/37 after (November: 9/35).
+- **WRONG_LOOP_DIR:** 4/6 in both runs (November: 1/6).
+  - All four hits are on CP11, decided by the narrow repair check.
+  - The two misses (CP21, CP37) are UNCERTAIN in both runs: the widened class rule does not fire
+    on them.
+- **M02 is the weak class:** 3/7 in both runs. Its CP08 bugs are now named STALE_EXIT, which is the
+  next thing to look at.
+
+**Model against rules.** Rules alone name 34 of 92 bugs right and blame 18 of 37 OTHER failures. The
+execution path (model and repair checks, both off in this run) is needed for INT_OVERFLOW,
+OFF_BY_ONE, UNINITIALIZED_VAR and WRONG_LOOP_DIR (0 right with rules alone). The rules are better only on MISSING_BASE_CASE (4/5 against 2/5) and ARRAY_BOUNDS (1/1).
+
+**Time.** Median 11.5 s per submission with the model, 1.4 s with rules alone. Both systems take
+the same time.
+
+### Run notes
+
+The first two attempts died part-way, at about 30 and about 108 attempts, because the C: drive
+filled up. The cause was a sandbox bug.
+- **The bug.** The run-record worker runs under a 64 MB file-size limit, and on each submission it
+  tried to build the precompiled `<bits/stdc++.h>` (100-120 MB). The compiler was killed by SIGXFSZ
+  every time. Results were unaffected, because the compile falls back to the plain header, but
+  submissions were slower. Under WSL, every kill also left a ~300 MB crash dump in
+  `%LOCALAPPDATA%\Temp\wsl-crashes`.
+- **The fix.** `sandbox_runner/pch.py` no longer builds a PCH under a file-size limit below 512 MB;
+  a PCH built elsewhere is still used.
+- **This run.** The two checkouts under test were left as they were. Instead, the PCH cache was
+  warmed before the run, by running a few attempts with the limits off in the same WSL session.
+  This changes speed only.
+
+On Windows, keep the laptop on power. Standby pauses WSL, and on battery Windows can enter standby
+even when sleep is blocked.
