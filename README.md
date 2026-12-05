@@ -1007,6 +1007,7 @@ The team obeys these rules:
 | [`docs/LEARNER_STATE_RULES.md`](docs/LEARNER_STATE_RULES.md) | Rules for `NEW` and `PERSISTENT`, and the state changes |
 | [`docs/EXPERIMENT.md`](docs/EXPERIMENT.md) | Fixed weights and the holdout policy |
 | [`docs/MISCONCEPTION_COVERAGE_MATRIX.md`](docs/MISCONCEPTION_COVERAGE_MATRIX.md) | Coverage requirement for each misconception |
+| [`docs/CLASSROOM_SIM.md`](docs/CLASSROOM_SIM.md) | Simulated classroom: agent-written students submitted through the real backend, before against after |
 | [`docs/CPP_MISCONCEPTION_TEST_PLAN.md`](docs/CPP_MISCONCEPTION_TEST_PLAN.md) | Test design rules for each C++ misconception |
 | [`docs/CPP_DIAGNOSTIC_BANK_METHOD.md`](docs/CPP_DIAGNOSTIC_BANK_METHOD.md) | How the team built the 40-problem bank, and how you add a problem |
 | [`docs/PROBLEM_VERIFICATION_REPORT.md`](docs/PROBLEM_VERIFICATION_REPORT.md) | Compilation logs, test assertions, memory metrics |

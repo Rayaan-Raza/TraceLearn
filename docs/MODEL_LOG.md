@@ -21,6 +21,34 @@ measured at the time. Where an entry and the report disagree, the report is curr
 
 ---
 
+## 2026-12-05: simulated classroom, before against after (no model change)
+
+Agent-written students were submitted through the real backend, comparing the system served before
+2026-12-05 (`e344590`) with the one served after (the entry below). Full method and tables:
+[`CLASSROOM_SIM.md`](CLASSROOM_SIM.md). These numbers are agreement with the authors' labels on
+agent-written programs, not accuracy.
+
+**Replay of the November classroom** (174 attempts):
+
+| Run | Right name on bugs | Precision of named calls | OTHER failures accused | Correct programs accused |
+|---|---:|---:|---:|---:|
+| before | 76/92 | 0.76 | 13/37 | 0/45 |
+| after | 76/92 | 0.82 | 8/37 | 0/45 |
+| rules only | 34/92 | 0.45 | 18/37 | 0/45 |
+
+**The weak spots stay:**
+- M02 is right on 3 of 7; its CP08 bugs are now named STALE_EXIT.
+- WRONG_LOOP_DIR is right on 4 of 6.
+
+**A fresh cohort** of six student agents (150 attempts, blind label check 108/108, frozen by
+sha256) is run once. Its results are in `CLASSROOM_SIM.md`.
+
+**Sandbox fix.** The run also found a sandbox bug: the run-record worker tried to build the
+precompiled `<bits/stdc++.h>` under its 64 MB file-size cap on every submission, and the compiler
+was killed each time. `sandbox_runner/pch.py` no longer builds a PCH under a small cap.
+
+---
+
 ## 2026-12-05: model-first runtime served, WRONG_LOOP_DIR rule widened, M02 output check (model files unchanged, 8860b506)
 
 The owner chose model-first ("the model predicts the misconception and rules are as fallback").

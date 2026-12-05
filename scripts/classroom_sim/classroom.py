@@ -1,7 +1,7 @@
 """Run the simulated classroom through the real backend, in submission order per student.
 
     # from the root of the checkout whose code is being run (its backend, model and defaults):
-    python3 <this repo>/scripts/classroom_sim/classroom.py NAME OUT.jsonl [--rules-only] [--limit=N]
+    python3 <this repo>/scripts/classroom_sim/classroom.py NAME OUT.jsonl [--rules-only] [--limit=N] [--attempts=VERIFIED.json]
 
 Each attempt in `verified.json` (written by `verify.py`) is submitted with
 `SubmissionService.run_and_analyze` on a fresh SQLite database, with the checkout's own production
@@ -39,7 +39,8 @@ init_db()
 db = SessionLocal()
 run_seed(db)
 db.commit()
-attempts = [a for a in json.load(open(HERE / "verified.json", encoding="utf8")) if a["verdict"] == "ok"]
+src = next((x.split("=", 1)[1] for x in sys.argv[3:] if x.startswith("--attempts=")), HERE / "verified.json")
+attempts = [a for a in json.load(open(src, encoding="utf8")) if a["verdict"] == "ok" and not a.get("excluded")]
 limit = next((int(x.split("=", 1)[1]) for x in sys.argv[3:] if x.startswith("--limit=")), None)   # smoke runs
 if limit:
     attempts = sorted(attempts, key=lambda a: (a["student"], a["seq"]))[:limit]

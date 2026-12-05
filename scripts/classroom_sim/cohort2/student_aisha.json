@@ -1,0 +1,230 @@
+{
+ "student": "aisha",
+ "attempts": [
+  {
+   "seq": 1,
+   "problem": "CP01",
+   "attempt": 1,
+   "label": "CPP_LOOP_BOUNDARY",
+   "note": "my loop went all the way to n and added n too, got 15 not 10",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int s = 0;\n    // add the numbers\n    for (int i = 0; i <= n; i++) {\n        s = s + i;\n    }\n    cout << s << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int s = 0;\n    // add the numbers\n    for (int i = 0; i < n; i++) {\n        s = s + i;\n    }\n    cout << s << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 2,
+   "problem": "CP01",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int s = 0;\n    // add the numbers\n    for (int i = 0; i < n; i++) {\n        s = s + i;\n    }\n    cout << s << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 3,
+   "problem": "CP02",
+   "attempt": 1,
+   "label": "CPP_UNINITIALIZED_VAR",
+   "note": "i never gave m a starting value before comparing with it",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main()\n{\n    int n;\n    cin >> n;\n    if (n == 0)\n    {\n        cout << \"NONE\" << endl;\n        return 0;\n    }\n    int m;\n    int x;\n    // find the biggest\n    for (int i = 0; i < n; i++)\n    {\n        cin >> x;\n        if (x > m)\n        {\n            m = x;\n        }\n    }\n    cout << m << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main()\n{\n    int n;\n    cin >> n;\n    if (n == 0)\n    {\n        cout << \"NONE\" << endl;\n        return 0;\n    }\n    int m = -1000000;\n    int x;\n    // find the biggest\n    for (int i = 0; i < n; i++)\n    {\n        cin >> x;\n        if (x > m)\n        {\n            m = x;\n        }\n    }\n    cout << m << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 4,
+   "problem": "CP03",
+   "attempt": 1,
+   "label": "M03_MISSING_RETURN",
+   "note": "the function printed x*2 and gave back 0, so it showed 81 for 4",
+   "code": "#include <iostream>\nusing namespace std;\n\nint twice(int x) {\n    cout << x * 2;\n    return 0;\n}\n\nint main() {\n    int x;\n    cin >> x;\n    cout << twice(x) + 1 << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint twice(int x) {\n    return x * 2;\n}\n\nint main() {\n    int x;\n    cin >> x;\n    cout << twice(x) + 1 << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 5,
+   "problem": "CP03",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nint twice(int x) {\n    return x * 2;\n}\n\nint main() {\n    int x;\n    cin >> x;\n    cout << twice(x) + 1 << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 6,
+   "problem": "CP05",
+   "attempt": 1,
+   "label": "CPP_RANGE_CHECK",
+   "note": "wrote 1 <= x <= 10 like in maths, 0 still says IN",
+   "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int x;\n    cin >> x;\n    if (1 <= x <= 10) {\n        cout << \"IN\" << endl;\n    } else {\n        cout << \"OUT\" << endl;\n    }\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\nint main() {\n    int x;\n    cin >> x;\n    if (x >= 1 && x <= 10) {\n        cout << \"IN\" << endl;\n    } else {\n        cout << \"OUT\" << endl;\n    }\n    return 0;\n}\n"
+  },
+  {
+   "seq": 7,
+   "problem": "CP06",
+   "attempt": 1,
+   "label": "CPP_ASSIGN_VS_COMPARE",
+   "note": "used one = in the if, so 0 says NONZERO",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main()\n{\n    int x;\n    cin >> x;\n    if (x = 0)\n        cout << \"ZERO\" << endl;\n    else\n        cout << \"NONZERO\" << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main()\n{\n    int x;\n    cin >> x;\n    if (x == 0)\n        cout << \"ZERO\" << endl;\n    else\n        cout << \"NONZERO\" << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 8,
+   "problem": "CP07",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "kept the Enter a number message from the lecture example, the checker does not want it",
+   "code": "#include <iostream>\nusing namespace std;\n\nlong long factorial(int n) {\n    if (n <= 1) {\n        return 1;\n    }\n    return n * factorial(n - 1);\n}\n\nint main() {\n    int n;\n    cout << \"Enter a number: \";\n    cin >> n;\n    cout << factorial(n) << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nlong long factorial(int n) {\n    if (n <= 1) {\n        return 1;\n    }\n    return n * factorial(n - 1);\n}\n\nint main() {\n    int n;\n    cin >> n;\n    cout << factorial(n) << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 9,
+   "problem": "CP07",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nlong long factorial(int n) {\n    if (n <= 1) {\n        return 1;\n    }\n    return n * factorial(n - 1);\n}\n\nint main() {\n    int n;\n    cin >> n;\n    cout << factorial(n) << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 10,
+   "problem": "CP10",
+   "attempt": 1,
+   "label": "CPP_LOOP_BOUNDARY",
+   "note": "loop checked n as well, so 1 1 gives 2 and 0 4 gives 1",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, k;\n    cin >> n >> k;\n    int c = 0;\n    // check every number\n    for (int i = 0; i <= n; i++) {\n        if (i % k == 0) {\n            c++;\n        }\n    }\n    cout << c << endl;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, k;\n    cin >> n >> k;\n    int c = 0;\n    // check every number\n    for (int i = 0; i < n; i++) {\n        if (i % k == 0) {\n            c++;\n        }\n    }\n    cout << c << endl;\n}\n"
+  },
+  {
+   "seq": 11,
+   "problem": "CP09",
+   "attempt": 1,
+   "label": "CPP_INT_OVERFLOW",
+   "note": "used int for the sum, it is fine for small n but too big when n is large",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, i, s;\n    cin >> n;\n    s = 0;\n    for (i = 0; i < n; i++) {\n        s = s + i * i;\n    }\n    cout << s << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n, i, s;\n    cin >> n;\n    s = 0;\n    for (i = 0; i < n; i++) {\n        s = s + i * i;\n    }\n    cout << s << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 12,
+   "problem": "CP14",
+   "attempt": 1,
+   "label": "CPP_OFF_BY_ONE",
+   "note": "used v[k] but k counts from 1, got the next one up",
+   "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) {\n        cin >> v[i];\n    }\n    int k;\n    cin >> k;\n    sort(v.begin(), v.end());\n    cout << v[k] << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) {\n        cin >> v[i];\n    }\n    int k;\n    cin >> k;\n    sort(v.begin(), v.end());\n    cout << v[k - 1] << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 13,
+   "problem": "CP14",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) {\n        cin >> v[i];\n    }\n    int k;\n    cin >> k;\n    sort(v.begin(), v.end());\n    cout << v[k - 1] << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 14,
+   "problem": "CP13",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "forgot the distinct part, 4 4 4 1 gives 4 because the 4s are counted again",
+   "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++)\n        cin >> v[i];\n    sort(v.begin(), v.end());\n    if (v.size() < 2) {\n        cout << \"NONE\" << endl;\n    } else {\n        cout << v[v.size() - 2] << endl;\n    }\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++)\n        cin >> v[i];\n    sort(v.begin(), v.end());\n    v.erase(unique(v.begin(), v.end()), v.end());\n    if (v.size() < 2) {\n        cout << \"NONE\" << endl;\n    } else {\n        cout << v[v.size() - 2] << endl;\n    }\n    return 0;\n}\n"
+  },
+  {
+   "seq": 15,
+   "problem": "CP18",
+   "attempt": 1,
+   "label": "M03_MISSING_RETURN",
+   "note": "showed the biggest inside the function and gave back 0, so it prints 9 then 1",
+   "code": "#include <iostream>\nusing namespace std;\n\nint largest_of_three(int a, int b, int c) {\n    int m = a;\n    if (b > m) m = b;\n    if (c > m) m = c;\n    cout << m << endl;\n    return 0;\n}\n\nint main() {\n    int a, b, c;\n    cin >> a >> b >> c;\n    cout << largest_of_three(a, b, c) + 1 << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint largest_of_three(int a, int b, int c) {\n    int m = a;\n    if (b > m) m = b;\n    if (c > m) m = c;\n    return m;\n}\n\nint main() {\n    int a, b, c;\n    cin >> a >> b >> c;\n    cout << largest_of_three(a, b, c) + 1 << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 16,
+   "problem": "CP20",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "changed a before working out a % b, so b always turns 0 straight away",
+   "code": "#include <iostream>\nusing namespace std;\n\nint gcd(int a, int b)\n{\n    // euclid\n    while (b != 0)\n    {\n        a = b;\n        b = a % b;\n    }\n    return a;\n}\n\nint main()\n{\n    int a, b;\n    cin >> a >> b;\n    cout << gcd(a, b) + 1 << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint gcd(int a, int b)\n{\n    // euclid\n    while (b != 0)\n    {\n        int t = b;\n        b = a % b;\n        a = t;\n    }\n    return a;\n}\n\nint main()\n{\n    int a, b;\n    cin >> a >> b;\n    cout << gcd(a, b) + 1 << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 17,
+   "problem": "CP22",
+   "attempt": 1,
+   "label": "CPP_OFF_BY_ONE",
+   "note": "started the loop at n-k+1, so it only adds k-1 numbers",
+   "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n, k;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) {\n        cin >> v[i];\n    }\n    cin >> k;\n    long long s = 0;\n    // add the last k\n    for (int i = n - k + 1; i < n; i++) {\n        s = s + v[i];\n    }\n    cout << s << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n, k;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) {\n        cin >> v[i];\n    }\n    cin >> k;\n    long long s = 0;\n    // add the last k\n    for (int i = n - k; i < n; i++) {\n        s = s + v[i];\n    }\n    cout << s << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 18,
+   "problem": "CP23",
+   "attempt": 1,
+   "label": "CPP_OFF_BY_ONE",
+   "note": "a[n-1] is already the last one, i needed one before it",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int a[100000];\n    for (int i = 0; i < n; i++)\n        cin >> a[i];\n    cout << a[n - 1] << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int a[100000];\n    for (int i = 0; i < n; i++)\n        cin >> a[i];\n    cout << a[n - 2] << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 19,
+   "problem": "CP23",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int a[100000];\n    for (int i = 0; i < n; i++)\n        cin >> a[i];\n    cout << a[n - 2] << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 20,
+   "problem": "CP16",
+   "attempt": 1,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) {\n        cin >> v[i];\n    }\n    sort(v.begin(), v.end());\n    // middle one, n is odd\n    cout << v[n / 2] << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 21,
+   "problem": "CP27",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "spelled LIQUID wrong",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int t;\n    cin >> t;\n    if (t <= 0) {\n        cout << \"SOLID\" << endl;\n    }\n    else if (t >= 1 && t <= 99) {\n        cout << \"LIQIUD\" << endl;\n    }\n    else {\n        cout << \"GAS\" << endl;\n    }\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int t;\n    cin >> t;\n    if (t <= 0) {\n        cout << \"SOLID\" << endl;\n    }\n    else if (t >= 1 && t <= 99) {\n        cout << \"LIQUID\" << endl;\n    }\n    else {\n        cout << \"GAS\" << endl;\n    }\n    return 0;\n}\n"
+  },
+  {
+   "seq": 22,
+   "problem": "CP31",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "used or instead of and, 12 3 5 says YES",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x, p, q;\n    cin >> x >> p >> q;\n    if (x % p == 0 || x % q == 0) {\n        cout << \"YES\" << endl;\n    } else {\n        cout << \"NO\" << endl;\n    }\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x, p, q;\n    cin >> x >> p >> q;\n    if (x % p == 0 && x % q == 0) {\n        cout << \"YES\" << endl;\n    } else {\n        cout << \"NO\" << endl;\n    }\n    return 0;\n}\n"
+  },
+  {
+   "seq": 23,
+   "problem": "CP32",
+   "attempt": 1,
+   "label": "CPP_ASSIGN_VS_COMPARE",
+   "note": "missed one = on the first letter, now everything is VOWEL",
+   "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s;\n    getline(cin, s);\n    char c = s[0];\n    if (c = 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u' ||\n        c == 'A' || c == 'E' || c == 'I' || c == 'O' || c == 'U') {\n        cout << \"VOWEL\" << endl;\n    } else {\n        cout << \"CONSONANT\" << endl;\n    }\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string s;\n    getline(cin, s);\n    char c = s[0];\n    if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u' ||\n        c == 'A' || c == 'E' || c == 'I' || c == 'O' || c == 'U') {\n        cout << \"VOWEL\" << endl;\n    } else {\n        cout << \"CONSONANT\" << endl;\n    }\n    return 0;\n}\n"
+  },
+  {
+   "seq": 24,
+   "problem": "CP38",
+   "attempt": 1,
+   "label": "CPP_UNINITIALIZED_VAR",
+   "note": "set c to 0 but forgot to set s to 0, the sum comes out weird",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x;\n    int c = 0;\n    int s;\n    cin >> x;\n    while (x != -1) {\n        c = c + 1;\n        s = s + x;\n        cin >> x;\n    }\n    cout << c;\n    cout << \" \";\n    cout << s;\n    cout << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x;\n    int c = 0;\n    int s = 0;\n    cin >> x;\n    while (x != -1) {\n        c = c + 1;\n        s = s + x;\n        cin >> x;\n    }\n    cout << c;\n    cout << \" \";\n    cout << s;\n    cout << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 25,
+   "problem": "CP38",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x;\n    int c = 0;\n    int s = 0;\n    cin >> x;\n    while (x != -1) {\n        c = c + 1;\n        s = s + x;\n        cin >> x;\n    }\n    cout << c;\n    cout << \" \";\n    cout << s;\n    cout << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  }
+ ]
+}
