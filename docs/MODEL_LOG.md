@@ -40,8 +40,23 @@ agent-written programs, not accuracy.
 - M02 is right on 3 of 7; its CP08 bugs are now named STALE_EXIT.
 - WRONG_LOOP_DIR is right on 4 of 6.
 
-**A fresh cohort** of six student agents (150 attempts, blind label check 108/108, frozen by
-sha256) is run once. Its results are in `CLASSROOM_SIM.md`.
+**A fresh cohort** of six student agents was run once. It has 150 attempts, passed a blind label
+check (108/108) and was frozen by sha256 before the run:
+
+| Run | Right name on bugs | Precision of named calls | OTHER failures accused | Correct programs accused |
+|---|---:|---:|---:|---:|
+| before | 53/78 | 0.66 | 13/30 | 0/42 |
+| after | 53/78 | 0.74 | 9/30 | 0/42 |
+| rules only | 34/78 | 0.56 | 11/30 | 0/42 |
+
+**Weak classes in after:**
+- **M02:** 0/7.
+- **MISSING_BASE_CASE:** 1/7, against 6/7 with rules alone. The classifier's confident OTHER call
+  keeps the bank's base-case rule out.
+- **ARRAY_BOUNDS:** 1/6.
+
+Five of the nine false accusations are M03, from the rule fallback on function problems. These are
+the next candidates; each is to be checked on bank v2 and the real-row guard.
 
 **Sandbox fix.** The run also found a sandbox bug: the run-record worker tried to build the
 precompiled `<bits/stdc++.h>` under its 64 MB file-size cap on every submission, and the compiler
