@@ -1,0 +1,1560 @@
+{
+ "problems": [
+  {
+   "id": "CP01",
+   "title": "Sum First N (Exclusive Bound)",
+   "statement_markdown": "Read one integer n. Print the sum of the integers 0, 1, 2, ... , n-1. The upper bound n is exclusive. For n = 0 the range is empty and the sum is 0.",
+   "input_format": "One line that holds one integer n.",
+   "output_format": "One line that holds one integer: the sum.",
+   "constraints": "0 <= n <= 1000",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "5\n",
+     "expected_output": "10\n",
+     "explanation": "Visible sample case.",
+     "test_case_id": "CP01-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "1\n",
+     "expected_output": "0\n",
+     "explanation": "Visible sample case.",
+     "test_case_id": "CP01-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "5\n",
+     "expected_output": "10\n"
+    },
+    {
+     "stdin": "1\n",
+     "expected_output": "0\n"
+    },
+    {
+     "stdin": "0\n",
+     "expected_output": "0\n"
+    }
+   ]
+  },
+  {
+   "id": "CP02",
+   "title": "Largest Value, Not Position",
+   "statement_markdown": "Read n and then n integers. Print the largest value. If n = 0, print NONE. Print the value, not its position.",
+   "input_format": "Line 1 holds n. Line 2 holds n integers separated by spaces.",
+   "output_format": "One line that holds the largest value, or NONE.",
+   "constraints": "0 <= n <= 1000. Each value is between -1000000 and 1000000.",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "3\n7 3 9\n",
+     "expected_output": "9\n",
+     "explanation": "Visible sample case.",
+     "test_case_id": "CP02-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "5\n-5 -9 -2 -4 -8\n",
+     "expected_output": "-2\n",
+     "explanation": "Visible sample case.",
+     "test_case_id": "CP02-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "3\n7 3 9\n",
+     "expected_output": "9\n"
+    },
+    {
+     "stdin": "5\n-5 -9 -2 -4 -8\n",
+     "expected_output": "-2\n"
+    },
+    {
+     "stdin": "4\n4 4 4 4\n",
+     "expected_output": "4\n"
+    }
+   ]
+  },
+  {
+   "id": "CP03",
+   "title": "Return, Do Not Print",
+   "statement_markdown": "Write a function int twice(int x) that returns x * 2. The function must return the value. It must not print the value. Your main reads x and prints twice(x) + 1.",
+   "input_format": "One line that holds one integer x.",
+   "output_format": "One line that holds one integer.",
+   "constraints": "-1000000 <= x <= 1000000",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "4\n",
+     "expected_output": "9\n",
+     "explanation": "Visible sample case.",
+     "test_case_id": "CP03-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "0\n",
+     "expected_output": "1\n",
+     "explanation": "Visible sample case.",
+     "test_case_id": "CP03-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "4\n",
+     "expected_output": "9\n"
+    },
+    {
+     "stdin": "0\n",
+     "expected_output": "1\n"
+    },
+    {
+     "stdin": "10\n",
+     "expected_output": "21\n"
+    }
+   ]
+  },
+  {
+   "id": "CP04",
+   "title": "Last Element Of A Vector",
+   "statement_markdown": "Read n and then n integers. Print the last element. If n = 0, print EMPTY. The index size() is never a valid index.",
+   "input_format": "Line 1 holds n. Line 2 holds n integers separated by spaces.",
+   "output_format": "One line that holds the last element, or EMPTY.",
+   "constraints": "0 <= n <= 1000. Each value is between -1000000 and 1000000.",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "5\n10 20 30 40 50\n",
+     "expected_output": "50\n",
+     "explanation": "Visible sample case.",
+     "test_case_id": "CP04-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "1\n7\n",
+     "expected_output": "7\n",
+     "explanation": "Visible sample case.",
+     "test_case_id": "CP04-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "5\n10 20 30 40 50\n",
+     "expected_output": "50\n"
+    },
+    {
+     "stdin": "1\n7\n",
+     "expected_output": "7\n"
+    },
+    {
+     "stdin": "0\n",
+     "expected_output": "EMPTY\n"
+    }
+   ]
+  },
+  {
+   "id": "CP05",
+   "title": "Range Check 1 To 10",
+   "statement_markdown": "Read one integer x. Print IN when x is inside the closed range 1 to 10. Print OUT otherwise. Use an explicit conjunction of two comparisons.",
+   "input_format": "One line that holds one integer x.",
+   "output_format": "One line that holds IN or OUT.",
+   "constraints": "-1000000 <= x <= 1000000",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "5\n",
+     "expected_output": "IN\n",
+     "explanation": "Visible sample case.",
+     "test_case_id": "CP05-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "0\n",
+     "expected_output": "OUT\n",
+     "explanation": "Visible sample case.",
+     "test_case_id": "CP05-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "5\n",
+     "expected_output": "IN\n"
+    },
+    {
+     "stdin": "0\n",
+     "expected_output": "OUT\n"
+    },
+    {
+     "stdin": "10\n",
+     "expected_output": "IN\n"
+    }
+   ]
+  },
+  {
+   "id": "CP06",
+   "title": "Zero Or Not Zero",
+   "statement_markdown": "Read one integer x. Print ZERO when x equals 0. Print NONZERO otherwise. Compare the values. Do not assign.",
+   "input_format": "One line that holds one integer x.",
+   "output_format": "One line that holds ZERO or NONZERO.",
+   "constraints": "-1000000 <= x <= 1000000",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "0\n",
+     "expected_output": "ZERO\n",
+     "explanation": "Visible sample case.",
+     "test_case_id": "CP06-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "7\n",
+     "expected_output": "NONZERO\n",
+     "explanation": "Visible sample case.",
+     "test_case_id": "CP06-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "0\n",
+     "expected_output": "ZERO\n"
+    },
+    {
+     "stdin": "7\n",
+     "expected_output": "NONZERO\n"
+    },
+    {
+     "stdin": "-3\n",
+     "expected_output": "NONZERO\n"
+    }
+   ]
+  },
+  {
+   "id": "CP07",
+   "title": "Factorial By Recursion",
+   "statement_markdown": "Read one integer n. Print n factorial. Use a recursive function long long factorial(int n). Each recursive call must approach the base case n <= 1.",
+   "input_format": "One line that holds one integer n.",
+   "output_format": "One line that holds one integer.",
+   "constraints": "0 <= n <= 20",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "0\n",
+     "expected_output": "1\n",
+     "explanation": "Visible sample case.",
+     "test_case_id": "CP07-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "5\n",
+     "expected_output": "120\n",
+     "explanation": "Visible sample case.",
+     "test_case_id": "CP07-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "0\n",
+     "expected_output": "1\n"
+    },
+    {
+     "stdin": "5\n",
+     "expected_output": "120\n"
+    },
+    {
+     "stdin": "1\n",
+     "expected_output": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "CP08",
+   "title": "First Position Of A Target",
+   "statement_markdown": "Read n, then n integers, then one target value t. Print the 0-based position of the first value that equals t. If t is absent, print NOT FOUND. The search loop must stop when the list ends.",
+   "input_format": "Line 1 holds n. Line 2 holds n integers. Line 3 holds the target t.",
+   "output_format": "One line that holds a position, or NOT FOUND.",
+   "constraints": "1 <= n <= 1000. Each value is between -1000000 and 1000000.",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "5\n10 20 30 40 50\n30\n",
+     "expected_output": "2\n",
+     "explanation": "Visible sample case.",
+     "test_case_id": "CP08-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "4\n1 2 3 4\n9\n",
+     "expected_output": "NOT FOUND\n",
+     "explanation": "Visible sample case.",
+     "test_case_id": "CP08-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "5\n10 20 30 40 50\n30\n",
+     "expected_output": "2\n"
+    },
+    {
+     "stdin": "4\n1 2 3 4\n9\n",
+     "expected_output": "NOT FOUND\n"
+    },
+    {
+     "stdin": "1\n8\n8\n",
+     "expected_output": "0\n"
+    }
+   ]
+  },
+  {
+   "id": "CP09",
+   "title": "Sum Of Squares Of The First N Integers",
+   "statement_markdown": "Read one integer `n`. Print the sum of the squares of the integers `0`, `1`, `2`, ... , `n-1`.\n\nThe upper bound `n` is exclusive. The range holds exactly `n` integers. When `n` is `0` the range is empty and the sum is `0`.\n\n## Input\n\nOne line that holds one integer `n`.\n\n## Output\n\nOne line that holds one integer: the sum.\n\n## Constraints\n\n```text\n`0 <= n <= 100000`\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n4\n```\n\nOutput:\n\n```text\n14\n```\n\nThe range is 0 to 3. The squares are 0, 1, 4 and 9. The sum is 14.\n\n**Example 2**\n\nInput:\n\n```text\n1\n```\n\nOutput:\n\n```text\n0\n```\n\nThe range holds only 0. The square of 0 is 0. The sum is 0.\n",
+   "input_format": "One line that holds one integer `n`.",
+   "output_format": "One line that holds one integer: the sum.",
+   "constraints": "`0 <= n <= 100000`",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "4\n",
+     "expected_output": "14\n",
+     "explanation": "The range is 0 to 3. The squares are 0, 1, 4 and 9. The sum is 14.",
+     "test_case_id": "CP09-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "1\n",
+     "expected_output": "0\n",
+     "explanation": "The range holds only 0. The square of 0 is 0. The sum is 0.",
+     "test_case_id": "CP09-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "4\n",
+     "expected_output": "14\n"
+    },
+    {
+     "stdin": "1\n",
+     "expected_output": "0\n"
+    },
+    {
+     "stdin": "3\n",
+     "expected_output": "5\n"
+    }
+   ]
+  },
+  {
+   "id": "CP10",
+   "title": "Count Multiples Of K In A Range",
+   "statement_markdown": "Read two integers `n` and `k`. Count the integers `i` in the range `0` to `n-1` such that `i` is a multiple of `k`.\n\nThe upper bound `n` is exclusive. The value `0` is a multiple of every `k`. When `n` is `0` the count is `0`.\n\n## Input\n\nOne line that holds `n` and `k`, separated by a space.\n\n## Output\n\nOne line that holds one integer: the count.\n\n## Constraints\n\n```text\n`0 <= n <= 100000`, `1 <= k <= 100000`\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n5 3\n```\n\nOutput:\n\n```text\n2\n```\n\nThe range is 0 to 4. The multiples of 3 are 0 and 3. The count is 2.\n\n**Example 2**\n\nInput:\n\n```text\n0 4\n```\n\nOutput:\n\n```text\n0\n```\n\nThe range is empty. The count is 0.\n",
+   "input_format": "One line that holds `n` and `k`, separated by a space.",
+   "output_format": "One line that holds one integer: the count.",
+   "constraints": "`0 <= n <= 100000`, `1 <= k <= 100000`",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "5 3\n",
+     "expected_output": "2\n",
+     "explanation": "The range is 0 to 4. The multiples of 3 are 0 and 3. The count is 2.",
+     "test_case_id": "CP10-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "0 4\n",
+     "expected_output": "0\n",
+     "explanation": "The range is empty. The count is 0.",
+     "test_case_id": "CP10-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "5 3\n",
+     "expected_output": "2\n"
+    },
+    {
+     "stdin": "1 1\n",
+     "expected_output": "1\n"
+    },
+    {
+     "stdin": "0 4\n",
+     "expected_output": "0\n"
+    }
+   ]
+  },
+  {
+   "id": "CP11",
+   "title": "Print A Range In Reverse Order",
+   "statement_markdown": "Read one integer `n`. Print the integers `n-1`, `n-2`, ... , `1`, `0`. Print each integer on its own line.\n\nThe range holds exactly `n` integers. When `n` is `0` the program prints nothing.\n\n## Input\n\nOne line that holds one integer `n`.\n\n## Output\n\n`n` lines. Line 1 holds `n-1`. The last line holds `0`.\n\n## Constraints\n\n```text\n`0 <= n <= 1000`\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n3\n```\n\nOutput:\n\n```text\n2\n1\n0\n```\n\nThe range is 0 to 2. The reverse order is 2, 1, 0.\n\n**Example 2**\n\nInput:\n\n```text\n0\n```\n\nOutput:\n\n```text\n\n```\n\nThe range is empty. The program prints no line.\n",
+   "input_format": "One line that holds one integer `n`.",
+   "output_format": "`n` lines. Line 1 holds `n-1`. The last line holds `0`.",
+   "constraints": "`0 <= n <= 1000`",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "3\n",
+     "expected_output": "2\n1\n0\n",
+     "explanation": "The range is 0 to 2. The reverse order is 2, 1, 0.",
+     "test_case_id": "CP11-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "0\n",
+     "expected_output": "\n",
+     "explanation": "The range is empty. The program prints no line.",
+     "test_case_id": "CP11-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "3\n",
+     "expected_output": "2\n1\n0\n"
+    },
+    {
+     "stdin": "1\n",
+     "expected_output": "0\n"
+    },
+    {
+     "stdin": "0\n",
+     "expected_output": "\n"
+    }
+   ]
+  },
+  {
+   "id": "CP12",
+   "title": "Product Of The First N Odd Integers",
+   "statement_markdown": "Read one integer `n`. Print the product of the first `n` odd positive integers: `1 * 3 * 5 * ... * (2n-1)`.\n\nThe upper bound `n` is exclusive. When `n` is `0` the product of an empty set is `1`.\n\n## Input\n\nOne line that holds one integer `n`.\n\n## Output\n\nOne line that holds one integer: the product.\n\n## Constraints\n\n```text\n`0 <= n <= 25`\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n3\n```\n\nOutput:\n\n```text\n15\n```\n\nThe first three odd integers are 1, 3 and 5. The product is 15.\n\n**Example 2**\n\nInput:\n\n```text\n0\n```\n\nOutput:\n\n```text\n1\n```\n\nThe set is empty. The product of an empty set is 1.\n",
+   "input_format": "One line that holds one integer `n`.",
+   "output_format": "One line that holds one integer: the product.",
+   "constraints": "`0 <= n <= 25`",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "3\n",
+     "expected_output": "15\n",
+     "explanation": "The first three odd integers are 1, 3 and 5. The product is 15.",
+     "test_case_id": "CP12-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "0\n",
+     "expected_output": "1\n",
+     "explanation": "The set is empty. The product of an empty set is 1.",
+     "test_case_id": "CP12-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "3\n",
+     "expected_output": "15\n"
+    },
+    {
+     "stdin": "1\n",
+     "expected_output": "1\n"
+    },
+    {
+     "stdin": "0\n",
+     "expected_output": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "CP13",
+   "title": "Second Largest Distinct Value",
+   "statement_markdown": "Read `n` and then `n` integers. Print the second largest **distinct** value.\n\nDuplicates count once. When the input holds fewer than two distinct values, print `NONE`.\n\n## Input\n\nLine 1 holds `n`. Line 2 holds `n` integers separated by spaces.\n\n## Output\n\nOne line that holds the value, or `NONE`.\n\n## Constraints\n\n```text\n`0 <= n <= 100000`. Each value is between -1000000000 and 1000000000.\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n4\n5 1 9 3\n```\n\nOutput:\n\n```text\n5\n```\n\nThe distinct values are 1, 3, 5 and 9. The second largest is 5.\n\n**Example 2**\n\nInput:\n\n```text\n4\n4 4 4 1\n```\n\nOutput:\n\n```text\n1\n```\n\nThe distinct values are 1 and 4. The second largest is 1.\n",
+   "input_format": "Line 1 holds `n`. Line 2 holds `n` integers separated by spaces.",
+   "output_format": "One line that holds the value, or `NONE`.",
+   "constraints": "`0 <= n <= 100000`. Each value is between -1000000000 and 1000000000.",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "4\n5 1 9 3\n",
+     "expected_output": "5\n",
+     "explanation": "The distinct values are 1, 3, 5 and 9. The second largest is 5.",
+     "test_case_id": "CP13-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "4\n4 4 4 1\n",
+     "expected_output": "1\n",
+     "explanation": "The distinct values are 1 and 4. The second largest is 1.",
+     "test_case_id": "CP13-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "4\n5 1 9 3\n",
+     "expected_output": "5\n"
+    },
+    {
+     "stdin": "4\n4 4 4 1\n",
+     "expected_output": "1\n"
+    },
+    {
+     "stdin": "2\n1 2\n",
+     "expected_output": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "CP14",
+   "title": "K-th Smallest Value",
+   "statement_markdown": "Read `n`, then `n` integers, then one integer `k`. Print the `k`-th smallest value. Count from `1`.\n\nYou must sort the values first. The input is not sorted.\n\n## Input\n\nLine 1 holds `n`. Line 2 holds `n` integers. Line 3 holds `k`.\n\n## Output\n\nOne line that holds one integer.\n\n## Constraints\n\n```text\n`1 <= n <= 100000`, `1 <= k <= n`\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n5\n5 9 1 7 3\n2\n```\n\nOutput:\n\n```text\n3\n```\n\nThe sorted values are 1, 3, 5, 7, 9. The second smallest is 3.\n\n**Example 2**\n\nInput:\n\n```text\n3\n4 4 4\n3\n```\n\nOutput:\n\n```text\n4\n```\n\nThe sorted values are 4, 4, 4. The third smallest is 4.\n",
+   "input_format": "Line 1 holds `n`. Line 2 holds `n` integers. Line 3 holds `k`.",
+   "output_format": "One line that holds one integer.",
+   "constraints": "`1 <= n <= 100000`, `1 <= k <= n`",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "5\n5 9 1 7 3\n2\n",
+     "expected_output": "3\n",
+     "explanation": "The sorted values are 1, 3, 5, 7, 9. The second smallest is 3.",
+     "test_case_id": "CP14-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "3\n4 4 4\n3\n",
+     "expected_output": "4\n",
+     "explanation": "The sorted values are 4, 4, 4. The third smallest is 4.",
+     "test_case_id": "CP14-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "5\n5 9 1 7 3\n2\n",
+     "expected_output": "3\n"
+    },
+    {
+     "stdin": "6\n8 3 6 1 9 2\n1\n",
+     "expected_output": "1\n"
+    },
+    {
+     "stdin": "3\n4 4 4\n3\n",
+     "expected_output": "4\n"
+    }
+   ]
+  },
+  {
+   "id": "CP15",
+   "title": "Count The Occurrences Of A Value",
+   "statement_markdown": "Read `n`, then `n` integers, then one target value `t`. Count how many input values equal `t`.\n\nThe count is a count of values. It is not a count of positions.\n\n## Input\n\nLine 1 holds `n`. Line 2 holds `n` integers. Line 3 holds `t`.\n\n## Output\n\nOne line that holds one integer: the count.\n\n## Constraints\n\n```text\n`1 <= n <= 100000`. Each value and `t` are between -1000000000 and 1000000000.\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n6\n0 1 2 0 1 0\n0\n```\n\nOutput:\n\n```text\n3\n```\n\nThe value 0 occurs three times. The count is 3.\n\n**Example 2**\n\nInput:\n\n```text\n3\n1 2 3\n9\n```\n\nOutput:\n\n```text\n0\n```\n\nThe value 9 does not occur. The count is 0.\n",
+   "input_format": "Line 1 holds `n`. Line 2 holds `n` integers. Line 3 holds `t`.",
+   "output_format": "One line that holds one integer: the count.",
+   "constraints": "`1 <= n <= 100000`. Each value and `t` are between -1000000000 and 1000000000.",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "6\n0 1 2 0 1 0\n0\n",
+     "expected_output": "3\n",
+     "explanation": "The value 0 occurs three times. The count is 3.",
+     "test_case_id": "CP15-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "3\n1 2 3\n9\n",
+     "expected_output": "0\n",
+     "explanation": "The value 9 does not occur. The count is 0.",
+     "test_case_id": "CP15-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "6\n0 1 2 0 1 0\n0\n",
+     "expected_output": "3\n"
+    },
+    {
+     "stdin": "3\n1 2 3\n9\n",
+     "expected_output": "0\n"
+    },
+    {
+     "stdin": "4\n5 5 1 5\n5\n",
+     "expected_output": "3\n"
+    }
+   ]
+  },
+  {
+   "id": "CP16",
+   "title": "Median Value",
+   "statement_markdown": "Read `n` and then `n` integers. The count `n` is odd. Print the median value.\n\nThe median is the value in the middle after you sort the values.\n\n## Input\n\nLine 1 holds `n`. Line 2 holds `n` integers separated by spaces.\n\n## Output\n\nOne line that holds one integer.\n\n## Constraints\n\n```text\n`1 <= n <= 100000`, `n` is odd\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n5\n5 9 1 7 3\n```\n\nOutput:\n\n```text\n5\n```\n\nThe sorted values are 1, 3, 5, 7, 9. The middle value is 5.\n\n**Example 2**\n\nInput:\n\n```text\n1\n42\n```\n\nOutput:\n\n```text\n42\n```\n\nThere is one value. The middle value is 42.\n",
+   "input_format": "Line 1 holds `n`. Line 2 holds `n` integers separated by spaces.",
+   "output_format": "One line that holds one integer.",
+   "constraints": "`1 <= n <= 100000`, `n` is odd",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "5\n5 9 1 7 3\n",
+     "expected_output": "5\n",
+     "explanation": "The sorted values are 1, 3, 5, 7, 9. The middle value is 5.",
+     "test_case_id": "CP16-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "1\n42\n",
+     "expected_output": "42\n",
+     "explanation": "There is one value. The middle value is 42.",
+     "test_case_id": "CP16-V2"
+    }
+   ],
+   "difficulty": "Intermediate",
+   "visible_tests": [
+    {
+     "stdin": "5\n5 9 1 7 3\n",
+     "expected_output": "5\n"
+    },
+    {
+     "stdin": "1\n42\n",
+     "expected_output": "42\n"
+    },
+    {
+     "stdin": "5\n9 8 7 6 5\n",
+     "expected_output": "7\n"
+    }
+   ]
+  },
+  {
+   "id": "CP17",
+   "title": "Absolute Value By A Function",
+   "statement_markdown": "Write a function `int absolute_value(int x)` that returns the absolute value of `x`.\n\nThe function must **return** the value. It must not print it. Your `main` reads `x` and prints the value that the function returns.\n\n## Input\n\nOne line that holds one integer `x`.\n\n## Output\n\nOne line that holds one integer: `|x|`.\n\n## Constraints\n\n```text\n`-1000000000 <= x <= 1000000000`\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n-7\n```\n\nOutput:\n\n```text\n7\n```\n\nThe absolute value of -7 is 7.\n\n**Example 2**\n\nInput:\n\n```text\n0\n```\n\nOutput:\n\n```text\n0\n```\n\nThe absolute value of 0 is 0.\n",
+   "input_format": "One line that holds one integer `x`.",
+   "output_format": "One line that holds one integer: `|x|`.",
+   "constraints": "`-1000000000 <= x <= 1000000000`",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "-7\n",
+     "expected_output": "7\n",
+     "explanation": "The absolute value of -7 is 7.",
+     "test_case_id": "CP17-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "0\n",
+     "expected_output": "0\n",
+     "explanation": "The absolute value of 0 is 0.",
+     "test_case_id": "CP17-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "-7\n",
+     "expected_output": "7\n"
+    },
+    {
+     "stdin": "0\n",
+     "expected_output": "0\n"
+    },
+    {
+     "stdin": "42\n",
+     "expected_output": "42\n"
+    }
+   ]
+  },
+  {
+   "id": "CP18",
+   "title": "Largest Of Three Values",
+   "statement_markdown": "Write a function `int largest_of_three(int a, int b, int c)` that returns the largest of the three values.\n\nThe function must **return** the value. Your `main` reads the three values and prints `largest_of_three(a, b, c) + 1`.\n\n## Input\n\nOne line that holds three integers `a`, `b` and `c`.\n\n## Output\n\nOne line that holds the largest value plus one.\n\n## Constraints\n\n```text\nEach value is between -1000000000 and 1000000000.\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n3 9 5\n```\n\nOutput:\n\n```text\n10\n```\n\nThe largest value is 9. The program prints 9 + 1 = 10.\n\n**Example 2**\n\nInput:\n\n```text\n-1 -5 -3\n```\n\nOutput:\n\n```text\n0\n```\n\nThe largest value is -1. The program prints -1 + 1 = 0.\n",
+   "input_format": "One line that holds three integers `a`, `b` and `c`.",
+   "output_format": "One line that holds the largest value plus one.",
+   "constraints": "Each value is between -1000000000 and 1000000000.",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "3 9 5\n",
+     "expected_output": "10\n",
+     "explanation": "The largest value is 9. The program prints 9 + 1 = 10.",
+     "test_case_id": "CP18-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "-1 -5 -3\n",
+     "expected_output": "0\n",
+     "explanation": "The largest value is -1. The program prints -1 + 1 = 0.",
+     "test_case_id": "CP18-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "3 9 5\n",
+     "expected_output": "10\n"
+    },
+    {
+     "stdin": "-1 -5 -3\n",
+     "expected_output": "0\n"
+    },
+    {
+     "stdin": "7 7 2\n",
+     "expected_output": "8\n"
+    }
+   ]
+  },
+  {
+   "id": "CP19",
+   "title": "Even Or Odd By A Function",
+   "statement_markdown": "Write a function `bool is_even(int x)` that returns `true` when `x` is even.\n\nThe function must **return** the result. Your `main` reads `x` and prints `1` when the function returns `true`. It prints `0` otherwise.\n\n## Input\n\nOne line that holds one integer `x`.\n\n## Output\n\nOne line that holds `1` or `0`.\n\n## Constraints\n\n```text\n`-1000000000 <= x <= 1000000000`\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n4\n```\n\nOutput:\n\n```text\n1\n```\n\n4 is even. The program prints 1.\n\n**Example 2**\n\nInput:\n\n```text\n7\n```\n\nOutput:\n\n```text\n0\n```\n\n7 is odd. The program prints 0.\n",
+   "input_format": "One line that holds one integer `x`.",
+   "output_format": "One line that holds `1` or `0`.",
+   "constraints": "`-1000000000 <= x <= 1000000000`",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "4\n",
+     "expected_output": "1\n",
+     "explanation": "4 is even. The program prints 1.",
+     "test_case_id": "CP19-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "7\n",
+     "expected_output": "0\n",
+     "explanation": "7 is odd. The program prints 0.",
+     "test_case_id": "CP19-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "4\n",
+     "expected_output": "1\n"
+    },
+    {
+     "stdin": "7\n",
+     "expected_output": "0\n"
+    },
+    {
+     "stdin": "0\n",
+     "expected_output": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "CP20",
+   "title": "Greatest Common Divisor By A Function",
+   "statement_markdown": "Write a function `int gcd(int a, int b)` that returns the greatest common divisor of `a` and `b`.\n\nUse the Euclid loop. The function must **return** the result. Your `main` reads `a` and `b` and prints `gcd(a, b) + 1`.\n\n## Input\n\nOne line that holds two integers `a` and `b`.\n\n## Output\n\nOne line that holds the greatest common divisor plus one.\n\n## Constraints\n\n```text\n`1 <= a, b <= 1000000000`\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n12 18\n```\n\nOutput:\n\n```text\n7\n```\n\nThe greatest common divisor is 6. The program prints 6 + 1 = 7.\n\n**Example 2**\n\nInput:\n\n```text\n7 5\n```\n\nOutput:\n\n```text\n2\n```\n\nThe greatest common divisor is 1. The program prints 1 + 1 = 2.\n",
+   "input_format": "One line that holds two integers `a` and `b`.",
+   "output_format": "One line that holds the greatest common divisor plus one.",
+   "constraints": "`1 <= a, b <= 1000000000`",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "12 18\n",
+     "expected_output": "7\n",
+     "explanation": "The greatest common divisor is 6. The program prints 6 + 1 = 7.",
+     "test_case_id": "CP20-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "7 5\n",
+     "expected_output": "2\n",
+     "explanation": "The greatest common divisor is 1. The program prints 1 + 1 = 2.",
+     "test_case_id": "CP20-V2"
+    }
+   ],
+   "difficulty": "Intermediate",
+   "visible_tests": [
+    {
+     "stdin": "12 18\n",
+     "expected_output": "7\n"
+    },
+    {
+     "stdin": "7 5\n",
+     "expected_output": "2\n"
+    },
+    {
+     "stdin": "100 100\n",
+     "expected_output": "101\n"
+    }
+   ]
+  },
+  {
+   "id": "CP21",
+   "title": "Shift The Values One Place Right",
+   "statement_markdown": "Read `n` and then `n` integers. Move every value one place to the right. The last value moves to the front.\n\nPrint all `n` values on one line, separated by a space. The last value is read from index `size() - 1`. The index `size()` is never valid.\n\n## Input\n\nLine 1 holds `n`. Line 2 holds `n` integers separated by spaces.\n\n## Output\n\nOne line that holds the new order, separated by spaces.\n\n## Constraints\n\n```text\n`1 <= n <= 100000`\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n4\n1 2 3 4\n```\n\nOutput:\n\n```text\n4 1 2 3\n```\n\nThe last value 4 moves to the front. The others move one place right.\n\n**Example 2**\n\nInput:\n\n```text\n1\n7\n```\n\nOutput:\n\n```text\n7\n```\n\nOne value stays in place.\n",
+   "input_format": "Line 1 holds `n`. Line 2 holds `n` integers separated by spaces.",
+   "output_format": "One line that holds the new order, separated by spaces.",
+   "constraints": "`1 <= n <= 100000`",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "4\n1 2 3 4\n",
+     "expected_output": "4 1 2 3\n",
+     "explanation": "The last value 4 moves to the front. The others move one place right.",
+     "test_case_id": "CP21-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "1\n7\n",
+     "expected_output": "7\n",
+     "explanation": "One value stays in place.",
+     "test_case_id": "CP21-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "4\n1 2 3 4\n",
+     "expected_output": "4 1 2 3\n"
+    },
+    {
+     "stdin": "1\n7\n",
+     "expected_output": "7\n"
+    },
+    {
+     "stdin": "2\n5 6\n",
+     "expected_output": "6 5\n"
+    }
+   ]
+  },
+  {
+   "id": "CP22",
+   "title": "Sum Of The Last K Values",
+   "statement_markdown": "Read `n`, then `n` integers, then one integer `k`. Print the sum of the last `k` values.\n\nThe first of those values sits at index `size() - k`. The index `size()` is never valid.\n\n## Input\n\nLine 1 holds `n`. Line 2 holds `n` integers. Line 3 holds `k`.\n\n## Output\n\nOne line that holds one integer: the sum.\n\n## Constraints\n\n```text\n`1 <= k <= n <= 100000`\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n5\n10 20 30 40 50\n2\n```\n\nOutput:\n\n```text\n90\n```\n\nThe last two values are 40 and 50. The sum is 90.\n\n**Example 2**\n\nInput:\n\n```text\n1\n7\n1\n```\n\nOutput:\n\n```text\n7\n```\n\nThe last one value is 7. The sum is 7.\n",
+   "input_format": "Line 1 holds `n`. Line 2 holds `n` integers. Line 3 holds `k`.",
+   "output_format": "One line that holds one integer: the sum.",
+   "constraints": "`1 <= k <= n <= 100000`",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "5\n10 20 30 40 50\n2\n",
+     "expected_output": "90\n",
+     "explanation": "The last two values are 40 and 50. The sum is 90.",
+     "test_case_id": "CP22-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "1\n7\n1\n",
+     "expected_output": "7\n",
+     "explanation": "The last one value is 7. The sum is 7.",
+     "test_case_id": "CP22-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "5\n10 20 30 40 50\n2\n",
+     "expected_output": "90\n"
+    },
+    {
+     "stdin": "1\n7\n1\n",
+     "expected_output": "7\n"
+    },
+    {
+     "stdin": "3\n1 2 3\n3\n",
+     "expected_output": "6\n"
+    }
+   ]
+  },
+  {
+   "id": "CP23",
+   "title": "Value Before The Last Value",
+   "statement_markdown": "Read `n` and then `n` integers. Print the value that sits one place before the last value.\n\nThat value is at index `size() - 2`. The index `size()` is never valid.\n\n## Input\n\nLine 1 holds `n`. Line 2 holds `n` integers separated by spaces.\n\n## Output\n\nOne line that holds one integer.\n\n## Constraints\n\n```text\n`2 <= n <= 100000`\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n2\n5 9\n```\n\nOutput:\n\n```text\n5\n```\n\nThe value one place before the last is 5.\n\n**Example 2**\n\nInput:\n\n```text\n5\n1 2 3 4 5\n```\n\nOutput:\n\n```text\n4\n```\n\nThe last value is 5. The value before it is 4.\n",
+   "input_format": "Line 1 holds `n`. Line 2 holds `n` integers separated by spaces.",
+   "output_format": "One line that holds one integer.",
+   "constraints": "`2 <= n <= 100000`",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "2\n5 9\n",
+     "expected_output": "5\n",
+     "explanation": "The value one place before the last is 5.",
+     "test_case_id": "CP23-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "5\n1 2 3 4 5\n",
+     "expected_output": "4\n",
+     "explanation": "The last value is 5. The value before it is 4.",
+     "test_case_id": "CP23-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "2\n5 9\n",
+     "expected_output": "5\n"
+    },
+    {
+     "stdin": "5\n1 2 3 4 5\n",
+     "expected_output": "4\n"
+    },
+    {
+     "stdin": "2\n-7 3\n",
+     "expected_output": "-7\n"
+    }
+   ]
+  },
+  {
+   "id": "CP24",
+   "title": "Read A Value At A Given Index",
+   "statement_markdown": "Read `n`, then `n` integers, then one index `i`. Print the value at index `i`. When `i` is not a valid index, print `OUT_OF_RANGE`.\n\nA valid index is in the range `0` to `size() - 1`. The index `size()` is **not** valid.\n\n## Input\n\nLine 1 holds `n`. Line 2 holds `n` integers. Line 3 holds `i`.\n\n## Output\n\nOne line that holds the value, or `OUT_OF_RANGE`.\n\n## Constraints\n\n```text\n`1 <= n <= 100000`, `-1 <= i <= n`\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n5\n10 20 30 40 50\n4\n```\n\nOutput:\n\n```text\n50\n```\n\nIndex 4 is the last valid index. The value is 50.\n\n**Example 2**\n\nInput:\n\n```text\n5\n10 20 30 40 50\n5\n```\n\nOutput:\n\n```text\nOUT_OF_RANGE\n```\n\nIndex 5 equals size(). It is not valid.\n",
+   "input_format": "Line 1 holds `n`. Line 2 holds `n` integers. Line 3 holds `i`.",
+   "output_format": "One line that holds the value, or `OUT_OF_RANGE`.",
+   "constraints": "`1 <= n <= 100000`, `-1 <= i <= n`",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "5\n10 20 30 40 50\n4\n",
+     "expected_output": "50\n",
+     "explanation": "Index 4 is the last valid index. The value is 50.",
+     "test_case_id": "CP24-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "5\n10 20 30 40 50\n5\n",
+     "expected_output": "OUT_OF_RANGE\n",
+     "explanation": "Index 5 equals size(). It is not valid.",
+     "test_case_id": "CP24-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "5\n10 20 30 40 50\n4\n",
+     "expected_output": "50\n"
+    },
+    {
+     "stdin": "5\n10 20 30 40 50\n5\n",
+     "expected_output": "OUT_OF_RANGE\n"
+    },
+    {
+     "stdin": "5\n10 20 30 40 50\n0\n",
+     "expected_output": "10\n"
+    }
+   ]
+  },
+  {
+   "id": "CP25",
+   "title": "Grade From A Score",
+   "statement_markdown": "Read one integer `score`. Print the grade:\n\n| Score | Grade |\n|---|---|\n| 90 to 100 | `A` |\n| 80 to 89 | `B` |\n| 70 to 79 | `C` |\n| 60 to 69 | `D` |\n| 0 to 59 | `F` |\n\nA score outside the range 0 to 100 gives `INVALID`. Use an explicit conjunction of two comparisons for each range.\n\n## Input\n\nOne line that holds one integer `score`.\n\n## Output\n\nOne line that holds one letter, or `INVALID`.\n\n## Constraints\n\n```text\n`-1000 <= score <= 1000`\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n95\n```\n\nOutput:\n\n```text\nA\n```\n\n95 is inside 90 to 100. The grade is A.\n\n**Example 2**\n\nInput:\n\n```text\n105\n```\n\nOutput:\n\n```text\nINVALID\n```\n\n105 is above 100. The score is not valid.\n",
+   "input_format": "One line that holds one integer `score`.",
+   "output_format": "One line that holds one letter, or `INVALID`.",
+   "constraints": "`-1000 <= score <= 1000`",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "95\n",
+     "expected_output": "A\n",
+     "explanation": "95 is inside 90 to 100. The grade is A.",
+     "test_case_id": "CP25-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "105\n",
+     "expected_output": "INVALID\n",
+     "explanation": "105 is above 100. The score is not valid.",
+     "test_case_id": "CP25-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "95\n",
+     "expected_output": "A\n"
+    },
+    {
+     "stdin": "105\n",
+     "expected_output": "INVALID\n"
+    },
+    {
+     "stdin": "85\n",
+     "expected_output": "B\n"
+    }
+   ]
+  },
+  {
+   "id": "CP26",
+   "title": "Shipping Cost By Weight",
+   "statement_markdown": "Read one integer `weight` in grams. Print the shipping cost:\n\n| Weight | Cost |\n|---|---|\n| 1 to 500 | `5` |\n| 501 to 2000 | `10` |\n| 2001 to 10000 | `20` |\n| anything else | `-1` |\n\nA weight of `0` or less is not valid.\n\n## Input\n\nOne line that holds one integer `weight`.\n\n## Output\n\nOne line that holds the cost.\n\n## Constraints\n\n```text\n`-1000 <= weight <= 20000`\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n300\n```\n\nOutput:\n\n```text\n5\n```\n\n300 is inside 1 to 500. The cost is 5.\n\n**Example 2**\n\nInput:\n\n```text\n0\n```\n\nOutput:\n\n```text\n-1\n```\n\n0 is not inside any band. The cost is -1.\n",
+   "input_format": "One line that holds one integer `weight`.",
+   "output_format": "One line that holds the cost.",
+   "constraints": "`-1000 <= weight <= 20000`",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "300\n",
+     "expected_output": "5\n",
+     "explanation": "300 is inside 1 to 500. The cost is 5.",
+     "test_case_id": "CP26-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "0\n",
+     "expected_output": "-1\n",
+     "explanation": "0 is not inside any band. The cost is -1.",
+     "test_case_id": "CP26-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "300\n",
+     "expected_output": "5\n"
+    },
+    {
+     "stdin": "0\n",
+     "expected_output": "-1\n"
+    },
+    {
+     "stdin": "600\n",
+     "expected_output": "10\n"
+    }
+   ]
+  },
+  {
+   "id": "CP27",
+   "title": "Water State From A Temperature",
+   "statement_markdown": "Read one integer `t` in degrees Celsius. Print the state of water:\n\n- `SOLID` when `t <= 0`.\n- `LIQUID` when `t >= 1` and `t <= 99`.\n- `GAS` when `t >= 100`.\n\nPrint one word in capital letters.\n\n## Input\n\nOne line that holds one integer `t`.\n\n## Output\n\nOne line that holds `SOLID`, `LIQUID` or `GAS`.\n\n## Constraints\n\n```text\n`-1000 <= t <= 1000`\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n0\n```\n\nOutput:\n\n```text\nSOLID\n```\n\n0 is at the freezing point. The state is SOLID.\n\n**Example 2**\n\nInput:\n\n```text\n100\n```\n\nOutput:\n\n```text\nGAS\n```\n\n100 is at the boiling point. The state is GAS.\n",
+   "input_format": "One line that holds one integer `t`.",
+   "output_format": "One line that holds `SOLID`, `LIQUID` or `GAS`.",
+   "constraints": "`-1000 <= t <= 1000`",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "0\n",
+     "expected_output": "SOLID\n",
+     "explanation": "0 is at the freezing point. The state is SOLID.",
+     "test_case_id": "CP27-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "100\n",
+     "expected_output": "GAS\n",
+     "explanation": "100 is at the boiling point. The state is GAS.",
+     "test_case_id": "CP27-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "0\n",
+     "expected_output": "SOLID\n"
+    },
+    {
+     "stdin": "100\n",
+     "expected_output": "GAS\n"
+    },
+    {
+     "stdin": "50\n",
+     "expected_output": "LIQUID\n"
+    }
+   ]
+  },
+  {
+   "id": "CP28",
+   "title": "Cinema Ticket Price",
+   "statement_markdown": "Read one integer `age`. Print the cinema ticket price:\n\n| Age | Price |\n|---|---|\n| 0 to 5 | `0` |\n| 6 to 17 | `7` |\n| 18 to 64 | `12` |\n| 65 or more | `8` |\n\nA negative age gives `-1`.\n\n## Input\n\nOne line that holds one integer `age`.\n\n## Output\n\nOne line that holds the price.\n\n## Constraints\n\n```text\n`-100 <= age <= 120`\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n10\n```\n\nOutput:\n\n```text\n7\n```\n\n10 is inside 6 to 17. The price is 7.\n\n**Example 2**\n\nInput:\n\n```text\n-3\n```\n\nOutput:\n\n```text\n-1\n```\n\nA negative age is not valid. The price is -1.\n",
+   "input_format": "One line that holds one integer `age`.",
+   "output_format": "One line that holds the price.",
+   "constraints": "`-100 <= age <= 120`",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "10\n",
+     "expected_output": "7\n",
+     "explanation": "10 is inside 6 to 17. The price is 7.",
+     "test_case_id": "CP28-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "-3\n",
+     "expected_output": "-1\n",
+     "explanation": "A negative age is not valid. The price is -1.",
+     "test_case_id": "CP28-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "10\n",
+     "expected_output": "7\n"
+    },
+    {
+     "stdin": "-3\n",
+     "expected_output": "-1\n"
+    },
+    {
+     "stdin": "30\n",
+     "expected_output": "12\n"
+    }
+   ]
+  },
+  {
+   "id": "CP29",
+   "title": "Sign Of A Number",
+   "statement_markdown": "Read one integer `x`. Print `ZERO` when `x` equals `0`. Print `POSITIVE` when `x` is more than `0`. Print `NEGATIVE` otherwise.\n\nCompare the value. Do not assign to it.\n\n## Input\n\nOne line that holds one integer `x`.\n\n## Output\n\nOne line that holds `ZERO`, `POSITIVE` or `NEGATIVE`.\n\n## Constraints\n\n```text\n`-1000000000 <= x <= 1000000000`\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n0\n```\n\nOutput:\n\n```text\nZERO\n```\n\nx equals 0. The program prints ZERO.\n\n**Example 2**\n\nInput:\n\n```text\n-4\n```\n\nOutput:\n\n```text\nNEGATIVE\n```\n\n-4 is less than 0. The program prints NEGATIVE.\n",
+   "input_format": "One line that holds one integer `x`.",
+   "output_format": "One line that holds `ZERO`, `POSITIVE` or `NEGATIVE`.",
+   "constraints": "`-1000000000 <= x <= 1000000000`",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "0\n",
+     "expected_output": "ZERO\n",
+     "explanation": "x equals 0. The program prints ZERO.",
+     "test_case_id": "CP29-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "-4\n",
+     "expected_output": "NEGATIVE\n",
+     "explanation": "-4 is less than 0. The program prints NEGATIVE.",
+     "test_case_id": "CP29-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "0\n",
+     "expected_output": "ZERO\n"
+    },
+    {
+     "stdin": "-4\n",
+     "expected_output": "NEGATIVE\n"
+    },
+    {
+     "stdin": "9\n",
+     "expected_output": "POSITIVE\n"
+    }
+   ]
+  },
+  {
+   "id": "CP30",
+   "title": "Password Length Check",
+   "statement_markdown": "Read one line of text. Print `OK` when the line holds 8 or more characters. Print `TOO SHORT` otherwise.\n\nCount the space characters. Compare the length with `==`. Do not assign.\n\n## Input\n\nOne line of text.\n\n## Output\n\nOne line that holds `OK` or `TOO SHORT`.\n\n## Constraints\n\n```text\nThe line holds 1 to 100 characters.\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\nabcdefgh\n```\n\nOutput:\n\n```text\nOK\n```\n\nThe line holds 8 characters. The program prints OK.\n\n**Example 2**\n\nInput:\n\n```text\nabc\n```\n\nOutput:\n\n```text\nTOO SHORT\n```\n\nThe line holds 3 characters. The program prints TOO SHORT.\n",
+   "input_format": "One line of text.",
+   "output_format": "One line that holds `OK` or `TOO SHORT`.",
+   "constraints": "The line holds 1 to 100 characters.",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "abcdefgh\n",
+     "expected_output": "OK\n",
+     "explanation": "The line holds 8 characters. The program prints OK.",
+     "test_case_id": "CP30-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "abc\n",
+     "expected_output": "TOO SHORT\n",
+     "explanation": "The line holds 3 characters. The program prints TOO SHORT.",
+     "test_case_id": "CP30-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "abcdefgh\n",
+     "expected_output": "OK\n"
+    },
+    {
+     "stdin": "abc\n",
+     "expected_output": "TOO SHORT\n"
+    },
+    {
+     "stdin": "12345678901234\n",
+     "expected_output": "OK\n"
+    }
+   ]
+  },
+  {
+   "id": "CP31",
+   "title": "Divisible By Two Divisors",
+   "statement_markdown": "Read three integers `x`, `p` and `q`. Print `YES` when `x` is a multiple of both `p` and `q`. Print `NO` otherwise.\n\nCompare the remainders with `==`. Do not assign.\n\n## Input\n\nOne line that holds `x`, `p` and `q`.\n\n## Output\n\nOne line that holds `YES` or `NO`.\n\n## Constraints\n\n```text\n`1 <= p, q <= 1000`, `-1000000 <= x <= 1000000`\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n12 3 4\n```\n\nOutput:\n\n```text\nYES\n```\n\n12 is a multiple of 3 and of 4. The program prints YES.\n\n**Example 2**\n\nInput:\n\n```text\n12 3 5\n```\n\nOutput:\n\n```text\nNO\n```\n\n12 is not a multiple of 5. The program prints NO.\n",
+   "input_format": "One line that holds `x`, `p` and `q`.",
+   "output_format": "One line that holds `YES` or `NO`.",
+   "constraints": "`1 <= p, q <= 1000`, `-1000000 <= x <= 1000000`",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "12 3 4\n",
+     "expected_output": "YES\n",
+     "explanation": "12 is a multiple of 3 and of 4. The program prints YES.",
+     "test_case_id": "CP31-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "12 3 5\n",
+     "expected_output": "NO\n",
+     "explanation": "12 is not a multiple of 5. The program prints NO.",
+     "test_case_id": "CP31-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "12 3 4\n",
+     "expected_output": "YES\n"
+    },
+    {
+     "stdin": "12 3 5\n",
+     "expected_output": "NO\n"
+    },
+    {
+     "stdin": "7 7 7\n",
+     "expected_output": "YES\n"
+    }
+   ]
+  },
+  {
+   "id": "CP32",
+   "title": "Vowel Or Consonant",
+   "statement_markdown": "Read one line of text. Take the first character. Print `VOWEL` when that character is `a`, `e`, `i`, `o`, `u` or `A`, `E`, `I`, `O`, `U`. Print `CONSONANT` otherwise.\n\nCompare the characters with `==`. Do not assign.\n\n## Input\n\nOne line of text.\n\n## Output\n\nOne line that holds `VOWEL` or `CONSONANT`.\n\n## Constraints\n\n```text\nThe line holds one letter.\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\na\n```\n\nOutput:\n\n```text\nVOWEL\n```\n\nThe first character is a lower-case vowel.\n\n**Example 2**\n\nInput:\n\n```text\nB\n```\n\nOutput:\n\n```text\nCONSONANT\n```\n\nThe first character is a capital consonant.\n",
+   "input_format": "One line of text.",
+   "output_format": "One line that holds `VOWEL` or `CONSONANT`.",
+   "constraints": "The line holds one letter.",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "a\n",
+     "expected_output": "VOWEL\n",
+     "explanation": "The first character is a lower-case vowel.",
+     "test_case_id": "CP32-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "B\n",
+     "expected_output": "CONSONANT\n",
+     "explanation": "The first character is a capital consonant.",
+     "test_case_id": "CP32-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "a\n",
+     "expected_output": "VOWEL\n"
+    },
+    {
+     "stdin": "B\n",
+     "expected_output": "CONSONANT\n"
+    },
+    {
+     "stdin": "E\n",
+     "expected_output": "VOWEL\n"
+    }
+   ]
+  },
+  {
+   "id": "CP33",
+   "title": "Sum From One To N By Recursion",
+   "statement_markdown": "Read one integer `n`. Print the sum `1 + 2 + ... + n`.\n\nUse a recursive function `long long sum_to(int n)`. The base case is `n <= 0`. Each recursive call must come nearer to the base case.\n\n## Input\n\nOne line that holds one integer `n`.\n\n## Output\n\nOne line that holds one integer: the sum.\n\n## Constraints\n\n```text\n`0 <= n <= 1000`\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n5\n```\n\nOutput:\n\n```text\n15\n```\n\nThe sum 1 + 2 + 3 + 4 + 5 is 15.\n\n**Example 2**\n\nInput:\n\n```text\n0\n```\n\nOutput:\n\n```text\n0\n```\n\nThe base case gives 0. There is nothing to add.\n",
+   "input_format": "One line that holds one integer `n`.",
+   "output_format": "One line that holds one integer: the sum.",
+   "constraints": "`0 <= n <= 1000`",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "5\n",
+     "expected_output": "15\n",
+     "explanation": "The sum 1 + 2 + 3 + 4 + 5 is 15.",
+     "test_case_id": "CP33-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "0\n",
+     "expected_output": "0\n",
+     "explanation": "The base case gives 0. There is nothing to add.",
+     "test_case_id": "CP33-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "5\n",
+     "expected_output": "15\n"
+    },
+    {
+     "stdin": "0\n",
+     "expected_output": "0\n"
+    },
+    {
+     "stdin": "1\n",
+     "expected_output": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "CP34",
+   "title": "Power By Recursion",
+   "statement_markdown": "Read two integers `base` and `exponent`. Print `base` to the power of `exponent`.\n\nUse a recursive function. The base case is `exponent == 0`. Each recursive call must reduce the exponent.\n\n## Input\n\nOne line that holds `base` and `exponent`.\n\n## Output\n\nOne line that holds one integer.\n\n## Constraints\n\n```text\n`1 <= base <= 10`, `0 <= exponent <= 18`\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n2 10\n```\n\nOutput:\n\n```text\n1024\n```\n\n2 to the power of 10 is 1024.\n\n**Example 2**\n\nInput:\n\n```text\n7 0\n```\n\nOutput:\n\n```text\n1\n```\n\nAny number to the power of 0 is 1.\n",
+   "input_format": "One line that holds `base` and `exponent`.",
+   "output_format": "One line that holds one integer.",
+   "constraints": "`1 <= base <= 10`, `0 <= exponent <= 18`",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "2 10\n",
+     "expected_output": "1024\n",
+     "explanation": "2 to the power of 10 is 1024.",
+     "test_case_id": "CP34-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "7 0\n",
+     "expected_output": "1\n",
+     "explanation": "Any number to the power of 0 is 1.",
+     "test_case_id": "CP34-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "2 10\n",
+     "expected_output": "1024\n"
+    },
+    {
+     "stdin": "7 0\n",
+     "expected_output": "1\n"
+    },
+    {
+     "stdin": "3 1\n",
+     "expected_output": "3\n"
+    }
+   ]
+  },
+  {
+   "id": "CP35",
+   "title": "Fibonacci Number By Recursion",
+   "statement_markdown": "Read one integer `n`. Print the `n`-th Fibonacci number.\n\nThe series starts with `fib(0) == 0` and `fib(1) == 1`. Use a recursive function. The two base cases are `n <= 0` and `n == 1`.\n\n## Input\n\nOne line that holds one integer `n`.\n\n## Output\n\nOne line that holds one integer.\n\n## Constraints\n\n```text\n`0 <= n <= 30`\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n10\n```\n\nOutput:\n\n```text\n55\n```\n\nThe series is 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55.\n\n**Example 2**\n\nInput:\n\n```text\n0\n```\n\nOutput:\n\n```text\n0\n```\n\nThe first base case gives 0.\n",
+   "input_format": "One line that holds one integer `n`.",
+   "output_format": "One line that holds one integer.",
+   "constraints": "`0 <= n <= 30`",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "10\n",
+     "expected_output": "55\n",
+     "explanation": "The series is 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55.",
+     "test_case_id": "CP35-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "0\n",
+     "expected_output": "0\n",
+     "explanation": "The first base case gives 0.",
+     "test_case_id": "CP35-V2"
+    }
+   ],
+   "difficulty": "Intermediate",
+   "visible_tests": [
+    {
+     "stdin": "10\n",
+     "expected_output": "55\n"
+    },
+    {
+     "stdin": "0\n",
+     "expected_output": "0\n"
+    },
+    {
+     "stdin": "1\n",
+     "expected_output": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "CP36",
+   "title": "Count The Halving Steps",
+   "statement_markdown": "Read one integer `n`. Count how many times you must halve `n` (integer division) before it becomes `0`.\n\nFor example, `8` becomes `4`, then `2`, then `1`, then `0`. That is 4 steps.\n\n## Input\n\nOne line that holds one integer `n`.\n\n## Output\n\nOne line that holds one integer: the step count.\n\n## Constraints\n\n```text\n`0 <= n <= 1000000000`\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n8\n```\n\nOutput:\n\n```text\n4\n```\n\nThe chain is 8, 4, 2, 1, 0. The count is 4.\n\n**Example 2**\n\nInput:\n\n```text\n0\n```\n\nOutput:\n\n```text\n0\n```\n\nn is already 0. The count is 0.\n",
+   "input_format": "One line that holds one integer `n`.",
+   "output_format": "One line that holds one integer: the step count.",
+   "constraints": "`0 <= n <= 1000000000`",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "8\n",
+     "expected_output": "4\n",
+     "explanation": "The chain is 8, 4, 2, 1, 0. The count is 4.",
+     "test_case_id": "CP36-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "0\n",
+     "expected_output": "0\n",
+     "explanation": "n is already 0. The count is 0.",
+     "test_case_id": "CP36-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "8\n",
+     "expected_output": "4\n"
+    },
+    {
+     "stdin": "0\n",
+     "expected_output": "0\n"
+    },
+    {
+     "stdin": "1\n",
+     "expected_output": "1\n"
+    }
+   ]
+  },
+  {
+   "id": "CP37",
+   "title": "Last Position Of A Value",
+   "statement_markdown": "Read `n`, then `n` integers, then one target value `t`. Print the last position of `t`. Print `NOT FOUND` when `t` is absent.\n\nScan the list from the end. Your loop must stop when the list ends.\n\n## Input\n\nLine 1 holds `n`. Line 2 holds `n` integers. Line 3 holds `t`.\n\n## Output\n\nOne line that holds a position, or `NOT FOUND`.\n\n## Constraints\n\n```text\n`1 <= n <= 100000`. Each value is between -1000000000 and 1000000000.\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n5\n10 20 30 20 50\n20\n```\n\nOutput:\n\n```text\n3\n```\n\nThe value 20 sits at positions 1 and 3. The last position is 3.\n\n**Example 2**\n\nInput:\n\n```text\n3\n1 2 3\n9\n```\n\nOutput:\n\n```text\nNOT FOUND\n```\n\nThe value 9 is absent. The loop scans the full list and stops.\n",
+   "input_format": "Line 1 holds `n`. Line 2 holds `n` integers. Line 3 holds `t`.",
+   "output_format": "One line that holds a position, or `NOT FOUND`.",
+   "constraints": "`1 <= n <= 100000`. Each value is between -1000000000 and 1000000000.",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "5\n10 20 30 20 50\n20\n",
+     "expected_output": "3\n",
+     "explanation": "The value 20 sits at positions 1 and 3. The last position is 3.",
+     "test_case_id": "CP37-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "3\n1 2 3\n9\n",
+     "expected_output": "NOT FOUND\n",
+     "explanation": "The value 9 is absent. The loop scans the full list and stops.",
+     "test_case_id": "CP37-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "5\n10 20 30 20 50\n20\n",
+     "expected_output": "3\n"
+    },
+    {
+     "stdin": "3\n1 2 3\n9\n",
+     "expected_output": "NOT FOUND\n"
+    },
+    {
+     "stdin": "3\n5 5 5\n5\n",
+     "expected_output": "2\n"
+    }
+   ]
+  },
+  {
+   "id": "CP38",
+   "title": "Read Values Until A Sentinel",
+   "statement_markdown": "Read integers one by one. The value `-1` is the sentinel. It is not a data value.\n\nPrint the count of the data values and their sum, separated by a space. Your loop must stop at the sentinel.\n\n## Input\n\nOne line that holds the data values and then `-1`.\n\n## Output\n\nOne line that holds the count and the sum.\n\n## Constraints\n\n```text\nEach data value is between 0 and 1000. The input holds 1 to 100 data values.\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n5 3 7 -1\n```\n\nOutput:\n\n```text\n3 15\n```\n\nThere are three data values. Their sum is 15.\n\n**Example 2**\n\nInput:\n\n```text\n1000 0 500 -1\n```\n\nOutput:\n\n```text\n3 1500\n```\n\nThe three data values sum to 1500. The sentinel -1 stops the read.\n",
+   "input_format": "One line that holds the data values and then `-1`.",
+   "output_format": "One line that holds the count and the sum.",
+   "constraints": "Each data value is between 0 and 1000. The input holds 1 to 100 data values.",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "5 3 7 -1\n",
+     "expected_output": "3 15\n",
+     "explanation": "There are three data values. Their sum is 15.",
+     "test_case_id": "CP38-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "1000 0 500 -1\n",
+     "expected_output": "3 1500\n",
+     "explanation": "The three data values sum to 1500. The sentinel -1 stops the read.",
+     "test_case_id": "CP38-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "5 3 7 -1\n",
+     "expected_output": "3 15\n"
+    },
+    {
+     "stdin": "1000 0 500 -1\n",
+     "expected_output": "3 1500\n"
+    }
+   ]
+  },
+  {
+   "id": "CP39",
+   "title": "First Negative Value Position",
+   "statement_markdown": "Read `n` and then `n` integers. Print the position of the first negative value. Print `NONE` when there is no negative value.\n\nYour loop must stop when the list ends.\n\n## Input\n\nLine 1 holds `n`. Line 2 holds `n` integers separated by spaces.\n\n## Output\n\nOne line that holds a position, or `NONE`.\n\n## Constraints\n\n```text\n`1 <= n <= 100000`. Each value is between -1000000000 and 1000000000.\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n4\n4 -1 6 -2\n```\n\nOutput:\n\n```text\n1\n```\n\nThe first negative value is at position 1.\n\n**Example 2**\n\nInput:\n\n```text\n3\n1 2 3\n```\n\nOutput:\n\n```text\nNONE\n```\n\nThere is no negative value. The loop scans the full list.\n",
+   "input_format": "Line 1 holds `n`. Line 2 holds `n` integers separated by spaces.",
+   "output_format": "One line that holds a position, or `NONE`.",
+   "constraints": "`1 <= n <= 100000`. Each value is between -1000000000 and 1000000000.",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "4\n4 -1 6 -2\n",
+     "expected_output": "1\n",
+     "explanation": "The first negative value is at position 1.",
+     "test_case_id": "CP39-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "3\n1 2 3\n",
+     "expected_output": "NONE\n",
+     "explanation": "There is no negative value. The loop scans the full list.",
+     "test_case_id": "CP39-V2"
+    }
+   ],
+   "difficulty": "Beginner",
+   "visible_tests": [
+    {
+     "stdin": "4\n4 -1 6 -2\n",
+     "expected_output": "1\n"
+    },
+    {
+     "stdin": "3\n1 2 3\n",
+     "expected_output": "NONE\n"
+    },
+    {
+     "stdin": "3\n-5 1 2\n",
+     "expected_output": "0\n"
+    }
+   ]
+  },
+  {
+   "id": "CP40",
+   "title": "First Index With A Value At Least The Target",
+   "statement_markdown": "Read `n`, then `n` integers in ascending order, then one target value `t`. Print the first index `i` where `v[i] >= t`. Print `n` when no value reaches `t`.\n\nPrint that index and the sum of the values before it, separated by a space. Your loop must stop when the list ends.\n\n## Input\n\nLine 1 holds `n`. Line 2 holds `n` integers in ascending order. Line 3 holds `t`.\n\n## Output\n\nOne line that holds the index and the sum.\n\n## Constraints\n\n```text\n`1 <= n <= 100000`. Each value and `t` are between -1000000000 and 1000000000.\n```\n\n## Examples\n\n**Example 1**\n\nInput:\n\n```text\n5\n1 3 5 7 9\n6\n```\n\nOutput:\n\n```text\n3 9\n```\n\nThe first value at least 6 is 7 at index 3. The values before it sum to 1 + 3 + 5 = 9.\n\n**Example 2**\n\nInput:\n\n```text\n5\n1 3 5 7 9\n1\n```\n\nOutput:\n\n```text\n0 0\n```\n\nThe value at index 0 is already at least 1. The sum of nothing is 0.\n",
+   "input_format": "Line 1 holds `n`. Line 2 holds `n` integers in ascending order. Line 3 holds `t`.",
+   "output_format": "One line that holds the index and the sum.",
+   "constraints": "`1 <= n <= 100000`. Each value and `t` are between -1000000000 and 1000000000.",
+   "examples": [
+    {
+     "example_number": 1,
+     "input": "5\n1 3 5 7 9\n6\n",
+     "expected_output": "3 9\n",
+     "explanation": "The first value at least 6 is 7 at index 3. The values before it sum to 1 + 3 + 5 = 9.",
+     "test_case_id": "CP40-V1"
+    },
+    {
+     "example_number": 2,
+     "input": "5\n1 3 5 7 9\n1\n",
+     "expected_output": "0 0\n",
+     "explanation": "The value at index 0 is already at least 1. The sum of nothing is 0.",
+     "test_case_id": "CP40-V2"
+    }
+   ],
+   "difficulty": "Intermediate",
+   "visible_tests": [
+    {
+     "stdin": "5\n1 3 5 7 9\n6\n",
+     "expected_output": "3 9\n"
+    },
+    {
+     "stdin": "5\n1 3 5 7 9\n1\n",
+     "expected_output": "0 0\n"
+    },
+    {
+     "stdin": "3\n2 4 6\n10\n",
+     "expected_output": "3 12\n"
+    }
+   ]
+  }
+ ]
+}
