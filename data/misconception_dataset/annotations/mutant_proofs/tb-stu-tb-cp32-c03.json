@@ -1,0 +1,22 @@
+{
+ "run_id": "stu-tb-cp32-c03",
+ "seed_submission_id": "student:CP32:C",
+ "problem_id": "bank-CP32",
+ "operator": "two_bug_assign_vs_compare+off_by_one",
+ "label": "CPP_ASSIGN_VS_COMPARE",
+ "seed_sha256": "33397779701e78a6",
+ "mutant_sha256": "916d4d846cf7c92c16e0440c3ebeccc817432b039ca58917a809803b0e8fca56",
+ "tests_passed": 5,
+ "tests_total": 7,
+ "inverse_edit": {
+  "op": "inverse_edit",
+  "before": "(c = vowels[i]) || start 0 -> 1",
+  "after": "(c == vowels[i]) || for (int i = 0;",
+  "note": "ASSIGN_VS_COMPARE: (c == vowels[i]) -> (c = vowels[i]) || OFF_BY_ONE: for (int i = 0; -> start 0 -> 1",
+  "base_sha256": "33397779701e78a6",
+  "components": [
+   "CPP_ASSIGN_VS_COMPARE",
+   "CPP_OFF_BY_ONE"
+  ]
+ }
+}

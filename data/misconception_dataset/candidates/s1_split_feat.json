@@ -1,0 +1,21 @@
+{
+ "name": "s1_split_feat",
+ "calibration": "refit",
+ "bars": "cross_fit",
+ "run_records": true,
+ "split_classes": {
+  "CPP_OUTPUT_FORMAT": "CPP_OTHER_ERROR"
+ },
+ "add_features": [
+  "evidence.case_only",
+  "evidence.alnum_equal",
+  "evidence.expected_inside",
+  "evidence.alpha_extra",
+  "evidence.fr_fmt",
+  "source.out_stmts",
+  "source.out_text_lits",
+  "source.freopen",
+  "source.uses_cerr"
+ ],
+ "note": "CPP_OUTPUT_FORMAT trained as its own class, plus the nine schema-1.3 printing features."
+}

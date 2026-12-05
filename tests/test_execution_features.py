@@ -21,7 +21,8 @@ def test_every_block_key_is_in_the_schema():
     assert set(evidence_features(tests, runtime)) <= set(FEATURE_BLOCKS["evidence"])
     cf = {"classes": {"CPP_" + c: {"compiled": 1, "fix_first": 1, "fix_first_noreg": 1, "fix_all": 1, "best_gain": 1.0} for c in REPAIR_CLASSES},
           "uninit": {"differs": True, "zero_fixes": False}}
-    assert set(repair_features(cf)) == set(FEATURE_BLOCKS["repair"])
+    narrow = {"classes": {}}   # the narrow second-set repairs (`nw_*`) are keyed only when a run had them
+    assert set(repair_features(cf, narrow)) == set(FEATURE_BLOCKS["repair"])
 
 
 def test_source_features_read_loops_and_arrays():

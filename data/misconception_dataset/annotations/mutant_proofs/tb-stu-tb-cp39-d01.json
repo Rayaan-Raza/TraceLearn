@@ -1,0 +1,22 @@
+{
+ "run_id": "stu-tb-cp39-d01",
+ "seed_submission_id": "student:CP39:D",
+ "problem_id": "bank-CP39",
+ "operator": "two_bug_assign_vs_compare+range_check",
+ "label": "CPP_ASSIGN_VS_COMPARE",
+ "seed_sha256": "7a13085cafaab05c",
+ "mutant_sha256": "a18709559e16683a65d59edc21660977c6d3cd5e1cd8134594734289d89b272a",
+ "tests_passed": 4,
+ "tests_total": 7,
+ "inverse_edit": {
+  "op": "inverse_edit",
+  "before": "(pos = -1) || (x <= 0 && pos == -1)",
+  "after": "(pos == -1) || (x < 0 && pos == -1)",
+  "note": "ASSIGN_VS_COMPARE: (pos == -1) -> (pos = -1) || RANGE_CHECK: (x < 0 && pos == -1) -> (x <= 0 && pos == -1)",
+  "base_sha256": "7a13085cafaab05c",
+  "components": [
+   "CPP_ASSIGN_VS_COMPARE",
+   "CPP_RANGE_CHECK"
+  ]
+ }
+}

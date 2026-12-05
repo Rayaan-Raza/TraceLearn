@@ -19,7 +19,8 @@ Each row gets two systems:
   Code from before that function existed (PR #17, 15 Nov) is scored through its own
   `rule_override` (or `repair_override`) and its own `MAX_MISSING_SHARE`; the run header says
   `legacy` and nothing of the decision order is re-implemented here beyond "a rule hit replaces
-  the label".
+  the label". `--rule-mode fallback` scores the model-first order (rules only when the classifier
+  abstains or says OTHER_ERROR); code without that mode refuses it.
 
 Rule stages that read the run record get it from `cache/counterfactual/evidence_extra.jsonl`
 (the second-set repairs, `cf_extra`, used as `cf_narrow`; the same stand-in PR #17's log used).
@@ -139,12 +140,22 @@ def load_run_records(path: Path) -> dict[str, dict]:
     return out
 
 
-def runtime_function():
+def runtime_function(rule_mode: str = "override"):
     """(description, decide(clf, features, run_record) -> prediction) from the backend under test."""
+    import inspect
+
     import backend.app.diagnosis.xgb_classifier as xc
 
     if hasattr(xc, "runtime_decision"):
+        if "rule_mode" in inspect.signature(xc.runtime_decision).parameters:
+            def decide(clf, features, run_record):
+                return xc.runtime_decision(clf, features, run_record, rule_mode=rule_mode)
+            return f"backend.app.diagnosis.xgb_classifier.runtime_decision (rule_mode={rule_mode})", decide
+        if rule_mode != "override":
+            raise SystemExit(f"the code under test has no rule_mode; cannot score rule_mode={rule_mode}")
         return "backend.app.diagnosis.xgb_classifier.runtime_decision", xc.runtime_decision
+    if rule_mode != "override":
+        raise SystemExit(f"the code under test has no rule_mode; cannot score rule_mode={rule_mode}")
     from backend.app.analysis import model_runner as mr
 
     override = getattr(xc, "rule_override", None)
@@ -177,7 +188,7 @@ def cmd_run(a: argparse.Namespace) -> int:
 
     models_dir = Path(a.models_dir) if a.models_dir else DS / "models"
     clf = ModelClassifier.load("execution", models_dir)
-    how, decide = runtime_function()
+    how, decide = runtime_function(a.rule_mode)
     # Same rows as the old `label_source == "human"` filter; agent-consensus rows are scored (G3 unchanged).
     rows = [r for r in load_rows(a.split) if r["label_origin"] in HUMAN_FLAG_LABEL_ORIGINS]
     rr_path = Path(a.run_records) if a.run_records else next(
@@ -207,6 +218,7 @@ def cmd_run(a: argparse.Namespace) -> int:
         "temperature": clf.temperature, "threshold": clf.threshold,
         "class_thresholds": getattr(clf, "class_thresholds", None) or {},
         "runtime": how,
+        "rule_mode": a.rule_mode,
         "run_records": f"{rr_path.name}: {len(records)} rows with second-set repairs (cf_extra used as cf_narrow)",
         "n_rows": len(out_rows),
     }
@@ -420,6 +432,8 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--split", default="test")
     r.add_argument("--models-dir", help="default: <repo>/data/misconception_dataset/models")
     r.add_argument("--run-records", help="default: the repo's cache/counterfactual/evidence_extra.jsonl")
+    r.add_argument("--rule-mode", choices=("override", "fallback"), default="override",
+                   help="how the rule stages combine with the classifier (xgb_classifier.RULE_MODES)")
     p = sub.add_parser("report", help="join runs on their shared rows and write the committed report")
     p.add_argument("--runs", nargs="+", required=True)
     p.add_argument("--served", required=True, help="the run whose full runtime is what main serves")

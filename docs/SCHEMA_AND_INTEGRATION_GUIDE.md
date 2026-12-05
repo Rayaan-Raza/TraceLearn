@@ -216,6 +216,28 @@ The bank problems are shared dataset problems. They behave like the current rese
 - The teacher can attach a reference solution. The server verifies it against the public tests.
 - The hints in `problem_hints` override the template hints.
 
+### 8.1 What the diagnosis reads from the bank (feature schema 1.4)
+
+When a submission fails, `backend/app/analysis/run_record.py` builds its run record. Since schema
+1.4, `context_for_submission` also passes the following bank data to the run-record worker:
+
+| Key | Content | Source |
+|---|---|---|
+| `references` | up to 30 correct C++ programs of the problem (`MAX_REFERENCES`) | first the attached reference solution (`ProblemSolution`), then other students' accepted submissions; never the student's own submissions |
+| `tags` | the `diagnostic_tag` of each test case, in run order | `test_cases.diagnostic_tag` |
+
+The record gains three keys:
+- `ref`: the diff against the nearest reference (`scripts/reference_diff.py`);
+- `tags` and `io`: each test's tag, and its input and expected output, for the bank output checks.
+
+Tests run in the bank's own order: the position in `problems.json`; for other problems, visible
+before hidden before diagnostic, then by number (`run_record.test_order_key`). Before this, tests
+ran in database id order, which for some problems was not the order the training records used. "The
+first failing test" now means the same test in training and live.
+
+The worker copies a fixed list of scripts into the sandbox (`run_record.WORKER_FILES`). That list
+now includes `reference_diff.py` and `mine_fix_pairs.py`.
+
 ## 9. Testing and verification
 
 Run the bank tests:

@@ -1,0 +1,230 @@
+{
+ "student": "noor",
+ "attempts": [
+  {
+   "seq": 1,
+   "problem": "CP01",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "Uses the formula n(n+1)/2, which sums 0..n instead of 0..n-1.",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // sum of 0..n-1\n    int sum = n * (n + 1) / 2;\n    cout << sum << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // sum of 0..n-1\n    int sum = n * (n - 1) / 2;\n    cout << sum << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 2,
+   "problem": "CP11",
+   "attempt": 1,
+   "label": "CPP_WRONG_LOOP_DIR",
+   "note": "Prints 0 up to n-1 instead of n-1 down to 0.",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n; cin>>n;\n    for(int i=0;i<n;i++){\n        cout<<i<<\"\\n\";\n    }\n    return 0;\n}\n",
+   "fixed_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n; cin>>n;\n    for(int i=n-1;i>=0;i--){\n        cout<<i<<\"\\n\";\n    }\n    return 0;\n}\n"
+  },
+  {
+   "seq": 3,
+   "problem": "CP02",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "Never handles n = 0, so it prints -1000000 instead of NONE.",
+   "code": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main(){\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) cin >> v[i];\n    int best = -1000000;\n    for (int i = 0; i < n; i++)\n        if (v[i] > best) best = v[i];\n    cout << best << endl;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main(){\n    int n;\n    cin >> n;\n    if (n == 0) { cout << \"NONE\" << endl; return 0; }\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) cin >> v[i];\n    int best = -1000000;\n    for (int i = 0; i < n; i++)\n        if (v[i] > best) best = v[i];\n    cout << best << endl;\n}\n"
+  },
+  {
+   "seq": 4,
+   "problem": "CP02",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\n#include <vector>\nusing namespace std;\nint main(){\n    int n;\n    cin >> n;\n    if (n == 0) { cout << \"NONE\" << endl; return 0; }\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) cin >> v[i];\n    int best = -1000000;\n    for (int i = 0; i < n; i++)\n        if (v[i] > best) best = v[i];\n    cout << best << endl;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 5,
+   "problem": "CP03",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "Prints an extra 'Enter x: ' prompt before the answer.",
+   "code": "#include <iostream>\nusing namespace std;\n\nint twice(int x) {\n    return x * 2;\n}\n\nint main() {\n    int x;\n    cout << \"Enter x: \";\n    cin >> x;\n    cout << twice(x) + 1 << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint twice(int x) {\n    return x * 2;\n}\n\nint main() {\n    int x;\n    cin >> x;\n    cout << twice(x) + 1 << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 6,
+   "problem": "CP03",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nint twice(int x) {\n    return x * 2;\n}\n\nint main() {\n    int x;\n    cin >> x;\n    cout << twice(x) + 1 << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 7,
+   "problem": "CP09",
+   "attempt": 1,
+   "label": "CPP_INT_OVERFLOW",
+   "note": "The running sum and i*i are int, so large n overflows.",
+   "code": "#include <cstdio>\nint main(){\n    int n;\n    scanf(\"%d\",&n);\n    int s=0;\n    for(int i=0;i<n;i++) s+=i*i;\n    printf(\"%d\\n\",s);\n    return 0;\n}\n",
+   "fixed_code": "#include <cstdio>\nint main(){\n    int n;\n    scanf(\"%d\",&n);\n    long long s=0;\n    for(int i=0;i<n;i++) s+=(long long)i*i;\n    printf(\"%lld\\n\",s);\n    return 0;\n}\n"
+  },
+  {
+   "seq": 8,
+   "problem": "CP08",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "Prints 'Not Found' instead of the required 'NOT FOUND'.",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(auto &x : a) cin >> x;\n    int t; cin >> t;\n    for(int i = 0; i < n; i++){\n        if(a[i] == t){\n            cout << i << endl;\n            return 0;\n        }\n    }\n    cout << \"Not Found\" << endl;\n}\n",
+   "fixed_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(auto &x : a) cin >> x;\n    int t; cin >> t;\n    for(int i = 0; i < n; i++){\n        if(a[i] == t){\n            cout << i << endl;\n            return 0;\n        }\n    }\n    cout << \"NOT FOUND\" << endl;\n}\n"
+  },
+  {
+   "seq": 9,
+   "problem": "CP09",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <cstdio>\nint main(){\n    int n;\n    scanf(\"%d\",&n);\n    long long s=0;\n    for(int i=0;i<n;i++) s+=(long long)i*i;\n    printf(\"%lld\\n\",s);\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 10,
+   "problem": "CP08",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n; cin >> n;\n    vector<int> a(n);\n    for(auto &x : a) cin >> x;\n    int t; cin >> t;\n    for(int i = 0; i < n; i++){\n        if(a[i] == t){\n            cout << i << endl;\n            return 0;\n        }\n    }\n    cout << \"NOT FOUND\" << endl;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 11,
+   "problem": "CP13",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "Ignores the distinct requirement and prints the second element of the sorted list, so duplicates of the maximum break it.",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<long long> a(n);\n    for (int i=0;i<n;i++) cin >> a[i];\n    if (n < 2) { cout << \"NONE\\n\"; return 0; }\n    sort(a.begin(), a.end());\n    cout << a[n-2] << \"\\n\";\n}\n",
+   "fixed_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<long long> a(n);\n    for (int i=0;i<n;i++) cin >> a[i];\n    if (n < 2) { cout << \"NONE\\n\"; return 0; }\n    sort(a.begin(), a.end());\n    a.erase(unique(a.begin(), a.end()), a.end());\n    if (a.size() < 2) { cout << \"NONE\\n\"; return 0; }\n    cout << a[a.size()-2] << \"\\n\";\n}\n"
+  },
+  {
+   "seq": 12,
+   "problem": "CP13",
+   "attempt": 2,
+   "label": "CPP_OFF_BY_ONE",
+   "note": "Indexes a.size()-1 after dedup, which is the largest value, not the second largest.",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<long long> a(n);\n    for (int i=0;i<n;i++) cin >> a[i];\n    sort(a.begin(), a.end());\n    a.erase(unique(a.begin(), a.end()), a.end());\n    if (a.size() < 2) { cout << \"NONE\\n\"; return 0; }\n    cout << a[a.size()-1] << \"\\n\";\n}\n",
+   "fixed_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<long long> a(n);\n    for (int i=0;i<n;i++) cin >> a[i];\n    sort(a.begin(), a.end());\n    a.erase(unique(a.begin(), a.end()), a.end());\n    if (a.size() < 2) { cout << \"NONE\\n\"; return 0; }\n    cout << a[a.size()-2] << \"\\n\";\n}\n"
+  },
+  {
+   "seq": 13,
+   "problem": "CP13",
+   "attempt": 3,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    ios::sync_with_stdio(false); cin.tie(nullptr);\n    int n; cin >> n;\n    vector<long long> a(n);\n    for (int i=0;i<n;i++) cin >> a[i];\n    sort(a.begin(), a.end());\n    a.erase(unique(a.begin(), a.end()), a.end());\n    if (a.size() < 2) { cout << \"NONE\\n\"; return 0; }\n    cout << a[a.size()-2] << \"\\n\";\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 14,
+   "problem": "CP16",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "Takes the middle element without sorting the values first.",
+   "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; i++) {\n        cin >> nums[i];\n    }\n    cout << nums[n / 2] << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; i++) {\n        cin >> nums[i];\n    }\n    sort(nums.begin(), nums.end());\n    cout << nums[n / 2] << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 15,
+   "problem": "CP16",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nint main() {\n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; i++) {\n        cin >> nums[i];\n    }\n    sort(nums.begin(), nums.end());\n    cout << nums[n / 2] << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 16,
+   "problem": "CP20",
+   "attempt": 1,
+   "label": "M03_MISSING_RETURN",
+   "note": "gcd prints its result and returns 0, so main prints the gcd and then 1.",
+   "code": "#include <iostream>\nusing namespace std;\n\nint gcd(int a, int b) {\n    while (b != 0) {\n        int r = a % b;\n        a = b;\n        b = r;\n    }\n    cout << a << endl;\n    return 0;\n}\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << gcd(a, b) + 1 << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint gcd(int a, int b) {\n    while (b != 0) {\n        int r = a % b;\n        a = b;\n        b = r;\n    }\n    return a;\n}\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << gcd(a, b) + 1 << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 17,
+   "problem": "CP20",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nint gcd(int a, int b) {\n    while (b != 0) {\n        int r = a % b;\n        a = b;\n        b = r;\n    }\n    return a;\n}\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << gcd(a, b) + 1 << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 18,
+   "problem": "CP25",
+   "attempt": 1,
+   "label": "CPP_RANGE_CHECK",
+   "note": "Uses score > 90 for A, so a score of exactly 90 falls through to INVALID.",
+   "code": "#include <iostream>\nusing namespace std;\nint main(){\n    int score;\n    cin >> score;\n    if (score > 90 && score <= 100) cout << \"A\" << endl;\n    else if (score >= 80 && score <= 89) cout << \"B\" << endl;\n    else if (score >= 70 && score <= 79) cout << \"C\" << endl;\n    else if (score >= 60 && score <= 69) cout << \"D\" << endl;\n    else if (score >= 0 && score <= 59) cout << \"F\" << endl;\n    else cout << \"INVALID\" << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\nint main(){\n    int score;\n    cin >> score;\n    if (score >= 90 && score <= 100) cout << \"A\" << endl;\n    else if (score >= 80 && score <= 89) cout << \"B\" << endl;\n    else if (score >= 70 && score <= 79) cout << \"C\" << endl;\n    else if (score >= 60 && score <= 69) cout << \"D\" << endl;\n    else if (score >= 0 && score <= 59) cout << \"F\" << endl;\n    else cout << \"INVALID\" << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 19,
+   "problem": "CP25",
+   "attempt": 2,
+   "label": "OTHER_ERROR",
+   "note": "Prints 'Invalid' instead of 'INVALID' for out-of-range scores.",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int s;\n    cin >> s;\n    if (s < 0 || s > 100) {\n        cout << \"Invalid\" << endl;\n    } else if (s >= 90 && s <= 100) {\n        cout << \"A\" << endl;\n    } else if (s >= 80 && s <= 89) {\n        cout << \"B\" << endl;\n    } else if (s >= 70 && s <= 79) {\n        cout << \"C\" << endl;\n    } else if (s >= 60 && s <= 69) {\n        cout << \"D\" << endl;\n    } else {\n        cout << \"F\" << endl;\n    }\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int s;\n    cin >> s;\n    if (s < 0 || s > 100) {\n        cout << \"INVALID\" << endl;\n    } else if (s >= 90 && s <= 100) {\n        cout << \"A\" << endl;\n    } else if (s >= 80 && s <= 89) {\n        cout << \"B\" << endl;\n    } else if (s >= 70 && s <= 79) {\n        cout << \"C\" << endl;\n    } else if (s >= 60 && s <= 69) {\n        cout << \"D\" << endl;\n    } else {\n        cout << \"F\" << endl;\n    }\n    return 0;\n}\n"
+  },
+  {
+   "seq": 20,
+   "problem": "CP25",
+   "attempt": 3,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int s;\n    cin >> s;\n    if (s < 0 || s > 100) {\n        cout << \"INVALID\" << endl;\n    } else if (s >= 90 && s <= 100) {\n        cout << \"A\" << endl;\n    } else if (s >= 80 && s <= 89) {\n        cout << \"B\" << endl;\n    } else if (s >= 70 && s <= 79) {\n        cout << \"C\" << endl;\n    } else if (s >= 60 && s <= 69) {\n        cout << \"D\" << endl;\n    } else {\n        cout << \"F\" << endl;\n    }\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 21,
+   "problem": "CP28",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "Charges 10 for ages 65 and over instead of 8.",
+   "code": "#include <cstdio>\n\nint main() {\n    int age;\n    scanf(\"%d\", &age);\n    int price;\n    if (age < 0) price = -1;\n    else if (age >= 0 && age <= 5) price = 0;\n    else if (age >= 6 && age <= 17) price = 7;\n    else if (age >= 18 && age <= 64) price = 12;\n    else price = 10;\n    printf(\"%d\\n\", price);\n    return 0;\n}\n",
+   "fixed_code": "#include <cstdio>\n\nint main() {\n    int age;\n    scanf(\"%d\", &age);\n    int price;\n    if (age < 0) price = -1;\n    else if (age >= 0 && age <= 5) price = 0;\n    else if (age >= 6 && age <= 17) price = 7;\n    else if (age >= 18 && age <= 64) price = 12;\n    else price = 8;\n    printf(\"%d\\n\", price);\n    return 0;\n}\n"
+  },
+  {
+   "seq": 22,
+   "problem": "CP28",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <cstdio>\n\nint main() {\n    int age;\n    scanf(\"%d\", &age);\n    int price;\n    if (age < 0) price = -1;\n    else if (age >= 0 && age <= 5) price = 0;\n    else if (age >= 6 && age <= 17) price = 7;\n    else if (age >= 18 && age <= 64) price = 12;\n    else price = 8;\n    printf(\"%d\\n\", price);\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 23,
+   "problem": "CP21",
+   "attempt": 1,
+   "label": "CPP_LOOP_BOUNDARY",
+   "note": "The second loop uses <= n-1, so the last value is printed again at the end.",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n; scanf(\"%d\",&n);\n    vector<int> v(n);\n    for(int i=0;i<n;i++) scanf(\"%d\",&v[i]);\n    // last one goes first\n    printf(\"%d\", v[n-1]);\n    for(int i=0;i<=n-1;i++) printf(\" %d\", v[i]);\n    printf(\"\\n\");\n    return 0;\n}\n",
+   "fixed_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n; scanf(\"%d\",&n);\n    vector<int> v(n);\n    for(int i=0;i<n;i++) scanf(\"%d\",&v[i]);\n    // last one goes first\n    printf(\"%d\", v[n-1]);\n    for(int i=0;i<n-1;i++) printf(\" %d\", v[i]);\n    printf(\"\\n\");\n    return 0;\n}\n"
+  },
+  {
+   "seq": 24,
+   "problem": "CP21",
+   "attempt": 2,
+   "label": "OTHER_ERROR",
+   "note": "Prints each value on its own line instead of all on one line separated by spaces.",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n; scanf(\"%d\",&n);\n    vector<int> v(n);\n    for(int i=0;i<n;i++) scanf(\"%d\",&v[i]);\n    // last one goes first\n    printf(\"%d\\n\", v[n-1]);\n    for(int i=0;i<n-1;i++) printf(\"%d\\n\", v[i]);\n    return 0;\n}\n",
+   "fixed_code": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n; scanf(\"%d\",&n);\n    vector<int> v(n);\n    for(int i=0;i<n;i++) scanf(\"%d\",&v[i]);\n    // last one goes first\n    printf(\"%d\", v[n-1]);\n    for(int i=0;i<n-1;i++) printf(\" %d\", v[i]);\n    printf(\"\\n\");\n    return 0;\n}\n"
+  },
+  {
+   "seq": 25,
+   "problem": "CP21",
+   "attempt": 3,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\nint main(){\n    int n; scanf(\"%d\",&n);\n    vector<int> v(n);\n    for(int i=0;i<n;i++) scanf(\"%d\",&v[i]);\n    // last one goes first\n    printf(\"%d\", v[n-1]);\n    for(int i=0;i<n-1;i++) printf(\" %d\", v[i]);\n    printf(\"\\n\");\n    return 0;\n}\n",
+   "fixed_code": null
+  }
+ ]
+}

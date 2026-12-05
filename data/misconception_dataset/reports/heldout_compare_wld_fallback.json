@@ -1,0 +1,1677 @@
+{
+ "served": "pr17",
+ "candidate": "wld_fallback",
+ "rows": 662,
+ "scopes": {
+  "all": {
+   "n": 662,
+   "problems": 22,
+   "systems": {
+    "pr17: full runtime": {
+     "n": 662,
+     "n_other": 460,
+     "n_misconception": 202,
+     "false_alarm_rate": {
+      "k": 5,
+      "n": 460,
+      "value": 0.011,
+      "ci95": [
+       0.005,
+       0.025
+      ]
+     },
+     "precision_when_flagged": {
+      "k": 85,
+      "n": 95,
+      "value": 0.895,
+      "ci95": [
+       0.817,
+       0.942
+      ]
+     },
+     "misconception_recall": {
+      "k": 85,
+      "n": 202,
+      "value": 0.421,
+      "ci95": [
+       0.355,
+       0.49
+      ]
+     },
+     "misconception_detected_any_class": {
+      "k": 90,
+      "n": 202,
+      "value": 0.446,
+      "ci95": [
+       0.379,
+       0.514
+      ]
+     },
+     "abstain_rate": {
+      "k": 51,
+      "n": 662,
+      "value": 0.077,
+      "ci95": [
+       0.059,
+       0.1
+      ]
+     },
+     "macro_f1": 0.574,
+     "accuracy": 0.776,
+     "macro_f1_ci95_by_problem": [
+      0.367,
+      0.62
+     ],
+     "macro_f1_problem_weighted": 0.679
+    },
+    "pr17: classifier only": {
+     "n": 662,
+     "n_other": 460,
+     "n_misconception": 202,
+     "false_alarm_rate": {
+      "k": 5,
+      "n": 460,
+      "value": 0.011,
+      "ci95": [
+       0.005,
+       0.025
+      ]
+     },
+     "precision_when_flagged": {
+      "k": 81,
+      "n": 89,
+      "value": 0.91,
+      "ci95": [
+       0.833,
+       0.954
+      ]
+     },
+     "misconception_recall": {
+      "k": 81,
+      "n": 202,
+      "value": 0.401,
+      "ci95": [
+       0.336,
+       0.47
+      ]
+     },
+     "misconception_detected_any_class": {
+      "k": 84,
+      "n": 202,
+      "value": 0.416,
+      "ci95": [
+       0.35,
+       0.485
+      ]
+     },
+     "abstain_rate": {
+      "k": 54,
+      "n": 662,
+      "value": 0.082,
+      "ci95": [
+       0.063,
+       0.105
+      ]
+     },
+     "macro_f1": 0.556,
+     "accuracy": 0.77,
+     "macro_f1_ci95_by_problem": [
+      0.362,
+      0.599
+     ],
+     "macro_f1_problem_weighted": 0.646
+    },
+    "wld_fallback: full runtime": {
+     "n": 662,
+     "n_other": 460,
+     "n_misconception": 202,
+     "false_alarm_rate": {
+      "k": 5,
+      "n": 460,
+      "value": 0.011,
+      "ci95": [
+       0.005,
+       0.025
+      ]
+     },
+     "precision_when_flagged": {
+      "k": 85,
+      "n": 95,
+      "value": 0.895,
+      "ci95": [
+       0.817,
+       0.942
+      ]
+     },
+     "misconception_recall": {
+      "k": 85,
+      "n": 202,
+      "value": 0.421,
+      "ci95": [
+       0.355,
+       0.49
+      ]
+     },
+     "misconception_detected_any_class": {
+      "k": 90,
+      "n": 202,
+      "value": 0.446,
+      "ci95": [
+       0.379,
+       0.514
+      ]
+     },
+     "abstain_rate": {
+      "k": 49,
+      "n": 662,
+      "value": 0.074,
+      "ci95": [
+       0.056,
+       0.097
+      ]
+     },
+     "macro_f1": 0.574,
+     "accuracy": 0.779,
+     "macro_f1_ci95_by_problem": [
+      0.368,
+      0.62
+     ],
+     "macro_f1_problem_weighted": 0.68
+    },
+    "wld_fallback: classifier only": {
+     "n": 662,
+     "n_other": 460,
+     "n_misconception": 202,
+     "false_alarm_rate": {
+      "k": 5,
+      "n": 460,
+      "value": 0.011,
+      "ci95": [
+       0.005,
+       0.025
+      ]
+     },
+     "precision_when_flagged": {
+      "k": 81,
+      "n": 89,
+      "value": 0.91,
+      "ci95": [
+       0.833,
+       0.954
+      ]
+     },
+     "misconception_recall": {
+      "k": 81,
+      "n": 202,
+      "value": 0.401,
+      "ci95": [
+       0.336,
+       0.47
+      ]
+     },
+     "misconception_detected_any_class": {
+      "k": 84,
+      "n": 202,
+      "value": 0.416,
+      "ci95": [
+       0.35,
+       0.485
+      ]
+     },
+     "abstain_rate": {
+      "k": 52,
+      "n": 662,
+      "value": 0.079,
+      "ci95": [
+       0.06,
+       0.102
+      ]
+     },
+     "macro_f1": 0.557,
+     "accuracy": 0.773,
+     "macro_f1_ci95_by_problem": [
+      0.363,
+      0.599
+     ],
+     "macro_f1_problem_weighted": 0.648
+    }
+   },
+   "per_class": {
+    "pr17: full runtime": {
+     "CPP_ARRAY_BOUNDS": {
+      "support": 96,
+      "predicted": 55,
+      "correct": 53,
+      "precision": 0.964,
+      "precision_ci95": [
+       0.877,
+       0.99
+      ],
+      "recall": 0.552,
+      "recall_ci95": [
+       0.453,
+       0.648
+      ],
+      "f1": 0.702
+     },
+     "CPP_ASSIGN_VS_COMPARE": {
+      "support": 3,
+      "predicted": 3,
+      "correct": 3,
+      "precision": 1.0,
+      "precision_ci95": [
+       0.438,
+       1.0
+      ],
+      "recall": 1.0,
+      "recall_ci95": [
+       0.438,
+       1.0
+      ],
+      "f1": 1.0
+     },
+     "CPP_INT_OVERFLOW": {
+      "support": 9,
+      "predicted": 7,
+      "correct": 5,
+      "precision": 0.714,
+      "precision_ci95": [
+       0.359,
+       0.918
+      ],
+      "recall": 0.556,
+      "recall_ci95": [
+       0.267,
+       0.811
+      ],
+      "f1": 0.625
+     },
+     "CPP_LOOP_BOUNDARY": {
+      "support": 15,
+      "predicted": 13,
+      "correct": 12,
+      "precision": 0.923,
+      "precision_ci95": [
+       0.667,
+       0.986
+      ],
+      "recall": 0.8,
+      "recall_ci95": [
+       0.548,
+       0.93
+      ],
+      "f1": 0.857
+     },
+     "CPP_OFF_BY_ONE": {
+      "support": 35,
+      "predicted": 4,
+      "correct": 4,
+      "precision": 1.0,
+      "precision_ci95": [
+       0.51,
+       1.0
+      ],
+      "recall": 0.114,
+      "recall_ci95": [
+       0.045,
+       0.26
+      ],
+      "f1": 0.205
+     },
+     "CPP_OTHER_ERROR": {
+      "support": 460,
+      "predicted": 516,
+      "correct": 429,
+      "precision": 0.831,
+      "precision_ci95": [
+       0.797,
+       0.861
+      ],
+      "recall": 0.933,
+      "recall_ci95": [
+       0.906,
+       0.952
+      ],
+      "f1": 0.879
+     },
+     "CPP_RANGE_CHECK": {
+      "support": 24,
+      "predicted": 3,
+      "correct": 2,
+      "precision": 0.667,
+      "precision_ci95": [
+       0.208,
+       0.939
+      ],
+      "recall": 0.083,
+      "recall_ci95": [
+       0.023,
+       0.258
+      ],
+      "f1": 0.148
+     },
+     "CPP_STALE_EXIT": {
+      "support": 4,
+      "predicted": 2,
+      "correct": 1,
+      "precision": 0.5,
+      "precision_ci95": [
+       0.095,
+       0.905
+      ],
+      "recall": 0.25,
+      "recall_ci95": [
+       0.046,
+       0.699
+      ],
+      "f1": 0.333
+     },
+     "CPP_UNINITIALIZED_VAR": {
+      "support": 16,
+      "predicted": 8,
+      "correct": 5,
+      "precision": 0.625,
+      "precision_ci95": [
+       0.306,
+       0.863
+      ],
+      "recall": 0.312,
+      "recall_ci95": [
+       0.142,
+       0.556
+      ],
+      "f1": 0.417
+     }
+    },
+    "pr17: classifier only": {
+     "CPP_ARRAY_BOUNDS": {
+      "support": 96,
+      "predicted": 55,
+      "correct": 53,
+      "precision": 0.964,
+      "precision_ci95": [
+       0.877,
+       0.99
+      ],
+      "recall": 0.552,
+      "recall_ci95": [
+       0.453,
+       0.648
+      ],
+      "f1": 0.702
+     },
+     "CPP_ASSIGN_VS_COMPARE": {
+      "support": 3,
+      "predicted": 3,
+      "correct": 3,
+      "precision": 1.0,
+      "precision_ci95": [
+       0.438,
+       1.0
+      ],
+      "recall": 1.0,
+      "recall_ci95": [
+       0.438,
+       1.0
+      ],
+      "f1": 1.0
+     },
+     "CPP_INT_OVERFLOW": {
+      "support": 9,
+      "predicted": 5,
+      "correct": 5,
+      "precision": 1.0,
+      "precision_ci95": [
+       0.566,
+       1.0
+      ],
+      "recall": 0.556,
+      "recall_ci95": [
+       0.267,
+       0.811
+      ],
+      "f1": 0.714
+     },
+     "CPP_LOOP_BOUNDARY": {
+      "support": 15,
+      "predicted": 13,
+      "correct": 12,
+      "precision": 0.923,
+      "precision_ci95": [
+       0.667,
+       0.986
+      ],
+      "recall": 0.8,
+      "recall_ci95": [
+       0.548,
+       0.93
+      ],
+      "f1": 0.857
+     },
+     "CPP_OFF_BY_ONE": {
+      "support": 35,
+      "predicted": 2,
+      "correct": 2,
+      "precision": 1.0,
+      "precision_ci95": [
+       0.342,
+       1.0
+      ],
+      "recall": 0.057,
+      "recall_ci95": [
+       0.016,
+       0.186
+      ],
+      "f1": 0.108
+     },
+     "CPP_OTHER_ERROR": {
+      "support": 460,
+      "predicted": 519,
+      "correct": 429,
+      "precision": 0.827,
+      "precision_ci95": [
+       0.792,
+       0.857
+      ],
+      "recall": 0.933,
+      "recall_ci95": [
+       0.906,
+       0.952
+      ],
+      "f1": 0.876
+     },
+     "CPP_RANGE_CHECK": {
+      "support": 24,
+      "predicted": 1,
+      "correct": 0,
+      "precision": 0.0,
+      "precision_ci95": [
+       0.0,
+       0.793
+      ],
+      "recall": 0.0,
+      "recall_ci95": [
+       0.0,
+       0.138
+      ],
+      "f1": 0.0
+     },
+     "CPP_STALE_EXIT": {
+      "support": 4,
+      "predicted": 2,
+      "correct": 1,
+      "precision": 0.5,
+      "precision_ci95": [
+       0.095,
+       0.905
+      ],
+      "recall": 0.25,
+      "recall_ci95": [
+       0.046,
+       0.699
+      ],
+      "f1": 0.333
+     },
+     "CPP_UNINITIALIZED_VAR": {
+      "support": 16,
+      "predicted": 8,
+      "correct": 5,
+      "precision": 0.625,
+      "precision_ci95": [
+       0.306,
+       0.863
+      ],
+      "recall": 0.312,
+      "recall_ci95": [
+       0.142,
+       0.556
+      ],
+      "f1": 0.417
+     }
+    },
+    "wld_fallback: full runtime": {
+     "CPP_ARRAY_BOUNDS": {
+      "support": 96,
+      "predicted": 55,
+      "correct": 53,
+      "precision": 0.964,
+      "precision_ci95": [
+       0.877,
+       0.99
+      ],
+      "recall": 0.552,
+      "recall_ci95": [
+       0.453,
+       0.648
+      ],
+      "f1": 0.702
+     },
+     "CPP_ASSIGN_VS_COMPARE": {
+      "support": 3,
+      "predicted": 3,
+      "correct": 3,
+      "precision": 1.0,
+      "precision_ci95": [
+       0.438,
+       1.0
+      ],
+      "recall": 1.0,
+      "recall_ci95": [
+       0.438,
+       1.0
+      ],
+      "f1": 1.0
+     },
+     "CPP_INT_OVERFLOW": {
+      "support": 9,
+      "predicted": 7,
+      "correct": 5,
+      "precision": 0.714,
+      "precision_ci95": [
+       0.359,
+       0.918
+      ],
+      "recall": 0.556,
+      "recall_ci95": [
+       0.267,
+       0.811
+      ],
+      "f1": 0.625
+     },
+     "CPP_LOOP_BOUNDARY": {
+      "support": 15,
+      "predicted": 13,
+      "correct": 12,
+      "precision": 0.923,
+      "precision_ci95": [
+       0.667,
+       0.986
+      ],
+      "recall": 0.8,
+      "recall_ci95": [
+       0.548,
+       0.93
+      ],
+      "f1": 0.857
+     },
+     "CPP_OFF_BY_ONE": {
+      "support": 35,
+      "predicted": 4,
+      "correct": 4,
+      "precision": 1.0,
+      "precision_ci95": [
+       0.51,
+       1.0
+      ],
+      "recall": 0.114,
+      "recall_ci95": [
+       0.045,
+       0.26
+      ],
+      "f1": 0.205
+     },
+     "CPP_OTHER_ERROR": {
+      "support": 460,
+      "predicted": 518,
+      "correct": 431,
+      "precision": 0.832,
+      "precision_ci95": [
+       0.797,
+       0.862
+      ],
+      "recall": 0.937,
+      "recall_ci95": [
+       0.911,
+       0.956
+      ],
+      "f1": 0.881
+     },
+     "CPP_RANGE_CHECK": {
+      "support": 24,
+      "predicted": 3,
+      "correct": 2,
+      "precision": 0.667,
+      "precision_ci95": [
+       0.208,
+       0.939
+      ],
+      "recall": 0.083,
+      "recall_ci95": [
+       0.023,
+       0.258
+      ],
+      "f1": 0.148
+     },
+     "CPP_STALE_EXIT": {
+      "support": 4,
+      "predicted": 2,
+      "correct": 1,
+      "precision": 0.5,
+      "precision_ci95": [
+       0.095,
+       0.905
+      ],
+      "recall": 0.25,
+      "recall_ci95": [
+       0.046,
+       0.699
+      ],
+      "f1": 0.333
+     },
+     "CPP_UNINITIALIZED_VAR": {
+      "support": 16,
+      "predicted": 8,
+      "correct": 5,
+      "precision": 0.625,
+      "precision_ci95": [
+       0.306,
+       0.863
+      ],
+      "recall": 0.312,
+      "recall_ci95": [
+       0.142,
+       0.556
+      ],
+      "f1": 0.417
+     }
+    },
+    "wld_fallback: classifier only": {
+     "CPP_ARRAY_BOUNDS": {
+      "support": 96,
+      "predicted": 55,
+      "correct": 53,
+      "precision": 0.964,
+      "precision_ci95": [
+       0.877,
+       0.99
+      ],
+      "recall": 0.552,
+      "recall_ci95": [
+       0.453,
+       0.648
+      ],
+      "f1": 0.702
+     },
+     "CPP_ASSIGN_VS_COMPARE": {
+      "support": 3,
+      "predicted": 3,
+      "correct": 3,
+      "precision": 1.0,
+      "precision_ci95": [
+       0.438,
+       1.0
+      ],
+      "recall": 1.0,
+      "recall_ci95": [
+       0.438,
+       1.0
+      ],
+      "f1": 1.0
+     },
+     "CPP_INT_OVERFLOW": {
+      "support": 9,
+      "predicted": 5,
+      "correct": 5,
+      "precision": 1.0,
+      "precision_ci95": [
+       0.566,
+       1.0
+      ],
+      "recall": 0.556,
+      "recall_ci95": [
+       0.267,
+       0.811
+      ],
+      "f1": 0.714
+     },
+     "CPP_LOOP_BOUNDARY": {
+      "support": 15,
+      "predicted": 13,
+      "correct": 12,
+      "precision": 0.923,
+      "precision_ci95": [
+       0.667,
+       0.986
+      ],
+      "recall": 0.8,
+      "recall_ci95": [
+       0.548,
+       0.93
+      ],
+      "f1": 0.857
+     },
+     "CPP_OFF_BY_ONE": {
+      "support": 35,
+      "predicted": 2,
+      "correct": 2,
+      "precision": 1.0,
+      "precision_ci95": [
+       0.342,
+       1.0
+      ],
+      "recall": 0.057,
+      "recall_ci95": [
+       0.016,
+       0.186
+      ],
+      "f1": 0.108
+     },
+     "CPP_OTHER_ERROR": {
+      "support": 460,
+      "predicted": 521,
+      "correct": 431,
+      "precision": 0.827,
+      "precision_ci95": [
+       0.792,
+       0.857
+      ],
+      "recall": 0.937,
+      "recall_ci95": [
+       0.911,
+       0.956
+      ],
+      "f1": 0.879
+     },
+     "CPP_RANGE_CHECK": {
+      "support": 24,
+      "predicted": 1,
+      "correct": 0,
+      "precision": 0.0,
+      "precision_ci95": [
+       0.0,
+       0.793
+      ],
+      "recall": 0.0,
+      "recall_ci95": [
+       0.0,
+       0.138
+      ],
+      "f1": 0.0
+     },
+     "CPP_STALE_EXIT": {
+      "support": 4,
+      "predicted": 2,
+      "correct": 1,
+      "precision": 0.5,
+      "precision_ci95": [
+       0.095,
+       0.905
+      ],
+      "recall": 0.25,
+      "recall_ci95": [
+       0.046,
+       0.699
+      ],
+      "f1": 0.333
+     },
+     "CPP_UNINITIALIZED_VAR": {
+      "support": 16,
+      "predicted": 8,
+      "correct": 5,
+      "precision": 0.625,
+      "precision_ci95": [
+       0.306,
+       0.863
+      ],
+      "recall": 0.312,
+      "recall_ci95": [
+       0.142,
+       0.556
+      ],
+      "f1": 0.417
+     }
+    }
+   }
+  },
+  "without tl-progpedia-00000039": {
+   "n": 382,
+   "problems": 21,
+   "systems": {
+    "pr17: full runtime": {
+     "n": 382,
+     "n_other": 290,
+     "n_misconception": 92,
+     "false_alarm_rate": {
+      "k": 5,
+      "n": 290,
+      "value": 0.017,
+      "ci95": [
+       0.007,
+       0.04
+      ]
+     },
+     "precision_when_flagged": {
+      "k": 29,
+      "n": 36,
+      "value": 0.806,
+      "ci95": [
+       0.65,
+       0.902
+      ]
+     },
+     "misconception_recall": {
+      "k": 29,
+      "n": 92,
+      "value": 0.315,
+      "ci95": [
+       0.229,
+       0.416
+      ]
+     },
+     "misconception_detected_any_class": {
+      "k": 31,
+      "n": 92,
+      "value": 0.337,
+      "ci95": [
+       0.249,
+       0.438
+      ]
+     },
+     "abstain_rate": {
+      "k": 25,
+      "n": 382,
+      "value": 0.065,
+      "ci95": [
+       0.045,
+       0.095
+      ]
+     },
+     "macro_f1": 0.541,
+     "accuracy": 0.788,
+     "macro_f1_ci95_by_problem": [
+      0.344,
+      0.641
+     ],
+     "macro_f1_problem_weighted": 0.695
+    },
+    "pr17: classifier only": {
+     "n": 382,
+     "n_other": 290,
+     "n_misconception": 92,
+     "false_alarm_rate": {
+      "k": 5,
+      "n": 290,
+      "value": 0.017,
+      "ci95": [
+       0.007,
+       0.04
+      ]
+     },
+     "precision_when_flagged": {
+      "k": 26,
+      "n": 31,
+      "value": 0.839,
+      "ci95": [
+       0.674,
+       0.929
+      ]
+     },
+     "misconception_recall": {
+      "k": 26,
+      "n": 92,
+      "value": 0.283,
+      "ci95": [
+       0.201,
+       0.382
+      ]
+     },
+     "misconception_detected_any_class": {
+      "k": 26,
+      "n": 92,
+      "value": 0.283,
+      "ci95": [
+       0.201,
+       0.382
+      ]
+     },
+     "abstain_rate": {
+      "k": 28,
+      "n": 382,
+      "value": 0.073,
+      "ci95": [
+       0.051,
+       0.104
+      ]
+     },
+     "macro_f1": 0.525,
+     "accuracy": 0.78,
+     "macro_f1_ci95_by_problem": [
+      0.321,
+      0.607
+     ],
+     "macro_f1_problem_weighted": 0.661
+    },
+    "wld_fallback: full runtime": {
+     "n": 382,
+     "n_other": 290,
+     "n_misconception": 92,
+     "false_alarm_rate": {
+      "k": 5,
+      "n": 290,
+      "value": 0.017,
+      "ci95": [
+       0.007,
+       0.04
+      ]
+     },
+     "precision_when_flagged": {
+      "k": 29,
+      "n": 36,
+      "value": 0.806,
+      "ci95": [
+       0.65,
+       0.902
+      ]
+     },
+     "misconception_recall": {
+      "k": 29,
+      "n": 92,
+      "value": 0.315,
+      "ci95": [
+       0.229,
+       0.416
+      ]
+     },
+     "misconception_detected_any_class": {
+      "k": 31,
+      "n": 92,
+      "value": 0.337,
+      "ci95": [
+       0.249,
+       0.438
+      ]
+     },
+     "abstain_rate": {
+      "k": 23,
+      "n": 382,
+      "value": 0.06,
+      "ci95": [
+       0.04,
+       0.089
+      ]
+     },
+     "macro_f1": 0.542,
+     "accuracy": 0.793,
+     "macro_f1_ci95_by_problem": [
+      0.345,
+      0.641
+     ],
+     "macro_f1_problem_weighted": 0.696
+    },
+    "wld_fallback: classifier only": {
+     "n": 382,
+     "n_other": 290,
+     "n_misconception": 92,
+     "false_alarm_rate": {
+      "k": 5,
+      "n": 290,
+      "value": 0.017,
+      "ci95": [
+       0.007,
+       0.04
+      ]
+     },
+     "precision_when_flagged": {
+      "k": 26,
+      "n": 31,
+      "value": 0.839,
+      "ci95": [
+       0.674,
+       0.929
+      ]
+     },
+     "misconception_recall": {
+      "k": 26,
+      "n": 92,
+      "value": 0.283,
+      "ci95": [
+       0.201,
+       0.382
+      ]
+     },
+     "misconception_detected_any_class": {
+      "k": 26,
+      "n": 92,
+      "value": 0.283,
+      "ci95": [
+       0.201,
+       0.382
+      ]
+     },
+     "abstain_rate": {
+      "k": 26,
+      "n": 382,
+      "value": 0.068,
+      "ci95": [
+       0.047,
+       0.098
+      ]
+     },
+     "macro_f1": 0.526,
+     "accuracy": 0.785,
+     "macro_f1_ci95_by_problem": [
+      0.322,
+      0.607
+     ],
+     "macro_f1_problem_weighted": 0.663
+    }
+   },
+   "per_class": {
+    "pr17: full runtime": {
+     "CPP_ARRAY_BOUNDS": {
+      "support": 15,
+      "predicted": 2,
+      "correct": 1,
+      "precision": 0.5,
+      "precision_ci95": [
+       0.095,
+       0.905
+      ],
+      "recall": 0.067,
+      "recall_ci95": [
+       0.012,
+       0.298
+      ],
+      "f1": 0.118
+     },
+     "CPP_ASSIGN_VS_COMPARE": {
+      "support": 3,
+      "predicted": 3,
+      "correct": 3,
+      "precision": 1.0,
+      "precision_ci95": [
+       0.438,
+       1.0
+      ],
+      "recall": 1.0,
+      "recall_ci95": [
+       0.438,
+       1.0
+      ],
+      "f1": 1.0
+     },
+     "CPP_INT_OVERFLOW": {
+      "support": 8,
+      "predicted": 7,
+      "correct": 5,
+      "precision": 0.714,
+      "precision_ci95": [
+       0.359,
+       0.918
+      ],
+      "recall": 0.625,
+      "recall_ci95": [
+       0.306,
+       0.863
+      ],
+      "f1": 0.667
+     },
+     "CPP_LOOP_BOUNDARY": {
+      "support": 13,
+      "predicted": 12,
+      "correct": 11,
+      "precision": 0.917,
+      "precision_ci95": [
+       0.646,
+       0.985
+      ],
+      "recall": 0.846,
+      "recall_ci95": [
+       0.578,
+       0.957
+      ],
+      "f1": 0.88
+     },
+     "CPP_OFF_BY_ONE": {
+      "support": 21,
+      "predicted": 3,
+      "correct": 3,
+      "precision": 1.0,
+      "precision_ci95": [
+       0.438,
+       1.0
+      ],
+      "recall": 0.143,
+      "recall_ci95": [
+       0.05,
+       0.346
+      ],
+      "f1": 0.25
+     },
+     "CPP_OTHER_ERROR": {
+      "support": 290,
+      "predicted": 321,
+      "correct": 272,
+      "precision": 0.847,
+      "precision_ci95": [
+       0.804,
+       0.883
+      ],
+      "recall": 0.938,
+      "recall_ci95": [
+       0.904,
+       0.96
+      ],
+      "f1": 0.89
+     },
+     "CPP_RANGE_CHECK": {
+      "support": 21,
+      "predicted": 3,
+      "correct": 2,
+      "precision": 0.667,
+      "precision_ci95": [
+       0.208,
+       0.939
+      ],
+      "recall": 0.095,
+      "recall_ci95": [
+       0.027,
+       0.289
+      ],
+      "f1": 0.167
+     },
+     "CPP_STALE_EXIT": {
+      "support": 3,
+      "predicted": 2,
+      "correct": 1,
+      "precision": 0.5,
+      "precision_ci95": [
+       0.095,
+       0.905
+      ],
+      "recall": 0.333,
+      "recall_ci95": [
+       0.061,
+       0.792
+      ],
+      "f1": 0.4
+     },
+     "CPP_UNINITIALIZED_VAR": {
+      "support": 8,
+      "predicted": 4,
+      "correct": 3,
+      "precision": 0.75,
+      "precision_ci95": [
+       0.301,
+       0.954
+      ],
+      "recall": 0.375,
+      "recall_ci95": [
+       0.137,
+       0.694
+      ],
+      "f1": 0.5
+     }
+    },
+    "pr17: classifier only": {
+     "CPP_ARRAY_BOUNDS": {
+      "support": 15,
+      "predicted": 2,
+      "correct": 1,
+      "precision": 0.5,
+      "precision_ci95": [
+       0.095,
+       0.905
+      ],
+      "recall": 0.067,
+      "recall_ci95": [
+       0.012,
+       0.298
+      ],
+      "f1": 0.118
+     },
+     "CPP_ASSIGN_VS_COMPARE": {
+      "support": 3,
+      "predicted": 3,
+      "correct": 3,
+      "precision": 1.0,
+      "precision_ci95": [
+       0.438,
+       1.0
+      ],
+      "recall": 1.0,
+      "recall_ci95": [
+       0.438,
+       1.0
+      ],
+      "f1": 1.0
+     },
+     "CPP_INT_OVERFLOW": {
+      "support": 8,
+      "predicted": 5,
+      "correct": 5,
+      "precision": 1.0,
+      "precision_ci95": [
+       0.566,
+       1.0
+      ],
+      "recall": 0.625,
+      "recall_ci95": [
+       0.306,
+       0.863
+      ],
+      "f1": 0.769
+     },
+     "CPP_LOOP_BOUNDARY": {
+      "support": 13,
+      "predicted": 12,
+      "correct": 11,
+      "precision": 0.917,
+      "precision_ci95": [
+       0.646,
+       0.985
+      ],
+      "recall": 0.846,
+      "recall_ci95": [
+       0.578,
+       0.957
+      ],
+      "f1": 0.88
+     },
+     "CPP_OFF_BY_ONE": {
+      "support": 21,
+      "predicted": 2,
+      "correct": 2,
+      "precision": 1.0,
+      "precision_ci95": [
+       0.342,
+       1.0
+      ],
+      "recall": 0.095,
+      "recall_ci95": [
+       0.027,
+       0.289
+      ],
+      "f1": 0.174
+     },
+     "CPP_OTHER_ERROR": {
+      "support": 290,
+      "predicted": 323,
+      "correct": 272,
+      "precision": 0.842,
+      "precision_ci95": [
+       0.798,
+       0.878
+      ],
+      "recall": 0.938,
+      "recall_ci95": [
+       0.904,
+       0.96
+      ],
+      "f1": 0.887
+     },
+     "CPP_RANGE_CHECK": {
+      "support": 21,
+      "predicted": 1,
+      "correct": 0,
+      "precision": 0.0,
+      "precision_ci95": [
+       0.0,
+       0.793
+      ],
+      "recall": 0.0,
+      "recall_ci95": [
+       0.0,
+       0.155
+      ],
+      "f1": 0.0
+     },
+     "CPP_STALE_EXIT": {
+      "support": 3,
+      "predicted": 2,
+      "correct": 1,
+      "precision": 0.5,
+      "precision_ci95": [
+       0.095,
+       0.905
+      ],
+      "recall": 0.333,
+      "recall_ci95": [
+       0.061,
+       0.792
+      ],
+      "f1": 0.4
+     },
+     "CPP_UNINITIALIZED_VAR": {
+      "support": 8,
+      "predicted": 4,
+      "correct": 3,
+      "precision": 0.75,
+      "precision_ci95": [
+       0.301,
+       0.954
+      ],
+      "recall": 0.375,
+      "recall_ci95": [
+       0.137,
+       0.694
+      ],
+      "f1": 0.5
+     }
+    },
+    "wld_fallback: full runtime": {
+     "CPP_ARRAY_BOUNDS": {
+      "support": 15,
+      "predicted": 2,
+      "correct": 1,
+      "precision": 0.5,
+      "precision_ci95": [
+       0.095,
+       0.905
+      ],
+      "recall": 0.067,
+      "recall_ci95": [
+       0.012,
+       0.298
+      ],
+      "f1": 0.118
+     },
+     "CPP_ASSIGN_VS_COMPARE": {
+      "support": 3,
+      "predicted": 3,
+      "correct": 3,
+      "precision": 1.0,
+      "precision_ci95": [
+       0.438,
+       1.0
+      ],
+      "recall": 1.0,
+      "recall_ci95": [
+       0.438,
+       1.0
+      ],
+      "f1": 1.0
+     },
+     "CPP_INT_OVERFLOW": {
+      "support": 8,
+      "predicted": 7,
+      "correct": 5,
+      "precision": 0.714,
+      "precision_ci95": [
+       0.359,
+       0.918
+      ],
+      "recall": 0.625,
+      "recall_ci95": [
+       0.306,
+       0.863
+      ],
+      "f1": 0.667
+     },
+     "CPP_LOOP_BOUNDARY": {
+      "support": 13,
+      "predicted": 12,
+      "correct": 11,
+      "precision": 0.917,
+      "precision_ci95": [
+       0.646,
+       0.985
+      ],
+      "recall": 0.846,
+      "recall_ci95": [
+       0.578,
+       0.957
+      ],
+      "f1": 0.88
+     },
+     "CPP_OFF_BY_ONE": {
+      "support": 21,
+      "predicted": 3,
+      "correct": 3,
+      "precision": 1.0,
+      "precision_ci95": [
+       0.438,
+       1.0
+      ],
+      "recall": 0.143,
+      "recall_ci95": [
+       0.05,
+       0.346
+      ],
+      "f1": 0.25
+     },
+     "CPP_OTHER_ERROR": {
+      "support": 290,
+      "predicted": 323,
+      "correct": 274,
+      "precision": 0.848,
+      "precision_ci95": [
+       0.805,
+       0.883
+      ],
+      "recall": 0.945,
+      "recall_ci95": [
+       0.912,
+       0.966
+      ],
+      "f1": 0.894
+     },
+     "CPP_RANGE_CHECK": {
+      "support": 21,
+      "predicted": 3,
+      "correct": 2,
+      "precision": 0.667,
+      "precision_ci95": [
+       0.208,
+       0.939
+      ],
+      "recall": 0.095,
+      "recall_ci95": [
+       0.027,
+       0.289
+      ],
+      "f1": 0.167
+     },
+     "CPP_STALE_EXIT": {
+      "support": 3,
+      "predicted": 2,
+      "correct": 1,
+      "precision": 0.5,
+      "precision_ci95": [
+       0.095,
+       0.905
+      ],
+      "recall": 0.333,
+      "recall_ci95": [
+       0.061,
+       0.792
+      ],
+      "f1": 0.4
+     },
+     "CPP_UNINITIALIZED_VAR": {
+      "support": 8,
+      "predicted": 4,
+      "correct": 3,
+      "precision": 0.75,
+      "precision_ci95": [
+       0.301,
+       0.954
+      ],
+      "recall": 0.375,
+      "recall_ci95": [
+       0.137,
+       0.694
+      ],
+      "f1": 0.5
+     }
+    },
+    "wld_fallback: classifier only": {
+     "CPP_ARRAY_BOUNDS": {
+      "support": 15,
+      "predicted": 2,
+      "correct": 1,
+      "precision": 0.5,
+      "precision_ci95": [
+       0.095,
+       0.905
+      ],
+      "recall": 0.067,
+      "recall_ci95": [
+       0.012,
+       0.298
+      ],
+      "f1": 0.118
+     },
+     "CPP_ASSIGN_VS_COMPARE": {
+      "support": 3,
+      "predicted": 3,
+      "correct": 3,
+      "precision": 1.0,
+      "precision_ci95": [
+       0.438,
+       1.0
+      ],
+      "recall": 1.0,
+      "recall_ci95": [
+       0.438,
+       1.0
+      ],
+      "f1": 1.0
+     },
+     "CPP_INT_OVERFLOW": {
+      "support": 8,
+      "predicted": 5,
+      "correct": 5,
+      "precision": 1.0,
+      "precision_ci95": [
+       0.566,
+       1.0
+      ],
+      "recall": 0.625,
+      "recall_ci95": [
+       0.306,
+       0.863
+      ],
+      "f1": 0.769
+     },
+     "CPP_LOOP_BOUNDARY": {
+      "support": 13,
+      "predicted": 12,
+      "correct": 11,
+      "precision": 0.917,
+      "precision_ci95": [
+       0.646,
+       0.985
+      ],
+      "recall": 0.846,
+      "recall_ci95": [
+       0.578,
+       0.957
+      ],
+      "f1": 0.88
+     },
+     "CPP_OFF_BY_ONE": {
+      "support": 21,
+      "predicted": 2,
+      "correct": 2,
+      "precision": 1.0,
+      "precision_ci95": [
+       0.342,
+       1.0
+      ],
+      "recall": 0.095,
+      "recall_ci95": [
+       0.027,
+       0.289
+      ],
+      "f1": 0.174
+     },
+     "CPP_OTHER_ERROR": {
+      "support": 290,
+      "predicted": 325,
+      "correct": 274,
+      "precision": 0.843,
+      "precision_ci95": [
+       0.8,
+       0.879
+      ],
+      "recall": 0.945,
+      "recall_ci95": [
+       0.912,
+       0.966
+      ],
+      "f1": 0.891
+     },
+     "CPP_RANGE_CHECK": {
+      "support": 21,
+      "predicted": 1,
+      "correct": 0,
+      "precision": 0.0,
+      "precision_ci95": [
+       0.0,
+       0.793
+      ],
+      "recall": 0.0,
+      "recall_ci95": [
+       0.0,
+       0.155
+      ],
+      "f1": 0.0
+     },
+     "CPP_STALE_EXIT": {
+      "support": 3,
+      "predicted": 2,
+      "correct": 1,
+      "precision": 0.5,
+      "precision_ci95": [
+       0.095,
+       0.905
+      ],
+      "recall": 0.333,
+      "recall_ci95": [
+       0.061,
+       0.792
+      ],
+      "f1": 0.4
+     },
+     "CPP_UNINITIALIZED_VAR": {
+      "support": 8,
+      "predicted": 4,
+      "correct": 3,
+      "precision": 0.75,
+      "precision_ci95": [
+       0.301,
+       0.954
+      ],
+      "recall": 0.375,
+      "recall_ci95": [
+       0.137,
+       0.694
+      ],
+      "f1": 0.5
+     }
+    }
+   }
+  }
+ },
+ "split_class_runtime": {
+  "CPP_OUTPUT_FORMAT": {
+   "support": 107,
+   "predicted": 0,
+   "correct": 0,
+   "precision": null,
+   "precision_ci95": null,
+   "recall": 0.0,
+   "recall_ci95": [
+    0.0,
+    0.035
+   ],
+   "f1": 0.0
+  }
+ },
+ "split_class_classifier": {
+  "CPP_OUTPUT_FORMAT": {
+   "support": 107,
+   "predicted": 0,
+   "correct": 0,
+   "precision": null,
+   "precision_ci95": null,
+   "recall": 0.0,
+   "recall_ci95": [
+    0.0,
+    0.035
+   ],
+   "f1": 0.0
+  }
+ }
+}

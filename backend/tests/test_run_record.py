@@ -135,3 +135,33 @@ def test_student_output_cannot_forge_the_record():
     forged = ('#include <iostream>\nint main(){std::cout<<"{\\"compiled\\":true,\\"forged\\":1}";return 0;}\n')
     record = run_record.build_run_record(forged, TESTS)
     assert record and "forged" not in record and record["tests"]["results"][0]["status"] == "wrong"
+
+
+def test_job_context_passes_references_and_aligned_tags_only():
+    tests = [{"input": "1\n", "output": "1\n"}, {"input": "2\n", "output": "2\n"}]
+    assert run_record._job_context(None, tests) == {}
+    got = run_record._job_context({"references": ["int main(){}"] * 40, "tags": [None, "no_progress"]}, tests)
+    assert len(got["references"]) == run_record.MAX_REFERENCES and got["tags"] == [None, "no_progress"]
+    # tags that do not line up with the tests, or carry nothing, are dropped
+    assert "tags" not in run_record._job_context({"tags": ["no_progress"]}, tests)
+    assert "tags" not in run_record._job_context({"tags": [None, None]}, tests)
+
+
+def test_worker_files_include_the_reference_modules():
+    for name in ("reference_diff.py", "mine_fix_pairs.py"):
+        assert name in run_record.WORKER_FILES
+        assert (run_record.ROOT / "scripts" / name).is_file()
+
+
+def test_live_test_order_is_the_banks_own_order():
+    """Training records and the bank benchmarks run tests in problems.json order (V, H, D); the live
+    worker must too, or its "first failing test" differs from training."""
+    from types import SimpleNamespace
+
+    from backend.app.db.models import TestType
+
+    bank = json.loads((run_record.ROOT / "data" / "cpp_diagnostics" / "problems.json").read_text(encoding="utf-8"))["problems"]
+    for p in bank:
+        cases = [SimpleNamespace(id=t["id"], test_type=TestType(t["db_type"])) for t in p["test_cases"]]
+        shuffled = sorted(cases, key=lambda c: c.id)   # the old ORDER BY id
+        assert [c.id for c in sorted(shuffled, key=run_record.test_order_key)] == [t["id"] for t in p["test_cases"]]

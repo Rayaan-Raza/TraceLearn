@@ -1,0 +1,22 @@
+{
+ "run_id": "stu-tb-cp02-d01",
+ "seed_submission_id": "student:CP02:D",
+ "problem_id": "bank-CP02",
+ "operator": "two_bug_loop_boundary+stale_exit",
+ "label": "CPP_STALE_EXIT",
+ "seed_sha256": "8a9e368e42400fdd",
+ "mutant_sha256": "4d785dd067064b9931b174c1bd22f3c49f0e423428683c2d56b33dba4548bf01",
+ "tests_passed": 1,
+ "tests_total": 10,
+ "inverse_edit": {
+  "op": "inverse_edit",
+  "before": "(i <= n) || ",
+  "after": "(i < n) || i++;",
+  "note": "LOOP_BOUNDARY: (i < n) -> (i <= n) || STALE_EXIT: i++; -> ",
+  "base_sha256": "8a9e368e42400fdd",
+  "components": [
+   "CPP_LOOP_BOUNDARY",
+   "CPP_STALE_EXIT"
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "run_id": "stu-tb-cp39-c02",
+ "seed_submission_id": "student:CP39:C",
+ "problem_id": "bank-CP39",
+ "operator": "two_bug_off_by_one+stale_exit",
+ "label": "CPP_STALE_EXIT",
+ "seed_sha256": "b49c4aa99b910b1e",
+ "mutant_sha256": "701e61f6a6209ba86d4e6525a881499ffa5059cb864286e52842ec3ea4d3817e",
+ "tests_passed": 1,
+ "tests_total": 7,
+ "inverse_edit": {
+  "op": "inverse_edit",
+  "before": "start 0 -> 1 || (loop step removed)",
+  "after": "for (int i = 0; || for (int i = 0; i < n; i++)",
+  "note": "OFF_BY_ONE: for (int i = 0; -> start 0 -> 1 || STALE_EXIT: for (int i = 0; i < n; i++) -> (loop step removed)",
+  "base_sha256": "b49c4aa99b910b1e",
+  "components": [
+   "CPP_OFF_BY_ONE",
+   "CPP_STALE_EXIT"
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "run_id": "stu-tb-cp13-c01",
+ "seed_submission_id": "student:CP13:C",
+ "problem_id": "bank-CP13",
+ "operator": "two_bug_off_by_one+range_check",
+ "label": "CPP_RANGE_CHECK",
+ "seed_sha256": "277e63fdf01c3d55",
+ "mutant_sha256": "28c8b7105eac3dca3123d3078acebed7e35b0bedcd161539970e5d55b5c3e4af",
+ "tests_passed": 1,
+ "tests_total": 7,
+ "inverse_edit": {
+  "op": "inverse_edit",
+  "before": "[i - 1] || (count <= 2)",
+  "after": "[i] || (count < 2)",
+  "note": "OFF_BY_ONE: [i] -> [i - 1] || RANGE_CHECK: (count < 2) -> (count <= 2)",
+  "base_sha256": "277e63fdf01c3d55",
+  "components": [
+   "CPP_OFF_BY_ONE",
+   "CPP_RANGE_CHECK"
+  ]
+ }
+}

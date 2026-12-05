@@ -1,0 +1,127 @@
+{
+"BB-0126": [
+"CPP_OTHER_ERROR",
+2,
+"<=n read consumes idx AND v[idx+1]; test 1 needs both fixes"
+],
+"BB-0127": [
+"CPP_OTHER_ERROR",
+1,
+"v(n/4) too small AND print loop reversed; neither fix alone passes test 1 (alt: WRONG_LOOP_DIR)"
+],
+"BB-0128": [
+"CPP_OFF_BY_ONE",
+2,
+"read loop i+1<n leaves last element 0; test 4 fails"
+],
+"BB-0129": [
+"M03_MISSING_RETURN",
+3,
+"absolute_value prints r and returns it"
+],
+"BB-0130": [
+"CPP_STALE_EXIT",
+3,
+"read loop never increments i; hangs on test 1"
+],
+"BB-0131": [
+"CPP_STALE_EXIT",
+3,
+"read loop never increments i; hangs on test 1"
+],
+"BB-0132": [
+"CPP_STALE_EXIT",
+3,
+"read loop never increments i; hangs on test 1"
+],
+"BB-0133": [
+"CPP_OTHER_ERROR",
+3,
+"total - i instead of total + i"
+],
+"BB-0134": [
+"CPP_LOOP_BOUNDARY",
+3,
+"print loop i<=size prints v[n]; test 1 fails"
+],
+"BB-0135": [
+"CPP_OFF_BY_ONE",
+2,
+"read loop i+1<n skips last value; test 1 gives 7"
+],
+"BB-0136": [
+"CPP_OTHER_ERROR",
+3,
+"indexes unsorted v instead of sorted"
+],
+"BB-0137": [
+"CPP_OTHER_ERROR",
+1,
+"v(n/4) too small AND read loop lacks i++; neither fix alone passes test 1 (alt: STALE_EXIT)"
+],
+"BB-0138": [
+"CPP_ASSIGN_VS_COMPARE",
+3,
+"value = target in if; fixing alone passes test 1"
+],
+"BB-0139": [
+"CPP_ASSIGN_VS_COMPARE",
+3,
+"if (n = 0) zeroes n; prints v[0]"
+],
+"BB-0140": [
+"M03_MISSING_RETURN",
+3,
+"is_even prints answer and returns 0"
+],
+"BB-0141": [
+"CPP_UNINITIALIZED_VAR",
+3,
+"answer uninitialized; fixing alone passes test 1"
+],
+"BB-0142": [
+"CPP_OTHER_ERROR",
+2,
+"reversed read AND v[i-1]; test 1 needs both fixes"
+],
+"BB-0143": [
+"CPP_ARRAY_BOUNDS",
+2,
+"vector n/4 too small, test 1 writes past end; size fix alone passes test 1 (|| bug hits test 2)"
+],
+"BB-0144": [
+"CPP_LOOP_BOUNDARY",
+3,
+"read loop <=n consumes target; fix alone passes test 1"
+],
+"BB-0145": [
+"M02_INDEX_VALUE",
+3,
+"prints last index v.size()-1 instead of last value"
+],
+"BB-0146": [
+"CPP_RANGE_CHECK",
+3,
+"x<10 excludes 10; test 3 fails"
+],
+"BB-0147": [
+"CPP_ASSIGN_VS_COMPARE",
+3,
+"if (j = num - 1) assigns instead of compares"
+],
+"BB-0148": [
+"CPP_ARRAY_BOUNDS",
+3,
+"vector n/4 too small; size fix alone passes test 1"
+],
+"BB-0149": [
+"M02_INDEX_VALUE",
+3,
+"pos = v[i] instead of i"
+],
+"BB-0150": [
+"CPP_LOOP_BOUNDARY",
+3,
+"read loop <=n hits EOF and returns with no output"
+]
+}

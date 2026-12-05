@@ -111,6 +111,10 @@ New lanes since v0.6:
 - `tier1g_codenet_agent`: 707 CodeNet failures on 11 problems, labelled by three annotator agents (A, B, adjudicator C; `review/agent_labels_cn/`). Problems p02766 and p03803 are held out (`splits/codenet_holdout.csv`).
 - `tier0d_codenet_mutants`: 268 single-edit mutants of accepted CodeNet programs for the rare classes, each with an execution proof in `annotations/mutant_proofs/codenet-*.json`.
 
+Added 2026-12-05:
+- `tier0g_bank_two_bug`: two-bug programs on the bank problems, built on style C/D bases only (never the bank v2 bases) by `scripts/build_two_bug_lane.py`. There are 136 built and 111 after merge dedupe, all in `train`. Each pairs two verified single bugs of different classes. Its label is the class of the bug behind the first failing test (`bank_benchmark_v2.two_bug_label`). The other bug is listed in `secondary_labels`, and an execution proof is in `annotations/mutant_proofs/tb-*.json`. A blind two-reviewer check agreed on 90 of 107 and put every class at precision 0.8 or above (`reports/two_bug_lane_report.md`). Rows are `stu-tb-*`, and training leaves them out unless `TL_PLAIN_EXCLUDE` drops the `stu-tb-` prefix (`docs/MODEL_LOG.md`, 2026-12-05).
+- The reference pool for the `ref.*` features (`scripts/build_reference_pool.py`) is a git-ignored cache. It holds accepted PROGPedia, CodeStream and CodeNet programs, which are research-only and not redistributable. Only the derived features enter `features.csv`.
+
 A model trained with both lanes and sqrt class weights was rejected: it was worse on held-out real code. G8 for that model: synthetic mass 0.504 (fails ≤ 0.5), class mass 0.267 (fails ≤ 15%).
 
 ## Earlier model status (schema 1.2)

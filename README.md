@@ -693,6 +693,8 @@ Open `.env` in a text editor. The file `.env.example` explains each setting. The
 | `MODEL_VARIANT` | `execution` | Which trained model to use. `execution` needs run records. |
 | `MODEL_RUN_RECORDS` | `on` | Run each failing C++ program's tests, sanitizers and single-edit repairs to build the model's features (5-60 s; needs `g++`). |
 | `MODEL_FUSION` | `model_first` | `model_first`: a confident model answer decides, an unsure one becomes UNCERTAIN for teacher review. `points`: the model is one weighted vote. |
+| `MODEL_RULE_MODE` | `fallback` | `fallback` (model-first): the classifier's named answer stands, and the rule stages run only when it abstains or says OTHER_ERROR. `override`: a rule stage that fires replaces the classifier's answer. |
+| `M02_CHECK` | `output` | `output`: a failing CPP-M02 diagnostic test names M02 only when the first failing test's output shows a position printed for a value, or the reverse. `off`: any failing M02 diagnostic test counts. |
 | `MODEL_ASYNC` | `true` | Diagnose on a background worker. The student sees test results at once, and the diagnosis appears when ready. |
 
 To make a random secret key, type:
@@ -970,7 +972,7 @@ The team obeys these rules:
 - The isolation of submitted code requires bubblewrap. Without it, do not let other persons use the server.
 - The rate limits are in memory, for each process. If you use more than one worker, also add limits at the reverse proxy.
 - C++ runtime evidence is not complete. A C++ crash or timeout is recorded on the submission, but it is not yet linked to a misconception. The mapping table in `backend/app/diagnosis/cpp_mapping.py` covers the static and the diagnostic evidence.
-- The diagnosis uses rules only. It does not use ML or LLM.
+- C++ diagnosis uses the XGBoost classifier first and the rules as fallback (`MODEL_RULE_MODE=fallback`); the Python bank uses rules only. No LLM takes part in any diagnosis.
 - The data is synthetic only. The metrics show that the POC operates. They do not show that it helps real students.
 - The Python bank holds 3 misconceptions and 6 problems. The C++ diagnostic bank adds 8 misconceptions (`CPP-M01` to `CPP-M08`) across 40 problems, and all of them reach the same learner model. The planned full system has more.
 - The evidence weights are temporary values. They are not validated with real data.

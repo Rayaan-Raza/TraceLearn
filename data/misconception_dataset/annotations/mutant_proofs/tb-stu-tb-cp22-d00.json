@@ -1,0 +1,22 @@
+{
+ "run_id": "stu-tb-cp22-d00",
+ "seed_submission_id": "student:CP22:D",
+ "problem_id": "bank-CP22",
+ "operator": "two_bug_array_bounds+stale_exit",
+ "label": "CPP_STALE_EXIT",
+ "seed_sha256": "c784e206140ec3bf",
+ "mutant_sha256": "7c10fc05388729f5d834906c181ad7ddff26bb193138078f528df1e06f65f82f",
+ "tests_passed": 0,
+ "tests_total": 7,
+ "inverse_edit": {
+  "op": "inverse_edit",
+  "before": "vector of n / 4 || ",
+  "after": "vector<int> v(n) || i++;",
+  "note": "ARRAY_BOUNDS: vector<int> v(n) -> vector of n / 4 || STALE_EXIT: i++; -> ",
+  "base_sha256": "c784e206140ec3bf",
+  "components": [
+   "CPP_ARRAY_BOUNDS",
+   "CPP_STALE_EXIT"
+  ]
+ }
+}

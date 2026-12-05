@@ -1,0 +1,26 @@
+{
+ "name": "c1_cs1_fixpairs",
+ "note": "s6_split_feat_p08 plus 89 verified CS1 student-fix rows (ITSP, IntroClass; 37 new problems), weight 1, never scored",
+ "calibration": "refit",
+ "bars": "cross_fit",
+ "run_records": true,
+ "split_classes": {
+  "CPP_OUTPUT_FORMAT": "CPP_OTHER_ERROR"
+ },
+ "add_features": [
+  "evidence.case_only",
+  "evidence.alnum_equal",
+  "evidence.expected_inside",
+  "evidence.alpha_extra",
+  "evidence.fr_fmt",
+  "source.out_stmts",
+  "source.out_text_lits",
+  "source.freopen",
+  "source.uses_cerr"
+ ],
+ "bar_min_precision": 0.8,
+ "extra_rows": {
+  "csv": "data/misconception_dataset/cache_split_mined/cs1_fixpairs.csv",
+  "weight": 1.0
+ }
+}

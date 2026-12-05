@@ -1,0 +1,22 @@
+{
+ "run_id": "stu-tb-cp10-c04",
+ "seed_submission_id": "student:CP10:C",
+ "problem_id": "bank-CP10",
+ "operator": "two_bug_loop_boundary+uninitialized_var",
+ "label": "CPP_UNINITIALIZED_VAR",
+ "seed_sha256": "27e7f8aead4ace28",
+ "mutant_sha256": "2e1c1cb3d4f7baff305db320a63d207c3befa52b1be768939375f65195c19ea8",
+ "tests_passed": 0,
+ "tests_total": 7,
+ "inverse_edit": {
+  "op": "inverse_edit",
+  "before": "i <= n || int c;",
+  "after": "i < n || int c = 0;",
+  "note": "LOOP_BOUNDARY: i < n -> i <= n || UNINITIALIZED_VAR: int c = 0; -> int c;",
+  "base_sha256": "27e7f8aead4ace28",
+  "components": [
+   "CPP_LOOP_BOUNDARY",
+   "CPP_UNINITIALIZED_VAR"
+  ]
+ }
+}

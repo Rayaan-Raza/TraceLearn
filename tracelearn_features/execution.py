@@ -31,7 +31,10 @@ NAN = float("nan")
 REPAIR_CLASSES = ("LOOP_BOUNDARY", "OFF_BY_ONE", "ARRAY_BOUNDS", "UNINITIALIZED_VAR", "INT_OVERFLOW",
                   "MISSING_BASE_CASE", "ASSIGN_VS_COMPARE", "WRONG_LOOP_DIR", "RANGE_CHECK")
 _DIFF_FLAGS = ("is_prefix_of_expected", "expected_is_prefix", "is_suffix_of_expected", "expected_is_suffix", "empty_output",
-               "reversed_tokens", "reversed_lines", "same_multiset", "all_deltas_pm1", "negative_where_positive")
+               "reversed_tokens", "reversed_lines", "same_multiset", "all_deltas_pm1", "negative_where_positive",
+               # schema 1.3: printing-only differences (sandbox_runner.compare.format_signals)
+               "case_only", "alnum_equal", "expected_inside", "alpha_extra")
+_FORMAT_FLAGS = ("case_only", "alnum_equal", "expected_inside")
 _STATUSES = ("wrong", "crash", "timeout", "presentation")
 
 
@@ -67,6 +70,25 @@ def _loops(code: str):
         yield m.group(1), parts[0], parts[1], parts[2], body
 
 
+_OUT_LIT = re.compile(r'(?:\b(?:printf|puts|fputs)\s*\(\s*|<<\s*)"((?:[^"\\]|\\.)*)"')
+_SPEC = re.compile(r"%[-+ #0-9.*]*[hlLqjzt]*[a-zA-Z]|\\.")
+
+
+def output_features(src: str) -> dict[str, float]:
+    """How the program prints (schema 1.3; CPP_OUTPUT_FORMAT evidence). `src` has comments removed.
+
+    out_text_lits: printed string literals that hold a word (two or more letters once printf
+    conversions and escapes are removed): prompts, labels, debug text, or a word answer.
+    """
+    lits = [m.group(1) for m in _OUT_LIT.finditer(src)]
+    return {
+        "out_stmts": len(re.findall(r"\b(?:printf|puts|putchar|fputs)\s*\(|\bcout\b", src)),
+        "out_text_lits": sum(bool(re.search(r"[A-Za-z]{2,}", _SPEC.sub(" ", x))) for x in lits),
+        "freopen": int(bool(re.search(r"\bfreopen\s*\(", src))),
+        "uses_cerr": int(bool(re.search(r"\bcerr\b|\bstderr\b", src))),
+    }
+
+
 def source_features(src: str) -> dict[str, float]:
     """The `source` block. Comments and string contents are ignored, except the format-string check."""
     s = _STRING.sub('""', _COMMENT.sub("", src))
@@ -95,6 +117,7 @@ def source_features(src: str) -> dict[str, float]:
     f["pow_call"] = len(re.findall(r"\bpow\s*\(", s))
     f["accum"] = len(re.findall(r"\+=", s))
     f["fmt_ll"] = int("%lld" in src or "%ld" in src)
+    f.update(output_features(_COMMENT.sub("", src)))
     n_le = n_ge = n_lt = n_gt = le_arr = lt_m1 = s1_lt = s1_le = s0_le = lp_plus = lp_minus = wrong_idx = stale = desc = 0
     for kind, init, cond, update, body in _loops(s):
         m = re.search(r"(\w+)\s*(<=|>=|<|>|!=)\s*(.+)", cond)
@@ -190,6 +213,9 @@ def evidence_features(tests: dict[str, Any] | None, runtime: dict[str, Any] | No
             f["fr_pm1"] = sum(bool(z.get("all_deltas_pm1")) for z in diffs) / len(fails)
             f["fr_neg"] = sum(bool(z.get("negative_where_positive")) for z in diffs) / len(fails)
             f["fr_empty"] = sum(bool(z.get("empty_output")) for z in diffs) / len(fails)
+            # failing tests whose difference is only in the printing (schema 1.3)
+            f["fr_fmt"] = sum(x.get("status") == "presentation" or any(bool((x.get("diff") or {}).get(k)) for k in _FORMAT_FLAGS)
+                              for x in fails) / len(fails)
     san = rt.get("sanitizer") or {}
     if san.get("complete") or san.get("reports"):
         kinds = san.get("kinds") or {}
@@ -211,7 +237,15 @@ def evidence_features(tests: dict[str, Any] | None, runtime: dict[str, Any] | No
     return f
 
 
-def repair_features(cf: dict[str, Any] | None) -> dict[str, float]:
+# OFF_BY_ONE edits by kind (`repair_verify` op names), so the model can tell a loop bound from an index,
+# a start value or a printed value (schema 1.4).
+_OBO_KINDS = (("bound", ("bound_minus_1",)), ("index", ("index_+1", "index_-1")), ("init", ("init_0_to_1", "init_1_to_0")),
+              ("output", ("output_+1", "output_-1")))
+# Narrow second-set repairs (`repair_extra.NARROW_OPS`, run record `cf_narrow`); until 1.4 rule-stage inputs only.
+NARROW_CLASSES = ("STALE_EXIT", "OFF_BY_ONE", "RANGE_CHECK", "ARRAY_BOUNDS", "WRONG_LOOP_DIR")
+
+
+def repair_features(cf: dict[str, Any] | None, narrow: dict[str, Any] | None = None) -> dict[str, float]:
     """The `repair` block. Counts are capped; a program's candidate count is left out because it measures program shape."""
     cf = cf or {}
     f: dict[str, float] = {}
@@ -232,10 +266,135 @@ def repair_features(cf: dict[str, Any] | None) -> dict[str, float]:
             n_first += v["fix_first"] > 0
         f["n_fix_all"] = n_all
         f["n_fix_first"] = n_first
+    obo = classes.get("CPP_OFF_BY_ONE")
+    if obo and obo.get("compiled"):
+        ops = [str(x) for x in obo.get("ops") or []]
+        for kind, heads in _OBO_KINDS:
+            f[f"obo_{kind}"] = float(any(op.startswith(heads) for op in ops))
+    if narrow is not None:
+        nc = narrow.get("classes") or {}
+        for name in NARROW_CLASSES:
+            v = nc.get("CPP_" + name)
+            f[f"nw_{name.lower()}_all"] = float(bool(v and v.get("fix_all")))
     uninit = cf.get("uninit")
     if uninit:
         f["uninit_differs"] = float(uninit["differs"])
         f["uninit_zero_fixes"] = float(uninit["zero_fixes"])
+    return f
+
+
+# Classes the fix-pair rules give a reference hunk (`scripts/reference_diff.LABELS`).
+REF_CLASSES = ("LOOP_BOUNDARY", "OFF_BY_ONE", "ARRAY_BOUNDS", "UNINITIALIZED_VAR", "ASSIGN_VS_COMPARE", "WRONG_LOOP_DIR",
+               "RANGE_CHECK", "STALE_EXIT", "OTHER_ERROR", "UNCLASSIFIED")
+
+
+def reference_features(ref: dict[str, Any] | None) -> dict[str, float]:
+    """The `ref` block, from the nearest correct program of the same problem (`reference_counterfactuals`).
+
+    - `sim`, `hunks_log`: how close the nearest reference is, and how many token hunks separate them.
+    - `hk_<cls>`: hunks of each class (fix-pair rules), capped at 3.
+    - `cul_<cls>`: culprit hunks of each class, i.e. student differences that alone make the correct
+      program fail the student's first failing test; `cul_n`, `cul_one` (exactly one), `cul_loop_hdr`.
+    - `fwd_<cls>_first` / `fwd_<cls>_all`: a reference hunk put into the student's program fixes the
+      first failing test / every test.
+    Absent when the problem has no reference, so a custom problem gets NaN, not zeros.
+    """
+    if not ref:
+        return {}
+    hunks = [h for h in (ref.get("hunks") or []) if isinstance(h, dict)]
+    f: dict[str, float] = {"avail": 1.0, "sim": float(ref.get("sim", NAN)),
+                           "hunks_log": math.log10(float(ref.get("n_hunks", 0)) + 1)}
+    if hunks:
+        hk = {c: 0 for c in REF_CLASSES}
+        for h in hunks:
+            hk[h.get("cls", "UNCLASSIFIED")] = hk.get(h.get("cls", "UNCLASSIFIED"), 0) + 1
+        for c in REF_CLASSES:
+            f[f"hk_{c.lower()}"] = min(hk[c], 3)
+    if "ref_passes_first" in ref:
+        f["ref_ok"] = float(bool(ref["ref_passes_first"]))
+    cul = ref.get("culprits")
+    if cul is not None and hunks:
+        cls = [hunks[i].get("cls", "UNCLASSIFIED") for i in cul if i < len(hunks)]
+        f["cul_n"] = min(len(cls), 3)
+        f["cul_one"] = float(len(cls) == 1)
+        f["cul_loop_hdr"] = float(any(hunks[i].get("in_loop_header") for i in cul if i < len(hunks)))
+        for c in REF_CLASSES:
+            f[f"cul_{c.lower()}"] = min(cls.count(c), 2)
+    tried = [h for h in hunks if "compiled" in h]
+    if tried:
+        for c in REF_CLASSES:
+            mine = [h for h in tried if h.get("cls") == c]
+            f[f"fwd_{c.lower()}_first"] = float(any(h.get("fix_first") for h in mine))
+            f[f"fwd_{c.lower()}_all"] = float(any(h.get("fix_all") for h in mine))
+        f["fwd_n_all"] = float(len({h.get("cls") for h in tried if h.get("fix_all")}))
+    return f
+
+
+# Bank diagnostic test tag -> the bank misconception it probes (mirrors backend cpp_mapping.TAG_TO_CODE["cpp"];
+# tests/test_reference_diff.py checks the two agree).
+BANK_TAG_GROUP = {
+    "inclusive_upper_bound": "m01", "upper_boundary": "m01",
+    "duplicate_values": "m02", "value_not_index": "m02", "value_not_position": "m02",
+    "print_in_place_of_return": "m03", "return_channel": "m03",
+    "index_equal_to_size": "m04", "last_valid_index": "m04", "size_one": "m04", "size_zero": "m04",
+    "above_range": "m05", "below_range": "m05", "chained_comparison": "m05", "lower_bound": "m05", "upper_bound": "m05",
+    "assignment_in_condition": "m06", "nonzero_input": "m06", "zero_input": "m06",
+    "base_case": "m07", "no_progress": "m07", "one_step": "m07", "several_steps": "m07",
+    "absent_target": "m08", "exit_condition_not_updated": "m08", "immediate_find": "m08", "last_index": "m08",
+    "sentinel_not_detected": "m08",
+}
+_INT = re.compile(r"-?\d+")
+
+
+def index_value_swap(stdin: str, expected: str, actual: str) -> bool:
+    """One number printed where the input list holds the expected one at that position, or the reverse
+    (CPP-M02, a position reported for a value or a value for a position). 0- or 1-based."""
+    e, a = _INT.findall(expected or ""), _INT.findall(actual or "")
+    if len(e) != 1 or len(a) != 1 or e == a:
+        return False
+    xs = [int(t) for t in _INT.findall(stdin or "")][1:]  # the first number is usually the count
+    ev, av = int(e[0]), int(a[0])
+    at = lambda k: xs[k] if 0 <= k < len(xs) else None  # noqa: E731
+    return at(av) == ev or at(av - 1) == ev or at(ev) == av or at(ev - 1) == av
+
+
+def _printed_twice(expected: str, actual: str) -> bool:
+    """The expected output appears twice (CPP-M03: printed inside the function and again by the caller)."""
+    e, a = (expected or "").split(), (actual or "").split()
+    return bool(e) and len(a) == 2 * len(e) and (a[: len(e)] == e or a[len(e):] == e)
+
+
+def bank_features(record: dict[str, Any]) -> dict[str, float]:
+    """The `bank` block, for a problem whose tests carry diagnostic tags (the 40-problem bank).
+
+    `tf_m0x`: share of the tests tagged for misconception M0x that fail (absent when the problem has no
+    such test); `tf_untagged`: share of untagged tests that fail; `idx_val`, `twice`: the first failing
+    test's output looks like M02 / M03. Absent for a problem without tags."""
+    tags = record.get("tags") or []
+    io = record.get("io") or []
+    results = [x for x in ((record.get("tests") or {}).get("results") or []) if isinstance(x, dict)]
+    if not results or not any(tags):
+        return {}
+    status = {x.get("idx", i): x.get("status") for i, x in enumerate(results)}
+    groups: dict[str, list[bool]] = {}
+    untagged = []
+    for i, tag in enumerate(tags):
+        if i not in status or status[i] == "skipped":
+            continue
+        failed = status[i] != "pass"
+        g = BANK_TAG_GROUP.get(tag or "")
+        (groups.setdefault(g, []) if g else untagged).append(failed)
+    f: dict[str, float] = {f"tf_{g}": sum(v) / len(v) for g, v in groups.items()}
+    if untagged:
+        f["tf_untagged"] = sum(untagged) / len(untagged)
+    fails = [x for x in results if x.get("status") not in ("pass", "skipped")]
+    if fails and io:
+        k = fails[0].get("idx", results.index(fails[0]))
+        if k < len(io):
+            stdin, expected = io[k]
+            actual = fails[0].get("stdout_head") or ""
+            f["idx_val"] = float(index_value_swap(stdin, expected, actual))
+            f["twice"] = float(_printed_twice(expected, actual))
     return f
 
 
@@ -247,5 +406,10 @@ def execution_blocks(record: dict[str, Any] | None) -> dict[str, dict[str, float
     if not record or "error" in record or not record.get("compiled"):
         return {}
     keep = lambda block: {k: v for k, v in block.items() if not (isinstance(v, float) and math.isnan(v))}  # noqa: E731
-    return {"evidence": keep(evidence_features(record.get("tests"), record.get("runtime"))),
-            "repair": keep(repair_features(record.get("cf")))}
+    out = {"evidence": keep(evidence_features(record.get("tests"), record.get("runtime"))),
+           "repair": keep(repair_features(record.get("cf"), record.get("cf_narrow")))}
+    if record.get("ref"):
+        out["ref"] = keep(reference_features(record["ref"]))
+    if record.get("tags"):
+        out["bank"] = keep(bank_features(record))
+    return out

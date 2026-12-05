@@ -1,0 +1,22 @@
+{
+ "run_id": "stu-tb-cp40-d03",
+ "seed_submission_id": "student:CP40:D",
+ "problem_id": "bank-CP40",
+ "operator": "two_bug_int_overflow+loop_boundary",
+ "label": "CPP_LOOP_BOUNDARY",
+ "seed_sha256": "ca23dc2a12169f6a",
+ "mutant_sha256": "5584ce6027622d56a01a1251d5c8be8bcc393100b8dd3502be0313fe20de2d72",
+ "tests_passed": 2,
+ "tests_total": 8,
+ "inverse_edit": {
+  "op": "inverse_edit",
+  "before": "int || (i <= n)",
+  "after": "long long || (i < n)",
+  "note": "INT_OVERFLOW: long long -> int || LOOP_BOUNDARY: (i < n) -> (i <= n)",
+  "base_sha256": "ca23dc2a12169f6a",
+  "components": [
+   "CPP_INT_OVERFLOW",
+   "CPP_LOOP_BOUNDARY"
+  ]
+ }
+}

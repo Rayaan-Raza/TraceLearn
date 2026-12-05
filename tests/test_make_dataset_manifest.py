@@ -189,8 +189,9 @@ def test_plain_reg_is_described_as_a_plain_family_profile():
     """plain_reg selects rows like plain, including the excluded CodeNet RANGE_CHECK mutants (#17)."""
     import make_dataset_manifest as mdm
 
-    assert mdm._allowed_synthetic_prefixes({"name": "plain_reg"}) == ["stu-s2-", "stu-cp", "stu-cn-"]
-    assert mdm._excluded_synthetic_prefixes({"name": "plain_reg"}) == ["stu-cn-rc-"]
+    # stu-lp-: the reviewed buggy/fine pairs of scripts/make_learned_pairs.py (2026-12-04)
+    assert mdm._allowed_synthetic_prefixes({"name": "plain_reg"}) == ["stu-s2-", "stu-cp", "stu-cn-", "stu-lp-", "stu-tb-"]
+    assert mdm._excluded_synthetic_prefixes({"name": "plain_reg"}) == ["stu-cn-rc-", "stu-tb-"]   # stu-tb-: opt-in two-bug lane
     assert mdm._excluded_synthetic_prefixes({"name": "default"}) is None
     recorded = {"name": "plain_reg", "synthetic_prefixes_excluded": []}   # a run with TL_PLAIN_EXCLUDE=""
     assert mdm._excluded_synthetic_prefixes(recorded) == []
