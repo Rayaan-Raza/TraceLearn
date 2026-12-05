@@ -1,0 +1,22 @@
+{
+ "run_id": "stu-tb-cp38-c00",
+ "seed_submission_id": "student:CP38:C",
+ "problem_id": "bank-CP38",
+ "operator": "two_bug_assign_vs_compare+uninitialized_var",
+ "label": "CPP_OTHER_ERROR",
+ "seed_sha256": "5a79e361b723c314",
+ "mutant_sha256": "139bdda4e10a9f88c2d394166c2f2a2c2c5e7059d19e3e3dfbc746e02c3ed7bf",
+ "tests_passed": 1,
+ "tests_total": 7,
+ "inverse_edit": {
+  "op": "inverse_edit",
+  "before": "(x = -1) || int sum;",
+  "after": "(x == -1) || int sum = 0;",
+  "note": "ASSIGN_VS_COMPARE: (x == -1) -> (x = -1) || UNINITIALIZED_VAR: int sum = 0; -> int sum;",
+  "base_sha256": "5a79e361b723c314",
+  "components": [
+   "CPP_ASSIGN_VS_COMPARE",
+   "CPP_UNINITIALIZED_VAR"
+  ]
+ }
+}

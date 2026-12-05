@@ -1,0 +1,35 @@
+{
+ "name": "b7_prior1_lanes_selective_p08",
+ "note": "b5 (balanced + logit adjustment tau 1) without the verified-lane rows of LOOP_BOUNDARY, OUTPUT_FORMAT and INT_OVERFLOW, the classes where b5 lost F1",
+ "calibration": "refit",
+ "bars": "cross_fit",
+ "run_records": true,
+ "split_classes": {
+  "CPP_OUTPUT_FORMAT": "CPP_OTHER_ERROR"
+ },
+ "add_features": [
+  "evidence.case_only",
+  "evidence.alnum_equal",
+  "evidence.expected_inside",
+  "evidence.alpha_extra",
+  "evidence.fr_fmt",
+  "source.out_stmts",
+  "source.out_text_lits",
+  "source.freopen",
+  "source.uses_cerr"
+ ],
+ "bar_min_precision": 0.8,
+ "prior_correction": {
+  "tau": 1.0,
+  "alpha": 5
+ },
+ "lane_weight": {
+  "repair_verified": {
+   "CPP_LOOP_BOUNDARY": 0.0,
+   "CPP_OUTPUT_FORMAT": 0.0,
+   "CPP_INT_OVERFLOW": 0.0,
+   "*": 1.0
+  },
+  "learned_pairs": 1.0
+ }
+}

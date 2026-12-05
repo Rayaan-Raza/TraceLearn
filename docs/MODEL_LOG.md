@@ -21,6 +21,286 @@ measured at the time. Where an entry and the report disagree, the report is curr
 
 ---
 
+## 2026-12-05: model-first runtime served, WRONG_LOOP_DIR rule widened, M02 output check (model files unchanged, 8860b506)
+
+The owner chose model-first ("the model predicts the misconception and rules are as fallback").
+The owner also made one exception: the class rules of the rule-only classes decide first. Bank
+benchmark v2 became the primary target for bank-problem work, with the real out-of-fold rows as a
+guard (EVAL_PROTOCOL section 5). Here is what changed in what is served:
+
+- **`MODEL_RULE_MODE` default `override` → `fallback`** (`config.py`). The classifier's named
+  answer stands. Repair-first and the narrow repairs run only when it abstains or says OTHER_ERROR.
+- **Rule-only classes first.** In `fallback`, `runtime_decision` first asks `rule_only_hit`: a
+  class-rule hit for WRONG_LOOP_DIR or MISSING_BASE_CASE decides before the classifier. The
+  classifier cannot name these classes (`mask_rule_only`), so such a hit never overrides a
+  prediction of the same class. `eval_bank_benchmark._decision` and `eval_candidate_oof` use the
+  same order.
+- **WRONG_LOOP_DIR rule widened** (`evidence_rule_override`). It used to fire only when reversing
+  the loop passed every test, which never happens in a program with a second bug. It now also
+  fires when all three of these hold:
+  - the reversal passes the first failing test without breaking a passing one
+    (`repair.wrong_loop_dir_noreg`);
+  - the output does not depend on uninitialised memory (`repair.uninit_differs != 1`);
+  - no other class's single repair passes every test.
+
+  Results:
+  - Bank v2: 0/11 → 11/11, with no false fire on the other 315 programs.
+  - Train and dev-gold: the class rule is right on 397 of 408 fires. `RULE_STAGE_PRECISION["class_rule"]`
+    is now (397, 408), recounted for both classes.
+  - Real rows: the relaxed condition adds no real fire. The only real class-rule fire in the
+    out-of-fold reports is still `bl-t2-tr-223`, which is queued for label review.
+  - **Caveat:** the two guards were chosen on training rows. Bank v2 informed one choice: *not*
+    adding a sanitizer guard, which would have dropped 4 of the 11. So 11/11 is slightly optimistic.
+- **M02 output check, `M02_CHECK=output`** (new setting, default `output`). A failing M02
+  diagnostic test supports M02 only when the first failing test printed an index where the value
+  was expected, or the reverse (`execution.index_value_swap`). The swap alone no longer names M02
+  (`test_analyzer`, now `direction="neutral"`): alone it was right on 12 of 35 programs.
+  - Bank v2 (r8 features): precision when named goes from 0.872 to 0.913, and false alarm from
+    0.250 to 0.188. Macro-F1 costs 0.011. M02 is right on 4 of its 4 named programs, with recall
+    0.17.
+
+To restore the old runtime: `MODEL_RULE_MODE=override M02_CHECK=off`. The WRONG_LOOP_DIR rule has
+no switch.
+
+### Held-out read (one-shot, logged): `wld_fallback`
+
+`eval_heldout_rows.py run --confirm-one-shot --tag wld_fallback --rule-mode fallback` scored the
+served model with the new code. `compare_split_heldout.py --served pr17 --candidate wld_fallback`
+gives `reports/heldout_compare_wld_fallback.json`.
+
+| Full runtime | Served (`pr17`, override) | `wld_fallback` | Section 6 |
+|---|---:|---:|---|
+| Problem-weighted macro-F1, all / without 00000039 | 0.679 / 0.695 | 0.680 / 0.696 | met / met |
+| Precision when naming, all / without | 85/95 / 29/36 | 85/95 / 29/36 | met / met |
+| False alarm, all / without | 5/460 / 5/290 | 5/460 / 5/290 | met / met |
+
+On real held-out code the change is neutral. The 107 OUTPUT_FORMAT rows are scored as
+OTHER_ERROR. The gain is on the bank problems.
+
+### Candidates
+
+**Bank v2**, model-first, style held out, `M02_CHECK=output`. Reports are in
+`reports/bank_v2_candidates/W*.md`, and the table is in `docs/BANK_BENCHMARK_V2.md` ("Results,
+2026-12-05"):
+- served features with the new rule (W0): **0.812**, against 0.742 before the rule;
+- r8's features (W8): **0.845**;
+- r8 + the two-bug lane (W9): 0.831.
+
+**Real out-of-fold guard.** The split taxonomy is in `reports/candidates_ref/candidates.md`,
+against `s6_split_feat_p08_fallback`, rerun with the new rule: 0.524, false alarm 55/812. All
+runs use 1,367 real rows and a paired cluster bootstrap.
+
+| Candidate | What it adds to s6 | Real macro-F1 | Difference (95%) | False alarm | Verdict |
+|---|---|---:|---|---:|---|
+| r1 | full `ref.*` block | 0.488 | −0.023 | 0.0702 | worse |
+| r2 | r1 + `bank.*` tag shares | 0.464 | | 0.053 | worse; real abstentions 259 → 607 (the tags exist only on bank rows, so they act as a fingerprint) |
+| r4 | `repair.obo_*` / `nw_*` | 0.527 | | 0.087 | false alarm up |
+| r6 | reference culprits | 0.526 | −0.008 (−0.123 to +0.011) | 0.0727 | no difference shown |
+| r7 | bank output checks (`bank.idx_val`, `bank.twice`) | 0.524 | −0.011 (−0.037 to +0.005) | 0.0468 | no difference shown |
+| r8 | r6 + r7 | 0.529 | −0.002 (−0.116 to +0.016) | 0.0727 | no difference shown |
+| t1 | the two-bug lane | 0.532 | −0.014 (−0.050 to +0.013) | 0.0973 | false alarm +0.023 (+0.001 to +0.053) |
+| t2 | r8 + the two-bug lane | 0.520 | −0.026 (−0.142 to −0.005) | 0.0653 | worse |
+
+**r9: r8 in the served taxonomy (not served).** The backend has no OUTPUT_FORMAT class, so a
+served r8 must train OUTPUT_FORMAT as OTHER_ERROR. Bank v2 `--retrain-rest` already scores it that
+way, and the new trainer flag `--fold-split-classes` does the same. Its matched guard
+(`reports/candidates_served_taxonomy/candidates.md`) is against `s6n_served_taxonomy`, which is
+s6 folded the same way:
+
+| Candidate | Real macro-F1 | Difference (95%) | False alarm | False alarm difference (95%) |
+|---|---:|---|---:|---|
+| s6n_served_taxonomy | 0.496 | | 12/998 | |
+| r9_r8_served_taxonomy | 0.492 | −0.012 (−0.035 to +0.007) | 18/998 | +0.006 (+0.000 to +0.013) |
+
+r9 lifts bank v2 (0.812 → 0.845), but its false alarm on real rows is higher: 6 more of 998, and the
+paired interval does not go below 0. Section 5 rejects a candidate that fails the guard,
+so r9 was not given a held-out read, and the served model files stay at 8860b506. The served
+runtime gets the rule, the precedence and the M02 check (W0, 0.812). The r9 model trained in a
+scratch folder (`models_r9/`, not committed).
+
+### Two-bug training lane (`tier0g`, not used)
+
+`scripts/build_two_bug_lane.py` built 136 two-bug programs on style C/D bases. It started from
+345 verified singles and 219 verified pairs, kept 136, and 111 remained after merge dedupe. Each
+row is labelled by the bug behind the first failing test.
+
+- **Blind review:** A and B agree on 90 of 107. Every class has agreed precision of 0.8 or
+  above, so nothing was dropped (`reports/two_bug_lane_report.md`).
+- **Effect:** it lifts two-bug accuracy (0.734 → 0.761) and OFF_BY_ONE, but lowers bank v2 to
+  0.831. On real rows it raises false alarm (t1) or macro-F1 is shown worse (t2).
+- **Status:** the rows are in the dataset, all in `train`, and every existing row kept its split.
+  `TL_PLAIN_EXCLUDE` leaves them out by default (`stu-cn-rc-,stu-tb-`).
+
+### "Pair the model with the failed tests": measured, no second stage
+
+The model already reads the failed tests:
+- `evidence.*`: how the output differs;
+- `repair.*`: which single edit fixes the first failing test;
+- r8's culprits and output checks.
+
+What was left was *which diagnostic tests* fail. On bank v2, the most-failed tag group names the
+right class as follows:
+
+| Class | Right |
+|---|---|
+| M03 | 20/20 |
+| M02 | 10/23 |
+| LOOP_BOUNDARY | 6/47 |
+| ARRAY_BOUNDS | 1/15 |
+| OFF_BY_ONE | 0/67 |
+| STALE_EXIT | 0/32 |
+| OTHER_ERROR | 0/80 |
+
+Each bank problem probes one misconception, so the failing tags describe the problem, not the
+bug. M02/M03 already use them through the rules (`fuse_diagnosis`, now with the output check). As
+features, the tags failed the real-row guard (r2).
+
+### Other changes
+
+- **Feature schema 1.4:** `ref` and `bank` blocks, plus `repair.obo_*` / `nw_*`
+  (`FEATURE_SCHEMA.md`).
+- **Reference pool:** a git-ignored, research-only cache (`build_reference_pool.py`). Its exclusion
+  pattern now also covers the two-bug rows (`stu-tb-cp*`).
+- **Trainer:** `--execution-features` and `--fold-split-classes`.
+- **Harness:** the `include_prefixes` key, the `two_bug` lane, and a rule mode for the bank scorer.
+
+`make_dataset_manifest.py --check` reports drift. It already did at this branch's base: the
+dataset changed on 2026-12-04 with no model change. The manifest still describes the data
+8860b506 was trained on, and it is rewritten at the next retrain.
+
+---
+
+## 2026-12-04: model-first rule mode (`rule_mode=fallback`) measured; served default unchanged
+
+Owner's rule (2026-12-04): "the model predicts the misconception and rules are as fallback".
+Nothing served changes: `MODEL_RULE_MODE` defaults to `override`, the served model is still
+8860b506, and the held-out split was not read. The switch is the owner's call.
+
+- **The two modes** (`xgb_classifier.runtime_decision(..., rule_mode=...)`, `RULE_MODES`):
+  - `override` (served): the first rule stage that fires (class rule, repair-first, narrow repair)
+    replaces the classifier's answer.
+  - `fallback`: the classifier runs and abstains if too many features are missing. If it then names
+    a class that clears its threshold or bar (`decide`), that is the decision and no rule runs.
+    Only when it abstains or says OTHER_ERROR do the rule stages run, in the same order, reported
+    at the same `RULE_STAGE_PRECISION`.
+- **Plumbing.** `MODEL_RULE_MODE` in `config.py` (read by `model_runner.predict_source`);
+  `eval_heldout_rows.py run --rule-mode`; harness candidate key `rule_mode`. The harness now also
+  writes `rule_contest`: for each stage, the real rows it would fire on and who decided them.
+  `run --data-rev <rev>` scores on the dataset committed at a revision. `scripts/eval_bank_rule_mode.py`
+  scores the bank benchmark through `runtime_decision` in either mode. In `override` mode it
+  reproduces `eval_bank_benchmark.py score` exactly.
+- **False alarm cannot change between the modes.** A real OTHER_ERROR row is flagged in either mode
+  exactly when the classifier names a class or a rule fires. Only *which* class is named changes.
+
+**Grouped out-of-fold, 1,367 real rows, paired cluster bootstrap** (`reports/candidates_balance/`,
+`rule_mode_s6.md`, `rule_mode_b7.md`, `candidates.md`). Each fallback run is paired with an override
+run made by the same code on the same data. s6 is scored on the data it was made on
+(`--data-rev 323982d^` = 7a8c86d, 2,475 training rows). b7 is scored on today's balanced data.
+
+| Recipe | Mode | Real macro-F1 (mean ± sd) | Estimable macro-F1 | Fallback minus override (95%) | False alarm | Real abstain |
+|---|---|---|---|---|---|---|
+| s6_split_feat_p08 | override (rerun) | 0.463 ± 0.003 | 0.631 | | 62/812 = 0.076 | 0.117 |
+| s6_split_feat_p08 | fallback | 0.466 ± 0.002 | 0.634 | +0.003 (-0.012 to +0.018), no difference shown | 62/812 = 0.076 | 0.117 |
+| b7_prior1_lanes_selective_p08 | override | 0.532 ± 0.005 | 0.629 | | 56/812 = 0.069 | 0.091 |
+| b7_prior1_lanes_selective_p08 | fallback | 0.536 ± 0.004 | 0.634 | +0.006 (-0.013 to +0.023), no difference shown | 56/812 = 0.069 | 0.091 |
+
+Against the committed reference `s6_split_feat_p08` (`compare --reference s6_split_feat_p08`):
+b7 fallback is -0.002 (-0.082 to +0.021), false alarm -0.008. s6 fallback is -0.002 (-0.019 to
++0.013), false alarm +0.008. Both read "no difference shown". The committed s6 file was written by
+the harness at 0980fbc: 0.465 real macro-F1, 0.639 estimable, 58 false alarms. A rerun on the same
+rows with today's code gives 0.463, 0.631 and 62. So that +0.008 false alarm is code drift, not the
+mode. The b7 file reproduces bit for bit.
+
+**What happens to the rule rows** (real rows, mean of repeats; `rule_contest`).
+
+| Recipe | Stage | Would fire (rule right) | Fallback: model names the same class | Model names another class (model right / rule right) | Rule still decides (right) | Right, override → fallback |
+|---|---|---|---|---|---|---|
+| s6 | repair-first | 124 (112) | 117 | 2 (1 / 1) | 5 (4) | 112 → 112 |
+| s6 | narrow_repair | 26 (22) | 5 | 2 (1 / 1) | 19 (16) | 22 → 22 |
+| s6 | class_rule | 1 (0) | 0 | 0 | 1 (0) | 0 → 0 |
+| b7 | repair-first | 124 (112) | 110 | 2 (1 / 1) | 12 (7) | 112 → 112 |
+| b7 | narrow_repair | 26 (22) | 3 | 5 (2 / 2) | 18 (17) | 22 → 22 |
+| b7 | class_rule | 1 (0) | 0 | 0 | 1 (0) | 0 → 0 |
+
+- Repair-first is right on 112 of 124 real rows. The classifier already names the same class on
+  110 (b7) or 117 (s6) of them, because it reads the same repair features. It names a different
+  class on 2 rows. It is right on one: cnx-00029, where repair says INT_OVERFLOW and the truth is
+  UNINITIALIZED_VAR. The rule is right on the other: pgx-a00079, where the truth is OFF_BY_ONE and
+  the model says OUTPUT_FORMAT. Net: 112 right in both modes.
+- Narrow repair: b7 takes 5 rows from the rule and gets 2 right; the rule would have got 2. The
+  fifth, pgx-a00368, is UNINITIALIZED_VAR, which neither names.
+- On synthetic rows the model corrects the rules more often than it breaks them. b7 repair-first:
+  1,544 → 1,591 of 1,642 right (it names another class on 67, right on 56, rule right on 9).
+  Narrow: 30 → 35 of 37. This explains the higher all-row macro-F1 (b7 0.806 → 0.819).
+- Under fallback the rules decide only rows the model gave up on. There their precision is lower
+  than `RULE_STAGE_PRECISION` says: b7 repair-first 7 of 12 real, s6 4 of 5. Nothing was
+  refitted, so a fallback rule decision still reports the override-era precision (0.82 for repair-first).
+
+**Bank benchmark** (`scripts/eval_bank_rule_mode.py --hold-out-styles`, served model 8860b506,
+273 programs). The tables are identical in both modes. Style held out of training: accuracy 0.948,
+macro-F1 0.959, precision 161/162, false alarms 0/40, abstained 0.024. With the served model's own
+probabilities, on every one of the 139 rule-fired programs where the classifier names a class, it
+names the rule's class.
+
+**Reading.** On real rows, making the model the primary decider costs nothing measurable and gains
+nothing measurable: +0.003 and +0.006 estimable macro-F1, both intervals across 0, false alarm
+identical. Where the model and repair-first disagree on real rows, each is right once. Under section
+6 of `docs/EVAL_PROTOCOL.md` this is not an improvement (no macro-F1 gain shown). It is no
+regression either, so the owner's rule can be adopted on its merits. If it is, the
+`RULE_STAGE_PRECISION` confidences for fallback-only fires should be recounted on that subset.
+
+---
+
+## 2026-12-04: balanced dataset (OTHER_ERROR at most 4.69x every class); no model change
+
+Branch `feat/split-other-error`. Full account in [`CLASS_BALANCE_RESEARCH.md`](CLASS_BALANCE_RESEARCH.md)
+section 12.
+
+- **Data.**
+  - Four execution-verified lanes (3,124 student-fix rows, train only) and 349 reviewed generated
+    buggy/fine pairs (MISSING_BASE_CASE, WRONG_LOOP_DIR).
+  - The worst ratio of OTHER_ERROR to a class fell from 812 to 4.69. Merge: 7,169 rows, G7 clean.
+- **Out of fold**, paired with `s6_split_feat_p08` on the same 1,367 real rows: training on
+  everything is worse (estimable macro-F1 −0.044).
+- **Best recipe, b7.** Logit adjustment back to the in-domain class mix, and no verified rows for
+  LOOP_BOUNDARY, OUTPUT_FORMAT or INT_OVERFLOW.
+  - Out of fold: −0.008 (−0.087 to +0.010), false alarm −0.008. No difference shown.
+  - Bank benchmark, style held out: accuracy 0.953 (level), macro-F1 0.963 against 0.964,
+    precision 0.994 against 0.988.
+- **Decision.** No gain under section 6, so there is no held-out read. The served model stays
+  `8860b506`; the branch's best candidate stays `s6_split_feat_p08`.
+
+## 2026-11-30: CPP_OUTPUT_FORMAT split out of OTHER_ERROR (candidate 66021425 not served)
+
+Branch `feat/split-other-error`. The full account is in [`OTHER_ERROR_SPLIT.md`](OTHER_ERROR_SPLIT.md).
+
+- **New class.** CPP_OUTPUT_FORMAT: the first failing test fails only because of how the answer is
+  printed. It came from the annotator notes on the 998 OTHER_ERROR training rows.
+- **Labels.** Two annotator agents and a blind adjudicator (one model, separate runs) moved 324
+  real rows: 186 train, 138 held-out. Kappa was 0.97 on train and 0.95 on held-out.
+- **Features.** Nine schema-1.3 printing features, added to the stored records without re-running
+  any program (0 parity mismatches).
+- **Out of fold.** OUTPUT_FORMAT F1 0.79. The 10 named classes moved +0.008 (−0.019, +0.088),
+  and false alarm went from 0.064 to 0.060.
+- **Held-out, one read (`split_fmt`), old taxonomy, against pr17.** Problem-weighted macro-F1 rose
+  from 0.679 to 0.715, and from 0.695 to 0.733 without 00000039. Precision fell from 0.895 to 0.803,
+  and false alarm rose from 5/460 to 17/460. **Section 6 failed on precision and false alarm.**
+  OUTPUT_FORMAT itself scored F1 0.62.
+- **Mined CodeNet bugs.** The 225 verified bugs added on top of the split showed no difference
+  (ablated +0.004) or were worse (as measured, −0.019).
+- **Second candidate, `split_fmt_p08`.** Per-class bars need precision 0.8 on real out-of-fold
+  training rows. The floor was designed after the first read, using training-side evidence.
+  Out of fold: macro-F1 +0.027, and false alarm fell from 64 to 27 of 998.
+  Held-out, one read: problem-weighted macro-F1 0.707 (0.725 without 00000039), recall 0.465,
+  precision 0.862 against 0.895, false alarm 8/460 against 5/460. **Section 6 still fails, by 3
+  false alarms.** No further read was taken.
+- **Not served.** The served model stays 8860b506.
+
+To reproduce: `git checkout feat/split-other-error`, then follow the files table in
+`OTHER_ERROR_SPLIT.md`.
+
+---
+
 ## 2026-11-23: rule-only classes, real-row augmentation (candidate 4fd55a25 not served)
 
 A candidate for the served model. The training-side figures come first, then the one

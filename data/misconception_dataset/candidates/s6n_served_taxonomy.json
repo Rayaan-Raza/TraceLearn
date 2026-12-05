@@ -1,0 +1,21 @@
+{
+ "name": "s6n_served_taxonomy",
+ "note": "s6_split_feat_p08_fallback in the served taxonomy (CPP_OUTPUT_FORMAT folded into CPP_OTHER_ERROR at training): the matched reference for r9",
+ "calibration": "refit",
+ "bars": "cross_fit",
+ "run_records": true,
+ "split_classes": null,
+ "add_features": [
+  "evidence.case_only",
+  "evidence.alnum_equal",
+  "evidence.expected_inside",
+  "evidence.alpha_extra",
+  "evidence.fr_fmt",
+  "source.out_stmts",
+  "source.out_text_lits",
+  "source.freopen",
+  "source.uses_cerr"
+ ],
+ "bar_min_precision": 0.8,
+ "rule_mode": "fallback"
+}

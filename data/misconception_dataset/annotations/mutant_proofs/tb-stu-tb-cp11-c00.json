@@ -1,0 +1,22 @@
+{
+ "run_id": "stu-tb-cp11-c00",
+ "seed_submission_id": "student:CP11:C",
+ "problem_id": "bank-CP11",
+ "operator": "two_bug_loop_boundary+stale_exit",
+ "label": "CPP_OTHER_ERROR",
+ "seed_sha256": "8f619cd5c4547422",
+ "mutant_sha256": "90d51899ab7869cb1617d5ecde7466382f48ee00e516fb26519c587b528e9764",
+ "tests_passed": 2,
+ "tests_total": 7,
+ "inverse_edit": {
+  "op": "inverse_edit",
+  "before": "t85 || (loop step removed)",
+  "after": "template || for (int i = n - 1; i >= 0; i--)",
+  "note": "LOOP_BOUNDARY: template -> t85 || STALE_EXIT: for (int i = n - 1; i >= 0; i--) -> (loop step removed)",
+  "base_sha256": "8f619cd5c4547422",
+  "components": [
+   "CPP_LOOP_BOUNDARY",
+   "CPP_STALE_EXIT"
+  ]
+ }
+}

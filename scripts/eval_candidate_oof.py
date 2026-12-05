@@ -23,9 +23,43 @@ A candidate is data (a JSON file):
      "real_augment": null,        # {"target": 60, "max_factor": 2, "k": 5, "swap": 0.5, "weight": 0.5}:
                                   # per fold, new rows for rare classes made from pairs of that fold's
                                   # REAL training rows (train_xgb_misconception.augment_real_rows)
+     "split_classes": null,       # {"CPP_OUTPUT_FORMAT": "CPP_OTHER_ERROR"}: train these classes split out of
+                                  # their parent. Without it, rows labelled with a split class are folded
+                                  # back into the parent, so every candidate sees the same rows. Paired
+                                  # comparisons use the parent taxonomy; `split_view` scores the new class.
+     "bar_min_precision": null,   # cross_fit bars: the precision a class must reach (tune_class_thresholds
+                                  # MIN_PRECISION, default 0.5); a higher floor keeps a class silent unless
+                                  # it is reliable
+     "two_stage": false,          # stage 1: misconception vs OTHER_ERROR (binary); stage 2: which named class,
+                                  # trained on the named rows only. P(OTHER) = 1 - p1, P(c) = p1 * p2(c); the
+                                  # result goes through the same calibration, bars and runtime
+     "extra_features": null,      # CSV (row_id + columns) of features not in features.csv; its columns are
+                                  # added to the feature list, NaN where a row has none
+     "lane_weight": null,         # {"repair_verified": 0.3, "learned_pairs": 1.0}, or per lane {class: w, "*": w}:
+                                  # weight multiplier (0 = row left out) on the
+                                  # execution-verified lanes (label_source repair_verified) and on the generated
+                                  # buggy/fine pairs (stu-lp-*), so the balanced lanes can count less than
+                                  # in-domain rows
+     "prior_correction": null,    # {"tau": 1.0, "alpha": 5}: logit adjustment for a rebalanced training set.
+                                  # Each fold's probabilities are multiplied by (pi_real / pi_train) ** tau
+                                  # and renormalised: pi_train is the fold's weighted training class mass,
+                                  # pi_real the class frequency of the fold's real (scored-kind) training rows,
+                                  # add-alpha smoothed so a class with few real rows is damped, not erased
+     "add_features": [],          # features added to the served variant's list (schema 1.3 printing signals)
+     "include_prefixes": [],      # row-id prefixes taken off train_xgb_misconception.PLAIN_EXCLUDED_PREFIXES
+                                  # for this candidate: the opt-in lanes, e.g. ["stu-tb-"] (two-bug lane,
+                                  # lane name "two_bug" in lane_weight)
+     "extra_rows": null,          # {"csv": "<path>", "weight": 1.0}: rows from other problems added to
+                                  # every fold's training set and never scored (row_id, label,
+                                  # problem_id, then features; build_codenet_verified_rows.py)
      "calibration": "served",     # served | refit: temperature and threshold
      "bars": "served",            # served | none | cross_fit | {class: bar}
      "include_dev_gold": false,   # also train and score on the dev-gold rows (training-side)
+     "rule_mode": "override",     # override | fallback (xgb_classifier.RULE_MODES): override = a rule stage that
+                                  # fires replaces the classifier's answer (served); fallback = the classifier's
+                                  # named answer stands and the rule stages run only when it abstains or says
+                                  # OTHER_ERROR. `rule_contest` counts, per stage, the rows a rule would fire on
+                                  # and who decided them
      "run_records": true,         # narrow-repair evidence from cache/counterfactual/evidence_extra.jsonl
      "folds": 3, "repeats": 3, "seed": 7}
 
@@ -52,6 +86,10 @@ candidate.
 
 Writes data/misconception_dataset/reports/candidates/<name>.json; `compare` writes
 candidates.md from every JSON there. The held-out test split is never read.
+
+`run --data-rev <git revision>` scores on the labels, splits and features committed at that revision
+instead of the working tree (e.g. to rerun a result written before a dataset change, paired with it);
+the result records the resolved commit.
 """
 from __future__ import annotations
 
@@ -77,10 +115,12 @@ from eval_heldout_rows import load_run_records  # noqa: E402
 
 from backend.app.diagnosis.xgb_classifier import (  # noqa: E402
     OTHER_LABEL,
+    RULE_MODES,
     ModelClassifier,
     mask_rule_only,
     rescale,
     runtime_decision,
+    staged_rule_override,
 )
 
 DS = ROOT / "data" / "misconception_dataset"
@@ -91,11 +131,15 @@ MIN_SUPPORT = 10
 DEFAULTS: dict[str, Any] = {
     "variant": "execution", "profile": None, "balance": "none", "synthetic_multiplier": 1.0,
     "synthetic_class_weight": {}, "exclude_prefixes": None, "synthetic_cap": None, "drop_features": [],
-    "drop_rule_only": False, "real_augment": None,
+    "drop_rule_only": False, "real_augment": None, "include_prefixes": [], "extra_rows": None, "split_classes": None, "add_features": [], "bar_min_precision": None, "two_stage": False, "extra_features": None,
+    "lane_weight": None, "prior_correction": None,
     "calibration": "served", "bars": "served", "include_dev_gold": False, "run_records": True,
+    "rule_mode": "override",
     "folds": 3, "repeats": 3, "seed": 7,
 }
 SPLITS = ("train", "dev_gold")
+# Classes split out of a parent on this branch (scripts/merge_dataset.SPLIT_TARGETS).
+SPLIT_PARENT = {"CPP_OUTPUT_FORMAT": "CPP_OTHER_ERROR"}
 
 
 # ------------------------------------------------------------------ candidate and rows
@@ -107,7 +151,10 @@ def load_candidate(path: Path | str | dict) -> dict[str, Any]:
         raise ValueError(f"unknown candidate keys: {unknown}")
     if "name" not in spec:
         raise ValueError("a candidate needs a name")
-    return {**DEFAULTS, **spec}
+    cand = {**DEFAULTS, **spec}
+    if cand["rule_mode"] not in RULE_MODES:
+        raise ValueError(f"rule_mode must be one of {RULE_MODES}, not {cand['rule_mode']!r}")
+    return cand
 
 
 def configure_trainer(cand: dict[str, Any], served_profile: str) -> str:
@@ -130,6 +177,12 @@ def load_rows(cand: dict[str, Any], profile: str, ds: Path = DS) -> list[dict[st
     with (ds / "splits" / "splits.csv").open(newline="", encoding="utf-8") as fh:
         split = {r["row_id"]: (r["cluster_id"], r["split"]) for r in csv.DictReader(fh)}
     wanted = SPLITS if cand["include_dev_gold"] else ("train",)
+    extra: dict[str, dict[str, float]] = {}
+    if cand.get("extra_features"):
+        with (ROOT / cand["extra_features"]).open(newline="", encoding="utf-8") as fh:
+            for rec in csv.DictReader(fh):
+                rid = rec.pop("row_id")
+                extra[rid] = {k: float(v) for k, v in rec.items() if v not in ("", "nan", "NaN")}
     rows = []
     with (ds / "features" / "features.csv").open(newline="", encoding="utf-8") as fh:
         reader = csv.reader(fh)
@@ -140,18 +193,34 @@ def load_rows(cand: dict[str, Any], profile: str, ds: Path = DS) -> list[dict[st
             if rid not in split or split[rid][1] not in wanted:
                 continue
             m = meta[rid]
-            if profile in T.PLAIN_FAMILY and not T.plain_row_selected(rid, m):
+            if profile in T.PLAIN_FAMILY and not (T.plain_row_selected(rid, m) or (
+                    rid.startswith(tuple(cand["include_prefixes"] or ())) and rid.startswith(T.PLAIN_SYNTHETIC_PREFIXES))):
                 continue
             feats = {f: (float(rec[col[f]]) if rec[col[f]] not in ("", "nan", "NaN") else math.nan)
                      for f in header[2:]}
+            feats.update(extra.get(rid, {}))
+            label = rec[1]
+            if label in SPLIT_PARENT and label not in (cand["split_classes"] or {}):
+                label = SPLIT_PARENT[label]
             rows.append({
-                "row_id": rid, "label": rec[1], "features": feats, "cluster": split[rid][0],
-                "split": split[rid][1], "real": m["dataset_source"] != "SYNTHETIC",
+                "row_id": rid, "label": label, "features": feats, "cluster": split[rid][0],
+                "split": split[rid][1],
+                # Execution-verified lanes (label_source repair_verified, ingest_verified_lanes.py) train but are
+                # never scored: the selection score stays on the original in-domain real rows. Keyed on the
+                # source, not the status: 12 human-labelled rows carry status repair_verified and stay scored.
+                "real": m["dataset_source"] != "SYNTHETIC" and m.get("label_source") != "repair_verified",
                 "label_confidence": float(m.get("label_confidence") or 0.6),
                 "dataset_source": m["dataset_source"],
+                "lane": ("repair_verified" if m.get("label_source") == "repair_verified"
+                         else "learned_pairs" if rid.startswith("stu-lp-")
+                         else "two_bug" if rid.startswith("stu-tb-") else None),
             })
     if cand["synthetic_cap"] is not None:
         rows = cap_synthetic(rows, cand["synthetic_cap"], cand["seed"])
+    if cand["lane_weight"]:
+        # Weight 0 leaves the row out entirely (a zero-weight row still shapes XGBoost's histogram
+        # bins, so it is not the same as absent). Lane rows are never scored, so the scored rows stay paired.
+        rows = [r for r in rows if lane_factor(r, cand) > 0]
     return rows
 
 
@@ -172,7 +241,82 @@ def weights(rows: list[dict[str, Any]], cand: dict[str, Any]) -> np.ndarray:
     extra = cand["synthetic_class_weight"] or {}
     if extra:
         w = w * np.array([1.0 if r["real"] else float(extra.get(r["label"], 1.0)) for r in rows])
+    if cand["lane_weight"]:
+        w = w * np.array([lane_factor(r, cand) for r in rows])
     return w
+
+
+def lane_factor(row: dict[str, Any], cand: dict[str, Any]) -> float:
+    """The `lane_weight` multiplier of one row: a number per lane, or per lane a {class: w, "*": default}."""
+    lane = row.get("lane")
+    spec = (cand["lane_weight"] or {}).get(lane, 1.0) if lane else 1.0
+    if isinstance(spec, dict):
+        return float(spec.get(row["label"], spec.get("*", 1.0)))
+    return float(spec)
+
+
+def extra_training_rows(cand: dict[str, Any], features: list[str], classes: list[str]):
+    """(X, y, w, cluster) of the candidate's `extra_rows`: training-only rows, never scored. `cluster` is
+    the row's problem cluster when its problem is in splits.csv (an in-domain row, e.g. a mutant of a
+    training problem), else None; `oof_probabilities` adds an in-domain row only to folds whose training
+    side holds that cluster, so no fold trains on rows of the problem it scores. Rule-only labels get
+    weight 0 under `drop_rule_only`, as the scored rows do."""
+    spec = cand["extra_rows"]
+    if not spec:
+        return np.zeros((0, len(features))), np.zeros(0, dtype=int), np.zeros(0), []
+    cluster_of = {}
+    with (DS / "splits" / "splits.csv").open(newline="", encoding="utf-8") as fh:
+        for r in csv.DictReader(fh):
+            cluster_of[r["problem_id"]] = r["cluster_id"]
+    X, y, g = [], [], []
+    with (ROOT / spec["csv"]).open(newline="", encoding="utf-8") as fh:
+        for rec in csv.DictReader(fh):
+            X.append([float(rec[f]) if rec.get(f) not in (None, "", "nan", "NaN") else math.nan for f in features])
+            y.append(classes.index(rec["label"]))
+            g.append(cluster_of.get(rec.get("problem_id") or ""))
+    w = np.full(len(y), float(spec.get("weight", 1.0)))
+    if cand["drop_rule_only"]:
+        w = w * np.array([classes[k] not in T.RULE_ONLY_LABELS for k in y], dtype=float)
+    return np.array(X, dtype=float).reshape(len(y), len(features)), np.array(y, dtype=int), w, g
+
+
+def fit_predict(X_tr, y_tr, w_tr, X_ev, cand: dict[str, Any], classes: list[str]) -> np.ndarray:
+    """One model, or with `two_stage` two: a binary misconception-vs-OTHER_ERROR model, and a model
+    over the named classes trained on the named rows only, so OTHER_ERROR never competes with them.
+    Both use the trainer's profile and weights."""
+    n = len(classes)
+    if not cand["two_stage"]:
+        return T._fit_predict(X_tr, y_tr, w_tr, X_ev, cand["seed"], n)
+    other = classes.index(OTHER_LABEL)
+    from xgboost import XGBClassifier
+    # The trainer's model is multi:softprob, which XGBoost refuses for two classes: the binary stage
+    # uses binary:logistic with the same profile parameters.
+    stage1 = XGBClassifier(**T.PROFILES[T._ACTIVE_PROFILE], objective="binary:logistic", eval_metric="logloss",
+                           tree_method="hist", random_state=cand["seed"], n_jobs=1, verbosity=0)
+    stage1.fit(X_tr, (y_tr != other).astype(int), sample_weight=w_tr)
+    p1 = stage1.predict_proba(X_ev)[:, 1]
+    named = y_tr != other
+    p2 = T._fit_predict(X_tr[named], y_tr[named], w_tr[named], X_ev, cand["seed"], n)
+    p2[:, other] = 0.0
+    p2 = p2 / np.clip(p2.sum(axis=1, keepdims=True), 1e-12, None)
+    out = p2 * p1[:, None]
+    out[:, other] = 1.0 - p1
+    return out
+
+
+def prior_correct(p: np.ndarray, y_tr: np.ndarray, w_tr: np.ndarray, y_real: np.ndarray, n: int,
+                  spec: dict[str, Any]) -> np.ndarray:
+    """Logit adjustment (Menon et al. 2021, "Long-tail learning via logit adjustment"): the model was fit
+    on a class mix pi_train that differs from the in-domain mix pi_real, so move each probability by
+    (pi_real / pi_train) ** tau. pi_real is add-alpha smoothed: a class with almost no real rows
+    (WRONG_LOOP_DIR, MISSING_BASE_CASE) is damped, not removed."""
+    tau, alpha = float(spec.get("tau", 1.0)), float(spec.get("alpha", 5.0))
+    pi_train = np.bincount(y_tr, weights=w_tr, minlength=n) + 1e-9
+    pi_train = pi_train / pi_train.sum()
+    pi_real = np.bincount(y_real, minlength=n).astype(float) + alpha
+    pi_real = pi_real / pi_real.sum()
+    q = p * (pi_real / pi_train) ** tau
+    return q / np.clip(q.sum(axis=1, keepdims=True), 1e-12, None)
 
 
 def oof_probabilities(rows, features: list[str], classes: list[str], cand: dict[str, Any]):
@@ -191,6 +335,7 @@ def oof_probabilities(rows, features: list[str], classes: list[str], cand: dict[
         # per class, so the served label encoder still matches, and those rows teach nothing.
         w_all = w_all * np.array([r["label"] not in T.RULE_ONLY_LABELS for r in rows], dtype=float)
     aug = cand["real_augment"]
+    X_ex, y_ex, w_ex, g_ex = extra_training_rows(cand, features, classes)
     for rep in range(cand["repeats"]):
         splitter = StratifiedGroupKFold(cand["folds"], shuffle=True, random_state=cand["seed"] + rep)
         for k, (tr, va) in enumerate(splitter.split(X, y, groups)):
@@ -201,7 +346,15 @@ def oof_probabilities(rows, features: list[str], classes: list[str], cand: dict[
                 X_tr = np.vstack([X_tr, X_new])
                 y_tr = np.concatenate([y_tr, y_new])
                 w_tr = np.concatenate([w_tr, np.full(len(y_new), float(aug.get("weight", 0.5)))])
-            reps[rep, va] = T._fit_predict(X_tr, y_tr, w_tr, X[va], cand["seed"], len(classes))
+            if len(y_ex):
+                train_clusters = set(groups[tr])
+                m = np.array([c is None or c in train_clusters for c in g_ex], dtype=bool)
+                X_tr = np.vstack([X_tr, X_ex[m]])
+                y_tr, w_tr = np.concatenate([y_tr, y_ex[m]]), np.concatenate([w_tr, w_ex[m]])
+            p = fit_predict(X_tr, y_tr, w_tr, X[va], cand, classes)
+            if cand["prior_correction"]:
+                p = prior_correct(p, y_tr, w_tr, y[tr][real[tr]], len(classes), cand["prior_correction"])
+            reps[rep, va] = p
             fold_of[rep, va] = k
     return reps, fold_of, y
 
@@ -216,8 +369,8 @@ class PresetClassifier(ModelClassifier):
     """
 
     def __init__(self, base: ModelClassifier, *, features: list[str], temperature: float,
-                 threshold: float, class_thresholds: dict[str, float]) -> None:
-        super().__init__(variant=base.variant, booster=None, features=features, classes=base.classes,
+                 threshold: float, class_thresholds: dict[str, float], classes: list[str] | None = None) -> None:
+        super().__init__(variant=base.variant, booster=None, features=features, classes=classes or base.classes,
                          temperature=temperature, threshold=threshold, model_sha256="out-of-fold",
                          class_thresholds=class_thresholds)
         self.next_raw: np.ndarray | None = None
@@ -229,14 +382,15 @@ class PresetClassifier(ModelClassifier):
 
 
 def decisions(clf: PresetClassifier, rows, raw: np.ndarray, records: dict[str, dict],
-              bars_for_row: list[dict[str, float]] | None = None) -> list[tuple[str, str]]:
+              bars_for_row: list[dict[str, float]] | None = None,
+              rule_mode: str = "override") -> list[tuple[str, str]]:
     """(decided label or ABSTAIN, decision source) for each row."""
     out = []
     base_bars = dict(clf.class_thresholds)
     for i, r in enumerate(rows):
         clf.next_raw = raw[i]
         clf.class_thresholds = bars_for_row[i] if bars_for_row is not None else base_bars
-        pred = runtime_decision(clf, r["features"], records.get(r["row_id"]))
+        pred = runtime_decision(clf, r["features"], records.get(r["row_id"]), rule_mode=rule_mode)
         out.append((ABSTAIN if pred.abstained else pred.top_label, pred.decision_source))
     clf.class_thresholds = base_bars
     return out
@@ -315,7 +469,38 @@ def stage_fires(rows, decided: list[tuple[str, str]]) -> dict[str, Any]:
     return out
 
 
-def score(rows, decided: list[tuple[str, str]], classes: list[str]) -> dict[str, Any]:
+def rule_contest(rows, decided: list[tuple[str, str]], would: list[tuple[str, str] | None]) -> dict[str, Any]:
+    """Per rule stage, on the rows where it WOULD fire (`staged_rule_override`, whatever the mode): who
+    decided them and who was right. Under `override` the rule decides all of them; under `fallback` the
+    classifier keeps the rows where it names a class, and `model_overrode` counts those where it names a
+    different class from the rule, with how often each side was right there."""
+    out: dict[str, Any] = {}
+    for stage in ("class_rule", "repair", "narrow_repair"):
+        entry = {}
+        for scope, keep in (("real", True), ("synthetic", False)):
+            idx = [i for i, w in enumerate(would) if w is not None and w[1] == stage and rows[i]["real"] == keep]
+            kept = [i for i in idx if decided[i][1] == "model"]
+            over = [i for i in kept if decided[i][0] != would[i][0]]
+            entry[scope] = {
+                "would_fire": len(idx),
+                "rule_right": sum(would[i][0] == rows[i]["label"] for i in idx),
+                "decided_by_rule": sum(decided[i][1] == stage for i in idx),
+                "model_kept": len(kept),
+                "model_kept_same": len(kept) - len(over),
+                "model_overrode": len(over),
+                "model_overrode_model_right": sum(decided[i][0] == rows[i]["label"] for i in over),
+                "model_overrode_rule_right": sum(would[i][0] == rows[i]["label"] for i in over),
+                "decision_right": sum(decided[i][0] == rows[i]["label"] for i in idx),
+                "overrode_rows": sorted(f"{rows[i]['row_id']}: rule {would[i][0].removeprefix('CPP_')}, "
+                                        f"model {decided[i][0].removeprefix('CPP_')}, truth "
+                                        f"{rows[i]['label'].removeprefix('CPP_')}" for i in over)[:40],
+            }
+        out[stage] = entry
+    return out
+
+
+def score(rows, decided: list[tuple[str, str]], classes: list[str],
+          would: list[tuple[str, str] | None] | None = None) -> dict[str, Any]:
     real = [i for i, r in enumerate(rows) if r["real"]]
     truth_r = [rows[i]["label"] for i in real]
     pred_r = [decided[i][0] for i in real]
@@ -333,6 +518,7 @@ def score(rows, decided: list[tuple[str, str]], classes: list[str]) -> dict[str,
         "per_class_real": {c: class_stats(truth_r, pred_r, c) for c in classes},
         "per_class_all": {c: class_stats(truth_a, pred_a, c) for c in classes},
         "rule_stages": stage_fires(rows, decided),
+        "rule_contest": rule_contest(rows, decided, would) if would is not None else None,
     }
 
 
@@ -367,11 +553,16 @@ def evaluate(cand: dict[str, Any], models_dir: Path = DS / "models", ds: Path = 
     profile = configure_trainer(cand, served_profile)
     try:
         features = [f for f in model.features if f not in set(cand["drop_features"])]
+        features += [f for f in cand["add_features"] if f not in features]
+        if cand.get("extra_features"):
+            with (ROOT / cand["extra_features"]).open(newline="", encoding="utf-8") as fh:
+                features += [c for c in next(csv.reader(fh)) if c != "row_id" and c not in features]
+        classes = list(model.classes) + [c for c in (cand["split_classes"] or {}) if c not in model.classes]
         rows = load_rows(cand, profile, ds)
-        reps, fold_of, y = oof_probabilities(rows, features, model.classes, cand)
+        reps, fold_of, y = oof_probabilities(rows, features, classes, cand)
         # The served classifier never names a rule-only class (RULE_ONLY_CLASSES), so calibration
         # and bars are fitted on probabilities with that mass already on OTHER_ERROR.
-        reps = mask_rule_only(reps, model.classes)
+        reps = mask_rule_only(reps, classes)
     finally:
         T.set_profile("default")
         T.set_balance("none")
@@ -382,22 +573,27 @@ def evaluate(cand: dict[str, Any], models_dir: Path = DS / "models", ds: Path = 
 
         real = np.array([r["real"] for r in rows])
         cal = calibrate_variant(list(reps), y, np.array([r["cluster"] for r in rows]), real, cand["seed"],
-                                other_idx=model.classes.index(OTHER_LABEL))
+                                other_idx=classes.index(OTHER_LABEL))
         temperature, threshold = float(cal["temperature"]), float(cal["threshold"])
     elif cand["calibration"] != "served":
         raise ValueError(f"calibration must be served or refit, not {cand['calibration']!r}")
 
     bars_spec = cand["bars"]
+    if cand["bar_min_precision"] is not None:
+        import tune_class_thresholds as TCT
+        TCT.MIN_PRECISION = float(cand["bar_min_precision"])
     fixed_bars = (model.class_thresholds if bars_spec == "served" else {} if bars_spec in ("none", "cross_fit")
                   else {str(k): float(v) for k, v in dict(bars_spec).items()})
     clf = PresetClassifier(model, features=features, temperature=temperature, threshold=threshold,
-                           class_thresholds=fixed_bars)
+                           class_thresholds=fixed_bars, classes=classes)
     records = load_run_records(RUN_RECORDS) if cand["run_records"] else {}
+    # What each rule stage would say, from the row's own evidence; the same in every repeat and mode.
+    would = [staged_rule_override(r["features"], records.get(r["row_id"])) for r in rows]
 
     def run(raw: np.ndarray, folds: np.ndarray) -> tuple[dict[str, Any], list[tuple[str, str]]]:
         per_row = cross_fit_bars(clf, rows, raw, folds) if bars_spec == "cross_fit" else None
-        decided = decisions(clf, rows, raw, records, per_row)
-        return score(rows, decided, model.classes), decided
+        decided = decisions(clf, rows, raw, records, per_row, cand["rule_mode"])
+        return score(rows, decided, classes, would), decided
 
     per_repeat = [run(reps[k], fold_of[k])[0] for k in range(cand["repeats"])]
     pooled, pooled_decided = run(reps.mean(axis=0), fold_of[0])
@@ -409,6 +605,7 @@ def evaluate(cand: dict[str, Any], models_dir: Path = DS / "models", ds: Path = 
     return {
         "candidate": cand,
         "served_model": {"variant": cand["variant"], "model_sha256": model.model_sha256[:12], "profile": served_profile},
+        "rule_mode": cand["rule_mode"],
         "trained_profile": profile,
         "n_features": len(features),
         "temperature": temperature, "threshold": threshold,
@@ -417,7 +614,7 @@ def evaluate(cand: dict[str, Any], models_dir: Path = DS / "models", ds: Path = 
         "rows": {"real": sum(r["real"] for r in rows), "synthetic": sum(not r["real"] for r in rows),
                  "by_split": dict(Counter(r["split"] for r in rows))},
         "composition": {c: {"real": composition[(c, "real")], "synthetic": composition[(c, "synthetic")]}
-                        for c in model.classes},
+                        for c in classes},
         "summary": {
             "macro_f1_real_mean": round(float(np.mean(real_f1)), 4),
             "macro_f1_real_sd": round(float(np.std(real_f1, ddof=1)) if len(real_f1) > 1 else 0.0, 4),
@@ -435,13 +632,30 @@ def evaluate(cand: dict[str, Any], models_dir: Path = DS / "models", ds: Path = 
         "per_repeat": [{k: s[k] for k in ("macro_f1_real", "macro_f1_real_estimable", "macro_f1_all",
                                           "false_alarm_real_other", "abstain_rate_real")} for s in per_repeat],
         # The mean-of-repeats decision on every real row, for paired comparisons between candidates.
+        # In the parent taxonomy (a split class counts as its parent), so a split candidate and an
+        # unsplit reference are compared on the same question.
         "real_predictions": {
             "row_id": [rows[i]["row_id"] for i in real_idx],
             "cluster": [rows[i]["cluster"] for i in real_idx],
-            "truth": [rows[i]["label"] for i in real_idx],
-            "pred": [pooled_decided[i][0] for i in real_idx],
+            "truth": [SPLIT_PARENT.get(rows[i]["label"], rows[i]["label"]) for i in real_idx],
+            "pred": [SPLIT_PARENT.get(pooled_decided[i][0], pooled_decided[i][0]) for i in real_idx],
         },
+        "split_view": split_view(rows, pooled_decided, real_idx, cand) if cand["split_classes"] else None,
     }
+
+
+def split_view(rows, decided, real_idx, cand) -> dict[str, Any]:
+    """The split classes on real rows: per-class stats, and the confusion with their parent."""
+    truth = [rows[i]["label"] for i in real_idx]
+    pred = [decided[i][0] for i in real_idx]
+    out: dict[str, Any] = {}
+    for c, parent in cand["split_classes"].items():
+        conf = Counter((t, p) for t, p in zip(truth, pred) if c in (t, p))
+        out[c] = {"stats": class_stats(truth, pred, c),
+                  "truth_split_pred": {p: n for (t, p), n in conf.items() if t == c},
+                  "pred_split_truth": {t: n for (t, p), n in conf.items() if p == c and t != c}}
+    out["macro_f1_real_estimable_split_taxonomy"] = round(macro_f1_over(truth, pred, estimable_classes(truth)), 4)
+    return out
 
 
 BOOTSTRAP = 2000
@@ -563,9 +777,42 @@ def compare(directory: Path = OUT, reference: str | None = None, prefix: str = "
                 lines.append(f"| {r['candidate']['name']} | {stage} | {e['real']['fires']} ({e['real']['right']}) | "
                              f"{e['synthetic']['fires']} ({e['synthetic']['right']}) | "
                              f"{', '.join(e['real']['wrong_rows']) or '-'} |")
+        contested = [r for r in results if r["pooled"].get("rule_contest")]
+        if contested:
+            lines += ["", "## Rule stages against the classifier (mean of repeats, real rows)", "",
+                      "Rows where a stage would fire, whatever the rule mode. Under `override` the rule decides "
+                      "them all; under `fallback` the classifier keeps the rows where it names a class. "
+                      "\"Model overrode\" = it named a different class from the rule.", "",
+                      "| Candidate | Mode | Stage | Would fire (rule right) | Decided by rule | Model kept, same class | "
+                      "Model overrode (model right / rule right) | Decision right |",
+                      "|---|---|---|---|---|---|---|---|"]
+            for r in contested:
+                for stage, e in r["pooled"]["rule_contest"].items():
+                    x = e["real"]
+                    lines.append(f"| {r['candidate']['name']} | {r.get('rule_mode', 'override')} | {stage} | "
+                                 f"{x['would_fire']} ({x['rule_right']}) | {x['decided_by_rule']} | "
+                                 f"{x['model_kept_same']} | {x['model_overrode']} ({x['model_overrode_model_right']} / "
+                                 f"{x['model_overrode_rule_right']}) | {x['decision_right']} |")
     text = "\n".join(lines) + "\n"
     (directory / name).write_text(text, encoding="utf-8", newline="\n")
     return text
+
+
+DATA_FILES = ("annotations/labels.jsonl", "splits/splits.csv", "features/features.csv")
+
+
+def dataset_at(rev: str, into: Path) -> str:
+    """Write the dataset files committed at `rev` under `into` (same layout as DS); return the commit."""
+    import subprocess
+
+    sha = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--verify", f"{rev}^{{commit}}"],
+                         capture_output=True, text=True, check=True).stdout.strip()
+    for name in DATA_FILES:
+        blob = subprocess.run(["git", "-C", str(ROOT), "show", f"{sha}:{(DS / name).relative_to(ROOT).as_posix()}"],
+                              capture_output=True, check=True).stdout
+        (into / name).parent.mkdir(parents=True, exist_ok=True)
+        (into / name).write_bytes(blob)
+    return sha
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -575,6 +822,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("candidate", help="candidate JSON file")
     r.add_argument("--models-dir", default=str(DS / "models"))
     r.add_argument("--out", default=str(OUT))
+    r.add_argument("--data-rev", help="score on the dataset committed at this git revision, not the working tree")
     c = sub.add_parser("compare", help="write candidates.md from every result")
     c.add_argument("--out", default=str(OUT))
     c.add_argument("--reference", help="candidate every other one is compared with, paired")
@@ -586,7 +834,15 @@ def main(argv: list[str] | None = None) -> int:
         print(compare(Path(a.out), a.reference, a.prefix, a.name))
         return 0
     cand = load_candidate(a.candidate)
-    result = evaluate(cand, Path(a.models_dir))
+    if a.data_rev:
+        import tempfile
+
+        with tempfile.TemporaryDirectory() as tmp:
+            sha = dataset_at(a.data_rev, Path(tmp))
+            result = evaluate(cand, Path(a.models_dir), Path(tmp))
+        result["data_rev"] = sha
+    else:
+        result = evaluate(cand, Path(a.models_dir))
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     path = out / f"{cand['name']}.json"

@@ -327,3 +327,16 @@ def test_train_writes_the_row_ids_it_trained_on(tmp_path: Path):
         for rec in csv.DictReader(fh):
             splits[rec["row_id"]] = rec["split"]
     assert {splits[r] for r in ids} == {"train"}
+
+
+def test_fold_split_classes_trains_a_split_class_as_its_parent(tmp_path: Path, monkeypatch):
+    """`--fold-split-classes` keeps the served taxonomy: a split class trains as its parent."""
+    import scripts.train_xgb_misconception as T
+    monkeypatch.setattr(T, "SPLIT_PARENT", {"CPP_OFF_BY_ONE": "CPP_OTHER_ERROR"})
+    ds = _build_dataset(tmp_path)
+    metrics = _run(ds, tmp_path, fold_split_classes=True)
+    encoder = json.loads((tmp_path / "models" / "label_encoder.json").read_text(encoding="utf-8"))
+    assert set(encoder["class_to_idx"]) == {"CPP_ARRAY_BOUNDS", "CPP_LOOP_BOUNDARY", "CPP_OTHER_ERROR"}
+    assert metrics["profile"]["split_classes_folded"] == {"CPP_OFF_BY_ONE": "CPP_OTHER_ERROR"}
+    unfolded = _run(ds, tmp_path / "plain")
+    assert unfolded["profile"]["split_classes_folded"] is None

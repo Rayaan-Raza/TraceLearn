@@ -35,9 +35,10 @@ class AnalysisPipeline:
             return None
         if submission.execution_status in (None, ExecutionStatus.SUCCESS, ExecutionStatus.SYNTAX_ERROR, ExecutionStatus.SYSTEM_ERROR):
             return None
-        from backend.app.analysis.run_record import build_run_record, tests_for_problem
+        from backend.app.analysis.run_record import build_run_record, context_for_submission, tests_for_problem
 
-        return build_run_record(submission.source_code, tests_for_problem(db, submission.problem_id))
+        return build_run_record(submission.source_code, tests_for_problem(db, submission.problem_id),
+                                context=context_for_submission(db, submission))
 
     @staticmethod
     def model_applies(submission: Submission) -> bool:

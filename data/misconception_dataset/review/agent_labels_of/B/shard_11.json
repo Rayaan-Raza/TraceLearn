@@ -1,0 +1,6 @@
+{"OF-TR0501": ["CPP_OTHER_ERROR", 3, "MST total wrong; Prim with stale queue entries computes wrong value"],
+ "OF-TR0502": ["CPP_OTHER_ERROR", 3, "sorts only first half of vector; output unsorted"],
+ "OF-TR0503": ["CPP_OTHER_ERROR", 3, "wrong subsequence-removal algorithm; prints wrong string"],
+ "OF-TR0504": ["CPP_OUTPUT_FORMAT", 3, "debug matrix and controlo lines before correct answer 2"],
+ "OF-TR0505": ["CPP_OUTPUT_FORMAT", 3, "correct values space-separated instead of one per line"],
+ "OF-TR0506": ["CPP_OTHER_ERROR", 3, "wrong formula for odd width case, prints 11 not 10"]}

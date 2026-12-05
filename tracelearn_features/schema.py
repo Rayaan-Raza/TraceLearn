@@ -16,7 +16,7 @@ breaking changes only in the single post-G3 window (§6).
 
 from __future__ import annotations
 
-SCHEMA_VERSION = "1.2"
+SCHEMA_VERSION = "1.4"
 
 # block -> {short_name: type}. Order = column order in features.csv.
 FEATURE_BLOCKS: dict[str, dict[str, str]] = {
@@ -163,7 +163,9 @@ FEATURE_BLOCKS: dict[str, dict[str, str]] = {
             "heap_alloc", "uses_ll", "uses_long", "uses_double", "mult_ident", "mult_assign", "pow_call", "accum", "fmt_ll",
             "lp_le", "lp_lt", "lp_ge", "lp_gt", "lp_le_idx", "lp_lt_m1", "lp_s1_lt", "lp_s1_le", "lp_s0_le", "lp_idx_plus",
             "lp_idx_minus", "lp_wrong_idx", "lp_stale", "lp_desc", "read_before_write", "if_lit_cmp", "if_and", "if_or",
-            "else_if", "if_strict", "if_nonstrict", "if_eq", "minus1", "plus1")},
+            "else_if", "if_strict", "if_nonstrict", "if_eq", "minus1", "plus1",
+            # 1.3: how the program prints (execution.output_features)
+            "out_stmts", "out_text_lits", "freopen", "uses_cerr")},
     },
     "evidence": {k: "float" for k in (
         "n", "pass_frac", "ff_frac", "ff_wrong", "fr_wrong", "ff_crash", "fr_crash", "ff_timeout", "fr_timeout",
@@ -172,7 +174,9 @@ FEATURE_BLOCKS: dict[str, dict[str, str]] = {
         "reversed_tokens", "reversed_lines", "same_multiset", "all_deltas_pm1", "negative_where_positive", "maxd_log",
         "nd_frac", "sign_delta", "fr_pm1", "fr_neg", "fr_empty", "sa_avail", "sa_oob", "sa_stack", "sa_heap", "sa_global",
         "sa_signed", "sa_shift", "sa_div", "sa_null", "sa_so", "sa_uaf", "sa_vla", "sa_n", "sa_past_min", "sa_past_max_log",
-        "sa_neg_idx", "sa_left", "sa_write", "rt_so")},
+        "sa_neg_idx", "sa_left", "sa_write", "rt_so",
+        # 1.3: printing-only differences (sandbox_runner.compare.format_signals)
+        "case_only", "alnum_equal", "expected_inside", "alpha_extra", "fr_fmt")},
     "repair": {
         **{f"{cls}_{kind}": "float"
            for cls in ("loop_boundary", "off_by_one", "array_bounds", "uninitialized_var", "int_overflow",
@@ -182,7 +186,25 @@ FEATURE_BLOCKS: dict[str, dict[str, str]] = {
         "n_fix_first": "float",
         "uninit_differs": "float",
         "uninit_zero_fixes": "float",
+        # 1.4: OFF_BY_ONE fixes by edit kind; narrow repairs that pass every test
+        "obo_bound": "float", "obo_index": "float", "obo_init": "float", "obo_output": "float",
+        **{f"nw_{c}_all": "float" for c in ("stale_exit", "off_by_one", "range_check", "array_bounds", "wrong_loop_dir")},
     },
+    # 1.4: the nearest correct program of the same problem (execution.reference_features)
+    "ref": {
+        "avail": "float", "sim": "float", "hunks_log": "float", "ref_ok": "float",
+        "cul_n": "float", "cul_one": "float", "cul_loop_hdr": "float", "fwd_n_all": "float",
+        **{f"{kind}_{c}": "float"
+           for c in ("loop_boundary", "off_by_one", "array_bounds", "uninitialized_var", "assign_vs_compare",
+                     "wrong_loop_dir", "range_check", "stale_exit", "other_error", "unclassified")
+           for kind in ("hk", "cul")},
+        **{f"fwd_{c}_{kind}": "float"
+           for c in ("loop_boundary", "off_by_one", "array_bounds", "uninitialized_var", "assign_vs_compare",
+                     "wrong_loop_dir", "range_check", "stale_exit", "other_error", "unclassified")
+           for kind in ("first", "all")},
+    },
+    # 1.4: diagnostic test tags of the 40-problem bank (execution.bank_features); absent elsewhere
+    "bank": {**{f"tf_m0{i}": "float" for i in range(1, 9)}, "tf_untagged": "float", "idx_val": "float", "twice": "float"},
 }
 
 # Canonical -W flag for every countable warnings.* feature (§6 "full warning

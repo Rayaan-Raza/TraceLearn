@@ -1,6 +1,6 @@
 # TraceLearn dataset feature schema
 
-**schema_version:** 1.2 · **taxonomy_version:** tl-cpp-v2 · **library:** `tracelearn_features` 0.x
+**schema_version:** 1.4 · **taxonomy_version:** tl-cpp-v2 · **library:** `tracelearn_features` 0.x
 **Status:** frozen at Week-0 (R1). Additive changes bump `schema_version`; breaking changes only in the single post-G3 window executed by `scripts/migrate_schema.py` (§6).
 
 This file is the *enumerated* contract: every feature name and type the
@@ -291,6 +291,10 @@ Patterns in the submission's own code, from `tracelearn_features/execution.py`. 
 | `source.if_eq` | int | if conditions with `==` |
 | `source.minus1` | int | `- 1` uses |
 | `source.plus1` | int | `+ 1` uses |
+| `source.out_stmts` | int | output statements (`printf`, `puts`, `putchar`, `fputs`, `cout`). Added in 1.3 |
+| `source.out_text_lits` | int | printed string literals that hold a word once printf conversions and escapes are removed (prompts, labels, debug text, word answers). Added in 1.3 |
+| `source.freopen` | int | `freopen(` appears (output or input redirected to a file). Added in 1.3 |
+| `source.uses_cerr` | int | `cerr` or `stderr` appears. Added in 1.3 |
 
 ## `evidence`
 
@@ -348,6 +352,11 @@ What running the program against the problem's tests shows, from `scripts/counte
 | `evidence.sa_left` | float | a report shows an access left of the buffer |
 | `evidence.sa_write` | float | a report shows a write |
 | `evidence.rt_so` | float | stack overflow reported |
+| `evidence.case_only` | float | first failing test: output equals the expected output ignoring letter case (`sandbox_runner.compare.format_signals`, first 200 characters of each side). Added in 1.3 |
+| `evidence.alnum_equal` | float | first failing test: equal ignoring case, spaces and punctuation. Added in 1.3 |
+| `evidence.expected_inside` | float | first failing test: the expected tokens appear, contiguous, inside longer output (case-insensitive). Added in 1.3 |
+| `evidence.alpha_extra` | float | first failing test: the output has a word of letters and the expected output has none. Added in 1.3 |
+| `evidence.fr_fmt` | float | share of failing tests whose difference is only in the printing (`presentation`, or one of the three above). Added in 1.3 |
 
 ## `repair`
 
@@ -404,6 +413,88 @@ For each class's inverse edits (`scripts/repair_verify.py`), whether one small e
 | `repair.n_fix_first` | float | classes with an edit that passes the first failing test |
 | `repair.uninit_differs` | float | first failing test output changes between zero and pattern initialisation of locals |
 | `repair.uninit_zero_fixes` | float | zero-initialising locals passes the first failing test |
+| `repair.obo_bound` | float | an OFF_BY_ONE inverse edit of this kind passes the first failing test: the loop bound made one smaller (`bound_minus_1`). NaN when no OFF_BY_ONE edit compiled. Added in 1.4 |
+| `repair.obo_index` | float | an OFF_BY_ONE inverse edit of this kind passes the first failing test: an index moved by one (`index_+1`, `index_-1`). NaN when no OFF_BY_ONE edit compiled. Added in 1.4 |
+| `repair.obo_init` | float | an OFF_BY_ONE inverse edit of this kind passes the first failing test: a start value moved between 0 and 1 (`init_0_to_1`, `init_1_to_0`). NaN when no OFF_BY_ONE edit compiled. Added in 1.4 |
+| `repair.obo_output` | float | an OFF_BY_ONE inverse edit of this kind passes the first failing test: the printed value moved by one (`output_+1`, `output_-1`). NaN when no OFF_BY_ONE edit compiled. Added in 1.4 |
+| `repair.nw_stale_exit_all` | float | a narrow second-set STALE_EXIT repair (`repair_extra.NARROW_OPS`, run record `cf_narrow`) passes every test. NaN without narrow evidence. Added in 1.4 |
+| `repair.nw_off_by_one_all` | float | a narrow second-set OFF_BY_ONE repair (`repair_extra.NARROW_OPS`, run record `cf_narrow`) passes every test. NaN without narrow evidence. Added in 1.4 |
+| `repair.nw_range_check_all` | float | a narrow second-set RANGE_CHECK repair (`repair_extra.NARROW_OPS`, run record `cf_narrow`) passes every test. NaN without narrow evidence. Added in 1.4 |
+| `repair.nw_array_bounds_all` | float | a narrow second-set ARRAY_BOUNDS repair (`repair_extra.NARROW_OPS`, run record `cf_narrow`) passes every test. NaN without narrow evidence. Added in 1.4 |
+| `repair.nw_wrong_loop_dir_all` | float | a narrow second-set WRONG_LOOP_DIR repair (`repair_extra.NARROW_OPS`, run record `cf_narrow`) passes every test. NaN without narrow evidence. Added in 1.4 |
+
+## `ref`
+
+The difference from the nearest correct program of the same problem (`scripts/reference_diff.py`, run by `counterfactual_evidence.reference_counterfactuals`). A reference is the bank's reference solution or a style variant, or another student's accepted program; never the student's own. Each differing token hunk is classed by the fix-pair rules (`mine_fix_pairs.classify`). NaN when the problem has no reference. Added in 1.4.
+
+| Feature | Type | Meaning |
+|---|---|---|
+| `ref.avail` | float | a reference was found (1) |
+| `ref.sim` | float | canonical token similarity to the nearest reference, 0 to 1 |
+| `ref.hunks_log` | float | log10(1 + number of differing hunks) |
+| `ref.ref_ok` | float | the nearest reference passes the student's first failing test |
+| `ref.cul_n` | float | culprit hunks (a student hunk that alone, put into the reference, fails the first failing test), capped at 3 |
+| `ref.cul_one` | float | exactly one culprit hunk |
+| `ref.cul_loop_hdr` | float | a culprit hunk lies in a loop header |
+| `ref.fwd_n_all` | float | classes with a reference hunk that, put into the student's program alone, passes every test |
+| `ref.hk_loop_boundary` | float | hunks of class LOOP_BOUNDARY, capped at 3 |
+| `ref.cul_loop_boundary` | float | culprit hunks of class LOOP_BOUNDARY, capped at 2 |
+| `ref.fwd_loop_boundary_first` | float | a LOOP_BOUNDARY reference hunk put into the student's program passes the first failing test |
+| `ref.fwd_loop_boundary_all` | float | a LOOP_BOUNDARY reference hunk put into the student's program passes every test |
+| `ref.hk_off_by_one` | float | hunks of class OFF_BY_ONE, capped at 3 |
+| `ref.cul_off_by_one` | float | culprit hunks of class OFF_BY_ONE, capped at 2 |
+| `ref.fwd_off_by_one_first` | float | a OFF_BY_ONE reference hunk put into the student's program passes the first failing test |
+| `ref.fwd_off_by_one_all` | float | a OFF_BY_ONE reference hunk put into the student's program passes every test |
+| `ref.hk_array_bounds` | float | hunks of class ARRAY_BOUNDS, capped at 3 |
+| `ref.cul_array_bounds` | float | culprit hunks of class ARRAY_BOUNDS, capped at 2 |
+| `ref.fwd_array_bounds_first` | float | a ARRAY_BOUNDS reference hunk put into the student's program passes the first failing test |
+| `ref.fwd_array_bounds_all` | float | a ARRAY_BOUNDS reference hunk put into the student's program passes every test |
+| `ref.hk_uninitialized_var` | float | hunks of class UNINITIALIZED_VAR, capped at 3 |
+| `ref.cul_uninitialized_var` | float | culprit hunks of class UNINITIALIZED_VAR, capped at 2 |
+| `ref.fwd_uninitialized_var_first` | float | a UNINITIALIZED_VAR reference hunk put into the student's program passes the first failing test |
+| `ref.fwd_uninitialized_var_all` | float | a UNINITIALIZED_VAR reference hunk put into the student's program passes every test |
+| `ref.hk_assign_vs_compare` | float | hunks of class ASSIGN_VS_COMPARE, capped at 3 |
+| `ref.cul_assign_vs_compare` | float | culprit hunks of class ASSIGN_VS_COMPARE, capped at 2 |
+| `ref.fwd_assign_vs_compare_first` | float | a ASSIGN_VS_COMPARE reference hunk put into the student's program passes the first failing test |
+| `ref.fwd_assign_vs_compare_all` | float | a ASSIGN_VS_COMPARE reference hunk put into the student's program passes every test |
+| `ref.hk_wrong_loop_dir` | float | hunks of class WRONG_LOOP_DIR, capped at 3 |
+| `ref.cul_wrong_loop_dir` | float | culprit hunks of class WRONG_LOOP_DIR, capped at 2 |
+| `ref.fwd_wrong_loop_dir_first` | float | a WRONG_LOOP_DIR reference hunk put into the student's program passes the first failing test |
+| `ref.fwd_wrong_loop_dir_all` | float | a WRONG_LOOP_DIR reference hunk put into the student's program passes every test |
+| `ref.hk_range_check` | float | hunks of class RANGE_CHECK, capped at 3 |
+| `ref.cul_range_check` | float | culprit hunks of class RANGE_CHECK, capped at 2 |
+| `ref.fwd_range_check_first` | float | a RANGE_CHECK reference hunk put into the student's program passes the first failing test |
+| `ref.fwd_range_check_all` | float | a RANGE_CHECK reference hunk put into the student's program passes every test |
+| `ref.hk_stale_exit` | float | hunks of class STALE_EXIT, capped at 3 |
+| `ref.cul_stale_exit` | float | culprit hunks of class STALE_EXIT, capped at 2 |
+| `ref.fwd_stale_exit_first` | float | a STALE_EXIT reference hunk put into the student's program passes the first failing test |
+| `ref.fwd_stale_exit_all` | float | a STALE_EXIT reference hunk put into the student's program passes every test |
+| `ref.hk_other_error` | float | hunks of class OTHER_ERROR, capped at 3 |
+| `ref.cul_other_error` | float | culprit hunks of class OTHER_ERROR, capped at 2 |
+| `ref.fwd_other_error_first` | float | a OTHER_ERROR reference hunk put into the student's program passes the first failing test |
+| `ref.fwd_other_error_all` | float | a OTHER_ERROR reference hunk put into the student's program passes every test |
+| `ref.hk_unclassified` | float | hunks of class UNCLASSIFIED, capped at 3 |
+| `ref.cul_unclassified` | float | culprit hunks of class UNCLASSIFIED, capped at 2 |
+| `ref.fwd_unclassified_first` | float | a UNCLASSIFIED reference hunk put into the student's program passes the first failing test |
+| `ref.fwd_unclassified_all` | float | a UNCLASSIFIED reference hunk put into the student's program passes every test |
+
+## `bank`
+
+Bank problems only (their tests carry diagnostic tags), from the run record keys `tags` and `io`. NaN for any other problem. Added in 1.4.
+
+| Feature | Type | Meaning |
+|---|---|---|
+| `bank.tf_m01` | float | share of the tests tagged for CPP-M01 (inclusive upper bound) that fail; NaN when the problem has none (`execution.BANK_TAG_GROUP`) |
+| `bank.tf_m02` | float | share of the tests tagged for CPP-M02 (index vs value) that fail; NaN when the problem has none (`execution.BANK_TAG_GROUP`) |
+| `bank.tf_m03` | float | share of the tests tagged for CPP-M03 (print instead of return) that fail; NaN when the problem has none (`execution.BANK_TAG_GROUP`) |
+| `bank.tf_m04` | float | share of the tests tagged for CPP-M04 (index equal to size) that fail; NaN when the problem has none (`execution.BANK_TAG_GROUP`) |
+| `bank.tf_m05` | float | share of the tests tagged for CPP-M05 (range check as a chained comparison) that fail; NaN when the problem has none (`execution.BANK_TAG_GROUP`) |
+| `bank.tf_m06` | float | share of the tests tagged for CPP-M06 (assignment in a condition) that fail; NaN when the problem has none (`execution.BANK_TAG_GROUP`) |
+| `bank.tf_m07` | float | share of the tests tagged for CPP-M07 (recursion without progress) that fail; NaN when the problem has none (`execution.BANK_TAG_GROUP`) |
+| `bank.tf_m08` | float | share of the tests tagged for CPP-M08 (loop never updates its exit condition) that fail; NaN when the problem has none (`execution.BANK_TAG_GROUP`) |
+| `bank.tf_untagged` | float | share of the untagged tests that fail |
+| `bank.idx_val` | float | first failing test: one number printed where the input list holds the expected number at that position, or the reverse (0- or 1-based; `execution.index_value_swap`) |
+| `bank.twice` | float | first failing test: the expected output appears twice (printed inside a function and again by the caller) |
 
 ## `tracelearn_features` v0 interface (fixed, Week 0)
 

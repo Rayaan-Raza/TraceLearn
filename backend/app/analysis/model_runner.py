@@ -116,7 +116,7 @@ def predict_source(source: str, language: str = "cpp", warnings: dict[str, Any] 
         return None
     features = code_features(source, language, warnings, run_record)
     clf = _classifier(settings.model_variant, str(settings.model_dir))
-    return runtime_decision(clf, features, run_record)
+    return runtime_decision(clf, features, run_record, rule_mode=settings.model_rule_mode)
 
 
 def execution_shadow_record(source: str, run_record: dict[str, Any], language: str = "cpp") -> EvidenceRecord | None:

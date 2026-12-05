@@ -1,0 +1,9 @@
+{
+"TB-0101": ["CPP_OFF_BY_ONE", 1, "input into v[i+1] sums 70; index fix alone gives 90, size fix alone does not"],
+"TB-0102": ["CPP_LOOP_BOUNDARY", 3, "<=n read swallows target; operator fix alone gives '3 9' (int sum only matters on test 6)"],
+"TB-0103": ["CPP_OTHER_ERROR", 2, "input start 1 and print <=n both break test 1; neither fix alone passes"],
+"TB-0104": ["CPP_LOOP_BOUNDARY", 3, "<=n read swallows idx; operator fix alone gives 50"],
+"TB-0105": ["CPP_ASSIGN_VS_COMPARE", 3, "pos = -1 always prints NONE; == fix alone gives 1"],
+"TB-0106": ["CPP_OTHER_ERROR", 2, "range 0..n-1 vs 1..n: neither start nor operator fix alone gives 15"],
+"TB-0107": ["CPP_STALE_EXIT", 2, "taken never incremented so loop never ends; taken++ alone gives 90"]
+}

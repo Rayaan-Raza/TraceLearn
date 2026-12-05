@@ -1,0 +1,26 @@
+{
+ "name": "b5_balanced_prior1_p08",
+ "note": "b1 (balanced) with logit adjustment back to the in-domain class mix, tau 1.0, alpha 5",
+ "calibration": "refit",
+ "bars": "cross_fit",
+ "run_records": true,
+ "split_classes": {
+  "CPP_OUTPUT_FORMAT": "CPP_OTHER_ERROR"
+ },
+ "add_features": [
+  "evidence.case_only",
+  "evidence.alnum_equal",
+  "evidence.expected_inside",
+  "evidence.alpha_extra",
+  "evidence.fr_fmt",
+  "source.out_stmts",
+  "source.out_text_lits",
+  "source.freopen",
+  "source.uses_cerr"
+ ],
+ "bar_min_precision": 0.8,
+ "prior_correction": {
+  "tau": 1.0,
+  "alpha": 5
+ }
+}

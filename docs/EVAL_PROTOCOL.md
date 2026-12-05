@@ -17,6 +17,7 @@ Every number names one of these. "The test set" on its own is not allowed.
 | **Development set** | The `test` split of `splits.csv`: real failing programs on 22 problems held out of training (664 rows at `c62f8ba`). | **Exposed.** Scored many times; model and data choices have been made with it (see section 8). | Comparing finished candidates, at most once each, logged. Never called "blind", "final" or "untouched". |
 | **Historical blind set** | The 84 items of `blind_final_eval` (83 certain, 7 problems, 4 named-class truths). | **Exposed.** Scored three times on 6 November (12:00, 15:27 and 16:55 UTC). | History only. Not scored again. |
 | **Bank benchmark** | 273 single-edit bugs on the 40 bank problems (`scripts/eval_bank_benchmark.py`, PR #17). | Synthetic, built with the same operators as training rows. | An upper estimate of behaviour on bank problems. Never a headline result. |
+| **Bank benchmark v2** | Harder bugs on the same 40 bank problems: learned student-fix templates, two-bug programs, OTHER_ERROR near-misses, and the rule-only M02/M03 codes (`eval_bank_benchmark.py --v2`, `docs/BANK_BENCHMARK_V2.md`). Every generator passed a blind two-reviewer label check at 0.8 or better. | Synthetic, but no generator is a training operator, and its bases are not training bases. | The primary target metric for bank-problem work (owner, 2026-12-04): problem-weighted macro-F1 with the solution style held out. Still never a headline result. |
 | **Confirmatory set** | A new set on problems that appear nowhere in `splits.csv`, labelled blind by the three of us before any model output, then frozen (Gate 5). | Does not exist yet. | Scored **once**, by the frozen system (Gate 6). |
 
 Training-side evidence, used for every choice (section 5): grouped out-of-fold predictions on
@@ -30,6 +31,11 @@ Every table says which system it scores.
 - **Full runtime**: what the backend serves. Class rules, the repair-first rule, the narrow
   repairs, then the classifier, in the order of `backend/app/analysis/model_runner.py`. The
   evaluator must import the backend's own decision functions; it may not re-implement them.
+- **Rule mode.** Every full-runtime table names its rule mode (`MODEL_RULE_MODE`,
+  `xgb_classifier.runtime_decision`). In `override`, a rule stage that fires decides. In `fallback`
+  (model-first, the owner's rule since 2026-12-04), the classifier decides, and the rule stages
+  run only when it abstains or says OTHER_ERROR. Two systems are compared only in the same mode,
+  unless the mode itself is what is being compared.
 
 ## 3. Label provenance
 
@@ -76,6 +82,15 @@ Agreed with the supervisor on: ____________ . Agreed wording: ____________ .
 - A finished candidate is scored on the development set **once**, and the run is logged
   (section 8). Nothing is changed in response to that score except the decision in section 6.
 - The confirmatory set never enters training, calibration, threshold fitting or rule design.
+- For bank-problem work (since 2026-12-05), a candidate is chosen in two steps:
+  - **Primary:** bank v2 problem-weighted macro-F1 with the solution style held out
+    (`score --v2 --hold-out-styles --retrain-rest`), both sides scored the same way.
+  - **Guard:** the paired grouped out-of-fold comparison on the real training rows
+    (`eval_candidate_oof.py compare`). Real macro-F1 must not be shown worse (the 95% interval
+    must not lie below 0), and false alarm must not be higher.
+
+  A candidate that lifts bank v2 but fails the guard is rejected. The `bank.*` tag shares of
+  2026-12-04 failed this way (docs/MODEL_LOG.md, 2026-12-05).
 - Rejected candidates are logged in `docs/MODEL_LOG.md` too.
 
 ## 6. Merge rule for PR #17
@@ -127,6 +142,8 @@ automatically in `data/misconception_dataset/reports/holdout_evaluations.jsonl` 
 | 2026-11-13 to 14 | Development set | 0af477c27ce3955d and a mutant model | Per-class bars, narrow repairs, mutant model compared | `MODEL_LOG.md` 2026-11-14 only |
 | 2026-11-15 | Development set | 8860b506160ed29c and 0af477c27ce3955d | PR #17 candidate; RANGE_CHECK exclusion chosen here | `MODEL_LOG.md` 2026-11-15 only |
 | 2026-11-16 | Development set | 8860b506160ed29c | Class rules for MISSING_BASE_CASE and WRONG_LOOP_DIR | `MODEL_LOG.md` 2026-11-16 only |
+| 2026-11-22 to 30 | Development set | 8860b506160ed29c, 4fd55a25c6e72297, 66021425133a0a7c | `pr17`, `p6`, `split_fmt`, `split_fmt_p08` | `holdout_evaluations.jsonl`, `MODEL_LOG.md`, `OTHER_ERROR_SPLIT.md` |
+| 2026-12-04 18:38 | Development set | 8860b506160ed29c | `wld_fallback`: the new served runtime (fallback mode, wider WRONG_LOOP_DIR rule) | `holdout_evaluations.jsonl`, `heldout_compare_wld_fallback.json`, `MODEL_LOG.md` 2026-12-05 |
 
 The `test_iid` split (25 rows) was also scored six times on 6 and 8 November.
 

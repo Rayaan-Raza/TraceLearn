@@ -1,0 +1,22 @@
+{
+ "run_id": "stu-tb-cp32-c01",
+ "seed_submission_id": "student:CP32:C",
+ "problem_id": "bank-CP32",
+ "operator": "two_bug_loop_boundary+off_by_one",
+ "label": "CPP_LOOP_BOUNDARY",
+ "seed_sha256": "33397779701e78a6",
+ "mutant_sha256": "35db71f9027878228fb0b577231117d4e87479d76c9c26ad6e7b2dc9a0da5947",
+ "tests_passed": 5,
+ "tests_total": 7,
+ "inverse_edit": {
+  "op": "inverse_edit",
+  "before": "i <= 10 || start 0 -> 1",
+  "after": "i < 10 || for (int i = 0;",
+  "note": "LOOP_BOUNDARY: i < 10 -> i <= 10 || OFF_BY_ONE: for (int i = 0; -> start 0 -> 1",
+  "base_sha256": "33397779701e78a6",
+  "components": [
+   "CPP_LOOP_BOUNDARY",
+   "CPP_OFF_BY_ONE"
+  ]
+ }
+}

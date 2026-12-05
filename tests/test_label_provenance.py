@@ -84,10 +84,10 @@ def test_trainer_selects_the_identical_row_ids():
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
     from scripts.train_xgb_misconception import PLAIN_EXCLUDED_PREFIXES, PLAIN_SYNTHETIC_PREFIXES, plain_row_selected
 
-    def old(row_id, row):  # the selection before U1
+    def old(row_id, row):  # the selection before U1, plus the execution-verified lanes (owner decision 2026-12-03)
         if row["dataset_source"] == "SYNTHETIC":
             return row_id.startswith(PLAIN_SYNTHETIC_PREFIXES) and not row_id.startswith(PLAIN_EXCLUDED_PREFIXES)
-        return row.get("label_source") == "human"
+        return row.get("label_source") in ("human", "repair_verified")
 
     rows = _committed_rows()
     assert {r["row_id"] for r in rows if plain_row_selected(r["row_id"], r)} == \

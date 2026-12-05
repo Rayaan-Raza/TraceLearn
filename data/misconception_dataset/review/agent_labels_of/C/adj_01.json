@@ -1,0 +1,7 @@
+{"OF-TR0104": ["CPP_OUTPUT_FORMAT", 2, "debug matrix prints; m[0][0]=2 computed but never printed"],
+ "OF-TR0322": ["CPP_OTHER_ERROR", 2, "reads ints with %s, uninitialized index; no real search"],
+ "OF-TR0371": ["CPP_OUTPUT_FORMAT", 2, "debug matrix prints; correct m[0][0] never printed"],
+ "OF-TR0381": ["CPP_OUTPUT_FORMAT", 2, "freopen to output.txt; count logic correct"],
+ "OF-TR0407": ["CPP_OUTPUT_FORMAT", 2, "non-subsequence case prints message instead of unchanged S"],
+ "OF-TR0420": ["CPP_OUTPUT_FORMAT", 2, "non-subsequence case prints message instead of unchanged S"],
+ "OF-TR0458": ["CPP_OTHER_ERROR", 2, "reads ints with %s, uninitialized index; no real search"]}

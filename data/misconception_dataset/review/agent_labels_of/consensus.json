@@ -1,0 +1,43 @@
+{
+ "train": {
+  "items": 506,
+  "agree": 499,
+  "disagree": 7,
+  "kappa_all_labels": 0.973,
+  "kappa_format_vs_not": 0.97,
+  "format_A": 182,
+  "format_B": 187,
+  "format_both": 181,
+  "outcome": {
+   "A=B:CPP_OTHER_ERROR": 297,
+   "A=B:CPP_OUTPUT_FORMAT": 181,
+   "A=B:UNCERTAIN": 19,
+   "C:CPP_OUTPUT_FORMAT": 5,
+   "A=B:CPP_INT_OVERFLOW": 1,
+   "A=B:CPP_UNINITIALIZED_VAR": 1,
+   "C:CPP_OTHER_ERROR": 2
+  },
+  "identical_notes": 105
+ },
+ "heldout": {
+  "items": 367,
+  "agree": 355,
+  "disagree": 12,
+  "kappa_all_labels": 0.933,
+  "kappa_format_vs_not": 0.953,
+  "format_A": 138,
+  "format_B": 134,
+  "format_both": 132,
+  "outcome": {
+   "A=B:CPP_OTHER_ERROR": 219,
+   "A=B:CPP_OUTPUT_FORMAT": 132,
+   "A=B:CPP_UNINITIALIZED_VAR": 1,
+   "C:CPP_OTHER_ERROR": 3,
+   "A=B:UNCERTAIN": 3,
+   "C:CPP_OUTPUT_FORMAT": 6,
+   "C:CPP_ASSIGN_VS_COMPARE": 1,
+   "C:CPP_ARRAY_BOUNDS": 2
+  },
+  "identical_notes": 62
+ }
+}

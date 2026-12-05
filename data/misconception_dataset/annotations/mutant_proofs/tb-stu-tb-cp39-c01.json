@@ -1,0 +1,22 @@
+{
+ "run_id": "stu-tb-cp39-c01",
+ "seed_submission_id": "student:CP39:C",
+ "problem_id": "bank-CP39",
+ "operator": "two_bug_off_by_one+range_check",
+ "label": "CPP_OFF_BY_ONE",
+ "seed_sha256": "b49c4aa99b910b1e",
+ "mutant_sha256": "cb0b6618a964637e81dc56eb66fcb9487005cf5f3efa4ab865aee4e9b4bc91fc",
+ "tests_passed": 1,
+ "tests_total": 7,
+ "inverse_edit": {
+  "op": "inverse_edit",
+  "before": "[i - 1] || (a[i] <= 0)",
+  "after": "[i] || (a[i] < 0)",
+  "note": "OFF_BY_ONE: [i] -> [i - 1] || RANGE_CHECK: (a[i] < 0) -> (a[i] <= 0)",
+  "base_sha256": "b49c4aa99b910b1e",
+  "components": [
+   "CPP_OFF_BY_ONE",
+   "CPP_RANGE_CHECK"
+  ]
+ }
+}
