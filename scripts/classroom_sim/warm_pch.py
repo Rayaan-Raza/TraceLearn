@@ -34,6 +34,8 @@ db = SessionLocal()
 run_seed(db)
 db.commit()
 attempts = [a for a in json.load(open(verified, encoding="utf8")) if a["verdict"] == "ok" and a["label"] != "CORRECT"]
+# The PCH is only built for a program that includes <bits/stdc++.h>: use those first.
+attempts.sort(key=lambda a: "bits/stdc++.h" not in a["code"])
 seen, pick = set(), []
 for a in attempts:  # one failing attempt per problem, up to n
     if a["problem"] not in seen:

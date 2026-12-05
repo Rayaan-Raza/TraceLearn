@@ -239,7 +239,69 @@ filled up. The cause was a sandbox bug.
 On Windows, keep the laptop on power. Standby pauses WSL, and on battery Windows can enter standby
 even when sleep is blocked.
 
-## Results (step 2)
+## Results (step 2, run once on 2026-12-05/06)
 
-Pending. The single run of the frozen cohort started on 2026-12-05 at about 23:45 and is written
-here when it finishes.
+The frozen cohort was run once: 150 attempts in each of `before`, `after` and `rules`. Full tables:
+`reports/classroom_cohort2.md`. These figures measure agreement with the author agents' labels.
+The blind check confirmed the labels. They are not an accuracy estimate.
+
+| Run | Right name on bugs | Precision of named calls | Accuses an OTHER failure | Accuses a correct program |
+|---|---:|---:|---:|---:|
+| before | 53/78 = 0.68 | 53/80 = 0.66 | 13/30 | 0/42 |
+| **after** | **53/78 = 0.68** | **53/72 = 0.74** | **9/30** | 0/42 |
+| rules only | 34/78 = 0.44 | 34/61 = 0.56 | 11/30 | 0/42 |
+
+Without the 12 attempts within 0.8 similarity of a training program: before 47/71, precision
+0.64; after 47/71, precision 0.71.
+
+**The step 1 pattern holds on unseen students.**
+- The same bugs are named right.
+- Fewer OTHER failures are blamed.
+- No correct program is accused.
+
+11 attempts changed between before and after: 4 are now right, none is now wrong, and 7 are wrong
+either way. The model decided all of them.
+
+**The fresh cohort is harder than the November replay.** 0.68 of bugs are named right here,
+against 0.83 there. That fits a cohort the system was never tuned on.
+
+**Where it fails** (per class, after; rules only in brackets):
+
+| Class | Right | What happens |
+|---|---:|---|
+| M02_INDEX_VALUE | 0/7 (0/7) | The three CP08 bugs are named STALE_EXIT, even by rules alone. On CP37/39/40 the result is UNCERTAIN |
+| CPP_MISSING_BASE_CASE | 1/7 (**6/7**) | The classifier is confident these are OTHER_ERROR (0.81-0.95). The bank's base-case diagnostic names them when rules run alone, but neither system lets it override the model. Step 1 showed the same (2/5 against 4/5) |
+| CPP_ARRAY_BOUNDS | 1/6 (1/6) | Unsized or too-small vectors are mostly UNCERTAIN; one is named M02 |
+| CPP_WRONG_LOOP_DIR | 3/6 (0/6) | |
+| CPP_OFF_BY_ONE | 4/7 (0/7) | |
+
+Every other class is 5/6 or better: INT_OVERFLOW 7/7, UNINITIALIZED_VAR 6/6, RANGE_CHECK 8/8,
+STALE_EXIT 6/6, LOOP_BOUNDARY 6/6, ASSIGN_VS_COMPARE 6/6, M03 5/6.
+
+**False accusations in after (9).** Five are M03 on CP20/CP19 OTHER failures: a GCD returning the
+wrong variable, and `true`/`false` printed for 1/0. On these the classifier says OTHER, and the M03
+rule fallback names M03. The rest are M02 2, RANGE_CHECK 1 and OFF_BY_ONE 1.
+
+**Learner memory.**
+- Real misconceptions tracked: after 37/43, before 39/43.
+- Repeated misconceptions marked PERSISTENT: after 14/29, before 17/29.
+
+As in step 1, the difference comes from wrong calls in before. Before's M02 entries for bruno,
+chen and emil came from M02 named on ARRAY_BOUNDS and OTHER attempts. Bruno's OFF_BY_ONE came from
+an M02 bug named OFF_BY_ONE. After never names M02 right, so it never tracks it. False entries:
+after 8, before 7, rules only 14.
+
+**Time.** Median 11.8 s per submission (after), 12.3 s (before), 1.6 s (rules only).
+
+**What this suggests.** None of this is tuned on the cohort; each change goes through bank v2 and
+the real-row guard (EVAL_PROTOCOL section 5):
+1. Let the bank's base-case diagnostic decide MISSING_BASE_CASE (a rule-only class) when the model
+   says OTHER.
+2. Stop the M03 fallback from firing on any wrong return value in a function problem.
+3. M02 on "first position" problems (CP08), which is named STALE_EXIT.
+
+**Run note.** The PCH warm-up picked six attempts without `<bits/stdc++.h>`, so it built nothing.
+The before checkout, which is older than the `pch.py` fix, crashed rebuilding the PCH on each
+stdc++ attempt until the cache was warmed by hand during the run, at about 00:08. Results are
+unchanged: a failed PCH falls back to the plain header. `warm_pch.py` now picks stdc++ programs
+first.
