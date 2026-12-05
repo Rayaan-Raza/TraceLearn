@@ -1,0 +1,230 @@
+{
+ "student": "dara",
+ "attempts": [
+  {
+   "seq": 1,
+   "problem": "CP01",
+   "attempt": 1,
+   "label": "CPP_LOOP_BOUNDARY",
+   "note": "my loop went up to n and included it, but n is not supposed to be in the sum",
+   "code": "#include <iostream>\nusing namespace std;\n\n// adds up all the numbers below n\nint sumBelow(int n) {\n    int total = 0;\n    for (int i = 0; i <= n; i++) {\n        total = total + i;\n    }\n    return total;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    if (n == 0) {\n        cout << 0 << endl;\n    } else {\n        int answer = sumBelow(n);\n        cout << answer << endl;\n    }\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\n// adds up all the numbers below n\nint sumBelow(int n) {\n    int total = 0;\n    for (int i = 0; i < n; i++) {\n        total = total + i;\n    }\n    return total;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    if (n == 0) {\n        cout << 0 << endl;\n    } else {\n        int answer = sumBelow(n);\n        cout << answer << endl;\n    }\n    return 0;\n}\n"
+  },
+  {
+   "seq": 2,
+   "problem": "CP01",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\n// adds up all the numbers below n\nint sumBelow(int n) {\n    int total = 0;\n    for (int i = 0; i < n; i++) {\n        total = total + i;\n    }\n    return total;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    if (n == 0) {\n        cout << 0 << endl;\n    } else {\n        int answer = sumBelow(n);\n        cout << answer << endl;\n    }\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 3,
+   "problem": "CP05",
+   "attempt": 1,
+   "label": "CPP_RANGE_CHECK",
+   "note": "wrote 1 <= x <= 10 the way we write it in maths class, 0 still came out IN",
+   "code": "#include <iostream>\nusing namespace std;\n\nbool isInside(int x) {\n    if (1 <= x <= 10) {\n        return true;\n    } else {\n        return false;\n    }\n}\n\nint main() {\n    int x;\n    cin >> x;\n    bool inside = isInside(x);\n    if (inside == true) {\n        cout << \"IN\" << endl;\n    } else {\n        cout << \"OUT\" << endl;\n    }\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nbool isInside(int x) {\n    if (1 <= x && x <= 10) {\n        return true;\n    } else {\n        return false;\n    }\n}\n\nint main() {\n    int x;\n    cin >> x;\n    bool inside = isInside(x);\n    if (inside == true) {\n        cout << \"IN\" << endl;\n    } else {\n        cout << \"OUT\" << endl;\n    }\n    return 0;\n}\n"
+  },
+  {
+   "seq": 4,
+   "problem": "CP05",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nbool isInside(int x) {\n    if (1 <= x && x <= 10) {\n        return true;\n    } else {\n        return false;\n    }\n}\n\nint main() {\n    int x;\n    cin >> x;\n    bool inside = isInside(x);\n    if (inside == true) {\n        cout << \"IN\" << endl;\n    } else {\n        cout << \"OUT\" << endl;\n    }\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 5,
+   "problem": "CP06",
+   "attempt": 1,
+   "label": "CPP_ASSIGN_VS_COMPARE",
+   "note": "typed one equals sign in the if so it always said NONZERO, even for 0",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x;\n    cin >> x;\n\n    // check the number\n    if (x = 0) {\n        cout << \"ZERO\" << endl;\n    } else {\n        cout << \"NONZERO\" << endl;\n    }\n\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x;\n    cin >> x;\n\n    // check the number\n    if (x == 0) {\n        cout << \"ZERO\" << endl;\n    } else {\n        cout << \"NONZERO\" << endl;\n    }\n\n    return 0;\n}\n"
+  },
+  {
+   "seq": 6,
+   "problem": "CP07",
+   "attempt": 1,
+   "label": "CPP_MISSING_BASE_CASE",
+   "note": "the function just keeps calling itself with smaller n and never stops, it crashes",
+   "code": "#include <iostream>\nusing namespace std;\n\nlong long factorial(int n) {\n    // n! = n * (n-1)!\n    long long result = n * factorial(n - 1);\n    return result;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    long long ans = factorial(n);\n    cout << ans << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nlong long factorial(int n) {\n    if (n <= 1) {\n        return 1;\n    }\n    // n! = n * (n-1)!\n    long long result = n * factorial(n - 1);\n    return result;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    long long ans = factorial(n);\n    cout << ans << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 7,
+   "problem": "CP07",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nlong long factorial(int n) {\n    if (n <= 1) {\n        // 0! and 1! are both 1\n        return 1;\n    } else {\n        long long smaller = factorial(n - 1);\n        return n * smaller;\n    }\n}\n\nint main() {\n    int n;\n    cin >> n;\n    cout << factorial(n) << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 8,
+   "problem": "CP09",
+   "attempt": 1,
+   "label": "CPP_INT_OVERFLOW",
+   "note": "worked on the small examples but for big n the sum doesn't fit in an int",
+   "code": "#include <iostream>\nusing namespace std;\n\nint square(int a) {\n    return a * a;\n}\n\nint main() {\n    int n;\n    cin >> n;\n\n    int sum = 0;\n    int i = 0;\n    while (i < n) {\n        sum = sum + square(i);\n        i++;\n    }\n\n    cout << sum << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nlong long square(long long a) {\n    return a * a;\n}\n\nint main() {\n    int n;\n    cin >> n;\n\n    long long sum = 0;\n    int i = 0;\n    while (i < n) {\n        sum = sum + square(i);\n        i++;\n    }\n\n    cout << sum << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 9,
+   "problem": "CP13",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "forgot the values have to be distinct, with 4 4 4 1 it printed 4 again",
+   "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nbool biggerFirst(int a, int b) {\n    return a > b;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; i++) {\n        cin >> nums[i];\n    }\n\n    // sort from biggest to smallest\n    sort(nums.begin(), nums.end(), biggerFirst);\n\n    if (n < 2) {\n        cout << \"NONE\" << endl;\n    } else {\n        cout << nums[1] << endl;\n    }\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nbool biggerFirst(int a, int b) {\n    return a > b;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; i++) {\n        cin >> nums[i];\n    }\n\n    // sort from biggest to smallest\n    sort(nums.begin(), nums.end(), biggerFirst);\n    nums.erase(unique(nums.begin(), nums.end()), nums.end());\n    n = nums.size();\n\n    if (n < 2) {\n        cout << \"NONE\" << endl;\n    } else {\n        cout << nums[1] << endl;\n    }\n    return 0;\n}\n"
+  },
+  {
+   "seq": 10,
+   "problem": "CP16",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "took the middle of the list as it was given, forgot to sort it first",
+   "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nint findMiddle(const std::vector<int>& v) {\n    int middleIndex = v.size() / 2;\n    return v[middleIndex];\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> values;\n    for (int i = 0; i < n; i++) {\n        int x;\n        std::cin >> x;\n        values.push_back(x);\n    }\n\n    int median = findMiddle(values);\n    std::cout << median << std::endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\n#include <algorithm>\n\nint findMiddle(const std::vector<int>& v) {\n    int middleIndex = v.size() / 2;\n    return v[middleIndex];\n}\n\nint main() {\n    int n;\n    std::cin >> n;\n    std::vector<int> values;\n    for (int i = 0; i < n; i++) {\n        int x;\n        std::cin >> x;\n        values.push_back(x);\n    }\n\n    std::sort(values.begin(), values.end());\n    int median = findMiddle(values);\n    std::cout << median << std::endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 11,
+   "problem": "CP18",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "printed the largest value but forgot the plus one the question asks for",
+   "code": "#include <iostream>\nusing namespace std;\n\nint largest_of_three(int a, int b, int c) {\n    int biggest;\n    if (a >= b && a >= c) {\n        biggest = a;\n    } else if (b >= a && b >= c) {\n        biggest = b;\n    } else {\n        biggest = c;\n    }\n    return biggest;\n}\n\nint main() {\n    int a, b, c;\n    cin >> a >> b >> c;\n    int result = largest_of_three(a, b, c);\n    cout << result << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint largest_of_three(int a, int b, int c) {\n    int biggest;\n    if (a >= b && a >= c) {\n        biggest = a;\n    } else if (b >= a && b >= c) {\n        biggest = b;\n    } else {\n        biggest = c;\n    }\n    return biggest;\n}\n\nint main() {\n    int a, b, c;\n    cin >> a >> b >> c;\n    int result = largest_of_three(a, b, c);\n    cout << result + 1 << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 12,
+   "problem": "CP21",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "moved everything to the left instead of the right, the first value ended up at the back",
+   "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nvoid printList(const vector<int>& v) {\n    for (int i = 0; i < (int)v.size(); i++) {\n        if (i > 0) {\n            cout << \" \";\n        }\n        cout << v[i];\n    }\n    cout << endl;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) {\n        cin >> v[i];\n    }\n\n    // build the shifted list\n    vector<int> shifted(n);\n    for (int i = 0; i < n; i++) {\n        int from = (i + 1) % n;\n        shifted[i] = v[from];\n    }\n\n    printList(shifted);\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nvoid printList(const vector<int>& v) {\n    for (int i = 0; i < (int)v.size(); i++) {\n        if (i > 0) {\n            cout << \" \";\n        }\n        cout << v[i];\n    }\n    cout << endl;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) {\n        cin >> v[i];\n    }\n\n    // build the shifted list\n    vector<int> shifted(n);\n    for (int i = 0; i < n; i++) {\n        int from = (i - 1 + n) % n;\n        shifted[i] = v[from];\n    }\n\n    printList(shifted);\n    return 0;\n}\n"
+  },
+  {
+   "seq": 13,
+   "problem": "CP22",
+   "attempt": 1,
+   "label": "CPP_OFF_BY_ONE",
+   "note": "my starting index for the last k values was one too far right so one value got left out",
+   "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<long long> v(n);\n    for (int i = 0; i < n; i++) {\n        cin >> v[i];\n    }\n    int k;\n    cin >> k;\n\n    long long sum = 0;\n    int start = n - k + 1;\n    for (int i = start; i < n; i++) {\n        sum += v[i];\n    }\n    cout << sum << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<long long> v(n);\n    for (int i = 0; i < n; i++) {\n        cin >> v[i];\n    }\n    int k;\n    cin >> k;\n\n    long long sum = 0;\n    int start = n - k;\n    for (int i = start; i < n; i++) {\n        sum += v[i];\n    }\n    cout << sum << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 14,
+   "problem": "CP26",
+   "attempt": 1,
+   "label": "CPP_RANGE_CHECK",
+   "note": "rushed the first band and started it at 0, so a weight of 0 got charged 5",
+   "code": "#include <iostream>\nusing namespace std;\n\nint shippingCost(int weight) {\n    if (weight >= 0 && weight <= 500) {\n        return 5;\n    } else if (weight >= 501 && weight <= 2000) {\n        return 10;\n    } else if (weight >= 2001 && weight <= 10000) {\n        return 20;\n    } else {\n        return -1;\n    }\n}\n\nint main() {\n    int weight;\n    cin >> weight;\n    int cost = shippingCost(weight);\n    cout << cost << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint shippingCost(int weight) {\n    if (weight >= 1 && weight <= 500) {\n        return 5;\n    } else if (weight >= 501 && weight <= 2000) {\n        return 10;\n    } else if (weight >= 2001 && weight <= 10000) {\n        return 20;\n    } else {\n        return -1;\n    }\n}\n\nint main() {\n    int weight;\n    cin >> weight;\n    int cost = shippingCost(weight);\n    cout << cost << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 15,
+   "problem": "CP29",
+   "attempt": 1,
+   "label": "CPP_ASSIGN_VS_COMPARE",
+   "note": "used = instead of == in the first if again, now 0 and 9 both come out NEGATIVE",
+   "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstring signOf(int x) {\n    string answer;\n    if (x = 0) {\n        answer = \"ZERO\";\n    } else if (x > 0) {\n        answer = \"POSITIVE\";\n    } else {\n        answer = \"NEGATIVE\";\n    }\n    return answer;\n}\n\nint main() {\n    int x;\n    cin >> x;\n    cout << signOf(x) << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nstring signOf(int x) {\n    string answer;\n    if (x == 0) {\n        answer = \"ZERO\";\n    } else if (x > 0) {\n        answer = \"POSITIVE\";\n    } else {\n        answer = \"NEGATIVE\";\n    }\n    return answer;\n}\n\nint main() {\n    int x;\n    cin >> x;\n    cout << signOf(x) << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 16,
+   "problem": "CP32",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "only checked the small letters, forgot capital vowels like E count too",
+   "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nbool isVowel(char c) {\n    if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') {\n        return true;\n    }\n    return false;\n}\n\nint main() {\n    string line;\n    getline(cin, line);\n    char first = line[0];\n    if (isVowel(first)) {\n        cout << \"VOWEL\" << endl;\n    } else {\n        cout << \"CONSONANT\" << endl;\n    }\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nbool isVowel(char c) {\n    if (c == 'a' || c == 'e' || c == 'i' || c == 'o' || c == 'u') {\n        return true;\n    }\n    if (c == 'A' || c == 'E' || c == 'I' || c == 'O' || c == 'U') {\n        return true;\n    }\n    return false;\n}\n\nint main() {\n    string line;\n    getline(cin, line);\n    char first = line[0];\n    if (isVowel(first)) {\n        cout << \"VOWEL\" << endl;\n    } else {\n        cout << \"CONSONANT\" << endl;\n    }\n    return 0;\n}\n"
+  },
+  {
+   "seq": 17,
+   "problem": "CP33",
+   "attempt": 1,
+   "label": "CPP_MISSING_BASE_CASE",
+   "note": "my recursive call went to n + 1 so it moves away from 0 and never stops, works for 0 only",
+   "code": "#include <iostream>\nusing namespace std;\n\nlong long sum_to(int n) {\n    if (n <= 0) {\n        return 0;\n    }\n    return n + sum_to(n + 1);\n}\n\nint main() {\n    int n;\n    cin >> n;\n    cout << sum_to(n) << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nlong long sum_to(int n) {\n    if (n <= 0) {\n        return 0;\n    }\n    return n + sum_to(n - 1);\n}\n\nint main() {\n    int n;\n    cin >> n;\n    cout << sum_to(n) << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 18,
+   "problem": "CP33",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nlong long sum_to(int n) {\n    if (n <= 0) {\n        return 0;\n    } else {\n        long long rest = sum_to(n - 1);\n        return rest + n;\n    }\n}\n\nint main() {\n    int n;\n    cin >> n;\n    long long total = sum_to(n);\n    cout << total << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 19,
+   "problem": "CP34",
+   "attempt": 1,
+   "label": "CPP_MISSING_BASE_CASE",
+   "note": "passed the same exponent into the recursive call so it never gets down to 0",
+   "code": "#include <iostream>\nusing namespace std;\n\nlong long power(long long base, int exponent) {\n    if (exponent == 0) {\n        return 1;\n    }\n    long long smaller = power(base, exponent);\n    return base * smaller;\n}\n\nint main() {\n    long long base;\n    int exponent;\n    cin >> base >> exponent;\n    long long answer = power(base, exponent);\n    cout << answer << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nlong long power(long long base, int exponent) {\n    if (exponent == 0) {\n        return 1;\n    }\n    long long smaller = power(base, exponent - 1);\n    return base * smaller;\n}\n\nint main() {\n    long long base;\n    int exponent;\n    cin >> base >> exponent;\n    long long answer = power(base, exponent);\n    cout << answer << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 20,
+   "problem": "CP34",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nlong long power(long long base, int exponent) {\n    // base case\n    if (exponent == 0) {\n        return 1;\n    }\n    // one less exponent each time\n    long long smaller = power(base, exponent - 1);\n    return base * smaller;\n}\n\nint main() {\n    long long base;\n    int exponent;\n    cin >> base >> exponent;\n    cout << power(base, exponent) << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 21,
+   "problem": "CP35",
+   "attempt": 1,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nint fib(int n) {\n    if (n <= 0) {\n        return 0;\n    } else if (n == 1) {\n        return 1;\n    } else {\n        int a = fib(n - 1);\n        int b = fib(n - 2);\n        return a + b;\n    }\n}\n\nint main() {\n    int n;\n    cin >> n;\n    int result = fib(n);\n    cout << result << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 22,
+   "problem": "CP36",
+   "attempt": 1,
+   "label": "CPP_STALE_EXIT",
+   "note": "I halve current but the while checks n, which never changes, so it runs forever",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n\n    int current = n;\n    int steps = 0;\n    while (n > 0) {\n        current = current / 2;\n        steps++;\n    }\n\n    cout << steps << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n\n    int current = n;\n    int steps = 0;\n    while (current > 0) {\n        current = current / 2;\n        steps++;\n    }\n\n    cout << steps << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 23,
+   "problem": "CP36",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nint countHalvings(int n) {\n    int steps = 0;\n    while (n > 0) {\n        n = n / 2;\n        steps = steps + 1;\n    }\n    return steps;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    cout << countHalvings(n) << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 24,
+   "problem": "CP38",
+   "attempt": 1,
+   "label": "CPP_STALE_EXIT",
+   "note": "only read the first number before the loop, never read the next one so it never sees -1",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int value;\n    int count = 0;\n    int sum = 0;\n\n    cin >> value;\n    while (value != -1) {\n        count++;\n        sum = sum + value;\n    }\n\n    cout << count << \" \" << sum << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int value;\n    int count = 0;\n    int sum = 0;\n\n    cin >> value;\n    while (value != -1) {\n        count++;\n        sum = sum + value;\n        cin >> value;\n    }\n\n    cout << count << \" \" << sum << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 25,
+   "problem": "CP40",
+   "attempt": 1,
+   "label": "CPP_INT_OVERFLOW",
+   "note": "examples are fine but values go up to a billion and adding lots of them is too big for int",
+   "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) {\n        cin >> v[i];\n    }\n    int t;\n    cin >> t;\n\n    int index = 0;\n    int sumBefore = 0;\n    while (index < n && v[index] < t) {\n        sumBefore = sumBefore + v[index];\n        index++;\n    }\n\n    cout << index << \" \" << sumBefore << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) {\n        cin >> v[i];\n    }\n    int t;\n    cin >> t;\n\n    int index = 0;\n    long long sumBefore = 0;\n    while (index < n && v[index] < t) {\n        sumBefore = sumBefore + v[index];\n        index++;\n    }\n\n    cout << index << \" \" << sumBefore << endl;\n    return 0;\n}\n"
+  }
+ ]
+}

@@ -1,0 +1,230 @@
+{
+ "student": "emil",
+ "attempts": [
+  {
+   "seq": 1,
+   "problem": "CP01",
+   "attempt": 1,
+   "label": "CPP_LOOP_BOUNDARY",
+   "note": "went all the way up to n, but n itself is not supposed to be in the range",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    long long ans = 0;\n    for (int i = 0; i <= n; i++) {\n        ans += i;\n    }\n    cout << ans << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    long long ans = 0;\n    for (int i = 0; i < n; i++) {\n        ans += i;\n    }\n    cout << ans << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 2,
+   "problem": "CP01",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    long long ans = 0;\n    for (int i = 0; i < n; i++) {\n        ans += i;\n    }\n    cout << ans << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 3,
+   "problem": "CP02",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "started best at 0, so when every number is negative it just prints 0",
+   "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    if (n == 0) {\n        cout << \"NONE\" << endl;\n        return 0;\n    }\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) cin >> v[i];\n\n    int best = 0;\n    for (int x : v) {\n        if (x > best) best = x;\n    }\n    cout << best << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    if (n == 0) {\n        cout << \"NONE\" << endl;\n        return 0;\n    }\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) cin >> v[i];\n\n    int best = v[0];\n    for (int x : v) {\n        if (x > best) best = x;\n    }\n    cout << best << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 4,
+   "problem": "CP03",
+   "attempt": 1,
+   "label": "M03_MISSING_RETURN",
+   "note": "twice shows the answer on screen but main gets nothing back to add 1 to",
+   "code": "#include <iostream>\nusing namespace std;\n\nint twice(int x) {\n    cout << x * 2 << endl;\n}\n\nint main() {\n    int x;\n    cin >> x;\n    cout << twice(x) + 1 << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint twice(int x) {\n    return x * 2;\n}\n\nint main() {\n    int x;\n    cin >> x;\n    cout << twice(x) + 1 << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 5,
+   "problem": "CP03",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nint twice(int x) {\n    return x * 2;\n}\n\nint main() {\n    int x;\n    cin >> x;\n    cout << twice(x) + 1 << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 6,
+   "problem": "CP08",
+   "attempt": 1,
+   "label": "M02_INDEX_VALUE",
+   "note": "printed the number I found instead of where it is",
+   "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; i++) {\n        cin >> nums[i];\n    }\n    int t;\n    cin >> t;\n\n    // look for t\n    for (int i = 0; i < n; i++) {\n        if (nums[i] == t) {\n            cout << nums[i] << endl;\n            return 0;\n        }\n    }\n    cout << \"NOT FOUND\" << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; i++) {\n        cin >> nums[i];\n    }\n    int t;\n    cin >> t;\n\n    // look for t\n    for (int i = 0; i < n; i++) {\n        if (nums[i] == t) {\n            cout << i << endl;\n            return 0;\n        }\n    }\n    cout << \"NOT FOUND\" << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 7,
+   "problem": "CP08",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> nums(n);\n    for (int i = 0; i < n; i++) {\n        cin >> nums[i];\n    }\n    int t;\n    cin >> t;\n\n    // look for t\n    for (int i = 0; i < n; i++) {\n        if (nums[i] == t) {\n            cout << i << endl;\n            return 0;\n        }\n    }\n    cout << \"NOT FOUND\" << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 8,
+   "problem": "CP09",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "copied my CP01 loop and forgot to square each number",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n    long long ans = 0;\n    for (long long i = 0; i < n; i++) {\n        ans += i;\n    }\n    cout << ans << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    long long n;\n    cin >> n;\n    long long ans = 0;\n    for (long long i = 0; i < n; i++) {\n        ans += i * i;\n    }\n    cout << ans << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 9,
+   "problem": "CP10",
+   "attempt": 1,
+   "label": "CPP_LOOP_BOUNDARY",
+   "note": "checked i = n too, but the range stops before n",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, k;\n    cin >> n >> k;\n    int cnt = 0;\n    for (int i = 0; i <= n; i++)\n        if (i % k == 0)\n            cnt++;\n    cout << cnt << \"\\n\";\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n, k;\n    cin >> n >> k;\n    int cnt = 0;\n    for (int i = 0; i < n; i++)\n        if (i % k == 0)\n            cnt++;\n    cout << cnt << \"\\n\";\n}\n"
+  },
+  {
+   "seq": 10,
+   "problem": "CP11",
+   "attempt": 1,
+   "label": "CPP_WRONG_LOOP_DIR",
+   "note": "printed 0 up to n-1, it wanted them from n-1 down to 0",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // print the range\n    for (int i = 0; i < n; i++) {\n        cout << i << \"\\n\";\n    }\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // print the range\n    for (int i = n - 1; i >= 0; i--) {\n        cout << i << \"\\n\";\n    }\n    return 0;\n}\n"
+  },
+  {
+   "seq": 11,
+   "problem": "CP13",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "thought unique() throws the duplicates away by itself, the vector still has them at the end",
+   "code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (auto &x : v) cin >> x;\n\n    sort(v.begin(), v.end());\n    unique(v.begin(), v.end());\n\n    if (v.size() < 2) cout << \"NONE\\n\";\n    else cout << v[v.size() - 2] << \"\\n\";\n    return 0;\n}\n",
+   "fixed_code": "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (auto &x : v) cin >> x;\n\n    sort(v.begin(), v.end());\n    v.erase(unique(v.begin(), v.end()), v.end());\n\n    if (v.size() < 2) cout << \"NONE\\n\";\n    else cout << v[v.size() - 2] << \"\\n\";\n    return 0;\n}\n"
+  },
+  {
+   "seq": 12,
+   "problem": "CP14",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "took the k-th number straight from the input, never sorted it",
+   "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n, k;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) cin >> v[i];\n    cin >> k;\n    // k counts from 1\n    cout << v[k - 1] << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n, k;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) cin >> v[i];\n    cin >> k;\n    sort(v.begin(), v.end());\n    // k counts from 1\n    cout << v[k - 1] << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 13,
+   "problem": "CP15",
+   "attempt": 1,
+   "label": "CPP_UNINITIALIZED_VAR",
+   "note": "never set count to 0 before adding to it",
+   "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) cin >> v[i];\n    int t;\n    cin >> t;\n\n    int count;\n    for (int x : v) {\n        if (x == t) count++;\n    }\n    cout << count << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) cin >> v[i];\n    int t;\n    cin >> t;\n\n    int count = 0;\n    for (int x : v) {\n        if (x == t) count++;\n    }\n    cout << count << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 14,
+   "problem": "CP16",
+   "attempt": 1,
+   "label": "CPP_ARRAY_BOUNDS",
+   "note": "only made the vector big enough to reach the middle, but I still read all n numbers into it",
+   "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // median is in the middle so keep up to the middle\n    int mid = n / 2;\n    vector<int> a(mid + 1);\n    for (int i = 0; i < n; i++) {\n        cin >> a[i];\n    }\n    sort(a.begin(), a.end());\n    cout << a[mid] << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    // median is in the middle so keep up to the middle\n    int mid = n / 2;\n    vector<int> a(n);\n    for (int i = 0; i < n; i++) {\n        cin >> a[i];\n    }\n    sort(a.begin(), a.end());\n    cout << a[mid] << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 15,
+   "problem": "CP20",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "returned b after the loop but b is always 0 there, the answer sits in a",
+   "code": "#include <iostream>\nusing namespace std;\n\nint gcd(int a, int b) {\n    while (b != 0) {\n        int r = a % b;\n        a = b;\n        b = r;\n    }\n    return b;\n}\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << gcd(a, b) + 1 << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint gcd(int a, int b) {\n    while (b != 0) {\n        int r = a % b;\n        a = b;\n        b = r;\n    }\n    return a;\n}\n\nint main() {\n    int a, b;\n    cin >> a >> b;\n    cout << gcd(a, b) + 1 << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 16,
+   "problem": "CP21",
+   "attempt": 1,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) cin >> v[i];\n\n    int last = v[n - 1];\n    for (int i = n - 1; i > 0; i--) {\n        v[i] = v[i - 1];\n    }\n    v[0] = last;\n\n    for (int i = 0; i < n; i++) {\n        if (i > 0) cout << \" \";\n        cout << v[i];\n    }\n    cout << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 17,
+   "problem": "CP22",
+   "attempt": 1,
+   "label": "CPP_ARRAY_BOUNDS",
+   "note": "made the vector but never gave it a size, then read straight into v[i]",
+   "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n, k;\n    cin >> n;\n    vector<int> v;\n    for (int i = 0; i < n; i++) cin >> v[i];\n    cin >> k;\n\n    long long sum = 0;\n    for (int i = n - k; i < n; i++) sum += v[i];\n    cout << sum << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n, k;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) cin >> v[i];\n    cin >> k;\n\n    long long sum = 0;\n    for (int i = n - k; i < n; i++) sum += v[i];\n    cout << sum << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 18,
+   "problem": "CP24",
+   "attempt": 1,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int &x : v) cin >> x;\n    int i;\n    cin >> i;\n    if (i >= 0 && i < (int)v.size())\n        cout << v[i] << endl;\n    else\n        cout << \"OUT_OF_RANGE\" << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 19,
+   "problem": "CP36",
+   "attempt": 1,
+   "label": "CPP_UNINITIALIZED_VAR",
+   "note": "steps started at whatever was in memory, I didn't start it at 0",
+   "code": "#include <iostream>\nusing namespace std;\n\nint halvings(int n) {\n    int steps;\n    while (n > 0) {\n        n = n / 2;\n        steps++;\n    }\n    return steps;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    cout << halvings(n) << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint halvings(int n) {\n    int steps = 0;\n    while (n > 0) {\n        n = n / 2;\n        steps++;\n    }\n    return steps;\n}\n\nint main() {\n    int n;\n    cin >> n;\n    cout << halvings(n) << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 20,
+   "problem": "CP38",
+   "attempt": 1,
+   "label": "CPP_STALE_EXIT",
+   "note": "only read x once before the loop, so it keeps adding the same number forever",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x;\n    int count = 0, sum = 0;\n    cin >> x;\n    while (x != -1) {\n        count++;\n        sum += x;\n    }\n    cout << count << \" \" << sum << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x;\n    int count = 0, sum = 0;\n    cin >> x;\n    while (x != -1) {\n        count++;\n        sum += x;\n        cin >> x;\n    }\n    cout << count << \" \" << sum << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 21,
+   "problem": "CP39",
+   "attempt": 1,
+   "label": "M02_INDEX_VALUE",
+   "note": "printed the negative number itself, not its position",
+   "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) cin >> v[i];\n\n    for (int i = 0; i < n; i++) {\n        if (v[i] < 0) {\n            cout << v[i] << endl;\n            return 0;\n        }\n    }\n    cout << \"NONE\" << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) cin >> v[i];\n\n    for (int i = 0; i < n; i++) {\n        if (v[i] < 0) {\n            cout << i << endl;\n            return 0;\n        }\n    }\n    cout << \"NONE\" << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 22,
+   "problem": "CP40",
+   "attempt": 1,
+   "label": "M02_INDEX_VALUE",
+   "note": "stored the value that reaches t in ans, the answer wants its index",
+   "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<long long> v(n);\n    for (int i = 0; i < n; i++) cin >> v[i];\n    long long t;\n    cin >> t;\n\n    long long sum = 0;\n    long long ans = n;\n    for (int i = 0; i < n; i++) {\n        if (v[i] >= t) {\n            ans = v[i];\n            break;\n        }\n        sum += v[i];\n    }\n    cout << ans << \" \" << sum << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<long long> v(n);\n    for (int i = 0; i < n; i++) cin >> v[i];\n    long long t;\n    cin >> t;\n\n    long long sum = 0;\n    long long ans = n;\n    for (int i = 0; i < n; i++) {\n        if (v[i] >= t) {\n            ans = i;\n            break;\n        }\n        sum += v[i];\n    }\n    cout << ans << \" \" << sum << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 23,
+   "problem": "CP40",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<long long> v(n);\n    for (int i = 0; i < n; i++) cin >> v[i];\n    long long t;\n    cin >> t;\n\n    long long sum = 0;\n    long long ans = n;\n    for (int i = 0; i < n; i++) {\n        if (v[i] >= t) {\n            ans = i;\n            break;\n        }\n        sum += v[i];\n    }\n    cout << ans << \" \" << sum << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 24,
+   "problem": "CP37",
+   "attempt": 1,
+   "label": "CPP_WRONG_LOOP_DIR",
+   "note": "reused my first-position search going forward, so it stops at the first match not the last",
+   "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) cin >> v[i];\n    int t;\n    cin >> t;\n\n    for (int i = 0; i < n; i++) {\n        if (v[i] == t) {\n            cout << i << endl;\n            return 0;\n        }\n    }\n    cout << \"NOT FOUND\" << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) cin >> v[i];\n    int t;\n    cin >> t;\n\n    for (int i = n - 1; i >= 0; i--) {\n        if (v[i] == t) {\n            cout << i << endl;\n            return 0;\n        }\n    }\n    cout << \"NOT FOUND\" << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 25,
+   "problem": "CP37",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> v(n);\n    for (int i = 0; i < n; i++) cin >> v[i];\n    int t;\n    cin >> t;\n\n    for (int i = n - 1; i >= 0; i--) {\n        if (v[i] == t) {\n            cout << i << endl;\n            return 0;\n        }\n    }\n    cout << \"NOT FOUND\" << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  }
+ ]
+}

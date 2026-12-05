@@ -65,7 +65,7 @@ python scripts/classroom_sim/score.py <run dir> before after rules --out reports
 - **The targets of 2026-12-05.** In November, WRONG_LOOP_DIR was right on 1 of 6, and 9 of 35
   OTHER failures were named, mostly as M02/M03. Both should improve.
 
-## Step 2: a fresh cohort of student agents (planned, after step 1)
+## Step 2: a fresh cohort of student agents
 
 The 174 attempts were looked at while the system was developed, so a new cohort gives an
 unbiased view.
@@ -95,6 +95,81 @@ unbiased view.
 6. **Run once** through `before` and `after`, scored with `score.py`, and reported here. Nothing
    is tuned on the result. A change it suggests is checked on bank v2 and the real-row guard
    (EVAL_PROTOCOL section 5), not on this cohort.
+
+### How the cohort was built (2026-12-05)
+
+Files are in `scripts/classroom_sim/cohort2/`.
+
+**Authors.** Each author agent worked in a folder outside the repository. The folder held only:
+- the student view of the 40 problems;
+- the labels table (`LABELS.md`, the label and meaning columns of `docs/TAXONOMY.md`, without
+  the model columns);
+- `ANNOTATION_GUIDELINE.md`;
+- a checker that runs **visible** tests only.
+
+Each was told to read nothing else.
+
+| Student | Persona | Repeated misconception (×3, then shown learned) |
+|---|---|---|
+| aisha | complete beginner | OFF_BY_ONE |
+| bruno | strong but careless | STALE_EXIT |
+| chen | learned Python first | INT_OVERFLOW |
+| dara | finds recursion confusing | MISSING_BASE_CASE |
+| emil | reuses earlier solutions too closely | M02_INDEX_VALUE |
+| farah | careful, but gets conditions and bounds subtly wrong | RANGE_CHECK |
+
+Each student wrote 25 attempts: 13 named, 5 OTHER and 7 CORRECT. Each student's named quota covers
+seven classes, so the cohort has 6-8 attempts for every class.
+
+**Gate.** The first gate rejected 6 of 150 attempts as "bug passes every test":
+- five ARRAY_BOUNDS attempts used a fixed array too small for n = 100000, but the bank's hidden
+  tests never use n that large;
+- one OTHER attempt failed only on negative odd input, which the tests do not include.
+
+The authors replaced only those six attempts with bugs that fail a visible test. The second gate
+passed all 150.
+
+**Blind label check** (`blind_check.py`). A fresh agent labelled the 108 failing attempts. It saw
+only the code, the fix and the problem, shuffled, with no label, note, student or order. It agreed
+with the authors on **108/108**, and every class was 1.00.
+- No comment hints at the mistake. Three comments contain the word "range", all harmless.
+- So the agreement means the programs are clean single-mistake programs. They are easier to label
+  than real student code. It does not mean the labels are beyond question.
+- No attempt was dropped.
+
+**The cohort:** 150 attempts.
+- **Named:** 78. The classes: RANGE_CHECK 8; INT_OVERFLOW, OFF_BY_ONE, MISSING_BASE_CASE and M02 7
+  each; the other seven classes 6 each.
+- **OTHER_ERROR:** 30.
+- **CORRECT:** 42.
+- **Similarity to training:** median 0.39 (max Jaccard to a training program); 12 attempts are
+  at 0.8 or above.
+
+**Freeze.** sha256, computed before the run started (`cohort2/FROZEN.sha256`):
+
+```
+0f31f61ca6f291621bb68c30c7934d69cbe00e4a54e1d4865ccf33113e39bb36  verified.json
+e8b2308478c9f1e23a27efbdb5d2599003c12041562f7ec95a589b949c2ee72b  student_aisha.json
+edf46cbaaadaba0ab186c6f67b88a1cb73e236bde06de8ddf12ec3909bb65ef5  student_bruno.json
+4c9ff248934bb7f20ceb6cb89d7f075ce83853a520fcdbb17dc5310abef1acb9  student_chen.json
+3db26fd147591d65e66e2a0464f6319a7d7f71d4c7615149df0dafc7fab52dab  student_dara.json
+1e13fb4e567902ee311c9a97c092731065d3b03c28ba2b6f3b668bcd3eb6522e  student_emil.json
+c0068fd6ee1f526327dd391d0cc3d99f9c5042200bfea5cac75c044238c8990d  student_farah.json
+```
+
+Provenance:
+- `cohort2/authoring/` holds the authors' and the blind labeller's briefs, the labels table and the
+  visible-test checker;
+- `cohort2/generators/` holds the scripts the authors wrote their files with. They may predate the
+  six gate replacements: the `student_*.json` files are the record;
+- `cohort2/blind_items.json`, `blind_labels.json` and `blind_key.json` hold the blind check.
+
+Run once:
+
+```
+sh scripts/classroom_sim/replay.sh ../tl-before . ../classroom_runs_cohort2 \
+   --attempts=$PWD/scripts/classroom_sim/cohort2/verified.json
+```
 
 ## Results (step 1, 2026-12-05)
 
@@ -163,3 +238,8 @@ filled up. The cause was a sandbox bug.
 
 On Windows, keep the laptop on power. Standby pauses WSL, and on battery Windows can enter standby
 even when sleep is blocked.
+
+## Results (step 2)
+
+Pending. The single run of the frozen cohort started on 2026-12-05 at about 23:45 and is written
+here when it finishes.

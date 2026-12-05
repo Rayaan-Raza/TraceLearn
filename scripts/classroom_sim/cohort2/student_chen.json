@@ -1,0 +1,230 @@
+{
+ "student": "chen",
+ "attempts": [
+  {
+   "seq": 1,
+   "problem": "CP01",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "printed it like print(\"The sum is\", total), the checker only wants the number",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int total_sum = 0;\n    // like for i in range(n)\n    for (int i = 0; i < n; i++) {\n        total_sum += i;\n    }\n    cout << \"The sum is \" << total_sum << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int total_sum = 0;\n    // like for i in range(n)\n    for (int i = 0; i < n; i++) {\n        total_sum += i;\n    }\n    cout << total_sum << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 2,
+   "problem": "CP01",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int total_sum = 0;\n    // like for i in range(n)\n    for (int i = 0; i < n; i++) {\n        total_sum += i;\n    }\n    cout << total_sum << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 3,
+   "problem": "CP02",
+   "attempt": 1,
+   "label": "CPP_UNINITIALIZED_VAR",
+   "note": "declared largest_value without giving it a start value, all-negative list prints 0",
+   "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int how_many;\n    cin >> how_many;\n    if (how_many == 0) {\n        cout << \"NONE\" << endl;\n        return 0;\n    }\n    vector<int> numbers(how_many);\n    for (int i = 0; i < how_many; i++) {\n        cin >> numbers[i];\n    }\n    int largest_value;\n    for (int number : numbers) {\n        if (number > largest_value) {\n            largest_value = number;\n        }\n    }\n    cout << largest_value << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int how_many;\n    cin >> how_many;\n    if (how_many == 0) {\n        cout << \"NONE\" << endl;\n        return 0;\n    }\n    vector<int> numbers(how_many);\n    for (int i = 0; i < how_many; i++) {\n        cin >> numbers[i];\n    }\n    int largest_value = numbers[0];\n    for (int number : numbers) {\n        if (number > largest_value) {\n            largest_value = number;\n        }\n    }\n    cout << largest_value << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 4,
+   "problem": "CP03",
+   "attempt": 1,
+   "label": "M03_MISSING_RETURN",
+   "note": "twice printed the doubled number instead of handing it back, so main never added 1",
+   "code": "#include <iostream>\nusing namespace std;\n\nvoid twice(int x) {\n    cout << x * 2 << endl;\n}\n\nint main() {\n    int x;\n    cin >> x;\n    twice(x);\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint twice(int x) {\n    return x * 2;\n}\n\nint main() {\n    int x;\n    cin >> x;\n    cout << twice(x) + 1 << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 5,
+   "problem": "CP03",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nint twice(int x) {\n    return x * 2;\n}\n\nint main() {\n    int x;\n    cin >> x;\n    cout << twice(x) + 1 << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 6,
+   "problem": "CP05",
+   "attempt": 1,
+   "label": "CPP_RANGE_CHECK",
+   "note": "wrote 1 <= x <= 10 like in Python, 0 came out IN",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x;\n    cin >> x;\n    if (1 <= x <= 10) {\n        cout << \"IN\" << endl;\n    } else {\n        cout << \"OUT\" << endl;\n    }\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x;\n    cin >> x;\n    if (1 <= x && x <= 10) {\n        cout << \"IN\" << endl;\n    } else {\n        cout << \"OUT\" << endl;\n    }\n    return 0;\n}\n"
+  },
+  {
+   "seq": 7,
+   "problem": "CP05",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int x;\n    cin >> x;\n    if (1 <= x && x <= 10) {\n        cout << \"IN\" << endl;\n    } else {\n        cout << \"OUT\" << endl;\n    }\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 8,
+   "problem": "CP07",
+   "attempt": 1,
+   "label": "CPP_INT_OVERFLOW",
+   "note": "used int for the factorial, fine for 5 but big n like 15 gives a nonsense number",
+   "code": "#include <iostream>\nusing namespace std;\n\nint factorial(int n) {\n    if (n <= 1) {\n        return 1;\n    }\n    return n * factorial(n - 1);\n}\n\nint main() {\n    int n;\n    cin >> n;\n    cout << factorial(n) << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nlong long factorial(int n) {\n    if (n <= 1) {\n        return 1;\n    }\n    return n * factorial(n - 1);\n}\n\nint main() {\n    int n;\n    cin >> n;\n    cout << factorial(n) << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 9,
+   "problem": "CP08",
+   "attempt": 1,
+   "label": "M02_INDEX_VALUE",
+   "note": "printed the number I found instead of where it was, got 30 not 2",
+   "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> numbers(n);\n    for (int i = 0; i < n; i++) cin >> numbers[i];\n    int target;\n    cin >> target;\n\n    for (int i = 0; i < n; i++) {\n        if (numbers[i] == target) {\n            cout << numbers[i] << endl;\n            return 0;\n        }\n    }\n    cout << \"NOT FOUND\" << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> numbers(n);\n    for (int i = 0; i < n; i++) cin >> numbers[i];\n    int target;\n    cin >> target;\n\n    for (int i = 0; i < n; i++) {\n        if (numbers[i] == target) {\n            cout << i << endl;\n            return 0;\n        }\n    }\n    cout << \"NOT FOUND\" << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 10,
+   "problem": "CP09",
+   "attempt": 1,
+   "label": "CPP_INT_OVERFLOW",
+   "note": "sum in an int, passes the small ones but n = 100000 comes out negative",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    int sum_of_squares = 0;\n    for (int i = 0; i < n; i++) {\n        sum_of_squares += i * i;\n    }\n    cout << sum_of_squares << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    long long sum_of_squares = 0;\n    for (long long i = 0; i < n; i++) {\n        sum_of_squares += i * i;\n    }\n    cout << sum_of_squares << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 11,
+   "problem": "CP09",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    long long sum_of_squares = 0;\n    for (long long i = 0; i < n; i++) {\n        sum_of_squares += i * i;\n    }\n    cout << sum_of_squares << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 12,
+   "problem": "CP11",
+   "attempt": 1,
+   "label": "CPP_WRONG_LOOP_DIR",
+   "note": "looped 0 up to n-1 like range(n), it has to count down",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    for (int number = 0; number < n; number++) {\n        cout << number << endl;\n    }\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    for (int number = n - 1; number >= 0; number--) {\n        cout << number << endl;\n    }\n    return 0;\n}\n"
+  },
+  {
+   "seq": 13,
+   "problem": "CP11",
+   "attempt": 2,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    for (int number = n - 1; number >= 0; number--) {\n        cout << number << endl;\n    }\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 14,
+   "problem": "CP13",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "forgot duplicates count once, 4 4 4 1 printed 4",
+   "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> values(n);\n    for (int i = 0; i < n; i++) {\n        cin >> values[i];\n    }\n    sort(values.begin(), values.end());\n    reverse(values.begin(), values.end());\n    if (values.size() < 2) {\n        cout << \"NONE\" << endl;\n    } else {\n        cout << values[1] << endl;\n    }\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> values(n);\n    for (int i = 0; i < n; i++) {\n        cin >> values[i];\n    }\n    sort(values.begin(), values.end());\n    values.erase(unique(values.begin(), values.end()), values.end());\n    reverse(values.begin(), values.end());\n    if (values.size() < 2) {\n        cout << \"NONE\" << endl;\n    } else {\n        cout << values[1] << endl;\n    }\n    return 0;\n}\n"
+  },
+  {
+   "seq": 15,
+   "problem": "CP16",
+   "attempt": 1,
+   "label": "CPP_ARRAY_BOUNDS",
+   "note": "made an empty vector and wrote into numbers[i] like it would grow, it crashes straight away",
+   "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> numbers;\n    for (int i = 0; i < n; i++) {\n        cin >> numbers[i];\n    }\n    sort(numbers.begin(), numbers.end());\n    int middle_index = n / 2;\n    cout << numbers[middle_index] << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> numbers(n);\n    for (int i = 0; i < n; i++) {\n        cin >> numbers[i];\n    }\n    sort(numbers.begin(), numbers.end());\n    int middle_index = n / 2;\n    cout << numbers[middle_index] << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 16,
+   "problem": "CP18",
+   "attempt": 1,
+   "label": "M03_MISSING_RETURN",
+   "note": "function shows the biggest one instead of giving it back, so no +1, printed 9 not 10",
+   "code": "#include <iostream>\nusing namespace std;\n\nvoid largest_of_three(int a, int b, int c) {\n    int biggest = a;\n    if (b > biggest) {\n        biggest = b;\n    }\n    if (c > biggest) {\n        biggest = c;\n    }\n    cout << biggest << endl;\n}\n\nint main() {\n    int a, b, c;\n    cin >> a >> b >> c;\n    largest_of_three(a, b, c);\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nint largest_of_three(int a, int b, int c) {\n    int biggest = a;\n    if (b > biggest) {\n        biggest = b;\n    }\n    if (c > biggest) {\n        biggest = c;\n    }\n    return biggest;\n}\n\nint main() {\n    int a, b, c;\n    cin >> a >> b >> c;\n    cout << largest_of_three(a, b, c) + 1 << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 17,
+   "problem": "CP19",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "printed true/false like Python prints True, the checker wants 1 or 0",
+   "code": "#include <iostream>\nusing namespace std;\n\nbool is_even(int x) {\n    return x % 2 == 0;\n}\n\nint main() {\n    int x;\n    cin >> x;\n    // show the answer\n    cout << boolalpha << is_even(x) << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nbool is_even(int x) {\n    return x % 2 == 0;\n}\n\nint main() {\n    int x;\n    cin >> x;\n    // show the answer\n    cout << is_even(x) << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 18,
+   "problem": "CP20",
+   "attempt": 1,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\nusing namespace std;\n\nint gcd(int a, int b) {\n    // euclid: keep going until the remainder is 0\n    while (b != 0) {\n        int remainder = a % b;\n        a = b;\n        b = remainder;\n    }\n    return a;\n}\n\nint main() {\n    int first_number, second_number;\n    cin >> first_number >> second_number;\n    cout << gcd(first_number, second_number) + 1 << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  },
+  {
+   "seq": 19,
+   "problem": "CP25",
+   "attempt": 1,
+   "label": "CPP_RANGE_CHECK",
+   "note": "wrote 0 <= score <= 100 for the valid check again, 105 got F instead of INVALID",
+   "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    int score;\n    cin >> score;\n    string grade;\n    if (0 <= score <= 100) {\n        if (score >= 90 && score <= 100) grade = \"A\";\n        else if (score >= 80 && score <= 89) grade = \"B\";\n        else if (score >= 70 && score <= 79) grade = \"C\";\n        else if (score >= 60 && score <= 69) grade = \"D\";\n        else grade = \"F\";\n    } else {\n        grade = \"INVALID\";\n    }\n    cout << grade << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    int score;\n    cin >> score;\n    string grade;\n    if (0 <= score && score <= 100) {\n        if (score >= 90 && score <= 100) grade = \"A\";\n        else if (score >= 80 && score <= 89) grade = \"B\";\n        else if (score >= 70 && score <= 79) grade = \"C\";\n        else if (score >= 60 && score <= 69) grade = \"D\";\n        else grade = \"F\";\n    } else {\n        grade = \"INVALID\";\n    }\n    cout << grade << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 20,
+   "problem": "CP30",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "thought cin >> reads the whole line like input(), it stops at the first space",
+   "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string password;\n    cin >> password;\n    if (password.length() >= 8) {\n        cout << \"OK\" << endl;\n    } else {\n        cout << \"TOO SHORT\" << endl;\n    }\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string password;\n    getline(cin, password);\n    if (password.length() >= 8) {\n        cout << \"OK\" << endl;\n    } else {\n        cout << \"TOO SHORT\" << endl;\n    }\n    return 0;\n}\n"
+  },
+  {
+   "seq": 21,
+   "problem": "CP32",
+   "attempt": 1,
+   "label": "OTHER_ERROR",
+   "note": "only checked the small vowels, E came out CONSONANT",
+   "code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string line;\n    getline(cin, line);\n    char first_char = line[0];\n    if (first_char == 'a' || first_char == 'e' || first_char == 'i' || first_char == 'o' || first_char == 'u') {\n        cout << \"VOWEL\" << endl;\n    } else {\n        cout << \"CONSONANT\" << endl;\n    }\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <string>\nusing namespace std;\n\nint main() {\n    string line;\n    getline(cin, line);\n    char first_char = line[0];\n    if (first_char == 'a' || first_char == 'e' || first_char == 'i' || first_char == 'o' || first_char == 'u' ||\n        first_char == 'A' || first_char == 'E' || first_char == 'I' || first_char == 'O' || first_char == 'U') {\n        cout << \"VOWEL\" << endl;\n    } else {\n        cout << \"CONSONANT\" << endl;\n    }\n    return 0;\n}\n"
+  },
+  {
+   "seq": 22,
+   "problem": "CP34",
+   "attempt": 1,
+   "label": "CPP_INT_OVERFLOW",
+   "note": "power returns int, 2^10 is fine but 10^18 doesn't fit",
+   "code": "#include <iostream>\nusing namespace std;\n\nint power(int base, int exponent) {\n    if (exponent == 0) {\n        return 1;\n    }\n    return base * power(base, exponent - 1);\n}\n\nint main() {\n    int base, exponent;\n    cin >> base >> exponent;\n    cout << power(base, exponent) << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\nusing namespace std;\n\nlong long power(int base, int exponent) {\n    if (exponent == 0) {\n        return 1;\n    }\n    return base * power(base, exponent - 1);\n}\n\nint main() {\n    int base, exponent;\n    cin >> base >> exponent;\n    cout << power(base, exponent) << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 23,
+   "problem": "CP37",
+   "attempt": 1,
+   "label": "CPP_WRONG_LOOP_DIR",
+   "note": "scanned from the front and stopped at the first match, got 1 instead of 3",
+   "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> values(n);\n    for (int i = 0; i < n; i++) {\n        cin >> values[i];\n    }\n    int target;\n    cin >> target;\n\n    int last_position = -1;\n    for (int i = 0; i < n; i++) {\n        if (values[i] == target) {\n            last_position = i;\n            break;\n        }\n    }\n    if (last_position == -1) {\n        cout << \"NOT FOUND\" << endl;\n    } else {\n        cout << last_position << endl;\n    }\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> values(n);\n    for (int i = 0; i < n; i++) {\n        cin >> values[i];\n    }\n    int target;\n    cin >> target;\n\n    int last_position = -1;\n    for (int i = n - 1; i >= 0; i--) {\n        if (values[i] == target) {\n            last_position = i;\n            break;\n        }\n    }\n    if (last_position == -1) {\n        cout << \"NOT FOUND\" << endl;\n    } else {\n        cout << last_position << endl;\n    }\n    return 0;\n}\n"
+  },
+  {
+   "seq": 24,
+   "problem": "CP39",
+   "attempt": 1,
+   "label": "M02_INDEX_VALUE",
+   "note": "printed the negative number itself, it wanted the position",
+   "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> values(n);\n    for (int i = 0; i < n; i++) {\n        cin >> values[i];\n    }\n    for (int i = 0; i < n; i++) {\n        if (values[i] < 0) {\n            cout << values[i] << endl;\n            return 0;\n        }\n    }\n    cout << \"NONE\" << endl;\n    return 0;\n}\n",
+   "fixed_code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<int> values(n);\n    for (int i = 0; i < n; i++) {\n        cin >> values[i];\n    }\n    for (int i = 0; i < n; i++) {\n        if (values[i] < 0) {\n            cout << i << endl;\n            return 0;\n        }\n    }\n    cout << \"NONE\" << endl;\n    return 0;\n}\n"
+  },
+  {
+   "seq": 25,
+   "problem": "CP40",
+   "attempt": 1,
+   "label": "CORRECT",
+   "note": "passes",
+   "code": "#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    int n;\n    cin >> n;\n    vector<long long> sorted_values(n);\n    for (int i = 0; i < n; i++) {\n        cin >> sorted_values[i];\n    }\n    long long target;\n    cin >> target;\n\n    // values can be big so the sum is long long\n    long long sum_before = 0;\n    int index = 0;\n    while (index < n && sorted_values[index] < target) {\n        sum_before += sorted_values[index];\n        index++;\n    }\n    cout << index << \" \" << sum_before << endl;\n    return 0;\n}\n",
+   "fixed_code": null
+  }
+ ]
+}
