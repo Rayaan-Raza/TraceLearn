@@ -129,12 +129,19 @@ export function ProblemPage() {
         ) : null}
         <div className="btn-row">
           <button type="button" className="btn btn-primary" onClick={() => void submit()} disabled={running || !code.trim()}>
-            {running ? 'Running your code…' : 'Run / Submit'}
+            {running ? 'Running your code…' : 'Submit attempt'}
           </button>
           <button
             type="button"
             className="btn btn-ghost"
-            onClick={() => updateCode(problem.starter_code)}
+            onClick={() => {
+              if (
+                code !== problem.starter_code &&
+                !window.confirm('Replace your code with the starter code? Your current code will be lost.')
+              )
+                return
+              updateCode(problem.starter_code)
+            }}
             disabled={running}
           >
             Reset to starter code
@@ -143,6 +150,9 @@ export function ProblemPage() {
             Back to Practice
           </Link>
         </div>
+        <p className="muted" style={{ margin: '0.6rem 0 0', fontSize: '0.85rem' }}>
+          Each submission is saved as an attempt. It runs against the visible and the hidden tests.
+        </p>
       </section>
     </div>
   )

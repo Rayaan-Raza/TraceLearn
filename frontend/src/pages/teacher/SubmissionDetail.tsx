@@ -77,6 +77,8 @@ export function SubmissionDetail() {
   const [corrected, setCorrected] = useState(KNOWN_MISCONCEPTIONS[0])
   const [comment, setComment] = useState('')
   const [msg, setMsg] = useState('')
+  const [reviewError, setReviewError] = useState('')
+  const [saving, setSaving] = useState(false)
 
   if (loading) return <Loading />
   if (error?.toLowerCase().includes('not found') || !Number.isInteger(id))
@@ -93,15 +95,19 @@ export function SubmissionDetail() {
   const fail = tests.find((t) => !t.passed)
 
   async function review() {
-    if (!history) return
+    if (!history || saving) return
     setMsg('')
+    setReviewError('')
+    setSaving(true)
     try {
       const r = await api.review(history.id, { action, corrected_misconception: action === 'CORRECT' ? corrected : null, comment: comment.trim() || undefined })
       setData((prev) => (prev ? { ...prev, reviews: [...prev.reviews, r] } : prev))
       setComment('')
       setMsg('Review saved. The original diagnosis is kept unchanged alongside it.')
     } catch (e) {
-      setMsg(e instanceof Error ? e.message : 'Could not save review')
+      setReviewError(e instanceof Error ? e.message : 'Could not save review')
+    } finally {
+      setSaving(false)
     }
   }
 
@@ -240,15 +246,22 @@ export function SubmissionDetail() {
               <input value={comment} onChange={(e) => setComment(e.target.value)} maxLength={2000} />
             </label>
             <div className="btn-row">
-              <button type="button" className="btn btn-primary" onClick={() => void review()}>
-                Save review
+              <button type="button" className="btn btn-primary" onClick={() => void review()} disabled={saving}>
+                {saving ? 'Saving…' : 'Save review'}
               </button>
             </div>
           </>
         ) : (
           <p className="muted">This submission has no diagnosis to review.</p>
         )}
-        {msg ? <p className="toast-msg">{msg}</p> : null}
+        {reviewError ? (
+          <p className="form-error" role="alert">
+            {reviewError}
+          </p>
+        ) : null}
+        <p className="toast-msg" role="status" aria-live="polite">
+          {msg}
+        </p>
       </section>
     </div>
   )

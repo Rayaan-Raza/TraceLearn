@@ -235,7 +235,9 @@ function AssignForm({ room }: { room: Classroom }) {
             Cancel
           </Link>
         </div>
-        {toast ? <p className="toast-msg">{toast}</p> : null}
+        <p className="toast-msg" role="status" aria-live="polite">
+          {toast}
+        </p>
       </section>
     </div>
   )

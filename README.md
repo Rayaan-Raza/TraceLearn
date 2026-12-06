@@ -778,7 +778,7 @@ Push **Ctrl+C** in each terminal.
 1. As the teacher, go to **Classroom** → **Assign Problem**.
 2. Select a problem, or write a new C++ problem. Then click **Assign to class**.
 3. As the student, go to **Practice**. Click the problem.
-4. Write the code in the editor. Then click **Run / Submit**.
+4. Write the code in the editor. Then click **Submit attempt**.
 5. Read the result. Click **Show a hint** if you need help.
 6. As the teacher, open **Students** → the student → the submission.
 7. Compare the 2 diagnoses. Save a review.

@@ -1,6 +1,8 @@
-import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { useEffect } from 'react'
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth, useMe } from '../context/AuthContext'
 import { useClasses } from '../context/ClassContext'
+import { pageTitle } from '../lib/pageTitle'
 
 const studentLinks = [
   { to: '/student', end: true, label: 'Dashboard' },
@@ -24,7 +26,12 @@ export function Layout() {
   const { logout } = useAuth()
   const { classrooms, current, setCurrentId } = useClasses()
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   const role = me.role
+
+  useEffect(() => {
+    document.title = pageTitle(pathname)
+  }, [pathname])
   const links = role === 'student' ? studentLinks : teacherLinks
 
   async function signOut() {

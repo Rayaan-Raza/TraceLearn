@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { useAuth } from '../context/AuthContext'
 
 type Mode = 'login' | 'register'
@@ -13,6 +13,10 @@ export function AuthPage() {
   const [teacherCode, setTeacherCode] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+
+  useEffect(() => {
+    document.title = mode === 'login' ? 'Sign in – TraceLearn' : 'Create account – TraceLearn'
+  }, [mode])
 
   async function submit(e: FormEvent) {
     e.preventDefault()
@@ -50,10 +54,10 @@ export function AuthPage() {
         </div>
 
         <div className="mode-switch" style={{ marginBottom: '1.25rem' }}>
-          <button type="button" className={mode === 'login' ? 'active' : ''} onClick={() => setMode('login')}>
+          <button type="button" className={mode === 'login' ? 'active' : ''} aria-pressed={mode === 'login'} onClick={() => setMode('login')}>
             Sign in
           </button>
-          <button type="button" className={mode === 'register' ? 'active' : ''} onClick={() => setMode('register')}>
+          <button type="button" className={mode === 'register' ? 'active' : ''} aria-pressed={mode === 'register'} onClick={() => setMode('register')}>
             Create account
           </button>
         </div>
@@ -78,8 +82,14 @@ export function AuthPage() {
               minLength={mode === 'register' ? 8 : undefined}
               maxLength={72}
               autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+              aria-describedby={mode === 'register' ? 'password-rule' : undefined}
               required
             />
+            {mode === 'register' ? (
+              <small id="password-rule" style={{ color: 'var(--ink-muted)', fontSize: '0.8rem' }}>
+                At least 8 characters.
+              </small>
+            ) : null}
           </label>
           {mode === 'register' && (
             <>
