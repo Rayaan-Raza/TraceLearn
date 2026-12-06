@@ -1,0 +1,278 @@
+<mxfile host="app.diagrams.net" agent="TraceLearn diagram generator">
+  <diagram id="class" name="class">
+    <mxGraphModel grid="0" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="2520" pageHeight="1300" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="cla2" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=32;horizontal=1;collapsible=0;html=1;fillColor=#F4F5F9;swimlaneFillColor=#FFFFFF;fontSize=12;whiteSpace=wrap;" value="SubmissionService" vertex="1">
+          <mxGeometry height="208" width="584" x="766" y="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla3" parent="cla2" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;spacingTop=0;" value="&lt;div style=&quot;line-height:20px&quot;&gt;- hint_policy: HintPolicy&lt;br&gt;- current_engine: CurrentOnlyDiagnosisEngine&lt;br&gt;- history_engine: HistoryAwareDiagnosisEngine&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="584" y="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla4" parent="cla2" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;spacingTop=0;strokeColor=#000000;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ create_submission(db, student_id, problem_id, source_code, attempt_number=0): Submission&lt;br&gt;+ execute(db, submission_id): dict&lt;br&gt;+ analyze(db, submission_id, defer_model=False): dict&lt;br&gt;+ diagnose(db, submission_id): dict&lt;br&gt;+ run_and_analyze(db, submission_id): dict&lt;/div&gt;" vertex="1">
+          <mxGeometry height="108" width="584" y="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla5" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=32;horizontal=1;collapsible=0;html=1;fillColor=#F4F5F9;swimlaneFillColor=#FFFFFF;fontSize=12;whiteSpace=wrap;" value="HintPolicy" vertex="1">
+          <mxGeometry height="88" width="560" x="1864" y="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla6" parent="cla5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;spacingTop=0;" value="&lt;div style=&quot;line-height:20px&quot;&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="8" width="560" y="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla7" parent="cla5" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;spacingTop=0;strokeColor=#000000;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ select_hint(db, submission, diagnosis, model_prediction: ModelPrediction [0..1]): HintEvent [0..1]&lt;br&gt;«function» hint_levels(db, submission, diagnosis)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="48" width="560" y="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla8" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=44;horizontal=1;collapsible=0;html=1;fillColor=#F4F5F9;swimlaneFillColor=#FFFFFF;fontSize=12;whiteSpace=wrap;" value="&lt;span style=&quot;font-weight:normal;font-size:9px&quot;&gt;«utility»&lt;/span&gt;&lt;br&gt;test_runner" vertex="1">
+          <mxGeometry height="80" width="423" x="31" y="470" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla9" parent="cla8" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;spacingTop=0;" value="&lt;div style=&quot;line-height:20px&quot;&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="8" width="423" y="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla10" parent="cla8" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;spacingTop=0;strokeColor=#000000;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ run_submission_tests(db, submission)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="28" width="423" y="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla11" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=32;horizontal=1;collapsible=0;html=1;fillColor=#F4F5F9;swimlaneFillColor=#FFFFFF;fontSize=12;whiteSpace=wrap;" value="AnalysisPipeline" vertex="1">
+          <mxGeometry height="208" width="524" x="796" y="467" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla12" parent="cla11" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;spacingTop=0;" value="&lt;div style=&quot;line-height:20px&quot;&gt;- history: HistoryProvider&lt;br&gt;- static: StaticAnalyzer&lt;br&gt;- cpp_static: CppStaticAnalyzer&lt;br&gt;- test: TestAnalyzer&lt;br&gt;- runtime: RuntimeAnalyzer&lt;br&gt;- diff: DiffAnalyzer&lt;/div&gt;" vertex="1">
+          <mxGeometry height="128" width="524" y="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla13" parent="cla11" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;spacingTop=0;strokeColor=#000000;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ analyze_submission(db, submission, include_history=True, defer_model=False): list[EvidenceItem]&lt;br&gt;+ model_applies(submission): bool {static}&lt;/div&gt;" vertex="1">
+          <mxGeometry height="48" width="524" y="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla14" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=32;horizontal=1;collapsible=0;html=1;fillColor=#F4F5F9;swimlaneFillColor=#FFFFFF;fontSize=12;whiteSpace=wrap;" value="CurrentOnlyDiagnosisEngine" vertex="1">
+          <mxGeometry height="68" width="403" x="1451" y="427" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla15" parent="cla14" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;spacingTop=0;" value="&lt;div style=&quot;line-height:20px&quot;&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="8" width="403" y="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla16" parent="cla14" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;spacingTop=0;strokeColor=#000000;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ diagnose(db, submission): Diagnosis&lt;/div&gt;" vertex="1">
+          <mxGeometry height="28" width="403" y="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla17" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=32;horizontal=1;collapsible=0;html=1;fillColor=#F4F5F9;swimlaneFillColor=#FFFFFF;fontSize=12;whiteSpace=wrap;" value="HistoryAwareDiagnosisEngine" vertex="1">
+          <mxGeometry height="88" width="494" x="1930" y="417" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla18" parent="cla17" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;spacingTop=0;" value="&lt;div style=&quot;line-height:20px&quot;&gt;- state_updater: LearnerStateUpdater&lt;/div&gt;" vertex="1">
+          <mxGeometry height="28" width="494" y="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla19" parent="cla17" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;spacingTop=0;strokeColor=#000000;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ diagnose(db, submission): Diagnosis&lt;/div&gt;" vertex="1">
+          <mxGeometry height="28" width="494" y="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla20" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=44;horizontal=1;collapsible=0;html=1;fillColor=#F4F5F9;swimlaneFillColor=#FFFFFF;fontSize=12;whiteSpace=wrap;" value="&lt;span style=&quot;font-weight:normal;font-size:9px&quot;&gt;«utility»&lt;/span&gt;&lt;br&gt;confidence" vertex="1">
+          <mxGeometry height="120" width="403" x="1481" y="654" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla21" parent="cla20" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;spacingTop=0;" value="&lt;div style=&quot;line-height:20px&quot;&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="8" width="403" y="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla22" parent="cla20" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;spacingTop=0;strokeColor=#000000;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ load_weights(): dict&lt;br&gt;+ apply_evidence_weights(records): list&lt;br&gt;+ fuse_diagnosis(records): dict&lt;/div&gt;" vertex="1">
+          <mxGeometry height="68" width="403" y="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla23" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=32;horizontal=1;collapsible=0;html=1;fillColor=#F4F5F9;swimlaneFillColor=#FFFFFF;fontSize=12;whiteSpace=wrap;" value="LearnerStateUpdater" vertex="1">
+          <mxGeometry height="108" width="494" x="1930" y="730" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla24" parent="cla23" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;spacingTop=0;" value="&lt;div style=&quot;line-height:20px&quot;&gt;- history: HistoryProvider&lt;/div&gt;" vertex="1">
+          <mxGeometry height="28" width="494" y="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla25" parent="cla23" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;spacingTop=0;strokeColor=#000000;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ update_from_diagnosis(db, submission, diagnosis): LearnerState [0..1]&lt;br&gt;- _compute_state(existing, d, cross, successes, support): MisconceptionState&lt;/div&gt;" vertex="1">
+          <mxGeometry height="48" width="494" y="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla26" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=32;horizontal=1;collapsible=0;html=1;fillColor=#F4F5F9;swimlaneFillColor=#FFFFFF;fontSize=12;whiteSpace=wrap;" value="HistoryProvider" vertex="1">
+          <mxGeometry height="128" width="494" x="1930" y="1062" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla27" parent="cla26" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;spacingTop=0;" value="&lt;div style=&quot;line-height:20px&quot;&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="8" width="494" y="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla28" parent="cla26" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;spacingTop=0;strokeColor=#000000;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ get_prior_submissions(db, current): list&lt;br&gt;+ get_prior_same_problem_submission(db, current)&lt;br&gt;+ count_cross_problem_support(db, current, misconception_id): int&lt;br&gt;+ count_recent_related_successes(db, current, limit=3): int&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="494" y="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla29" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=32;horizontal=1;collapsible=0;html=1;fillColor=#F4F5F9;swimlaneFillColor=#FFFFFF;fontSize=12;whiteSpace=wrap;" value="StaticAnalyzer" vertex="1">
+          <mxGeometry height="68" width="200" x="419" y="870" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla30" parent="cla29" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;spacingTop=0;" value="&lt;div style=&quot;line-height:20px&quot;&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="8" width="200" y="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla31" parent="cla29" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;spacingTop=0;strokeColor=#000000;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ analyze(source, fn)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="28" width="200" y="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla32" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=32;horizontal=1;collapsible=0;html=1;fillColor=#F4F5F9;swimlaneFillColor=#FFFFFF;fontSize=12;whiteSpace=wrap;" value="CppStaticAnalyzer" vertex="1">
+          <mxGeometry height="68" width="200" x="625.6" y="870" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla33" parent="cla32" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;spacingTop=0;" value="&lt;div style=&quot;line-height:20px&quot;&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="8" width="200" y="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla34" parent="cla32" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;spacingTop=0;strokeColor=#000000;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ analyze(source, fn)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="28" width="200" y="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla35" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=32;horizontal=1;collapsible=0;html=1;fillColor=#F4F5F9;swimlaneFillColor=#FFFFFF;fontSize=12;whiteSpace=wrap;" value="TestAnalyzer" vertex="1">
+          <mxGeometry height="68" width="200" x="832.2" y="870" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla36" parent="cla35" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;spacingTop=0;" value="&lt;div style=&quot;line-height:20px&quot;&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="8" width="200" y="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla37" parent="cla35" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;spacingTop=0;strokeColor=#000000;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ analyze(db, submission_id)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="28" width="200" y="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla38" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=32;horizontal=1;collapsible=0;html=1;fillColor=#F4F5F9;swimlaneFillColor=#FFFFFF;fontSize=12;whiteSpace=wrap;" value="RuntimeAnalyzer" vertex="1">
+          <mxGeometry height="68" width="200" x="1038.8" y="870" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla39" parent="cla38" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;spacingTop=0;" value="&lt;div style=&quot;line-height:20px&quot;&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="8" width="200" y="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla40" parent="cla38" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;spacingTop=0;strokeColor=#000000;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ analyze(submission)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="28" width="200" y="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla41" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=32;horizontal=1;collapsible=0;html=1;fillColor=#F4F5F9;swimlaneFillColor=#FFFFFF;fontSize=12;whiteSpace=wrap;" value="DiffAnalyzer" vertex="1">
+          <mxGeometry height="68" width="200" x="1245.4" y="870" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla42" parent="cla41" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;spacingTop=0;" value="&lt;div style=&quot;line-height:20px&quot;&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="8" width="200" y="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla43" parent="cla41" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;spacingTop=0;strokeColor=#000000;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ analyze(db, submission)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="28" width="200" y="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla44" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=32;horizontal=1;collapsible=0;html=1;fillColor=#F4F5F9;swimlaneFillColor=#FFFFFF;fontSize=12;whiteSpace=wrap;" value="HistoryAnalyzer" vertex="1">
+          <mxGeometry height="68" width="200" x="1452" y="870" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla45" parent="cla44" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;spacingTop=0;" value="&lt;div style=&quot;line-height:20px&quot;&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="8" width="200" y="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla46" parent="cla44" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;spacingTop=0;strokeColor=#000000;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ analyze(db, submission)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="28" width="200" y="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla47" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=44;horizontal=1;collapsible=0;html=1;fillColor=#F4F5F9;swimlaneFillColor=#FFFFFF;fontSize=12;whiteSpace=wrap;" value="&lt;span style=&quot;font-weight:normal;font-size:9px&quot;&gt;«utility»&lt;/span&gt;&lt;br&gt;cpp_runner + sandbox" vertex="1">
+          <mxGeometry height="140" width="423" x="31" y="1077" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla48" parent="cla47" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;spacingTop=0;" value="&lt;div style=&quot;line-height:20px&quot;&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="8" width="423" y="44" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla49" parent="cla47" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;spacingTop=0;strokeColor=#000000;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ compile_cpp(source_code)&lt;br&gt;+ CppCompileSession.run(stdin, timeout, memory_mb)&lt;br&gt;+ run_in_sandbox(argv, limits)&lt;br&gt;+ check_cpp_source(src): str [0..1]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="423" y="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla50" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontStyle=2;fontSize=10;" value="composition: one of each per pipeline" vertex="1">
+          <mxGeometry height="18" width="250" x="640" y="776" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla51" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontStyle=2;fontSize=10;" value="each analyze() returns list[EvidenceRecord]" vertex="1">
+          <mxGeometry height="18" width="280" x="880" y="972" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla52" edge="1" parent="1" source="cla2" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cla5" value="hint_policy">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla53" parent="cla52" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=10;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry">
+            <mxPoint x="-10" y="12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cla54" edge="1" parent="1" source="cla2" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;exitX=0.875;exitY=1;exitDx=0;exitDy=0;entryX=0.3151;entryY=0;entryDx=0;entryDy=0;" target="cla14" value="current_engine">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla55" parent="cla54" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=10;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry">
+            <mxPoint x="-10" y="12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cla56" edge="1" parent="1" source="cla2" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.86;exitDx=0;exitDy=0;entryX=0.1377;entryY=0;entryDx=0;entryDy=0;" target="cla17" value="history_engine">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla57" parent="cla56" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=10;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry">
+            <mxPoint x="-10" y="12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cla58" edge="1" parent="1" source="cla2" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;dashed=1;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.56;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cla8" value="«use»">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="242" y="211"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cla59" edge="1" parent="1" source="cla2" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cla11" value="«create»">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla60" edge="1" parent="1" source="cla8" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cla47" value="«use»">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla61" edge="1" parent="1" source="cla29" style="endArrow=diamondThin;endFill=1;endSize=22;html=1;rounded=0;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="cla11" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="519" y="811"/>
+              <mxPoint x="1058" y="811"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cla62" edge="1" parent="1" source="cla32" style="endArrow=diamondThin;endFill=1;endSize=22;html=1;rounded=0;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="cla11" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="725.6" y="811"/>
+              <mxPoint x="1058" y="811"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cla63" edge="1" parent="1" source="cla35" style="endArrow=diamondThin;endFill=1;endSize=22;html=1;rounded=0;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="cla11" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="932.2" y="811"/>
+              <mxPoint x="1058" y="811"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cla64" edge="1" parent="1" source="cla38" style="endArrow=diamondThin;endFill=1;endSize=22;html=1;rounded=0;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="cla11" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1138.8" y="811"/>
+              <mxPoint x="1058" y="811"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cla65" edge="1" parent="1" source="cla41" style="endArrow=diamondThin;endFill=1;endSize=22;html=1;rounded=0;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="cla11" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1345.4" y="811"/>
+              <mxPoint x="1058" y="811"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cla66" edge="1" parent="1" source="cla11" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;dashed=1;exitX=1;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cla44" value="«create»&lt;br&gt;per call">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla67" edge="1" parent="1" source="cla11" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;dashed=1;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.04;entryDx=0;entryDy=0;" target="cla20" value="«use» weights">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla68" edge="1" parent="1" source="cla14" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0.5136;exitY=1;exitDx=0;exitDy=0;entryX=0.48;entryY=0;entryDx=0;entryDy=0;" target="cla20" value="«use»">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla69" edge="1" parent="1" source="cla17" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;dashed=1;exitX=0.3117;exitY=1;exitDx=0;exitDy=0;entryX=0.8;entryY=0;entryDx=0;entryDy=0;" target="cla20" value="«use»">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla70" edge="1" parent="1" source="cla11" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5213;exitDx=0;exitDy=0;entryX=0;entryY=0.5156;entryDx=0;entryDy=0;" target="cla26" value="history">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1910" y="565"/>
+              <mxPoint x="1910" y="1128"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cla71" parent="cla70" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=10;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry">
+            <mxPoint x="-10" y="12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cla72" edge="1" parent="1" source="cla17" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cla23" value="state_updater">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla73" parent="cla72" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=10;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry">
+            <mxPoint x="-10" y="12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cla74" edge="1" parent="1" source="cla23" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="cla26" value="history">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="cla75" parent="cla74" style="edgeLabel;resizable=0;html=1;align=center;verticalAlign=middle;fontSize=10;" value="1" vertex="1">
+          <mxGeometry relative="1" x="0.9" as="geometry">
+            <mxPoint x="-10" y="12" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+      <mxCell id="cl_async" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=44;horizontal=1;collapsible=0;html=1;fillColor=#F4F5F9;swimlaneFillColor=#FFFFFF;fontSize=12;whiteSpace=wrap;" value="&lt;span style=&quot;font-weight:normal;font-size:9px&quot;&gt;«utility»&lt;/span&gt;&lt;br&gt;async_diagnosis (one worker thread, one FIFO queue)" vertex="1"><mxGeometry x="31" y="40" width="560" height="150" as="geometry"/></mxCell><mxCell id="cl1" parent="cl_async" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;spacingTop=0;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ enabled(): bool&lt;br&gt;+ has_pending(student_id): bool&lt;br&gt;+ enqueue(submission_id, student_id)&lt;br&gt;+ recover_pending(): int&lt;br&gt;~ diagnose_now(submission_id)  {worker thread: analyze, then diagnose}&lt;/div&gt;" vertex="1"><mxGeometry x="0" y="44" width="560" height="106" as="geometry"/></mxCell><mxCell id="cl2" parent="1" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;dashed=1;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.25;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" value="«use» enqueue, has_pending" edge="1" source="cla2" target="cl_async"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="cl3" parent="1" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;dashed=1;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.85;exitDx=0;exitDy=0;entryX=0;entryY=0.8;entryDx=0;entryDy=0;" value="«call» analyze, diagnose" edge="1" source="cl_async" target="cla2"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="cl_model" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=middle;startSize=44;horizontal=1;collapsible=0;html=1;fillColor=#F4F5F9;swimlaneFillColor=#FFFFFF;fontSize=12;whiteSpace=wrap;" value="&lt;span style=&quot;font-weight:normal;font-size:9px&quot;&gt;«utility»&lt;/span&gt;&lt;br&gt;model_runner + xgb_classifier" vertex="1"><mxGeometry x="700" y="1035" width="640" height="130" as="geometry"/></mxCell><mxCell id="cl4" parent="cl_model" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=11;spacingTop=0;" value="&lt;div style=&quot;line-height:20px&quot;&gt;+ model_records(source, language, warnings, run_record): list[EvidenceRecord]&lt;br&gt;+ runtime_decision(clf: ModelClassifier, features, run_record): ModelPrediction&lt;br&gt;ModelPrediction: label, probabilities, abstained, decided_by, stage precision&lt;/div&gt;" vertex="1"><mxGeometry x="0" y="44" width="640" height="86" as="geometry"/></mxCell><mxCell id="cl5" parent="1" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;dashed=1;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.9;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="«use» (failing C++ only)" edge="1" source="cla11" target="cl_model"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="400" y="654"/><mxPoint x="400" y="1010"/><mxPoint x="1020" y="1010"/></Array></mxGeometry></mxCell><mxCell id="cl6" parent="1" style="endArrow=open;endFill=0;endSize=12;html=1;rounded=0;fontSize=10;fontStyle=2;labelBackgroundColor=#FFFFFF;dashed=1;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" value="«use» stored ModelPrediction" edge="1" source="cla5" target="cl_model"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="2460" y="169"/><mxPoint x="2460" y="1250"/><mxPoint x="1020" y="1250"/></Array></mxGeometry></mxCell></root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

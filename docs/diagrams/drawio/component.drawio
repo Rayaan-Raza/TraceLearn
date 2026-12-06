@@ -1,232 +1,232 @@
-<mxfile host="app.diagrams.net" agent="TraceLearn diagram generator" version="24.7.17" type="device">
+<mxfile host="app.diagrams.net" agent="TraceLearn diagram generator">
   <diagram id="component" name="component">
-    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1840" pageHeight="960" math="0" shadow="0">
+    <mxGraphModel grid="0" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1840" pageHeight="960" math="0" shadow="0">
       <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="com2" value="«subsystem»&lt;br&gt;&lt;b&gt;Frontend (React SPA)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=11;verticalAlign=top;align=center;spacingTop=4;" parent="1" vertex="1">
-          <mxGeometry x="20" y="60" width="300" height="420" as="geometry" />
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="com2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=11;verticalAlign=top;align=center;spacingTop=4;" value="«subsystem»&lt;br&gt;&lt;b&gt;Frontend (React SPA)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="420" width="300" x="20" y="60" as="geometry"/>
         </mxCell>
-        <mxCell id="com3" value="" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" parent="com2" vertex="1">
-          <mxGeometry x="278" y="6" width="16" height="18" as="geometry" />
+        <mxCell id="com3" parent="com2" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="18" width="16" x="278" y="6" as="geometry"/>
         </mxCell>
-        <mxCell id="com4" value="«component»&lt;br&gt;&lt;b&gt;API client&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" parent="com2" vertex="1">
-          <mxGeometry x="20" y="70" width="260" height="70" as="geometry" />
+        <mxCell id="com4" parent="com2" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" value="«component»&lt;br&gt;&lt;b&gt;API client&lt;/b&gt;" vertex="1">
+          <mxGeometry height="70" width="260" x="20" y="70" as="geometry"/>
         </mxCell>
-        <mxCell id="com5" value="" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" parent="com4" vertex="1">
-          <mxGeometry x="238" y="6" width="16" height="18" as="geometry" />
+        <mxCell id="com5" parent="com4" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="18" width="16" x="238" y="6" as="geometry"/>
         </mxCell>
-        <mxCell id="com6" value="«component»&lt;br&gt;&lt;b&gt;Student pages&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" parent="com2" vertex="1">
-          <mxGeometry x="20" y="200" width="260" height="70" as="geometry" />
+        <mxCell id="com6" parent="com2" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" value="«component»&lt;br&gt;&lt;b&gt;Student pages&lt;/b&gt;" vertex="1">
+          <mxGeometry height="70" width="260" x="20" y="200" as="geometry"/>
         </mxCell>
-        <mxCell id="com7" value="" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" parent="com6" vertex="1">
-          <mxGeometry x="238" y="6" width="16" height="18" as="geometry" />
+        <mxCell id="com7" parent="com6" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="18" width="16" x="238" y="6" as="geometry"/>
         </mxCell>
-        <mxCell id="com8" value="«component»&lt;br&gt;&lt;b&gt;Teacher pages&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" parent="com2" vertex="1">
-          <mxGeometry x="20" y="310" width="260" height="70" as="geometry" />
+        <mxCell id="com8" parent="com2" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" value="«component»&lt;br&gt;&lt;b&gt;Teacher pages&lt;/b&gt;" vertex="1">
+          <mxGeometry height="70" width="260" x="20" y="310" as="geometry"/>
         </mxCell>
-        <mxCell id="com9" value="" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" parent="com8" vertex="1">
-          <mxGeometry x="238" y="6" width="16" height="18" as="geometry" />
+        <mxCell id="com9" parent="com8" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="18" width="16" x="238" y="6" as="geometry"/>
         </mxCell>
-        <mxCell id="com10" value="«subsystem»&lt;br&gt;&lt;b&gt;Backend (FastAPI)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=11;verticalAlign=top;align=center;spacingTop=4;" parent="1" vertex="1">
-          <mxGeometry x="420" y="60" width="1100" height="740" as="geometry" />
+        <mxCell id="com10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=11;verticalAlign=top;align=center;spacingTop=4;" value="«subsystem»&lt;br&gt;&lt;b&gt;Backend (FastAPI)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px&quot;&gt;runs in one Uvicorn process; the async diagnosis worker is a thread inside it&lt;/font&gt;" vertex="1">
+          <mxGeometry height="740" width="1100" x="420" y="60" as="geometry"/>
         </mxCell>
-        <mxCell id="com11" value="" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" parent="com10" vertex="1">
-          <mxGeometry x="1078" y="6" width="16" height="18" as="geometry" />
+        <mxCell id="com11" parent="com10" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="18" width="16" x="1078" y="6" as="geometry"/>
         </mxCell>
-        <mxCell id="com12" value="«component»&lt;br&gt;&lt;b&gt;API routers&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;auth, bank, classrooms, demo, evaluation,&lt;br&gt;learners, problems, students, submissions, teachers&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" parent="com10" vertex="1">
-          <mxGeometry x="400" y="50" width="280" height="110" as="geometry" />
+        <mxCell id="com12" parent="com10" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" value="«component»&lt;br&gt;&lt;b&gt;API routers&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;auth, bank, classrooms, demo, evaluation,&lt;br&gt;learners, problems, students, submissions, teachers&lt;/font&gt;" vertex="1">
+          <mxGeometry height="110" width="280" x="400" y="50" as="geometry"/>
         </mxCell>
-        <mxCell id="com13" value="" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" parent="com12" vertex="1">
-          <mxGeometry x="258" y="6" width="16" height="18" as="geometry" />
+        <mxCell id="com13" parent="com12" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="18" width="16" x="258" y="6" as="geometry"/>
         </mxCell>
-        <mxCell id="com14" value="«component»&lt;br&gt;&lt;b&gt;Auth and security&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;JWT, roles, access checks, rate limits&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" parent="com10" vertex="1">
-          <mxGeometry x="770" y="65" width="280" height="80" as="geometry" />
+        <mxCell id="com14" parent="com10" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" value="«component»&lt;br&gt;&lt;b&gt;Auth and security&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;JWT, roles, access checks, rate limits&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="280" x="770" y="65" as="geometry"/>
         </mxCell>
-        <mxCell id="com15" value="" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" parent="com14" vertex="1">
-          <mxGeometry x="258" y="6" width="16" height="18" as="geometry" />
+        <mxCell id="com15" parent="com14" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="18" width="16" x="258" y="6" as="geometry"/>
         </mxCell>
-        <mxCell id="com16" value="«component»&lt;br&gt;&lt;b&gt;Async diagnosis worker&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" parent="com10" vertex="1">
-          <mxGeometry x="30" y="200" width="280" height="80" as="geometry" />
+        <mxCell id="com16" parent="com10" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" value="«component»&lt;br&gt;&lt;b&gt;Async diagnosis worker&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;thread + FIFO queue inside the API process&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="215" x="30" y="200" as="geometry"/>
         </mxCell>
-        <mxCell id="com17" value="" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" parent="com16" vertex="1">
-          <mxGeometry x="258" y="6" width="16" height="18" as="geometry" />
+        <mxCell id="com17" parent="com16" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="18" width="16" x="193" y="6" as="geometry"/>
         </mxCell>
-        <mxCell id="com18" value="«component»&lt;br&gt;&lt;b&gt;SubmissionService&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" parent="com10" vertex="1">
-          <mxGeometry x="400" y="200" width="280" height="80" as="geometry" />
+        <mxCell id="com18" parent="com10" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" value="«component»&lt;br&gt;&lt;b&gt;SubmissionService&lt;/b&gt;" vertex="1">
+          <mxGeometry height="80" width="280" x="400" y="200" as="geometry"/>
         </mxCell>
-        <mxCell id="com19" value="" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" parent="com18" vertex="1">
-          <mxGeometry x="258" y="6" width="16" height="18" as="geometry" />
+        <mxCell id="com19" parent="com18" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="18" width="16" x="258" y="6" as="geometry"/>
         </mxCell>
-        <mxCell id="com20" value="«component»&lt;br&gt;&lt;b&gt;Execution&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;cpp_runner, sandbox, test_runner&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" parent="com10" vertex="1">
-          <mxGeometry x="770" y="200" width="280" height="80" as="geometry" />
+        <mxCell id="com20" parent="com10" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" value="«component»&lt;br&gt;&lt;b&gt;Execution&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;cpp_runner, sandbox, test_runner&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="280" x="770" y="200" as="geometry"/>
         </mxCell>
-        <mxCell id="com21" value="" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" parent="com20" vertex="1">
-          <mxGeometry x="258" y="6" width="16" height="18" as="geometry" />
+        <mxCell id="com21" parent="com20" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="18" width="16" x="258" y="6" as="geometry"/>
         </mxCell>
-        <mxCell id="com22" value="«component»&lt;br&gt;&lt;b&gt;Analysis pipeline&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" parent="com10" vertex="1">
-          <mxGeometry x="30" y="340" width="280" height="80" as="geometry" />
+        <mxCell id="com22" parent="com10" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" value="«component»&lt;br&gt;&lt;b&gt;Analysis pipeline&lt;/b&gt;" vertex="1">
+          <mxGeometry height="80" width="280" x="30" y="340" as="geometry"/>
         </mxCell>
-        <mxCell id="com23" value="" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" parent="com22" vertex="1">
-          <mxGeometry x="258" y="6" width="16" height="18" as="geometry" />
+        <mxCell id="com23" parent="com22" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="18" width="16" x="258" y="6" as="geometry"/>
         </mxCell>
-        <mxCell id="com24" value="«component»&lt;br&gt;&lt;b&gt;Diagnosis engines&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;current-only, history-aware, fusion&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" parent="com10" vertex="1">
-          <mxGeometry x="400" y="340" width="280" height="80" as="geometry" />
+        <mxCell id="com24" parent="com10" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" value="«component»&lt;br&gt;&lt;b&gt;Diagnosis engines&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;current-only, history-aware, fusion&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="280" x="400" y="340" as="geometry"/>
         </mxCell>
-        <mxCell id="com25" value="" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" parent="com24" vertex="1">
-          <mxGeometry x="258" y="6" width="16" height="18" as="geometry" />
+        <mxCell id="com25" parent="com24" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="18" width="16" x="258" y="6" as="geometry"/>
         </mxCell>
-        <mxCell id="com26" value="«component»&lt;br&gt;&lt;b&gt;Hint policy&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" parent="com10" vertex="1">
-          <mxGeometry x="770" y="340" width="280" height="80" as="geometry" />
+        <mxCell id="com26" parent="com10" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" value="«component»&lt;br&gt;&lt;b&gt;Hint policy&lt;/b&gt;" vertex="1">
+          <mxGeometry height="80" width="280" x="770" y="340" as="geometry"/>
         </mxCell>
-        <mxCell id="com27" value="" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" parent="com26" vertex="1">
-          <mxGeometry x="258" y="6" width="16" height="18" as="geometry" />
+        <mxCell id="com27" parent="com26" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="18" width="16" x="258" y="6" as="geometry"/>
         </mxCell>
-        <mxCell id="com28" value="«component»&lt;br&gt;&lt;b&gt;Model runner&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;run record, features, classifier, rule stages&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" parent="com10" vertex="1">
-          <mxGeometry x="30" y="480" width="280" height="80" as="geometry" />
+        <mxCell id="com28" parent="com10" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" value="«component»&lt;br&gt;&lt;b&gt;Model runner&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;run record, features, classifier, rule stages&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="280" x="30" y="480" as="geometry"/>
         </mxCell>
-        <mxCell id="com29" value="" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" parent="com28" vertex="1">
-          <mxGeometry x="258" y="6" width="16" height="18" as="geometry" />
+        <mxCell id="com29" parent="com28" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="18" width="16" x="258" y="6" as="geometry"/>
         </mxCell>
-        <mxCell id="com30" value="«component»&lt;br&gt;&lt;b&gt;Learner model&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;state updater, history&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" parent="com10" vertex="1">
-          <mxGeometry x="400" y="480" width="280" height="80" as="geometry" />
+        <mxCell id="com30" parent="com10" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" value="«component»&lt;br&gt;&lt;b&gt;Learner model&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;state updater, history&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="280" x="400" y="480" as="geometry"/>
         </mxCell>
-        <mxCell id="com31" value="" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" parent="com30" vertex="1">
-          <mxGeometry x="258" y="6" width="16" height="18" as="geometry" />
+        <mxCell id="com31" parent="com30" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="18" width="16" x="258" y="6" as="geometry"/>
         </mxCell>
-        <mxCell id="com32" value="«component»&lt;br&gt;&lt;b&gt;Persistence&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;SQLAlchemy models, sessions&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" parent="com10" vertex="1">
-          <mxGeometry x="30" y="620" width="650" height="80" as="geometry" />
+        <mxCell id="com32" parent="com10" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=16;" value="«component»&lt;br&gt;&lt;b&gt;Persistence&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;SQLAlchemy models, sessions&lt;/font&gt;" vertex="1">
+          <mxGeometry height="80" width="650" x="30" y="620" as="geometry"/>
         </mxCell>
-        <mxCell id="com33" value="" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" parent="com32" vertex="1">
-          <mxGeometry x="628" y="6" width="16" height="18" as="geometry" />
+        <mxCell id="com33" parent="com32" style="shape=module;jettyWidth=6;jettyHeight=3;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="18" width="16" x="628" y="6" as="geometry"/>
         </mxCell>
-        <mxCell id="com34" value="«artifact»&lt;br&gt;&lt;u&gt;g++, bubblewrap, prlimit&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=14;" parent="1" vertex="1">
-          <mxGeometry x="1580" y="260" width="230" height="80" as="geometry" />
+        <mxCell id="com34" parent="1" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=14;" value="«artifact»&lt;br&gt;&lt;u&gt;g++, bubblewrap, prlimit&lt;/u&gt;" vertex="1">
+          <mxGeometry height="80" width="230" x="1580" y="260" as="geometry"/>
         </mxCell>
-        <mxCell id="com35" value="" style="shape=note;size=4;html=1;fillColor=#FFFFFF;" parent="com34" vertex="1">
-          <mxGeometry x="212" y="6" width="12" height="15" as="geometry" />
+        <mxCell id="com35" parent="com34" style="shape=note;size=4;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="15" width="12" x="212" y="6" as="geometry"/>
         </mxCell>
-        <mxCell id="com36" value="«artifact»&lt;br&gt;&lt;u&gt;model files&lt;/u&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;xgb_execution_v1.json, calibrator.json,&lt;br&gt;label_encoder.json, metrics_v1.json&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=14;" parent="1" vertex="1">
-          <mxGeometry x="20" y="520" width="300" height="100" as="geometry" />
+        <mxCell id="com36" parent="1" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=14;" value="«artifact»&lt;br&gt;&lt;u&gt;model files&lt;/u&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px&quot;&gt;xgb_execution_v1.json, calibrator.json,&lt;br&gt;label_encoder.json, metrics_v1.json&lt;/font&gt;" vertex="1">
+          <mxGeometry height="100" width="300" x="20" y="520" as="geometry"/>
         </mxCell>
-        <mxCell id="com37" value="" style="shape=note;size=4;html=1;fillColor=#FFFFFF;" parent="com36" vertex="1">
-          <mxGeometry x="282" y="6" width="12" height="15" as="geometry" />
+        <mxCell id="com37" parent="com36" style="shape=note;size=4;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="15" width="12" x="282" y="6" as="geometry"/>
         </mxCell>
-        <mxCell id="com38" value="«artifact»&lt;br&gt;&lt;u&gt;config/evidence_weights.yaml&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=14;" parent="1" vertex="1">
-          <mxGeometry x="1580" y="520" width="230" height="80" as="geometry" />
+        <mxCell id="com38" parent="1" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=14;" value="«artifact»&lt;br&gt;&lt;u&gt;config/evidence_weights.yaml&lt;/u&gt;" vertex="1">
+          <mxGeometry height="80" width="230" x="1580" y="520" as="geometry"/>
         </mxCell>
-        <mxCell id="com39" value="" style="shape=note;size=4;html=1;fillColor=#FFFFFF;" parent="com38" vertex="1">
-          <mxGeometry x="212" y="6" width="12" height="15" as="geometry" />
+        <mxCell id="com39" parent="com38" style="shape=note;size=4;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="15" width="12" x="212" y="6" as="geometry"/>
         </mxCell>
-        <mxCell id="com40" value="«artifact»&lt;br&gt;&lt;u&gt;tracelearn.db&lt;/u&gt;&lt;br&gt;(SQLite)" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=14;" parent="1" vertex="1">
-          <mxGeometry x="665" y="860" width="220" height="70" as="geometry" />
+        <mxCell id="com40" parent="1" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=14;" value="«artifact»&lt;br&gt;&lt;u&gt;tracelearn.db&lt;/u&gt;&lt;br&gt;(SQLite)" vertex="1">
+          <mxGeometry height="70" width="220" x="665" y="860" as="geometry"/>
         </mxCell>
-        <mxCell id="com41" value="" style="shape=note;size=4;html=1;fillColor=#FFFFFF;" parent="com40" vertex="1">
-          <mxGeometry x="202" y="6" width="12" height="15" as="geometry" />
+        <mxCell id="com41" parent="com40" style="shape=note;size=4;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="15" width="12" x="202" y="6" as="geometry"/>
         </mxCell>
-        <mxCell id="com42" value="«use»" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" parent="1" edge="1" source="com6" target="com4">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="com42" edge="1" parent="1" source="com6" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" target="com4" value="«use»">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="com43" value="«use»" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="com8" target="com4">
+        <mxCell id="com43" edge="1" parent="1" source="com8" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="com4" value="«use»">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="28" y="405" />
-              <mxPoint x="28" y="165" />
+              <mxPoint x="28" y="405"/>
+              <mxPoint x="28" y="165"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="com44" value="" style="shape=providedRequiredInterface;html=1;verticalLabelPosition=bottom;sketch=0;rotation=180;fillColor=#FFFFFF;" parent="1" vertex="1">
-          <mxGeometry x="380" y="155" width="20" height="20" as="geometry" />
+        <mxCell id="com44" parent="1" style="shape=providedRequiredInterface;html=1;verticalLabelPosition=bottom;sketch=0;rotation=180;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="380" y="155" as="geometry"/>
         </mxCell>
-        <mxCell id="com45" value="TraceLearn REST API&lt;br&gt;(JSON over HTTPS)" style="text;html=1;align=center;verticalAlign=top;fontSize=10;" parent="1" vertex="1">
-          <mxGeometry x="330" y="182" width="120" height="30" as="geometry" />
+        <mxCell id="com45" parent="1" style="text;html=1;align=center;verticalAlign=top;fontSize=10;" value="TraceLearn REST API&lt;br&gt;(JSON over HTTPS)" vertex="1">
+          <mxGeometry height="30" width="120" x="330" y="182" as="geometry"/>
         </mxCell>
-        <mxCell id="com46" value="" style="html=1;endArrow=none;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="com4" target="com44">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="com46" edge="1" parent="1" source="com4" style="html=1;endArrow=none;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="com44" value="">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="com47" value="" style="html=1;endArrow=none;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="com12" target="com44">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="com47" edge="1" parent="1" source="com12" style="html=1;endArrow=none;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="com44" value="">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="com48" value="«use»" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="com12" target="com14">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="com48" edge="1" parent="1" source="com12" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="com14" value="«use»">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="com49" value="«use»" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="com12" target="com18">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="com49" edge="1" parent="1" source="com12" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="com18" value="«use»">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="com50" value="«use»&lt;br&gt;enqueue" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.3;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;" parent="1" edge="1" source="com18" target="com16">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="com50" edge="1" parent="1" source="com18" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.3;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;" target="com16" value="«use» enqueue&lt;br&gt;(async path: failing C++)">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="com51" value="«use»&lt;br&gt;analyze, diagnose" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" parent="1" edge="1" source="com16" target="com18">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="com51" edge="1" parent="1" source="com16" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="com18" value="«use» analyze, diagnose&lt;br&gt;(dequeued job)">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="com52" value="«use»&lt;br&gt;execute" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="com18" target="com20">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="com52" edge="1" parent="1" source="com18" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="com20" value="«use»&lt;br&gt;execute">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="com53" value="«use»" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="com18" target="com24">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="com53" edge="1" parent="1" source="com18" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="com24" value="«use» (sync path:&lt;br&gt;in the request)">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="com54" value="«use»" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.18;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="com18" target="com22">
+        <mxCell id="com54" edge="1" parent="1" source="com18" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.18;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="com22" value="«use»">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="870" y="370" />
-              <mxPoint x="590.0" y="370" />
+              <mxPoint x="870" y="370"/>
+              <mxPoint x="590" y="370"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="com55" value="«use» select_hint(d_hist)" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.82;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="com18" target="com26">
+        <mxCell id="com55" edge="1" parent="1" source="com18" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.82;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="com26" value="«use» select_hint(d_hist, stored prediction)">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1050" y="370" />
-              <mxPoint x="1330.0" y="370" />
+              <mxPoint x="1050" y="370"/>
+              <mxPoint x="1330" y="370"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="com56" value="«use»" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="com22" target="com28">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="com56" edge="1" parent="1" source="com22" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="com28" value="«use»">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="com57" value="«use»" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="com24" target="com30">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="com57" edge="1" parent="1" source="com24" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="com30" value="«use»">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="com58" value="«use»" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="com20" target="com34">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="com58" edge="1" parent="1" source="com20" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="com34" value="«use» per test run">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="com59" value="«read»" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.6;entryDx=0;entryDy=0;" parent="1" edge="1" source="com28" target="com36">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="com59" edge="1" parent="1" source="com28" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.6;entryDx=0;entryDy=0;" target="com36" value="«read» on first use">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="com60" value="«use»" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.625;exitDx=0;exitDy=0;" parent="1" edge="1" source="com22" target="com32">
+        <mxCell id="com60" edge="1" parent="1" source="com22" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.625;exitDx=0;exitDy=0;" target="com32" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="755" y="450" />
-              <mxPoint x="755" y="680" />
+              <mxPoint x="755" y="450"/>
+              <mxPoint x="755" y="680"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="com61" value="«use»" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.8125;exitDx=0;exitDy=0;" parent="1" edge="1" source="com24" target="com32">
+        <mxCell id="com61" edge="1" parent="1" source="com24" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.8125;exitDx=0;exitDy=0;" target="com32" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="795" y="465" />
-              <mxPoint x="795" y="680" />
+              <mxPoint x="795" y="465"/>
+              <mxPoint x="795" y="680"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="com62" value="«use»" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.7846153846153846;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="com30" target="com32">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="com62" edge="1" parent="1" source="com30" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.7846153846153846;entryY=0;entryDx=0;entryDy=0;" target="com32" value="«use» session&lt;br&gt;(all three)">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="com63" value="«read»" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" parent="1" edge="1" source="com24" target="com38">
+        <mxCell id="com63" edge="1" parent="1" source="com24" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="com38" value="«read» weights">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1145" y="460" />
-              <mxPoint x="1145" y="540" />
+              <mxPoint x="1145" y="460"/>
+              <mxPoint x="1145" y="540"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="com64" value="«read»" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.375;exitDx=0;exitDy=0;entryX=0;entryY=0.625;entryDx=0;entryDy=0;" parent="1" edge="1" source="com30" target="com38">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="com64" edge="1" parent="1" source="com30" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.375;exitDx=0;exitDy=0;entryX=0;entryY=0.625;entryDx=0;entryDy=0;" target="com38" value="«read» thresholds">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="com65" value="«use»" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="com32" target="com40">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="com65" edge="1" parent="1" source="com32" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="com40" value="«read/write» SQLite file">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-      </root>
+      <mxCell id="cl1" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=12;fontSize=10;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;" value="Offline, not a runtime dependency: scripts/train_xgb_misconception.py writes the model files; CI/CD (Section 6.2.2) builds and tests the release." vertex="1"><mxGeometry x="20" y="640" width="300" height="70" as="geometry"/></mxCell></root>
     </mxGraphModel>
   </diagram>
 </mxfile>

@@ -1,333 +1,327 @@
-<mxfile host="app.diagrams.net" agent="TraceLearn diagram generator" version="24.7.17" type="device">
+<mxfile host="app.diagrams.net" agent="TraceLearn diagram generator">
   <diagram id="seq_diagnose" name="seq_diagnose">
-    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1380" math="0" shadow="0">
+    <mxGraphModel dx="1985" dy="1362" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1380" math="0" shadow="0">
       <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="seq2" value=":SubmissionService" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=40;fontSize=11;" parent="1" vertex="1">
-          <mxGeometry x="200.0" y="50" width="140" height="1270" as="geometry" />
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="seq2" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=40;fontSize=11;" value=":SubmissionService" vertex="1">
+          <mxGeometry height="1270" width="140" x="200" y="50" as="geometry"/>
         </mxCell>
-        <mxCell id="seq3" value=":AsyncDiagnosisWorker" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=40;fontSize=11;" parent="1" vertex="1">
-          <mxGeometry x="400.0" y="50" width="140" height="1270" as="geometry" />
+        <mxCell id="seq57" parent="seq2" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="108" width="10" x="65" y="80" as="geometry"/>
         </mxCell>
-        <mxCell id="seq4" value=":AnalysisPipeline" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=40;fontSize=11;" parent="1" vertex="1">
-          <mxGeometry x="600.0" y="50" width="140" height="1270" as="geometry" />
+        <mxCell id="seq58" parent="seq2" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="338" width="10" x="71" y="364" as="geometry"/>
         </mxCell>
-        <mxCell id="seq5" value=":ModelRunner" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=40;fontSize=11;" parent="1" vertex="1">
-          <mxGeometry x="800.0" y="50" width="140" height="1270" as="geometry" />
+        <mxCell id="seq59" parent="seq2" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="388" width="10" x="71" y="758" as="geometry"/>
         </mxCell>
-        <mxCell id="seq6" value=":CurrentOnlyEngine" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=40;fontSize=11;" parent="1" vertex="1">
-          <mxGeometry x="1000.0" y="50" width="140" height="1270" as="geometry" />
+        <mxCell id="seq60" parent="seq2" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="876" width="10" x="65" y="348" as="geometry"/>
         </mxCell>
-        <mxCell id="seq7" value=":HistoryAwareEngine" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=40;fontSize=11;" parent="1" vertex="1">
-          <mxGeometry x="1200.0" y="50" width="140" height="1270" as="geometry" />
+        <mxCell id="seq3" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=40;fontSize=11;" value=":AsyncDiagnosisWorker" vertex="1">
+          <mxGeometry height="1270" width="140" x="400" y="50" as="geometry"/>
         </mxCell>
-        <mxCell id="seq8" value=":LearnerStateUpdater" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=40;fontSize=11;" parent="1" vertex="1">
-          <mxGeometry x="1400.0" y="50" width="140" height="1270" as="geometry" />
+        <mxCell id="seq61" parent="seq3" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="90" width="10" x="65" y="158" as="geometry"/>
         </mxCell>
-        <mxCell id="seq9" value=":HintPolicy" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=40;fontSize=11;" parent="1" vertex="1">
-          <mxGeometry x="1600.0" y="50" width="140" height="1270" as="geometry" />
+        <mxCell id="seq62" parent="seq3" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="16" width="10" x="71" y="218" as="geometry"/>
         </mxCell>
-        <mxCell id="seq10" value="Starts after the tests have run (Figure 6.5)." style="shape=note;whiteSpace=wrap;html=1;size=10;align=left;spacingLeft=4;fontSize=10;fillColor=#FFFFFF;" parent="1" vertex="1">
-          <mxGeometry x="360" y="106" width="240" height="20" as="geometry" />
+        <mxCell id="seq4" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=40;fontSize=11;" value=":AnalysisPipeline" vertex="1">
+          <mxGeometry height="1270" width="140" x="600" y="50" as="geometry"/>
         </mxCell>
-        <mxCell id="seq11" value="Worker thread, later, in submission order per student. diagnose_now(id) calls analyze(id) and then diagnose(id) on SubmissionService; those calls run the steps below." style="shape=note;whiteSpace=wrap;html=1;size=10;align=left;spacingLeft=4;fontSize=10;fillColor=#FFFFFF;" parent="1" vertex="1">
-          <mxGeometry x="640" y="238" width="430" height="46" as="geometry" />
+        <mxCell id="seq63" parent="seq4" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="16" width="10" x="71" y="414" as="geometry"/>
         </mxCell>
-        <mxCell id="seq12" value="analyze(id) and diagnose(id) run in the request." style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;" parent="1" vertex="1">
-          <mxGeometry x="320" y="336" width="300" height="14" as="geometry" />
+        <mxCell id="seq64" parent="seq4" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="16" width="10" x="71" y="512" as="geometry"/>
         </mxCell>
-        <mxCell id="seq13" value="alt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;recursiveResize=0;container=0;collapsible=0;fillColor=none;fontStyle=1;fontSize=10;width=40;height=20;" parent="1" vertex="1">
-          <mxGeometry x="30" y="150" width="1730" height="208" as="geometry" />
+        <mxCell id="seq65" parent="seq4" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="314" width="10" x="65" y="388" as="geometry"/>
         </mxCell>
-        <mxCell id="seq14" value="[background diagnosis on and (failing C++ or an earlier attempt still queued)]" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;fontStyle=0;" parent="1" vertex="1">
-          <mxGeometry x="38" y="174" width="300" height="14" as="geometry" />
+        <mxCell id="seq5" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=40;fontSize=11;" value=":ModelRunner" vertex="1">
+          <mxGeometry height="1270" width="140" x="800" y="50" as="geometry"/>
         </mxCell>
-        <mxCell id="seq15" value="[else]" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;fontStyle=0;" parent="1" vertex="1">
-          <mxGeometry x="38" y="316" width="300" height="14" as="geometry" />
+        <mxCell id="seq66" parent="seq5" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="16" width="10" x="71" y="584" as="geometry"/>
         </mxCell>
-        <mxCell id="seq16" value="" style="html=1;endArrow=none;dashed=1;dashPattern=8 4;rounded=0;" parent="1" edge="1">
+        <mxCell id="seq67" parent="seq5" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="94" width="10" x="65" y="558" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq6" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=40;fontSize=11;" value=":CurrentOnlyEngine" vertex="1">
+          <mxGeometry height="1270" width="140" x="1000" y="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq68" parent="seq6" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="16" width="10" x="71" y="808" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq69" parent="seq6" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="66" width="10" x="65" y="782" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq7" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=40;fontSize=11;" value=":HistoryAwareEngine" vertex="1">
+          <mxGeometry height="1270" width="140" x="1200" y="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq70" parent="seq7" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="16" width="10" x="71" y="906" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq71" parent="seq7" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="194" width="10" x="65" y="880" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq8" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=40;fontSize=11;" value=":LearnerStateUpdater" vertex="1">
+          <mxGeometry height="1270" width="140" x="1400" y="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq72" parent="seq8" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="30" width="10" x="65" y="1000" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq9" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;portConstraint=eastwest;size=40;fontSize=11;" value=":HintPolicy" vertex="1">
+          <mxGeometry height="1270" width="140" x="1600" y="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq73" parent="seq9" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="30" width="10" x="65" y="1106" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq10" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=10;align=left;spacingLeft=4;fontSize=10;fillColor=#FFFFFF;" value="Starts after the tests have run (Figure 6.5)." vertex="1">
+          <mxGeometry height="20" width="240" x="360" y="106" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq11" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=10;align=left;spacingLeft=4;fontSize=10;fillColor=#FFFFFF;" value="Worker thread, later, in submission order per student. diagnose_now(id) calls analyze(id) and then diagnose(id) on SubmissionService; those calls run the steps below. If diagnose_now raises, the error is logged, the worker takes the next job, and the submission stays without a diagnosis until recover_pending queues it at the next start-up (test_a_failed_job_does_not_stop_the_worker)." vertex="1">
+          <mxGeometry height="62" width="520" x="640" y="228" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq12" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;" value="analyze(id) and diagnose(id) run in the request." vertex="1">
+          <mxGeometry height="14" width="300" x="320" y="336" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq13" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;recursiveResize=0;container=0;collapsible=0;fillColor=none;fontStyle=1;fontSize=10;width=40;height=20;" value="alt" vertex="1">
+          <mxGeometry height="208" width="1730" x="30" y="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq14" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;fontStyle=0;" value="[background diagnosis on and (failing C++ or an earlier attempt still queued)]" vertex="1">
+          <mxGeometry height="14" width="300" x="38" y="174" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq15" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;fontStyle=0;" value="[else]" vertex="1">
+          <mxGeometry height="14" width="300" x="38" y="316" as="geometry"/>
+        </mxCell>
+        <mxCell id="seq16" edge="1" parent="1" style="html=1;endArrow=none;dashed=1;dashPattern=8 4;rounded=0;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="30" y="312" as="sourcePoint" />
-            <mxPoint x="1760" y="312" as="targetPoint" />
+            <mxPoint x="30" y="312" as="sourcePoint"/>
+            <mxPoint x="1760" y="312" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq17" value="Rule-only classes first, then the classifier, then the rule stages." style="shape=note;whiteSpace=wrap;html=1;size=10;align=left;spacingLeft=4;fontSize=10;fillColor=#FFFFFF;" parent="1" vertex="1">
-          <mxGeometry x="1000" y="658" width="200" height="32" as="geometry" />
+        <mxCell id="seq17" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=10;align=left;spacingLeft=4;fontSize=10;fillColor=#FFFFFF;" value="Rule-only classes first, then the classifier, then the rule stages." vertex="1">
+          <mxGeometry height="32" width="200" x="1000" y="658" as="geometry"/>
         </mxCell>
-        <mxCell id="seq18" value="opt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;recursiveResize=0;container=0;collapsible=0;fillColor=none;fontStyle=1;fontSize=10;width=40;height=20;" parent="1" vertex="1">
-          <mxGeometry x="570" y="504" width="660" height="214" as="geometry" />
+        <mxCell id="seq18" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;recursiveResize=0;container=0;collapsible=0;fillColor=none;fontStyle=1;fontSize=10;width=40;height=20;" value="opt" vertex="1">
+          <mxGeometry height="214" width="660" x="570" y="504" as="geometry"/>
         </mxCell>
-        <mxCell id="seq19" value="[failing C++ and model on]" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;fontStyle=0;" parent="1" vertex="1">
-          <mxGeometry x="578" y="528" width="300" height="14" as="geometry" />
+        <mxCell id="seq19" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;fontStyle=0;" value="[failing C++ and model on]" vertex="1">
+          <mxGeometry height="14" width="300" x="578" y="528" as="geometry"/>
         </mxCell>
-        <mxCell id="seq20" value="opt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;recursiveResize=0;container=0;collapsible=0;fillColor=none;fontStyle=1;fontSize=10;width=40;height=20;" parent="1" vertex="1">
-          <mxGeometry x="1180" y="992" width="400" height="102" as="geometry" />
+        <mxCell id="seq22" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;recursiveResize=0;container=0;collapsible=0;fillColor=none;fontStyle=1;fontSize=10;width=40;height=20;" value="opt" vertex="1">
+          <mxGeometry height="74" width="730" x="30" y="1216" as="geometry"/>
         </mxCell>
-        <mxCell id="seq21" value="[d_hist ≠ UNCERTAIN and status ≠ syntax_error]" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;fontStyle=0;" parent="1" vertex="1">
-          <mxGeometry x="1188" y="1016" width="300" height="14" as="geometry" />
+        <mxCell id="seq23" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;fontStyle=0;" value="[diagnosis ran in the request]" vertex="1">
+          <mxGeometry height="14" width="300" x="38" y="1240" as="geometry"/>
         </mxCell>
-        <mxCell id="seq22" value="opt" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;recursiveResize=0;container=0;collapsible=0;fillColor=none;fontStyle=1;fontSize=10;width=40;height=20;" parent="1" vertex="1">
-          <mxGeometry x="30" y="1216" width="730" height="74" as="geometry" />
+        <mxCell id="seq24" parent="1" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;recursiveResize=0;container=0;collapsible=0;fillColor=none;fontStyle=1;fontSize=10;width=270;height=24;" value="sd Analyse and diagnose one submission" vertex="1">
+          <mxGeometry height="1330" width="1780" x="10" y="10" as="geometry"/>
         </mxCell>
-        <mxCell id="seq23" value="[diagnosis ran in the request]" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;fontStyle=0;" parent="1" vertex="1">
-          <mxGeometry x="38" y="1240" width="300" height="14" as="geometry" />
-        </mxCell>
-        <mxCell id="seq24" value="sd Analyse and diagnose one submission" style="shape=umlFrame;whiteSpace=wrap;html=1;pointerEvents=0;recursiveResize=0;container=0;collapsible=0;fillColor=none;fontStyle=1;fontSize=10;width=270;height=24;" parent="1" vertex="1">
-          <mxGeometry x="10" y="10" width="1780" height="1330" as="geometry" />
-        </mxCell>
-        <mxCell id="seq25" value="run_and_analyze(id)" style="html=1;verticalAlign=bottom;startArrow=oval;startFill=1;startSize=8;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" parent="1" edge="1">
+        <mxCell id="seq25" edge="1" parent="1" style="html=1;verticalAlign=bottom;startArrow=oval;startFill=1;startSize=8;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" value="run_and_analyze(id)">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="10" y="130" as="sourcePoint" />
-            <mxPoint x="265" y="130" as="targetPoint" />
+            <mxPoint x="10" y="130" as="sourcePoint"/>
+            <mxPoint x="265" y="130" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq26" value="enqueue(id, student_id)" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;endSize=10;curved=0;rounded=0;fontSize=10;" parent="1" edge="1">
+        <mxCell id="seq26" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;endSize=10;curved=0;rounded=0;fontSize=10;" value="enqueue(id, student_id)">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="275" y="208" as="sourcePoint" />
-            <mxPoint x="465" y="208" as="targetPoint" />
+            <mxPoint x="275" y="208" as="sourcePoint"/>
+            <mxPoint x="465" y="208" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq27" value="test results, diagnosis_pending = true" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;endSize=8;curved=0;rounded=0;fontSize=10;" parent="1" edge="1">
+        <mxCell id="seq27" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;endSize=8;curved=0;rounded=0;fontSize=10;" value="test results, diagnosis_pending = true">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="265" y="238" as="sourcePoint" />
-            <mxPoint x="10" y="238" as="targetPoint" />
+            <mxPoint x="265" y="238" as="sourcePoint"/>
+            <mxPoint x="10" y="238" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq28" value="" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" parent="1" edge="1">
+        <mxCell id="seq28" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="481" y="268" as="sourcePoint" />
-            <mxPoint x="487" y="284" as="targetPoint" />
             <Array as="points">
-              <mxPoint x="511" y="268" />
-              <mxPoint x="511" y="284" />
+              <mxPoint x="511" y="268"/>
+              <mxPoint x="511" y="284"/>
             </Array>
+            <mxPoint x="481" y="268" as="sourcePoint"/>
+            <mxPoint x="487" y="284" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq29" value="diagnose_now(id)" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;" parent="1" vertex="1">
-          <mxGeometry x="515" y="254" width="120" height="14" as="geometry" />
+        <mxCell id="seq29" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;" value="diagnose_now(id)" vertex="1">
+          <mxGeometry height="14" width="120" x="515" y="254" as="geometry"/>
         </mxCell>
-        <mxCell id="seq30" value="" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" parent="1" edge="1">
+        <mxCell id="seq30" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="275" y="398" as="sourcePoint" />
-            <mxPoint x="281" y="414" as="targetPoint" />
             <Array as="points">
-              <mxPoint x="305" y="398" />
-              <mxPoint x="305" y="414" />
+              <mxPoint x="305" y="398"/>
+              <mxPoint x="305" y="414"/>
             </Array>
+            <mxPoint x="275" y="398" as="sourcePoint"/>
+            <mxPoint x="281" y="414" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq31" value="analyze(id)" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;" parent="1" vertex="1">
-          <mxGeometry x="309" y="384" width="90" height="14" as="geometry" />
+        <mxCell id="seq31" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;" value="analyze(id)" vertex="1">
+          <mxGeometry height="14" width="90" x="309" y="384" as="geometry"/>
         </mxCell>
-        <mxCell id="seq32" value="analyze_submission(sub, include_history = true)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" parent="1" edge="1">
+        <mxCell id="seq32" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" value="analyze_submission(sub, include_history = true)">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="281" y="438" as="sourcePoint" />
-            <mxPoint x="665" y="438" as="targetPoint" />
+            <mxPoint x="281" y="438" as="sourcePoint"/>
+            <mxPoint x="665" y="438" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq33" value="" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" parent="1" edge="1">
+        <mxCell id="seq33" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="681" y="464" as="sourcePoint" />
-            <mxPoint x="687" y="480" as="targetPoint" />
             <Array as="points">
-              <mxPoint x="711" y="464" />
-              <mxPoint x="711" y="480" />
+              <mxPoint x="711" y="464"/>
+              <mxPoint x="711" y="480"/>
             </Array>
+            <mxPoint x="681" y="464" as="sourcePoint"/>
+            <mxPoint x="687" y="480" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq34" value="static, test, runtime, diff and history analyzers" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;" parent="1" vertex="1">
-          <mxGeometry x="715" y="450" width="290" height="14" as="geometry" />
+        <mxCell id="seq34" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;" value="static, test, runtime, diff and history analyzers" vertex="1">
+          <mxGeometry height="14" width="290" x="715" y="450" as="geometry"/>
         </mxCell>
-        <mxCell id="seq35" value="" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" parent="1" edge="1">
+        <mxCell id="seq35" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="681" y="562" as="sourcePoint" />
-            <mxPoint x="687" y="578" as="targetPoint" />
             <Array as="points">
-              <mxPoint x="711" y="562" />
-              <mxPoint x="711" y="578" />
+              <mxPoint x="711" y="562"/>
+              <mxPoint x="711" y="578"/>
             </Array>
+            <mxPoint x="681" y="562" as="sourcePoint"/>
+            <mxPoint x="687" y="578" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq36" value="_run_record(sub)" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;" parent="1" vertex="1">
-          <mxGeometry x="715" y="548" width="120" height="14" as="geometry" />
+        <mxCell id="seq36" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;" value="_run_record(sub)" vertex="1">
+          <mxGeometry height="14" width="120" x="715" y="548" as="geometry"/>
         </mxCell>
-        <mxCell id="seq37" value="model_records(source, run_record)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" parent="1" edge="1">
+        <mxCell id="seq37" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" value="model_records(source, run_record)">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="675" y="608" as="sourcePoint" />
-            <mxPoint x="865" y="608" as="targetPoint" />
+            <mxPoint x="675" y="608" as="sourcePoint"/>
+            <mxPoint x="865" y="608" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq38" value="" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" parent="1" edge="1">
+        <mxCell id="seq38" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="881" y="634" as="sourcePoint" />
-            <mxPoint x="887" y="650" as="targetPoint" />
             <Array as="points">
-              <mxPoint x="911" y="634" />
-              <mxPoint x="911" y="650" />
+              <mxPoint x="911" y="634"/>
+              <mxPoint x="911" y="650"/>
             </Array>
+            <mxPoint x="881" y="634" as="sourcePoint"/>
+            <mxPoint x="887" y="650" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq39" value="runtime_decision(features, run_record)" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;" parent="1" vertex="1">
-          <mxGeometry x="915" y="620" width="230" height="14" as="geometry" />
+        <mxCell id="seq39" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;" value="runtime_decision(features, run_record)" vertex="1">
+          <mxGeometry height="14" width="230" x="915" y="620" as="geometry"/>
         </mxCell>
-        <mxCell id="seq40" value="MODEL evidence (0 or 1 record)" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;endSize=8;curved=0;rounded=0;fontSize=10;" parent="1" edge="1">
+        <mxCell id="seq40" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;endSize=8;curved=0;rounded=0;fontSize=10;" value="MODEL evidence (0 or 1 record)">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="865" y="702" as="sourcePoint" />
-            <mxPoint x="675" y="702" as="targetPoint" />
+            <mxPoint x="865" y="702" as="sourcePoint"/>
+            <mxPoint x="675" y="702" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq41" value="evidence items (weighted, stored)" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;endSize=8;curved=0;rounded=0;fontSize=10;" parent="1" edge="1">
+        <mxCell id="seq41" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;endSize=8;curved=0;rounded=0;fontSize=10;" value="evidence items (weighted; rows stored)">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="665" y="752" as="sourcePoint" />
-            <mxPoint x="281" y="752" as="targetPoint" />
+            <mxPoint x="665" y="752" as="sourcePoint"/>
+            <mxPoint x="281" y="752" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq42" value="" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" parent="1" edge="1">
+        <mxCell id="seq42" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="275" y="792" as="sourcePoint" />
-            <mxPoint x="281" y="808" as="targetPoint" />
             <Array as="points">
-              <mxPoint x="305" y="792" />
-              <mxPoint x="305" y="808" />
+              <mxPoint x="305" y="792"/>
+              <mxPoint x="305" y="808"/>
             </Array>
+            <mxPoint x="275" y="792" as="sourcePoint"/>
+            <mxPoint x="281" y="808" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq43" value="diagnose(id)" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;" parent="1" vertex="1">
-          <mxGeometry x="309" y="778" width="90" height="14" as="geometry" />
+        <mxCell id="seq43" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;" value="diagnose(id)" vertex="1">
+          <mxGeometry height="14" width="90" x="309" y="778" as="geometry"/>
         </mxCell>
-        <mxCell id="seq44" value="diagnose(sub)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" parent="1" edge="1">
+        <mxCell id="seq44" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" value="diagnose(sub)">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="281" y="832" as="sourcePoint" />
-            <mxPoint x="1065" y="832" as="targetPoint" />
+            <mxPoint x="281" y="832" as="sourcePoint"/>
+            <mxPoint x="1065" y="832" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq45" value="" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" parent="1" edge="1">
+        <mxCell id="seq45" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1081" y="858" as="sourcePoint" />
-            <mxPoint x="1087" y="874" as="targetPoint" />
             <Array as="points">
-              <mxPoint x="1111" y="858" />
-              <mxPoint x="1111" y="874" />
+              <mxPoint x="1111" y="858"/>
+              <mxPoint x="1111" y="874"/>
             </Array>
+            <mxPoint x="1081" y="858" as="sourcePoint"/>
+            <mxPoint x="1087" y="874" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq46" value="fuse_diagnosis(current-only evidence)" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;" parent="1" vertex="1">
-          <mxGeometry x="1115" y="844" width="220" height="14" as="geometry" />
+        <mxCell id="seq46" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;" value="fuse_diagnosis(current-only evidence)" vertex="1">
+          <mxGeometry height="14" width="220" x="1115" y="844" as="geometry"/>
         </mxCell>
-        <mxCell id="seq47" value="d_cur" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;endSize=8;curved=0;rounded=0;fontSize=10;" parent="1" edge="1">
+        <mxCell id="seq47" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;endSize=8;curved=0;rounded=0;fontSize=10;" value="d_cur (diagnoses row stored)">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1065" y="898" as="sourcePoint" />
-            <mxPoint x="281" y="898" as="targetPoint" />
+            <mxPoint x="1065" y="898" as="sourcePoint"/>
+            <mxPoint x="281" y="898" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq48" value="diagnose(sub)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" parent="1" edge="1">
+        <mxCell id="seq48" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" value="diagnose(sub)">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="281" y="930" as="sourcePoint" />
-            <mxPoint x="1265" y="930" as="targetPoint" />
+            <mxPoint x="281" y="930" as="sourcePoint"/>
+            <mxPoint x="1265" y="930" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq49" value="" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" parent="1" edge="1">
+        <mxCell id="seq49" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" value="">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1281" y="956" as="sourcePoint" />
-            <mxPoint x="1287" y="972" as="targetPoint" />
             <Array as="points">
-              <mxPoint x="1311" y="956" />
-              <mxPoint x="1311" y="972" />
+              <mxPoint x="1311" y="956"/>
+              <mxPoint x="1311" y="972"/>
             </Array>
+            <mxPoint x="1281" y="956" as="sourcePoint"/>
+            <mxPoint x="1287" y="972" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq50" value="fuse_diagnosis(all evidence)" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;" parent="1" vertex="1">
-          <mxGeometry x="1315" y="942" width="180" height="14" as="geometry" />
+        <mxCell id="seq50" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=nowrap;fontSize=10;spacing=0;" value="fuse_diagnosis(all evidence)" vertex="1">
+          <mxGeometry height="14" width="180" x="1315" y="942" as="geometry"/>
         </mxCell>
-        <mxCell id="seq51" value="update_from_diagnosis(sub, d_hist)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" parent="1" edge="1">
+        <mxCell id="seq51" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" value="update_from_diagnosis(sub, d_hist)">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1275" y="1050" as="sourcePoint" />
-            <mxPoint x="1465" y="1050" as="targetPoint" />
+            <mxPoint x="1275" y="1050" as="sourcePoint"/>
+            <mxPoint x="1465" y="1050" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq52" value="changed learner states" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;endSize=8;curved=0;rounded=0;fontSize=10;" parent="1" edge="1">
+        <mxCell id="seq52" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;endSize=8;curved=0;rounded=0;fontSize=10;" value="learner_states updated; history row appended">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1465" y="1080" as="sourcePoint" />
-            <mxPoint x="1275" y="1080" as="targetPoint" />
+            <mxPoint x="1465" y="1080" as="sourcePoint"/>
+            <mxPoint x="1275" y="1080" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq53" value="d_hist" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;endSize=8;curved=0;rounded=0;fontSize=10;" parent="1" edge="1">
+        <mxCell id="seq53" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;endSize=8;curved=0;rounded=0;fontSize=10;" value="d_hist (diagnoses row stored)">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1265" y="1124" as="sourcePoint" />
-            <mxPoint x="281" y="1124" as="targetPoint" />
+            <mxPoint x="1265" y="1124" as="sourcePoint"/>
+            <mxPoint x="281" y="1124" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq54" value="select_hint(sub, d_hist, stored model prediction)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" parent="1" edge="1">
+        <mxCell id="seq54" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;curved=0;rounded=0;fontSize=10;" value="select_hint(sub, d_hist, stored model prediction)">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="281" y="1156" as="sourcePoint" />
-            <mxPoint x="1665" y="1156" as="targetPoint" />
+            <mxPoint x="281" y="1156" as="sourcePoint"/>
+            <mxPoint x="1665" y="1156" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq55" value="HintEvent (level 1)" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;endSize=8;curved=0;rounded=0;fontSize=10;" parent="1" edge="1">
+        <mxCell id="seq55" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;endSize=8;curved=0;rounded=0;fontSize=10;" value="HintEvent: lowest available level or level 2, or generic (row stored); none on a pass">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="1665" y="1186" as="sourcePoint" />
-            <mxPoint x="281" y="1186" as="targetPoint" />
+            <mxPoint x="1665" y="1186" as="sourcePoint"/>
+            <mxPoint x="281" y="1186" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq56" value="results, d_cur, d_hist, hint, diagnosis_pending = false" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;endSize=8;curved=0;rounded=0;fontSize=10;" parent="1" edge="1">
+        <mxCell id="seq56" edge="1" parent="1" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;endSize=8;curved=0;rounded=0;fontSize=10;" value="results, d_cur, d_hist, hint, diagnosis_pending = false">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="265" y="1274" as="sourcePoint" />
-            <mxPoint x="10" y="1274" as="targetPoint" />
+            <mxPoint x="265" y="1274" as="sourcePoint"/>
+            <mxPoint x="10" y="1274" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="seq57" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" parent="seq2" vertex="1">
-          <mxGeometry x="65.0" y="80" width="10" height="108" as="geometry" />
-        </mxCell>
-        <mxCell id="seq58" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" parent="seq2" vertex="1">
-          <mxGeometry x="71.0" y="364" width="10" height="338" as="geometry" />
-        </mxCell>
-        <mxCell id="seq59" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" parent="seq2" vertex="1">
-          <mxGeometry x="71.0" y="758" width="10" height="388" as="geometry" />
-        </mxCell>
-        <mxCell id="seq60" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" parent="seq2" vertex="1">
-          <mxGeometry x="65.0" y="348" width="10" height="876" as="geometry" />
-        </mxCell>
-        <mxCell id="seq61" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" parent="seq3" vertex="1">
-          <mxGeometry x="65.0" y="158" width="10" height="90" as="geometry" />
-        </mxCell>
-        <mxCell id="seq62" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" parent="seq3" vertex="1">
-          <mxGeometry x="71.0" y="218" width="10" height="16" as="geometry" />
-        </mxCell>
-        <mxCell id="seq63" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" parent="seq4" vertex="1">
-          <mxGeometry x="71.0" y="414" width="10" height="16" as="geometry" />
-        </mxCell>
-        <mxCell id="seq64" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" parent="seq4" vertex="1">
-          <mxGeometry x="71.0" y="512" width="10" height="16" as="geometry" />
-        </mxCell>
-        <mxCell id="seq65" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" parent="seq4" vertex="1">
-          <mxGeometry x="65.0" y="388" width="10" height="314" as="geometry" />
-        </mxCell>
-        <mxCell id="seq66" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" parent="seq5" vertex="1">
-          <mxGeometry x="71.0" y="584" width="10" height="16" as="geometry" />
-        </mxCell>
-        <mxCell id="seq67" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" parent="seq5" vertex="1">
-          <mxGeometry x="65.0" y="558" width="10" height="94" as="geometry" />
-        </mxCell>
-        <mxCell id="seq68" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" parent="seq6" vertex="1">
-          <mxGeometry x="71.0" y="808" width="10" height="16" as="geometry" />
-        </mxCell>
-        <mxCell id="seq69" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" parent="seq6" vertex="1">
-          <mxGeometry x="65.0" y="782" width="10" height="66" as="geometry" />
-        </mxCell>
-        <mxCell id="seq70" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" parent="seq7" vertex="1">
-          <mxGeometry x="71.0" y="906" width="10" height="16" as="geometry" />
-        </mxCell>
-        <mxCell id="seq71" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" parent="seq7" vertex="1">
-          <mxGeometry x="65.0" y="880" width="10" height="194" as="geometry" />
-        </mxCell>
-        <mxCell id="seq72" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" parent="seq8" vertex="1">
-          <mxGeometry x="65.0" y="1000" width="10" height="30" as="geometry" />
-        </mxCell>
-        <mxCell id="seq73" value="" style="html=1;points=[];perimeter=orthogonalPerimeter;outlineConnect=0;targetShapes=umlLifeline;portConstraint=eastwest;fillColor=#FFFFFF;" parent="seq9" vertex="1">
-          <mxGeometry x="65.0" y="1106" width="10" height="30" as="geometry" />
-        </mxCell>
-      </root>
+      <mxCell id="cl1" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=10;align=left;spacingLeft=4;fontSize=10;fillColor=#FFFFFF;" value="Always called. Support path when d_hist names a misconception; success path on a verified success; otherwise no change (UNCERTAIN, syntax error, unrelated pass)." vertex="1"><mxGeometry x="1350" y="990" width="420" height="46" as="geometry"/></mxCell><mxCell id="cl2" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=10;align=left;spacingLeft=4;fontSize=10;fillColor=#FFFFFF;" value="History evidence reads only rows from before submitted_at." vertex="1"><mxGeometry x="1350" y="870" width="300" height="22" as="geometry"/></mxCell><mxCell id="cl3" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=10;align=left;spacingLeft=4;fontSize=10;fillColor=#FFFFFF;" value="none: no misconception and no review flag; generic: UNCERTAIN or review flag; level 2: stored prediction names the same misconception with p ≥ 0.75 and level 2 exists; else the lowest available level (normally 1)" vertex="1"><mxGeometry x="1350" y="1200" width="420" height="46" as="geometry"/></mxCell></root>
     </mxGraphModel>
   </diagram>
 </mxfile>
