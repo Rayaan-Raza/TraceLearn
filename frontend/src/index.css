@@ -10,7 +10,8 @@
   --brand-mid: #4a4450;
   --ink: #2e2930;
   --ink-muted: #6b6570;
-  --ink-faint: #9a939c;
+  /* Was #9a939c (2.7:1 on the page background). Small labels need 4.5:1 (WCAG 1.4.3). */
+  --ink-faint: #6b6570;
   --surface: #f7f3f5;
   --surface-2: #fffbfc;
   --surface-warm: #e4d2d8;
@@ -433,6 +434,11 @@ button {
   background: transparent;
   border-color: transparent;
   color: var(--brand);
+}
+
+/* The teacher brand lavender is too light for text (2.4:1); use the darker teacher shade. */
+.app-shell.teacher .btn-ghost {
+  color: #5a5980;
 }
 
 .btn-row {
@@ -1201,7 +1207,16 @@ a.check-pill {
   color: inherit;
 }
 
+/* The keyboard focus ring needs 3:1 against what is around it (WCAG 1.4.11, 2.4.7). */
 :focus-visible {
-  outline: 2px solid var(--fuji);
+  outline: 2px solid #6f6e95;
   outline-offset: 2px;
+}
+
+.sidebar :focus-visible {
+  outline-color: var(--fuji);
+}
+
+.app-shell.teacher .sidebar :focus-visible {
+  outline-color: #000;
 }
