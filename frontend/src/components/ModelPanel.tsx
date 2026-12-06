@@ -19,6 +19,21 @@ function pickModelRecord(items: EvidenceItem[]): { item: EvidenceItem; shadow: b
 export function ModelPanel({ items }: { items: EvidenceItem[] }) {
   const picked = pickModelRecord(items)
   if (!picked) return null
+  if (picked.item.evidence_code === 'MODEL_ERROR') {
+    let error = ''
+    try {
+      error = String(JSON.parse(picked.item.details_json ?? '{}').error ?? '')
+    } catch {
+      error = ''
+    }
+    return (
+      <section className="card" data-testid="model-panel">
+        <div className="card-label">Model prediction</div>
+        <p style={{ margin: '0.3rem 0 0' }}>The classifier could not run for this submission. The rules decided the diagnosis.</p>
+        {error ? <p className="muted" style={{ margin: '0.3rem 0 0' }}>Error: {error}</p> : null}
+      </section>
+    )
+  }
   let details: StoredPrediction
   try {
     details = JSON.parse(picked.item.details_json ?? '{}')
@@ -55,6 +70,12 @@ export function ModelPanel({ items }: { items: EvidenceItem[] }) {
           </span>
         ) : null}
       </div>
+      {!byClassifier && details.evidence_basis === 'synthetic' ? (
+        <p className="muted" style={{ margin: '0.5rem 0 0' }} data-testid="synthetic-evidence">
+          <span className="badge">Rule evidence mostly synthetic</span> This check has been measured almost only on generated
+          programs, not on real student code, so treat its precision as an estimate.
+        </p>
+      ) : null}
       {!byClassifier && classifierLabel ? (
         <p className="muted" style={{ margin: '0.5rem 0 0' }}>
           The classifier itself said {misconceptionLabel(classifierLabel)}

@@ -121,6 +121,8 @@ export interface ModelPrediction {
   classifier_label?: string | null
   classifier_probability?: number | null
   classifier_abstained?: boolean | null
+  /** For a rule decision: what the check's measured precision rests on. "synthetic" when it has been seen on fewer than 10 real programs. */
+  evidence_basis?: 'real' | 'synthetic' | null
 }
 
 export interface RunResult {

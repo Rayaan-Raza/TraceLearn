@@ -267,6 +267,27 @@ RULE_STAGE_PRECISION: dict[str, tuple[int, int]] = {
 }
 
 
+# The same stages, recounted on 2026-12-06 by where each row's label came from
+# (`scripts/count_rule_stage_precision.py`, train and dev_gold rows; narrow repairs from the cached
+# second-set evidence): real student code with a human or agent-consensus label, real code
+# labelled by an execution-verified repair, and generated programs. `RULE_STAGE_PRECISION` above
+# still sets the served confidence, so this table changes no decision and no hint level; it says
+# what that confidence rests on (docs/PARALLEL_WORK_PLAN.md, F6).
+# `backend/tests/test_rule_stage_evidence.py` recounts it.
+RULE_STAGE_EVIDENCE: dict[str, dict[str, tuple[int, int]]] = {
+    "class_rule": {"real": (0, 1), "verified": (0, 8), "synthetic": (398, 400)},
+    "repair": {"real": (117, 130), "verified": (1693, 1804), "synthetic": (427, 455)},
+    "narrow_repair": {"real": (24, 28), "verified": (0, 0), "synthetic": (30, 37)},
+}
+# A stage with fewer real fires than this is reported as resting on synthetic evidence.
+MIN_REAL_FIRES = 10
+
+
+def evidence_basis(source: str) -> str:
+    """"real" when a rule stage has been seen on at least `MIN_REAL_FIRES` real rows, else "synthetic"."""
+    return "real" if RULE_STAGE_EVIDENCE[source]["real"][1] >= MIN_REAL_FIRES else "synthetic"
+
+
 def wilson_lower(correct: int, total: int, z: float = 1.96) -> float:
     """Lower end of the Wilson score interval for a proportion (95% by default)."""
     if total <= 0:
@@ -302,6 +323,7 @@ def decided_by_rule(pred: "ModelPrediction", label: str, source: str) -> "ModelP
         top_probability=rule_confidence(source),
         abstained=False,
         decision_source=source,
+        evidence_basis=evidence_basis(source),
     )
 
 
@@ -320,11 +342,20 @@ def too_many_missing(pred: "ModelPrediction") -> bool:
 
 
 # How the rule stages combine with the classifier (`runtime_decision`).
-# override: the first rule stage that fires replaces the classifier's answer (served, 2026-11).
+# override: the first rule stage that fires replaces the classifier's answer (served until 2026-12-05).
 # fallback: the classifier decides; the rule stages run only when it has no named answer, i.e. it
 #     abstains (below its threshold or bars, or too many features missing) or says OTHER_ERROR.
+#     Served since 2026-12-05 (`MODEL_RULE_MODE`).
 RULE_MODES = ("override", "fallback")
-DEFAULT_RULE_MODE = "override"
+
+
+def default_rule_mode() -> str:
+    """The served rule mode (`settings.model_rule_mode`), so a caller that names no mode scores
+    what is served. It used to be a hard-coded "override" while "fallback" was served
+    (docs/PARALLEL_WORK_PLAN.md, F2)."""
+    from backend.app.config import settings
+
+    return settings.model_rule_mode
 
 
 def rule_only_hit(features: Mapping[str, Any]) -> str | None:
@@ -340,10 +371,12 @@ def model_names_a_class(pred: "ModelPrediction") -> bool:
 
 def runtime_decision(clf: "ModelClassifier", features: Mapping[str, Any],
                      run_record: Mapping[str, Any] | None = None,
-                     rule_mode: str = DEFAULT_RULE_MODE) -> "ModelPrediction":
+                     rule_mode: str | None = None) -> "ModelPrediction":
     """What the served system decides for one feature mapping, in serving order.
 
-    `rule_mode="override"` (the default):
+    `rule_mode=None` uses the served mode (`default_rule_mode`).
+
+    `rule_mode="override"`:
     1. The classifier runs, so its own answer and top-k are always kept.
     2. The rule stages (`staged_rule_override`): class rules, repair-first, narrow repairs. The
        first that fires decides (`decided_by_rule`, at that stage's measured precision).
@@ -362,6 +395,8 @@ def runtime_decision(clf: "ModelClassifier", features: Mapping[str, Any],
     served and cannot drift from it (docs/EVAL_PROTOCOL.md section 2). `run_record` carries the
     narrow-repair evidence (`cf_narrow`).
     """
+    if rule_mode is None:
+        rule_mode = default_rule_mode()
     if rule_mode not in RULE_MODES:
         raise ValueError(f"unknown rule_mode {rule_mode!r}; expected one of {RULE_MODES}")
     pred = clf.predict(features)
@@ -412,6 +447,9 @@ class ModelPrediction:
     classifier_label: str | None = None
     classifier_probability: float | None = None
     classifier_abstained: bool | None = None
+    # For a rule decision: "real" or "synthetic", what the stage's measured precision rests on
+    # (`evidence_basis`). None for a classifier decision.
+    evidence_basis: str | None = None
 
     def __post_init__(self) -> None:
         if self.decision_source not in DECISION_SOURCES:
@@ -433,6 +471,7 @@ class ModelPrediction:
             "classifier_label": self.classifier_label,
             "classifier_probability": self.classifier_probability,
             "classifier_abstained": self.classifier_abstained,
+            "evidence_basis": self.evidence_basis,
             "threshold": self.threshold,
             "temperature": self.temperature,
             "probabilities": self.probabilities,
@@ -465,6 +504,7 @@ class ModelPrediction:
             classifier_label=d.get("classifier_label"),
             classifier_probability=d.get("classifier_probability"),
             classifier_abstained=d.get("classifier_abstained"),
+            evidence_basis=d.get("evidence_basis"),
         )
 
 
@@ -517,7 +557,17 @@ class ModelClassifier:
         self.model_sha256 = model_sha256
 
     @classmethod
-    def load(cls, variant: str = "best", models_dir: Path | str | None = None) -> "ModelClassifier":
+    def load(cls, variant: str = "best", models_dir: Path | str | None = None,
+             require_backend_labels: bool = False) -> "ModelClassifier":
+        """Load one variant and check its artifacts agree.
+
+        `require_backend_labels` (the serving path, `model_runner`) also refuses a model with a
+        class the backend cannot name (`cpp_mapping.MODEL_LABEL_TO_BACKEND`), for example one
+        trained with CPP_OUTPUT_FORMAT split out. Without the check such a model loads, and every
+        prediction of the unknown class raises inside the pipeline and silently becomes a
+        rules-only diagnosis (docs/PARALLEL_WORK_PLAN.md, F5). Research scripts may load other
+        taxonomies, so the check is off by default.
+        """
         if variant not in VARIANT_FILES:
             raise ModelContractError(f"unknown variant {variant!r}; expected one of {sorted(VARIANT_FILES)}")
         directory = Path(models_dir) if models_dir else DEFAULT_MODELS_DIR
@@ -532,6 +582,15 @@ class ModelClassifier:
             raise ModelContractError("label_encoder.json has no classes or duplicate classes")
         if any(class_to_idx.get(name) != idx for idx, name in enumerate(classes)):
             raise ModelContractError("label_encoder.json: class_to_idx disagrees with idx_to_class")
+        if require_backend_labels:
+            from backend.app.diagnosis.cpp_mapping import MODEL_LABEL_TO_BACKEND
+
+            unknown = [name for name in classes if name not in MODEL_LABEL_TO_BACKEND]
+            if unknown:
+                raise ModelContractError(
+                    f"model classes {unknown} have no backend misconception in "
+                    "cpp_mapping.MODEL_LABEL_TO_BACKEND, so this model cannot be served; retrain it "
+                    "in the served taxonomy (--fold-split-classes) or add the mapping first")
 
         calibrator = _read_json(directory / "calibrator.json")
         # Served variants carry their own out-of-fold calibration; the top-level

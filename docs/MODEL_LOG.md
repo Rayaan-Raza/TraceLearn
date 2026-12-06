@@ -21,6 +21,42 @@ measured at the time. Where an entry and the report disagree, the report is curr
 
 ---
 
+## 2026-12-06: evaluation now scores what is served (R1; no model change, served behaviour unchanged)
+
+Branch `rayaan/r1-gate-parity`, task R1 of [`PARALLEL_WORK_PLAN.md`](PARALLEL_WORK_PLAN.md) (flaws F1, F2, F5, F6). Model
+files unchanged (`8860b506`). No served decision, confidence or hint level changes.
+
+- **F1, gates.** The ARRAY_BOUNDS and MISSING_BASE_CASE applicability gates read the dataset's `tests.*` and
+  `runtime.*` blocks, which `model_runner.code_features` never fills. In serving they could never rule a class
+  out; in evaluation (`features.csv`) they ruled ARRAY_BOUNDS out on 596 of 7,280 rows and MISSING_BASE_CASE on
+  77, including held-out `test` rows. They are now off, which is what has always been served, so evaluation and
+  serving agree (`backend/tests/test_gate_parity.py`, which fails on the old code with 648 rows). **Expect every
+  evaluated figure that went through the gates to move toward what students actually got: ARRAY_BOUNDS precision
+  and false alarm especially. The served bars were fitted with the gates on; E1's rescore measures the effect.**
+  A version that reads only fields both paths fill is kept as a candidate (`ruled_out(..., execution_gates=True)`),
+  not served: it would rule ARRAY_BOUNDS out on 4,591 rows and 7 labelled rows by their own label.
+- **F2, rule mode.** `runtime_decision` called without a mode now uses `settings.model_rule_mode` (`fallback`)
+  instead of a hard-coded `override`. The backend always passed the setting; scripts that named no mode scored
+  the old order.
+- **F5, taxonomy.** The serving path refuses at load a model with a class `cpp_mapping` cannot name (for example a
+  CPP_OUTPUT_FORMAT split model), instead of loading it and turning every such prediction into a silent
+  rules-only diagnosis. A classifier failure now leaves a weightless `MODEL_ERROR` record, shown on the teacher
+  page; it changes no diagnosis (`backend/tests/test_serving_contract.py`).
+- **F6, rule evidence.** `RULE_STAGE_EVIDENCE` splits each rule stage's precision by label provenance, recounted
+  by `scripts/count_rule_stage_precision.py` on train and dev_gold rows:
+
+  | Stage | Real | Execution-verified | Synthetic | Pooled (served confidence, unchanged) |
+  |---|---|---|---|---|
+  | class rule | 0/1 | 0/8 | 398/400 | 397/408 in code; 398/409 recounted |
+  | repair-first | 117/130 | 1,693/1,804 | 427/455 | 102/115 in code |
+  | narrow repair | 24/28 | 0/0 | 30/37 | 36/42 in code |
+
+  A rule decision now stores `evidence_basis` ("synthetic" under 10 real fires), and the teacher page marks the
+  class rule's decisions "Rule evidence mostly synthetic". The served confidences still come from
+  `RULE_STAGE_PRECISION`; replacing them with the recounts would change hint levels and is left for Phase 2.
+
+---
+
 ## 2026-12-06: the rules may name MISSING_BASE_CASE over the classifier's OTHER (no model change)
 
 **Why.** In the fresh classroom cohort, the bank's base-case diagnostic tests named 6 of 7

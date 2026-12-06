@@ -12,7 +12,7 @@ import numpy as np
 import pytest
 
 from backend.app.diagnosis.xgb_classifier import (
-    DEFAULT_RULE_MODE,
+    default_rule_mode,
     RULE_MODES,
     ModelClassifier,
     evidence_rule_override,
@@ -46,8 +46,16 @@ def _decide(probs, extra=None, record=None, mode="fallback", features=None):
     return p.top_label, p.decision_source, p.abstained
 
 
-def test_default_mode_is_override_and_modes_are_known():
-    assert DEFAULT_RULE_MODE == "override" and set(RULE_MODES) == {"override", "fallback"}
+def test_default_mode_is_the_served_setting_and_modes_are_known(monkeypatch):
+    from backend.app.config import settings
+
+    assert set(RULE_MODES) == {"override", "fallback"}
+    assert default_rule_mode() == settings.model_rule_mode
+    # A caller that names no mode gets the served one: here a named model answer stands in
+    # fallback and is replaced by the repair in override.
+    for mode, expected in (("fallback", "model"), ("override", "repair")):
+        monkeypatch.setattr(settings, "model_rule_mode", mode)
+        assert runtime_decision(_clf(NAMES_OFF_BY_ONE), {**ALL, **REPAIR}).decision_source == expected
     with pytest.raises(ValueError, match="rule_mode"):
         runtime_decision(_clf(NAMES_OFF_BY_ONE), ALL, rule_mode="rules_first")
 
