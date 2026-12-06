@@ -136,7 +136,10 @@ background worker (backend/app/analysis/async_diagnosis.py)
    │     • names a class above its threshold (0.63, or the class's own bar) → that is the diagnosis
    │     • says OTHER_ERROR                   → UNCERTAIN + teacher review
    │                                            (unless the rules found M02/M03,
-   │                                             which the model has no class for)
+   │                                             which the model has no class for, or
+   │                                             MISSING_BASE_CASE / WRONG_LOOP_DIR with a
+   │                                             diagnostic test of it that crashed or timed
+   │                                             out: masked into OTHER, since 2026-12-06)
    │     • abstains                           → the rule engine's weighted vote
    │
    └─ diagnosis saved ──► learner state updated ──► the result page shows it

@@ -553,7 +553,8 @@ def _fused_primary(row: dict, tests: list[dict], label: str | None, prob: float)
             if st != "pass" and mid == M02_INDEX_VALUE and swap is False:
                 recs.append(EvidenceRecord("test", f"DIAGNOSTIC_{tag.upper()}_FAIL_UNCONFIRMED", "neutral", 0.0, ""))
             elif st != "pass" and mid:
-                recs.append(EvidenceRecord("test", f"DIAGNOSTIC_{tag.upper()}_FAIL", "support", 0.0, "", mid))
+                recs.append(EvidenceRecord("test", f"DIAGNOSTIC_{tag.upper()}_FAIL", "support", 0.0, "", mid,
+                                           {"stopped": st in ("timeout", "crash")}))
         elif st != "pass":
             recs.append(EvidenceRecord("test", f"TEST_{kind.upper()}_FAIL", "neutral", 0.0, ""))
     for tag, passes in by_tag.items():

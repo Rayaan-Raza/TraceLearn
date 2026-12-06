@@ -132,6 +132,20 @@ def test_fused_label_only_takes_rule_only_codes():
     assert V.fused_label(None, "uncertain") is None
 
 
+def test_fused_label_keeps_masked_classes_over_other_only():
+    base = "CPP_MISSING_BASE_CASE"
+    assert V.fused_label(OTHER, base) == base
+    assert V.fused_label(None, base) is None
+    assert V.fused_label(LB, base) == LB
+
+
+def test_masked_classes_match_the_served_sets():
+    from backend.app.diagnosis.confidence import MODEL_MASKED_CLASSES
+    from backend.app.diagnosis.xgb_classifier import RULE_ONLY_CLASSES
+
+    assert set(V.MASKED) == set(MODEL_MASKED_CLASSES) == set(RULE_ONLY_CLASSES)
+
+
 def test_diagnostic_failures():
     tests = [{"db_type": "visible", "diagnostic_tag": None},
              {"db_type": "diagnostic", "diagnostic_tag": "value_not_position"},

@@ -99,6 +99,36 @@ def test_model_first_other_error_keeps_rule_only_misconceptions(policy):
     assert fuse_diagnosis(records)["primary"] == "M03_MISSING_RETURN"
 
 
+def test_model_first_other_error_keeps_classes_masked_into_other(policy):
+    # The classifier's OTHER_ERROR holds the probability of the classes it never names, so the
+    # bank's base-case diagnostics still name MISSING_BASE_CASE (docs/CLASSROOM_SIM.md, step 2).
+    policy("model_first")
+    records = [rec("test", "DIAGNOSTIC_BASE_CASE_FAIL", "CPP_MISSING_BASE_CASE", stopped=True),
+               rec("test", "DIAGNOSTIC_NO_PROGRESS_FAIL", "CPP_MISSING_BASE_CASE", stopped=True), model_other(0.95)]
+    assert fuse_diagnosis(records)["primary"] == "CPP_MISSING_BASE_CASE"
+
+
+def test_model_first_other_error_wins_when_the_base_case_tests_only_print_wrong_answers(policy):
+    # A wrong value from a recursive function is not recursion without progress (bank v2, CP34).
+    policy("model_first")
+    records = [rec("test", "DIAGNOSTIC_NO_PROGRESS_FAIL", "CPP_MISSING_BASE_CASE", stopped=False),
+               rec("test", "DIAGNOSTIC_NO_PROGRESS_FAIL", "CPP_MISSING_BASE_CASE", stopped=False), model_other(0.88)]
+    assert fuse_diagnosis(records)["primary"] == UNCERTAIN
+
+
+def test_model_first_other_error_still_drops_classes_the_model_can_name(policy):
+    policy("model_first")
+    records = [rec("static", "CPP_ARRAY_AT_SIZE", "CPP_ARRAY_BOUNDS"), rec("test", DIAG, "CPP_ARRAY_BOUNDS"),
+               model_other(0.9)]
+    assert fuse_diagnosis(records)["primary"] == UNCERTAIN
+
+
+def test_masked_classes_are_the_classifiers_rule_only_classes():
+    from backend.app.diagnosis.xgb_classifier import RULE_ONLY_CLASSES
+
+    assert confidence.MODEL_MASKED_CLASSES == frozenset(RULE_ONLY_CLASSES)
+
+
 def test_model_first_abstention_falls_back_to_points(policy):
     policy("model_first")
     abstained = rec("model", "MODEL_ABSTAINED", None, direction="neutral", top_probability=0.3)
