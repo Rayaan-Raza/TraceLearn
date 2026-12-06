@@ -168,6 +168,40 @@ class TestCheck:
             fh.write("x\n")
         assert mdm.main(["--out", str(out), "--check"]) == 1
 
+    @pytest.mark.parametrize("rel", ["annotations/labels.jsonl", "features/features.csv", "splits/splits.csv"])
+    def test_data_drift_warn_lets_changed_data_files_pass(self, tmp_path, monkeypatch, capsys, rel):
+        ds = _tree(tmp_path)
+        out = _write_manifest(tmp_path, monkeypatch)
+        with (ds / rel).open("a", encoding="utf-8", newline="\n") as fh:
+            fh.write("x\n")
+        assert mdm.main(["--out", str(out), "--check", "--data-drift", "warn"]) == 0
+        assert "trained on older data" in capsys.readouterr().out
+        assert mdm.main(["--out", str(out), "--check"]) == 1   # the default still fails
+
+    @pytest.mark.parametrize("rel", ["models/xgb_execution_v1.json", "models/calibrator.json", "models/training_row_ids.txt"])
+    def test_data_drift_warn_still_fails_on_the_model(self, tmp_path, monkeypatch, rel):
+        ds = _tree(tmp_path)
+        out = _write_manifest(tmp_path, monkeypatch)
+        for data in ("features/features.csv", rel):           # data and model both changed
+            with (ds / data).open("a", encoding="utf-8", newline="\n") as fh:
+                fh.write("x\n")
+        assert mdm.main(["--out", str(out), "--check", "--data-drift", "warn"]) == 1
+
+    def test_data_drift_warn_still_fails_on_an_old_manifest(self, tmp_path, monkeypatch):
+        _tree(tmp_path)
+        monkeypatch.setattr(mdm, "ROOT", tmp_path)
+        out = tmp_path / "v1.json"
+        out.write_text(json.dumps({"created_at": "x", "files": mdm.build_manifest()["files"]}), encoding="utf-8")
+        assert mdm.main(["--out", str(out), "--check", "--data-drift", "warn"]) == 1
+
+    def test_data_drift_warn_annotates_in_github_actions(self, tmp_path, monkeypatch, capsys):
+        ds = _tree(tmp_path)
+        out = _write_manifest(tmp_path, monkeypatch)
+        (ds / "splits" / "splits.csv").write_text("changed\n", encoding="utf-8")
+        monkeypatch.setenv("GITHUB_ACTIONS", "true")
+        assert mdm.main(["--out", str(out), "--check", "--data-drift", "warn"]) == 0
+        assert "::warning title=Dataset manifest::" in capsys.readouterr().out
+
     def test_no_manifest_exits_one(self, tmp_path, monkeypatch):
         _tree(tmp_path)
         monkeypatch.setattr(mdm, "ROOT", tmp_path)
