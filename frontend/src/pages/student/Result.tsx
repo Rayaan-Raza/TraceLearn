@@ -18,6 +18,7 @@ interface Loaded {
   stderr: string
   status: string
   pending: boolean
+  timedOut?: boolean
 }
 
 const POLL_MS = 3000
@@ -67,7 +68,7 @@ export function ResultPage() {
           window.clearInterval(timer)
           const hints = history ? await api.hints(id).catch(() => null) : null
           if (!stopped)
-            setData((prev) => (prev ? { ...prev, history, hints: hints ?? prev.hints, pending: false } : prev))
+            setData((prev) => (prev ? { ...prev, history, hints: hints ?? prev.hints, pending: false, timedOut: !history } : prev))
         }
       } catch {
         /* keep polling; a later try may succeed */
@@ -194,6 +195,12 @@ export function ResultPage() {
               Analysing your code… this can take up to a minute.
             </p>
           ) : null}
+          {data.timedOut ? (
+            <p className="muted" role="status" style={{ marginTop: '0.55rem' }}>
+              The analysis is taking longer than expected. You can still use the hints below. Open this attempt again from
+              Submissions later to see the result.
+            </p>
+          ) : null}
           {area ?<h2>{`Possible ${area.toLowerCase()} misunderstanding`}</h2> : null}
           {history?.requires_teacher_review ? (
             <p style={{ marginTop: '0.55rem' }}>Your teacher will review this attempt.</p>
@@ -222,11 +229,15 @@ export function ResultPage() {
               <HintHistory hints={hints} />
             </>
           ) : null}
-          {hintError ? <p className="form-error">{hintError}</p> : null}
+          {hintError ? (
+            <p className="form-error" role="alert">
+              {hintError}
+            </p>
+          ) : null}
           <div className="btn-row">
             {!current || current.level < maxLevel ? (
               <button type="button" className="btn btn-primary" onClick={() => void nextHint()} disabled={hintBusy}>
-                {current ? 'Next Hint' : 'Show a hint'}
+                {hintBusy ? 'Loading hint…' : current ? 'Next Hint' : 'Show a hint'}
               </button>
             ) : (
               <span className="badge completed">All hint levels shown</span>
