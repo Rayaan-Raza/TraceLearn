@@ -1,0 +1,160 @@
+{
+  "history_changed_predictions": 0,
+  "current_only_metrics": {
+    "accuracy": 0.8666666666666667,
+    "macro_precision": 0.76,
+    "macro_recall": 0.7,
+    "macro_f1": 0.711111111111111,
+    "confusion_matrix": [
+      [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "labels": [
+      "M01_LOOP_BOUNDARY",
+      "M02_INDEX_VALUE",
+      "M03_MISSING_RETURN",
+      "NO_MISCONCEPTION",
+      "UNCERTAIN"
+    ]
+  },
+  "history_aware_metrics": {
+    "accuracy": 0.8666666666666667,
+    "macro_precision": 0.76,
+    "macro_recall": 0.7,
+    "macro_f1": 0.711111111111111,
+    "confusion_matrix": [
+      [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        6,
+        0
+      ],
+      [
+        1,
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "labels": [
+      "M01_LOOP_BOUNDARY",
+      "M02_INDEX_VALUE",
+      "M03_MISSING_RETURN",
+      "NO_MISCONCEPTION",
+      "UNCERTAIN"
+    ]
+  },
+  "misconception_labels": [
+    "M01_LOOP_BOUNDARY",
+    "M01_LOOP_BOUNDARY",
+    "M01_LOOP_BOUNDARY",
+    "NO_MISCONCEPTION",
+    "M01_LOOP_BOUNDARY",
+    "NO_MISCONCEPTION",
+    "NO_MISCONCEPTION",
+    "M02_INDEX_VALUE",
+    "M02_INDEX_VALUE",
+    "NO_MISCONCEPTION",
+    "M03_MISSING_RETURN",
+    "M03_MISSING_RETURN",
+    "NO_MISCONCEPTION",
+    "NO_MISCONCEPTION",
+    "UNCERTAIN"
+  ],
+  "current_only_predictions": [
+    "M01_LOOP_BOUNDARY",
+    "M01_LOOP_BOUNDARY",
+    "M01_LOOP_BOUNDARY",
+    "NO_MISCONCEPTION",
+    "M01_LOOP_BOUNDARY",
+    "NO_MISCONCEPTION",
+    "NO_MISCONCEPTION",
+    "UNCERTAIN",
+    "M02_INDEX_VALUE",
+    "NO_MISCONCEPTION",
+    "M03_MISSING_RETURN",
+    "M03_MISSING_RETURN",
+    "NO_MISCONCEPTION",
+    "NO_MISCONCEPTION",
+    "M01_LOOP_BOUNDARY"
+  ],
+  "history_aware_predictions": [
+    "M01_LOOP_BOUNDARY",
+    "M01_LOOP_BOUNDARY",
+    "M01_LOOP_BOUNDARY",
+    "NO_MISCONCEPTION",
+    "M01_LOOP_BOUNDARY",
+    "NO_MISCONCEPTION",
+    "NO_MISCONCEPTION",
+    "UNCERTAIN",
+    "M02_INDEX_VALUE",
+    "NO_MISCONCEPTION",
+    "M03_MISSING_RETURN",
+    "M03_MISSING_RETURN",
+    "NO_MISCONCEPTION",
+    "NO_MISCONCEPTION",
+    "M01_LOOP_BOUNDARY"
+  ],
+  "history_changed_correctly": 0,
+  "false_persistent_current_only": 0,
+  "false_persistent_history_aware": 0,
+  "persistent_cases_detected_current_only": 7,
+  "persistent_cases_detected_history_aware": 7,
+  "learner_state_accuracy": 0.6666666666666666
+}

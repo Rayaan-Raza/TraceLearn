@@ -1,0 +1,68 @@
+{
+ "commit": "c53010775f339c885aa5f21cfc754691ec7c85ab",
+ "run_at": "2026-12-06T16:36:06+00:00",
+ "python": "3.13.18",
+ "settings": {
+  "model_diagnosis": "off",
+  "model_variant": "execution",
+  "model_run_records": "on",
+  "model_rule_mode": "fallback",
+  "model_fusion": "model_first",
+  "m02_check": "output",
+  "model_async": "True",
+  "sandbox_mode": "none"
+ },
+ "runs": [
+  {
+   "case": "TC-09",
+   "problem": "CP09",
+   "variant": "data/cpp_diagnostics/variants/CP09__CPP-M01_a.cpp",
+   "submission_id": 1,
+   "execution_status": "wrong_answer",
+   "tests_passed": 1,
+   "tests": 8,
+   "diagnosis_pending": false,
+   "current_only": "CPP_LOOP_BOUNDARY",
+   "history_aware": "CPP_LOOP_BOUNDARY",
+   "hint": {
+    "level": 1,
+    "text": "Look at your loop exit condition. How many times does the loop body run when n = 1?"
+   },
+   "learner_states_after": [
+    [
+     "CPP_LOOP_BOUNDARY",
+     "NEW",
+     1.0
+    ]
+   ]
+  },
+  {
+   "case": "TC-10",
+   "problem": "CP13",
+   "variant": "data/cpp_diagnostics/variants/CP13__CPP-M02_a.cpp",
+   "submission_id": 2,
+   "execution_status": "wrong_answer",
+   "tests_passed": 1,
+   "tests": 7,
+   "diagnosis_pending": false,
+   "current_only": "M02_INDEX_VALUE",
+   "history_aware": "M02_INDEX_VALUE",
+   "hint": {
+    "level": 1,
+    "text": "Look at what your program prints. Does it print a member of the input, or a location in the input?"
+   },
+   "learner_states_after": [
+    [
+     "CPP_LOOP_BOUNDARY",
+     "NEW",
+     1.0
+    ],
+    [
+     "M02_INDEX_VALUE",
+     "NEW",
+     0.7
+    ]
+   ]
+  }
+ ]
+}

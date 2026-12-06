@@ -1,271 +1,271 @@
-<mxfile host="app.diagrams.net" agent="TraceLearn diagram generator" version="24.7.17" type="device">
+<mxfile host="app.diagrams.net" agent="TraceLearn diagram generator">
   <diagram id="activity" name="activity">
-    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1880" pageHeight="2200" math="0" shadow="0">
+    <mxGraphModel grid="0" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="1880" pageHeight="2200" math="0" shadow="0">
       <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="act2" value="Student" style="swimlane;html=1;startSize=36;fillColor=#F3F4F6;swimlaneFillColor=none;fontStyle=1;fontSize=12;collapsible=0;" parent="1" vertex="1">
-          <mxGeometry x="20" y="20" width="340" height="2140" as="geometry" />
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="act2" parent="1" style="swimlane;html=1;startSize=36;fillColor=#F3F4F6;swimlaneFillColor=none;fontStyle=1;fontSize=12;collapsible=0;" value="Student" vertex="1">
+          <mxGeometry height="2140" width="340" x="20" y="20" as="geometry"/>
         </mxCell>
-        <mxCell id="act3" value="API and SubmissionService" style="swimlane;html=1;startSize=36;fillColor=#F3F4F6;swimlaneFillColor=none;fontStyle=1;fontSize=12;collapsible=0;" parent="1" vertex="1">
-          <mxGeometry x="360" y="20" width="400" height="2140" as="geometry" />
+        <mxCell id="act3" parent="1" style="swimlane;html=1;startSize=36;fillColor=#F3F4F6;swimlaneFillColor=none;fontStyle=1;fontSize=12;collapsible=0;" value="API and SubmissionService" vertex="1">
+          <mxGeometry height="2140" width="400" x="360" y="20" as="geometry"/>
         </mxCell>
-        <mxCell id="act4" value="Sandbox and test runner" style="swimlane;html=1;startSize=36;fillColor=#F3F4F6;swimlaneFillColor=none;fontStyle=1;fontSize=12;collapsible=0;" parent="1" vertex="1">
-          <mxGeometry x="760" y="20" width="520" height="2140" as="geometry" />
+        <mxCell id="act4" parent="1" style="swimlane;html=1;startSize=36;fillColor=#F3F4F6;swimlaneFillColor=none;fontStyle=1;fontSize=12;collapsible=0;" value="Sandbox and test runner" vertex="1">
+          <mxGeometry height="2140" width="520" x="760" y="20" as="geometry"/>
         </mxCell>
-        <mxCell id="act5" value="Analysis, model and diagnosis" style="swimlane;html=1;startSize=36;fillColor=#F3F4F6;swimlaneFillColor=none;fontStyle=1;fontSize=12;collapsible=0;" parent="1" vertex="1">
-          <mxGeometry x="1280" y="20" width="560" height="2140" as="geometry" />
+        <mxCell id="act5" parent="1" style="swimlane;html=1;startSize=36;fillColor=#F3F4F6;swimlaneFillColor=none;fontStyle=1;fontSize=12;collapsible=0;" value="Analysis, model and diagnosis" vertex="1">
+          <mxGeometry height="2140" width="560" x="1280" y="20" as="geometry"/>
         </mxCell>
-        <mxCell id="act6" value="" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" parent="1" vertex="1">
-          <mxGeometry x="178" y="78" width="24" height="24" as="geometry" />
+        <mxCell id="act6" parent="1" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="24" width="24" x="178" y="78" as="geometry"/>
         </mxCell>
-        <mxCell id="act7" value="A1  Write C++ in Monaco and click Submit" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" parent="1" vertex="1">
-          <mxGeometry x="50.0" y="125.0" width="280" height="50" as="geometry" />
+        <mxCell id="act7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" value="A1  Write C++ in Monaco and click Submit" vertex="1">
+          <mxGeometry height="50" width="280" x="50" y="125" as="geometry"/>
         </mxCell>
-        <mxCell id="act8" value="A2  Store submission; next attempt number" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" parent="1" vertex="1">
-          <mxGeometry x="420.0" y="125.0" width="280" height="50" as="geometry" />
+        <mxCell id="act8" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" value="A2  Store submission; next attempt number" vertex="1">
+          <mxGeometry height="50" width="280" x="420" y="125" as="geometry"/>
         </mxCell>
-        <mxCell id="act9" value="A3  Check source; compile&lt;br&gt;g++ -std=c++17 -O2 -Wall" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" parent="1" vertex="1">
-          <mxGeometry x="790.0" y="235.0" width="280" height="50" as="geometry" />
+        <mxCell id="act9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" value="A3  Check source; compile&lt;br&gt;g++ -std=c++17 -O2 -Wall" vertex="1">
+          <mxGeometry height="50" width="280" x="790" y="235" as="geometry"/>
         </mxCell>
-        <mxCell id="act10" value="" style="rhombus;html=1;fillColor=#FFFFFF;" parent="1" vertex="1">
-          <mxGeometry x="914" y="334" width="32" height="32" as="geometry" />
+        <mxCell id="act10" parent="1" style="rhombus;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="32" width="32" x="914" y="334" as="geometry"/>
         </mxCell>
-        <mxCell id="act11" value="A4  Run visible, hidden and&lt;br&gt;diagnostic tests (2 s, 256 MB)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" parent="1" vertex="1">
-          <mxGeometry x="800.0" y="415.0" width="260" height="50" as="geometry" />
+        <mxCell id="act11" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" value="A4  Run visible, hidden and&lt;br&gt;diagnostic tests (2 s, 256 MB)" vertex="1">
+          <mxGeometry height="50" width="260" x="800" y="415" as="geometry"/>
         </mxCell>
-        <mxCell id="act12" value="Set status syntax_error" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" parent="1" vertex="1">
-          <mxGeometry x="1115.0" y="415.0" width="150" height="50" as="geometry" />
+        <mxCell id="act12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" value="Set status syntax_error" vertex="1">
+          <mxGeometry height="50" width="150" x="1115" y="415" as="geometry"/>
         </mxCell>
-        <mxCell id="act13" value="" style="rhombus;html=1;fillColor=#FFFFFF;" parent="1" vertex="1">
-          <mxGeometry x="914" y="514" width="32" height="32" as="geometry" />
+        <mxCell id="act13" parent="1" style="rhombus;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="32" width="32" x="914" y="514" as="geometry"/>
         </mxCell>
-        <mxCell id="act14" value="A5  Store test results;&lt;br&gt;set overall status" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" parent="1" vertex="1">
-          <mxGeometry x="800.0" y="585.0" width="260" height="50" as="geometry" />
+        <mxCell id="act14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" value="A5  Store test results;&lt;br&gt;set overall status" vertex="1">
+          <mxGeometry height="50" width="260" x="800" y="585" as="geometry"/>
         </mxCell>
-        <mxCell id="act15" value="" style="rhombus;html=1;fillColor=#FFFFFF;" parent="1" vertex="1">
-          <mxGeometry x="544" y="594" width="32" height="32" as="geometry" />
+        <mxCell id="act15" parent="1" style="rhombus;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="32" width="32" x="544" y="594" as="geometry"/>
         </mxCell>
-        <mxCell id="act16" value="A6  Return test result now;&lt;br&gt;queue the submission" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" parent="1" vertex="1">
-          <mxGeometry x="420.0" y="695.0" width="280" height="50" as="geometry" />
+        <mxCell id="act16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" value="A6  Return test result now;&lt;br&gt;queue the submission" vertex="1">
+          <mxGeometry height="50" width="280" x="420" y="695" as="geometry"/>
         </mxCell>
-        <mxCell id="act17" value="" style="rounded=0;html=1;fillColor=#000000;strokeColor=#000000;" parent="1" vertex="1">
-          <mxGeometry x="410" y="787" width="300" height="6" as="geometry" />
+        <mxCell id="act17" parent="1" style="rounded=0;html=1;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="6" width="300" x="410" y="787" as="geometry"/>
         </mxCell>
-        <mxCell id="act18" value="A6b  Show tests;&lt;br&gt;&quot;diagnosis pending&quot;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" parent="1" vertex="1">
-          <mxGeometry x="60.0" y="845.0" width="260" height="50" as="geometry" />
+        <mxCell id="act18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" value="A6b  Show tests and&lt;br&gt;&quot;diagnosis pending&quot;; poll every 3 s" vertex="1">
+          <mxGeometry height="50" width="260" x="60" y="845" as="geometry"/>
         </mxCell>
-        <mxCell id="act19" value="" style="shape=sumEllipse;perimeter=ellipsePerimeter;html=1;fillColor=#FFFFFF;" parent="1" vertex="1">
-          <mxGeometry x="178" y="938" width="24" height="24" as="geometry" />
+        <mxCell id="act19" parent="1" style="shape=sumEllipse;perimeter=ellipsePerimeter;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="24" width="24" x="178" y="938" as="geometry"/>
         </mxCell>
-        <mxCell id="act20" value="Queue job" style="shape=mxgraph.sysml.sendSigAct;html=1;whiteSpace=wrap;fillColor=#FFFFFF;fontSize=10;" parent="1" vertex="1">
-          <mxGeometry x="580" y="845" width="160" height="50" as="geometry" />
+        <mxCell id="act20" parent="1" style="shape=mxgraph.sysml.sendSigAct;html=1;whiteSpace=wrap;fillColor=#FFFFFF;fontSize=10;" value="Queue job" vertex="1">
+          <mxGeometry height="50" width="160" x="580" y="845" as="geometry"/>
         </mxCell>
-        <mxCell id="act21" value="" style="shape=sumEllipse;perimeter=ellipsePerimeter;html=1;fillColor=#FFFFFF;" parent="1" vertex="1">
-          <mxGeometry x="648" y="938" width="24" height="24" as="geometry" />
+        <mxCell id="act21" parent="1" style="shape=sumEllipse;perimeter=ellipsePerimeter;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="24" width="24" x="648" y="938" as="geometry"/>
         </mxCell>
-        <mxCell id="act22" value="Job dequeued&lt;br&gt;(submission order per student)" style="shape=mxgraph.sysml.accEvent;html=1;whiteSpace=wrap;fillColor=#FFFFFF;fontSize=10;flipH=1;" parent="1" vertex="1">
-          <mxGeometry x="1430" y="845" width="260" height="50" as="geometry" />
+        <mxCell id="act22" parent="1" style="shape=mxgraph.sysml.accEvent;html=1;whiteSpace=wrap;fillColor=#FFFFFF;fontSize=10;flipH=1;" value="Job dequeued&lt;br&gt;(submission order per student)" vertex="1">
+          <mxGeometry height="50" width="260" x="1430" y="845" as="geometry"/>
         </mxCell>
-        <mxCell id="act23" value="" style="rhombus;html=1;fillColor=#FFFFFF;" parent="1" vertex="1">
-          <mxGeometry x="1544" y="944" width="32" height="32" as="geometry" />
+        <mxCell id="act23" parent="1" style="rhombus;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="32" width="32" x="1544" y="944" as="geometry"/>
         </mxCell>
-        <mxCell id="act24" value="" style="rhombus;html=1;fillColor=#FFFFFF;" parent="1" vertex="1">
-          <mxGeometry x="1544" y="1014" width="32" height="32" as="geometry" />
+        <mxCell id="act24" parent="1" style="rhombus;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="32" width="32" x="1544" y="1014" as="geometry"/>
         </mxCell>
-        <mxCell id="act25" value="A7  Build run record: sanitizer builds&lt;br&gt;and single-edit repair checks" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" parent="1" vertex="1">
-          <mxGeometry x="1410.0" y="1085.0" width="300" height="50" as="geometry" />
+        <mxCell id="act25" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" value="A7  Build run record: sanitizer builds&lt;br&gt;and single-edit repair checks" vertex="1">
+          <mxGeometry height="50" width="300" x="1410" y="1085" as="geometry"/>
         </mxCell>
-        <mxCell id="act26" value="" style="rhombus;html=1;fillColor=#FFFFFF;" parent="1" vertex="1">
-          <mxGeometry x="1544" y="1174" width="32" height="32" as="geometry" />
+        <mxCell id="act26" parent="1" style="rhombus;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="32" width="32" x="1544" y="1174" as="geometry"/>
         </mxCell>
-        <mxCell id="act27" value="A8  Extract evidence: test, static,&lt;br&gt;runtime, diff, history (+ model)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" parent="1" vertex="1">
-          <mxGeometry x="1410.0" y="1245.0" width="300" height="50" as="geometry" />
+        <mxCell id="act27" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" value="A8  Extract evidence: test, static,&lt;br&gt;runtime, diff, history (+ model)" vertex="1">
+          <mxGeometry height="50" width="300" x="1410" y="1245" as="geometry"/>
         </mxCell>
-        <mxCell id="act28" value="" style="rhombus;html=1;fillColor=#FFFFFF;" parent="1" vertex="1">
-          <mxGeometry x="1544" y="1334" width="32" height="32" as="geometry" />
+        <mxCell id="act28" parent="1" style="rhombus;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="32" width="32" x="1544" y="1334" as="geometry"/>
         </mxCell>
-        <mxCell id="act29" value="A9  Model-first decision: rule-only class rule,&lt;br&gt;then classifier, then rule stages if it&lt;br&gt;abstains or says OTHER" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" parent="1" vertex="1">
-          <mxGeometry x="1400.0" y="1408.0" width="320" height="64" as="geometry" />
+        <mxCell id="act29" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" value="A9  Model-first decision: rule-only class rule,&lt;br&gt;then classifier, then rule stages if it&lt;br&gt;abstains or says OTHER" vertex="1">
+          <mxGeometry height="64" width="320" x="1400" y="1408" as="geometry"/>
         </mxCell>
-        <mxCell id="act30" value="" style="rhombus;html=1;fillColor=#FFFFFF;" parent="1" vertex="1">
-          <mxGeometry x="1544" y="1514" width="32" height="32" as="geometry" />
+        <mxCell id="act30" parent="1" style="rhombus;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="32" width="32" x="1544" y="1514" as="geometry"/>
         </mxCell>
-        <mxCell id="act31" value="A10  Fuse evidence: current-only&lt;br&gt;and history-aware diagnoses" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" parent="1" vertex="1">
-          <mxGeometry x="1410.0" y="1585.0" width="300" height="50" as="geometry" />
+        <mxCell id="act31" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" value="A10  Fuse evidence: current-only&lt;br&gt;and history-aware diagnoses" vertex="1">
+          <mxGeometry height="50" width="300" x="1410" y="1585" as="geometry"/>
         </mxCell>
-        <mxCell id="act32" value="" style="rhombus;html=1;fillColor=#FFFFFF;" parent="1" vertex="1">
-          <mxGeometry x="1544" y="1674" width="32" height="32" as="geometry" />
+        <mxCell id="act32" parent="1" style="rhombus;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="32" width="32" x="1544" y="1674" as="geometry"/>
         </mxCell>
-        <mxCell id="act33" value="A11  Update learner state&lt;br&gt;(history row with reason)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" parent="1" vertex="1">
-          <mxGeometry x="1420.0" y="1745.0" width="280" height="50" as="geometry" />
+        <mxCell id="act33" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" value="A11  Update learner state&lt;br&gt;(history row with reason)" vertex="1">
+          <mxGeometry height="50" width="280" x="1420" y="1745" as="geometry"/>
         </mxCell>
-        <mxCell id="act34" value="" style="rhombus;html=1;fillColor=#FFFFFF;" parent="1" vertex="1">
-          <mxGeometry x="1544" y="1834" width="32" height="32" as="geometry" />
+        <mxCell id="act34" parent="1" style="rhombus;html=1;fillColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="32" width="32" x="1544" y="1834" as="geometry"/>
         </mxCell>
-        <mxCell id="act35" value="A12  Select hint level 1&lt;br&gt;(none if all tests passed)" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" parent="1" vertex="1">
-          <mxGeometry x="1420.0" y="1905.0" width="280" height="50" as="geometry" />
+        <mxCell id="act35" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" value="A12  Select hint: none if all tests passed;&lt;br&gt;generic if UNCERTAIN or review flag;&lt;br&gt;else the lowest available level, or level 2&lt;br&gt;when the stored prediction agrees (p ≥ 0.75)" vertex="1">
+          <mxGeometry height="76" width="320" x="1400" y="1893" as="geometry"/>
         </mxCell>
-        <mxCell id="act36" value="A13  Read result, diagnosis and hint;&lt;br&gt;ask for next level" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" parent="1" vertex="1">
-          <mxGeometry x="50.0" y="1985.0" width="280" height="50" as="geometry" />
+        <mxCell id="act36" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=30;fillColor=#FFFFFF;fontSize=10;" value="A13  Read result, diagnosis and hint (in the&lt;br&gt;reply, or by polling GET /diagnoses every 3 s);&lt;br&gt;ask for the next level" vertex="1">
+          <mxGeometry height="64" width="280" x="50" y="1978" as="geometry"/>
         </mxCell>
-        <mxCell id="act37" value="" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" parent="1" vertex="1">
-          <mxGeometry x="176" y="2076" width="28" height="28" as="geometry" />
+        <mxCell id="act37" parent="1" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="176" y="2076" as="geometry"/>
         </mxCell>
-        <mxCell id="act38" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="act6" target="act7">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act38" edge="1" parent="1" source="act6" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" target="act7" value="">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act39" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="act7" target="act8">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act39" edge="1" parent="1" source="act7" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="act8" value="">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act40" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="act8" target="act9">
+        <mxCell id="act40" edge="1" parent="1" source="act8" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="act9" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="560" y="260" />
+              <mxPoint x="560" y="260"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="act41" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="act9" target="act10">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act41" edge="1" parent="1" source="act9" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" target="act10" value="">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act42" value="[compiled]" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="act10" target="act11">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act42" edge="1" parent="1" source="act10" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" target="act11" value="[compiled]">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act43" value="[compile error]" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="act10" target="act12">
+        <mxCell id="act43" edge="1" parent="1" source="act10" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="act12" value="[compile error]">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1190" y="350" />
+              <mxPoint x="1190" y="350"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="act44" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="act11" target="act13">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act44" edge="1" parent="1" source="act11" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" target="act13" value="">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act45" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="act12" target="act13">
+        <mxCell id="act45" edge="1" parent="1" source="act12" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="act13" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1190" y="530" />
+              <mxPoint x="1190" y="530"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="act46" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="act13" target="act14">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act46" edge="1" parent="1" source="act13" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" target="act14" value="">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act47" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="act14" target="act15">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act47" edge="1" parent="1" source="act14" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="act15" value="">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act48" value="[background diagnosis on and&lt;br&gt;(failing C++ or an earlier&lt;br&gt;attempt still queued)]" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.1;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="act15" target="act16">
+        <mxCell id="act48" edge="1" parent="1" source="act15" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.1;entryY=0;entryDx=0;entryDy=0;" target="act16" value="[background diagnosis on and&lt;br&gt;(failing C++ or an earlier&lt;br&gt;attempt still queued)]">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="448" y="610" />
+              <mxPoint x="448" y="610"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="act49" value="[else]" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="act15" target="act23">
+        <mxCell id="act49" edge="1" parent="1" source="act15" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="act23" value="[else: diagnose in the request]">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="560" y="660" />
-              <mxPoint x="1830" y="660" />
-              <mxPoint x="1830" y="960" />
+              <mxPoint x="560" y="660"/>
+              <mxPoint x="1830" y="660"/>
+              <mxPoint x="1830" y="960"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="act50" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="act16" target="act17">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act50" edge="1" parent="1" source="act16" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" target="act17" value="">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act51" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="act17" target="act18">
+        <mxCell id="act51" edge="1" parent="1" source="act17" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="act18" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="470" y="870" />
+              <mxPoint x="470" y="870"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="act52" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="act18" target="act19">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act52" edge="1" parent="1" source="act18" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" target="act19" value="">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act53" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.833;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" edge="1" source="act17" target="act20">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act53" edge="1" parent="1" source="act17" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.833;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="act20" value="">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act54" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="act20" target="act21">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act54" edge="1" parent="1" source="act20" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" target="act21" value="">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act55" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="act22" target="act23">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act55" edge="1" parent="1" source="act22" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" target="act23" value="">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act56" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="act23" target="act24">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act56" edge="1" parent="1" source="act23" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" target="act24" value="">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act57" value="[failing C++ and model on]" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="act24" target="act25">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act57" edge="1" parent="1" source="act24" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" target="act25" value="[failing C++ and model on]">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act58" value="[else]" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="act24" target="act26">
+        <mxCell id="act58" edge="1" parent="1" source="act24" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="act26" value="[else]">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1790" y="1030" />
-              <mxPoint x="1790" y="1190" />
+              <mxPoint x="1790" y="1030"/>
+              <mxPoint x="1790" y="1190"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="act59" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="act25" target="act26">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act59" edge="1" parent="1" source="act25" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" target="act26" value="">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act60" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="act26" target="act27">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act60" edge="1" parent="1" source="act26" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" target="act27" value="">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act61" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="act27" target="act28">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act61" edge="1" parent="1" source="act27" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" target="act28" value="">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act62" value="[failing C++ and model on]" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="act28" target="act29">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act62" edge="1" parent="1" source="act28" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" target="act29" value="[failing C++ and model on]">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act63" value="[else]" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="act28" target="act30">
+        <mxCell id="act63" edge="1" parent="1" source="act28" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="act30" value="[else]">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1790" y="1350" />
-              <mxPoint x="1790" y="1530" />
+              <mxPoint x="1790" y="1350"/>
+              <mxPoint x="1790" y="1530"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="act64" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="act29" target="act30">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act64" edge="1" parent="1" source="act29" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" target="act30" value="">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act65" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="act30" target="act31">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act65" edge="1" parent="1" source="act30" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" target="act31" value="">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act66" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="act31" target="act32">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act66" edge="1" parent="1" source="act31" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" target="act32" value="">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act67" value="[else]" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="act32" target="act33">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act67" edge="1" parent="1" source="act32" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" target="act33" value="[else]">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act68" value="[UNCERTAIN or syntax_error]" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="act32" target="act34">
+        <mxCell id="act68" edge="1" parent="1" source="act32" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="act34" value="[UNCERTAIN, syntax_error or&lt;br&gt;no named misconception]">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1790" y="1690" />
-              <mxPoint x="1790" y="1850" />
+              <mxPoint x="1790" y="1690"/>
+              <mxPoint x="1790" y="1850"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="act69" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="act33" target="act34">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act69" edge="1" parent="1" source="act33" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" target="act34" value="">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act70" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="act34" target="act35">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act70" edge="1" parent="1" source="act34" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" target="act35" value="">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act71" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" parent="1" edge="1" source="act35" target="act36">
+        <mxCell id="act71" edge="1" parent="1" source="act35" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="act36" value="">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1560" y="2010" />
+              <mxPoint x="1560" y="2010"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="act72" value="" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="act36" target="act37">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="act72" edge="1" parent="1" source="act36" style="html=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" target="act37" value="">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="act73" value="The student reads the result in the response, or later from GET /diagnoses and /hints when the diagnosis ran in the background." style="shape=note;whiteSpace=wrap;html=1;size=10;align=left;spacingLeft=4;fontSize=10;fillColor=#FFFFFF;" parent="1" vertex="1">
-          <mxGeometry x="380" y="2060" width="330" height="46" as="geometry" />
+        <mxCell id="act73" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=10;align=left;spacingLeft=4;fontSize=10;fillColor=#FFFFFF;" value="The student reads the result in the reply when the diagnosis ran in the request, or polls GET /diagnoses every 3 s (up to about 5 min) when it ran in the background." vertex="1">
+          <mxGeometry height="46" width="330" x="380" y="2060" as="geometry"/>
         </mxCell>
-      </root>
+      <mxCell id="cl1" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=10;align=left;spacingLeft=4;fontSize=10;fillColor=#FFFFFF;" value="If a background job fails, the error is logged, the worker takes the next job, and this submission keeps no diagnosis until recover_pending queues it again at the next start-up." vertex="1"><mxGeometry x="800" y="900" width="380" height="62" as="geometry"/></mxCell><mxCell id="cl2" parent="1" style="endArrow=none;dashed=1;html=1;rounded=0;" value="" edge="1" source="cl1" target="act22"><mxGeometry relative="1" as="geometry"/></mxCell></root>
     </mxGraphModel>
   </diagram>
 </mxfile>

@@ -1,140 +1,112 @@
-<mxfile host="app.diagrams.net" agent="TraceLearn diagram generator" version="24.7.17" type="device">
+<mxfile host="app.diagrams.net" agent="TraceLearn diagram generator">
   <diagram id="deployment" name="deployment">
-    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="980" math="0" shadow="0">
+    <mxGraphModel grid="0" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="940" pageHeight="980" math="0" shadow="0">
       <root>
-        <mxCell id="0" />
-        <mxCell id="1" parent="0" />
-        <mxCell id="dep2" value="«device»&lt;br&gt;&lt;u&gt;clientPC : Student or Teacher Computer&lt;/u&gt;" style="shape=cube;whiteSpace=wrap;html=1;size=14;direction=south;container=1;collapsible=0;verticalAlign=top;align=center;spacingTop=16;fontSize=11;fillColor=#FFFFFF;" parent="1" vertex="1">
-          <mxGeometry x="20" y="190" width="340" height="260" as="geometry" />
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="dep1" parent="1" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=14;container=1;collapsible=0;verticalAlign=top;align=center;spacingTop=4;fontSize=13;fillColor=#FFFFFF;strokeWidth=1.6;" value="«device»&lt;br&gt;&lt;u&gt;&lt;b&gt;client : PC&lt;/b&gt;&lt;/u&gt;" vertex="1">
+          <mxGeometry x="20" y="30" width="400" height="230" as="geometry"/>
         </mxCell>
-        <mxCell id="dep3" value="«executionEnvironment»&lt;br&gt;&lt;u&gt;browser : Web Browser&lt;/u&gt;" style="shape=cube;whiteSpace=wrap;html=1;size=14;direction=south;container=1;collapsible=0;verticalAlign=top;align=center;spacingTop=16;fontSize=11;fillColor=#FFFFFF;" parent="dep2" vertex="1">
-          <mxGeometry x="20" y="70" width="290" height="170" as="geometry" />
+        <mxCell id="dep2" parent="dep1" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=14;container=1;collapsible=0;verticalAlign=top;align=center;spacingTop=4;fontSize=13;fillColor=#F4F6FA;strokeWidth=1.6;" value="«executionEnvironment»&lt;br&gt;&lt;u&gt;&lt;b&gt;browser : WebBrowser&lt;/b&gt;&lt;/u&gt;" vertex="1">
+          <mxGeometry x="20" y="76" width="360" height="136" as="geometry"/>
         </mxCell>
-        <mxCell id="dep4" value="«artifact»&lt;br&gt;&lt;u&gt;TraceLearn SPA&lt;/u&gt;&lt;br&gt;(React + Monaco bundle)" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=14;" parent="dep3" vertex="1">
-          <mxGeometry x="20" y="70" width="240" height="70" as="geometry" />
+        <mxCell id="dep3" parent="dep2" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#FFFFFF;strokeWidth=1.2;verticalAlign=middle;align=center;spacingRight=18;container=1;collapsible=0;" value="«artifact»&lt;br&gt;&lt;u&gt;&lt;b&gt;spa : TraceLearnSPA&lt;/b&gt;&lt;/u&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;React 19 + Monaco; runs here&lt;/font&gt;" vertex="1">
+          <mxGeometry x="20" y="56" width="320" height="62" as="geometry"/>
         </mxCell>
-        <mxCell id="dep5" value="" style="shape=note;size=4;html=1;fillColor=#FFFFFF;" parent="dep4" vertex="1">
-          <mxGeometry x="222" y="6" width="12" height="15" as="geometry" />
+        <mxCell id="dep4" parent="dep3" style="shape=note;size=5;html=1;fillColor=#FFFFFF;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry x="300" y="6" width="12" height="15" as="geometry"/>
         </mxCell>
-        <mxCell id="dep6" value="«executionEnvironment»&lt;br&gt;&lt;u&gt;vercel : Vercel Edge and Static Hosting&lt;/u&gt;" style="shape=cube;whiteSpace=wrap;html=1;size=14;direction=south;container=1;collapsible=0;verticalAlign=top;align=center;spacingTop=16;fontSize=11;fillColor=#FFFFFF;" parent="1" vertex="1">
-          <mxGeometry x="450" y="190" width="340" height="260" as="geometry" />
+        <mxCell id="dep5" parent="1" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=14;container=1;collapsible=0;verticalAlign=top;align=center;spacingTop=4;fontSize=13;fillColor=#F4F6FA;strokeWidth=1.6;" value="«executionEnvironment»&lt;br&gt;&lt;u&gt;&lt;b&gt;webHost : StaticWebServer&lt;/b&gt;&lt;/u&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;{demo = Vite dev server :5173; production = Vercel}&lt;/font&gt;" vertex="1">
+          <mxGeometry x="500" y="30" width="420" height="230" as="geometry"/>
         </mxCell>
-        <mxCell id="dep7" value="«artifact»&lt;br&gt;&lt;u&gt;frontend build (dist/)&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=14;" parent="dep6" vertex="1">
-          <mxGeometry x="20" y="70" width="290" height="60" as="geometry" />
+        <mxCell id="dep6" parent="dep5" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#FFFFFF;strokeWidth=1.2;verticalAlign=middle;align=center;spacingRight=18;container=1;collapsible=0;" value="«artifact»&lt;br&gt;&lt;u&gt;&lt;b&gt;dist/&lt;/b&gt;&lt;/u&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;built SPA files&lt;/font&gt;" vertex="1">
+          <mxGeometry x="20" y="100" width="180" height="104" as="geometry"/>
         </mxCell>
-        <mxCell id="dep8" value="" style="shape=note;size=4;html=1;fillColor=#FFFFFF;" parent="dep7" vertex="1">
-          <mxGeometry x="272" y="6" width="12" height="15" as="geometry" />
+        <mxCell id="dep7" parent="dep6" style="shape=note;size=5;html=1;fillColor=#FFFFFF;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry x="160" y="6" width="12" height="15" as="geometry"/>
         </mxCell>
-        <mxCell id="dep9" value="«artifact»&lt;br&gt;&lt;u&gt;vercel.json&lt;/u&gt;&lt;br&gt;(rewrites /api/* and /health)" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=14;" parent="dep6" vertex="1">
-          <mxGeometry x="20" y="150" width="290" height="70" as="geometry" />
+        <mxCell id="dep8" parent="dep5" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#FFFFFF;strokeWidth=1.2;verticalAlign=middle;align=center;spacingRight=18;container=1;collapsible=0;" value="«artifact»&lt;br&gt;&lt;u&gt;&lt;b&gt;proxy rule&lt;/b&gt;&lt;/u&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;vite.config.ts (demo)&lt;br&gt;vercel.json (production)&lt;/font&gt;" vertex="1">
+          <mxGeometry x="215" y="100" width="185" height="104" as="geometry"/>
         </mxCell>
-        <mxCell id="dep10" value="" style="shape=note;size=4;html=1;fillColor=#FFFFFF;" parent="dep9" vertex="1">
-          <mxGeometry x="272" y="6" width="12" height="15" as="geometry" />
+        <mxCell id="dep9" parent="dep8" style="shape=note;size=5;html=1;fillColor=#FFFFFF;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry x="165" y="6" width="12" height="15" as="geometry"/>
         </mxCell>
-        <mxCell id="dep11" value="«device»&lt;br&gt;&lt;u&gt;tracelearn-api.duckdns.org : Linux VM&lt;/u&gt; (Azure)" style="shape=cube;whiteSpace=wrap;html=1;size=14;direction=south;container=1;collapsible=0;verticalAlign=top;align=center;spacingTop=16;fontSize=11;fillColor=#FFFFFF;" parent="1" vertex="1">
-          <mxGeometry x="880" y="40" width="660" height="560" as="geometry" />
+        <mxCell id="dep10" parent="1" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=14;container=1;collapsible=0;verticalAlign=top;align=center;spacingTop=4;fontSize=13;fillColor=#FFFFFF;strokeWidth=1.6;" value="«device»&lt;br&gt;&lt;u&gt;&lt;b&gt;apiHost : LinuxServer&lt;/b&gt;&lt;/u&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;{demo = team laptop; production = Azure VM}&lt;/font&gt;" vertex="1">
+          <mxGeometry x="20" y="340" width="900" height="630" as="geometry"/>
         </mxCell>
-        <mxCell id="dep12" value="«executionEnvironment»&lt;br&gt;&lt;u&gt;python : Python 3.12&lt;/u&gt;" style="shape=cube;whiteSpace=wrap;html=1;size=14;direction=south;container=1;collapsible=0;verticalAlign=top;align=center;spacingTop=16;fontSize=11;fillColor=#FFFFFF;" parent="dep11" vertex="1">
-          <mxGeometry x="20" y="70" width="400" height="280" as="geometry" />
+        <mxCell id="dep11" parent="dep10" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=14;container=1;collapsible=0;verticalAlign=top;align=center;spacingTop=4;fontSize=13;fillColor=#F4F6FA;strokeWidth=1.6;" value="«executionEnvironment»&lt;br&gt;&lt;u&gt;&lt;b&gt;api : Uvicorn&lt;/b&gt;&lt;/u&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;Python 3.11 or 3.12 · one process · port 8000&lt;/font&gt;" vertex="1">
+          <mxGeometry x="20" y="80" width="520" height="530" as="geometry"/>
         </mxCell>
-        <mxCell id="dep13" value="«executionEnvironment»&lt;br&gt;&lt;u&gt;uvicorn : ASGI Server&lt;/u&gt;" style="shape=cube;whiteSpace=wrap;html=1;size=14;direction=south;container=1;collapsible=0;verticalAlign=top;align=center;spacingTop=16;fontSize=11;fillColor=#FFFFFF;" parent="dep12" vertex="1">
-          <mxGeometry x="20" y="70" width="350" height="190" as="geometry" />
+        <mxCell id="dep12" parent="dep11" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#FFFFFF;strokeWidth=1.2;verticalAlign=middle;align=center;spacingRight=18;container=1;collapsible=0;" value="«artifact»&lt;br&gt;&lt;u&gt;&lt;b&gt;backend.app&lt;/b&gt;&lt;/u&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;FastAPI application&lt;/font&gt;" vertex="1">
+          <mxGeometry x="20" y="88" width="480" height="64" as="geometry"/>
         </mxCell>
-        <mxCell id="dep14" value="«artifact»&lt;br&gt;&lt;u&gt;backend.app&lt;/u&gt;&lt;br&gt;(FastAPI)" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=14;" parent="dep13" vertex="1">
-          <mxGeometry x="20" y="80" width="145" height="80" as="geometry" />
+        <mxCell id="dep13" parent="dep12" style="shape=note;size=5;html=1;fillColor=#FFFFFF;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry x="460" y="6" width="12" height="15" as="geometry"/>
         </mxCell>
-        <mxCell id="dep15" value="" style="shape=note;size=4;html=1;fillColor=#FFFFFF;" parent="dep14" vertex="1">
-          <mxGeometry x="127" y="6" width="12" height="15" as="geometry" />
+        <mxCell id="dep14" parent="dep11" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#FFFFFF;strokeWidth=1.2;verticalAlign=middle;align=center;spacingRight=18;container=1;collapsible=0;" value="«artifact»&lt;br&gt;&lt;u&gt;&lt;b&gt;async_diagnosis.py&lt;/b&gt;&lt;/u&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;worker thread + FIFO queue (in this process)&lt;/font&gt;" vertex="1">
+          <mxGeometry x="20" y="168" width="480" height="64" as="geometry"/>
         </mxCell>
-        <mxCell id="dep16" value="«artifact»&lt;br&gt;&lt;u&gt;config/&lt;br&gt;evidence_weights.yaml&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=14;" parent="dep13" vertex="1">
-          <mxGeometry x="180" y="80" width="150" height="80" as="geometry" />
+        <mxCell id="dep15" parent="dep14" style="shape=note;size=5;html=1;fillColor=#FFFFFF;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry x="460" y="6" width="12" height="15" as="geometry"/>
         </mxCell>
-        <mxCell id="dep17" value="" style="shape=note;size=4;html=1;fillColor=#FFFFFF;" parent="dep16" vertex="1">
-          <mxGeometry x="132" y="6" width="12" height="15" as="geometry" />
+        <mxCell id="dep16" parent="dep11" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#FFFFFF;strokeWidth=1.2;verticalAlign=middle;align=center;spacingRight=18;container=1;collapsible=0;" value="«artifact»&lt;br&gt;&lt;u&gt;&lt;b&gt;xgb_execution_v1.json&lt;/b&gt;&lt;/u&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;+ calibrator, label encoder, metrics; loaded on first use&lt;/font&gt;" vertex="1">
+          <mxGeometry x="20" y="248" width="480" height="64" as="geometry"/>
         </mxCell>
-        <mxCell id="dep18" value="«executionEnvironment»&lt;br&gt;&lt;u&gt;os : OS Tools&lt;/u&gt;" style="shape=cube;whiteSpace=wrap;html=1;size=14;direction=south;container=1;collapsible=0;verticalAlign=top;align=center;spacingTop=16;fontSize=11;fillColor=#FFFFFF;" parent="dep11" vertex="1">
-          <mxGeometry x="440" y="70" width="190" height="280" as="geometry" />
+        <mxCell id="dep17" parent="dep16" style="shape=note;size=5;html=1;fillColor=#FFFFFF;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry x="460" y="6" width="12" height="15" as="geometry"/>
         </mxCell>
-        <mxCell id="dep19" value="«artifact»&lt;br&gt;&lt;u&gt;g++&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=14;" parent="dep18" vertex="1">
-          <mxGeometry x="20" y="70" width="145" height="50" as="geometry" />
+        <mxCell id="dep18" parent="dep11" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#FFFFFF;strokeWidth=1.2;verticalAlign=middle;align=center;spacingRight=18;container=1;collapsible=0;" value="«artifact»&lt;br&gt;&lt;u&gt;&lt;b&gt;evidence_weights.yaml&lt;/b&gt;&lt;/u&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;weights and learner-state thresholds&lt;/font&gt;" vertex="1">
+          <mxGeometry x="20" y="328" width="480" height="64" as="geometry"/>
         </mxCell>
-        <mxCell id="dep20" value="" style="shape=note;size=4;html=1;fillColor=#FFFFFF;" parent="dep19" vertex="1">
-          <mxGeometry x="127" y="6" width="12" height="15" as="geometry" />
+        <mxCell id="dep19" parent="dep18" style="shape=note;size=5;html=1;fillColor=#FFFFFF;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry x="460" y="6" width="12" height="15" as="geometry"/>
         </mxCell>
-        <mxCell id="dep21" value="«artifact»&lt;br&gt;&lt;u&gt;bubblewrap&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=14;" parent="dep18" vertex="1">
-          <mxGeometry x="20" y="135" width="145" height="50" as="geometry" />
+        <mxCell id="dep20" parent="dep11" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#FFFFFF;strokeWidth=1.2;verticalAlign=middle;align=center;spacingRight=18;container=1;collapsible=0;" value="«artifact»&lt;br&gt;&lt;u&gt;&lt;b&gt;.env&lt;/b&gt;&lt;/u&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;SECRET_KEY · SANDBOX_MODE=bwrap · MODEL_DIAGNOSIS=on&lt;br&gt;MODEL_RULE_MODE=fallback · MODEL_FUSION=model_first&lt;br&gt;MODEL_ASYNC=true · MODEL_RUN_RECORDS=on · M02_CHECK=output&lt;/font&gt;" vertex="1">
+          <mxGeometry x="20" y="408" width="480" height="96" as="geometry"/>
         </mxCell>
-        <mxCell id="dep22" value="" style="shape=note;size=4;html=1;fillColor=#FFFFFF;" parent="dep21" vertex="1">
-          <mxGeometry x="127" y="6" width="12" height="15" as="geometry" />
+        <mxCell id="dep21" parent="dep20" style="shape=note;size=5;html=1;fillColor=#FFFFFF;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry x="460" y="6" width="12" height="15" as="geometry"/>
         </mxCell>
-        <mxCell id="dep23" value="«artifact»&lt;br&gt;&lt;u&gt;prlimit&lt;/u&gt;" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=14;" parent="dep18" vertex="1">
-          <mxGeometry x="20" y="200" width="145" height="50" as="geometry" />
+        <mxCell id="dep22" parent="dep10" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=14;container=1;collapsible=0;verticalAlign=top;align=center;spacingTop=4;fontSize=13;fillColor=#F4F6FA;strokeWidth=1.6;" value="«executionEnvironment»&lt;br&gt;&lt;u&gt;&lt;b&gt;proxy : HTTPSReverseProxy&lt;/b&gt;&lt;/u&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;{production only}&lt;/font&gt;" vertex="1">
+          <mxGeometry x="590" y="80" width="280" height="120" as="geometry"/>
         </mxCell>
-        <mxCell id="dep24" value="" style="shape=note;size=4;html=1;fillColor=#FFFFFF;" parent="dep23" vertex="1">
-          <mxGeometry x="127" y="6" width="12" height="15" as="geometry" />
+        <mxCell id="dep23" parent="dep10" style="shape=cube;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;darkOpacity=0.05;darkOpacity2=0.1;size=14;container=1;collapsible=0;verticalAlign=top;align=center;spacingTop=4;fontSize=13;fillColor=#F4F6FA;strokeWidth=2.4;strokeColor=#8B1E1E;" value="«executionEnvironment»&lt;br&gt;&lt;u&gt;&lt;b&gt;sandbox : Bubblewrap&lt;/b&gt;&lt;/u&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;no network · no host files&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;2,000 ms · 256 MB per normal test run&lt;/font&gt;" vertex="1">
+          <mxGeometry x="590" y="250" width="280" height="200" as="geometry"/>
         </mxCell>
-        <mxCell id="dep25" value="«artifact»&lt;br&gt;&lt;u&gt;tracelearn.db&lt;/u&gt;&lt;br&gt;(SQLite, 21 tables)" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=14;" parent="dep11" vertex="1">
-          <mxGeometry x="20" y="380" width="240" height="70" as="geometry" />
+        <mxCell id="dep24" parent="dep23" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#FFFFFF;strokeWidth=1.2;verticalAlign=middle;align=center;spacingRight=18;container=1;collapsible=0;" value="«artifact»&lt;br&gt;&lt;u&gt;&lt;b&gt;studentProgram&lt;/b&gt;&lt;/u&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;compiled with g++ -std=c++17&lt;/font&gt;" vertex="1">
+          <mxGeometry x="18" y="112" width="244" height="70" as="geometry"/>
         </mxCell>
-        <mxCell id="dep26" value="" style="shape=note;size=4;html=1;fillColor=#FFFFFF;" parent="dep25" vertex="1">
-          <mxGeometry x="222" y="6" width="12" height="15" as="geometry" />
+        <mxCell id="dep25" parent="dep24" style="shape=note;size=5;html=1;fillColor=#FFFFFF;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry x="224" y="6" width="12" height="15" as="geometry"/>
         </mxCell>
-        <mxCell id="dep27" value="«artifact»&lt;br&gt;&lt;u&gt;model files&lt;/u&gt;&lt;br&gt;xgb_execution_v1.json, calibrator.json,&lt;br&gt;label_encoder.json, metrics_v1.json" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=14;" parent="dep11" vertex="1">
-          <mxGeometry x="290" y="380" width="340" height="90" as="geometry" />
+        <mxCell id="dep26" parent="dep10" style="rounded=0;whiteSpace=wrap;html=1;fontSize=13;fillColor=#FFFFFF;strokeWidth=1.2;verticalAlign=middle;align=center;spacingRight=18;container=1;collapsible=0;" value="«artifact»&lt;br&gt;&lt;u&gt;&lt;b&gt;tracelearn.db&lt;/b&gt;&lt;/u&gt;&lt;br&gt;&lt;font style=&quot;font-size:12px&quot;&gt;SQLite file&lt;/font&gt;" vertex="1">
+          <mxGeometry x="590" y="500" width="280" height="90" as="geometry"/>
         </mxCell>
-        <mxCell id="dep28" value="" style="shape=note;size=4;html=1;fillColor=#FFFFFF;" parent="dep27" vertex="1">
-          <mxGeometry x="322" y="6" width="12" height="15" as="geometry" />
+        <mxCell id="dep27" parent="dep26" style="shape=note;size=5;html=1;fillColor=#FFFFFF;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry x="260" y="6" width="12" height="15" as="geometry"/>
         </mxCell>
-        <mxCell id="dep29" value="«HTTPS»" style="html=1;endArrow=none;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="dep2" target="dep6">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="dep28" parent="1" style="endArrow=none;html=1;rounded=0;strokeWidth=1.6;fontSize=13;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.6;exitDx=0;exitDy=0;entryX=0;entryY=0.6;entryDx=0;entryDy=0;" value="«HTTP(S)»&lt;br&gt;app files, /api/*, /health" edge="1" source="dep2" target="dep5">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="dep30" value="«HTTPS»&lt;br&gt;/api/*, /health" style="html=1;endArrow=none;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="dep6" target="dep11">
-          <mxGeometry relative="1" as="geometry" />
+        <mxCell id="dep29" parent="1" style="endArrow=none;html=1;rounded=0;strokeWidth=1.6;fontSize=13;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.67;exitY=1;exitDx=0;exitDy=0;entryX=0.62;entryY=0;entryDx=0;entryDy=0;" value="«HTTPS» /api/*, /health&lt;br&gt;{production}" edge="1" source="dep5" target="dep22">
+          <mxGeometry relative="1" as="geometry" x="-0.55"/>
         </mxCell>
-        <mxCell id="dep31" value="Build-Time / CI-CD (not a runtime node)" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;fillColor=none;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontStyle=1;fontSize=11;" parent="1" vertex="1">
-          <mxGeometry x="20" y="650" width="1520" height="300" as="geometry" />
+        <mxCell id="dep30" parent="1" style="endArrow=none;html=1;rounded=0;strokeWidth=1.6;fontSize=13;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0.14;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" value="«HTTP» 127.0.0.1:8000&lt;br&gt;{demo: Vite proxy}" edge="1" source="dep5" target="dep11">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="300"/>
+              <mxPoint x="300" y="300"/>
+            </Array>
+          </mxGeometry>
         </mxCell>
-        <mxCell id="dep32" value="&lt;u&gt;github : GitHub&lt;/u&gt;" style="shape=cube;whiteSpace=wrap;html=1;size=14;direction=south;container=1;collapsible=0;verticalAlign=top;align=center;spacingTop=16;fontSize=11;fillColor=#FFFFFF;" parent="1" vertex="1">
-          <mxGeometry x="40" y="690" width="1100" height="240" as="geometry" />
+        <mxCell id="dep31" parent="1" style="endArrow=none;html=1;rounded=0;strokeWidth=1.6;fontSize=13;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=0;exitY=0.6;exitDx=0;exitDy=0;entryX=1;entryY=0.12;entryDx=0;entryDy=0;" value="«HTTP»&lt;br&gt;127.0.0.1:8000" edge="1" source="dep22" target="dep11">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="dep33" value="«artifact»&lt;br&gt;&lt;u&gt;Rayaan-Raza/TraceLearn&lt;/u&gt;&lt;br&gt;(main, tags)" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=14;" parent="dep32" vertex="1">
-          <mxGeometry x="20" y="95" width="230" height="80" as="geometry" />
+        <mxCell id="dep32" parent="1" style="endArrow=none;html=1;rounded=0;strokeWidth=1.6;fontSize=13;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.54;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="«spawn»&lt;br&gt;one run per test" edge="1" source="dep11" target="dep23">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="dep34" value="" style="shape=note;size=4;html=1;fillColor=#FFFFFF;" parent="dep33" vertex="1">
-          <mxGeometry x="212" y="6" width="12" height="15" as="geometry" />
-        </mxCell>
-        <mxCell id="dep35" value="«executionEnvironment»&lt;br&gt;&lt;u&gt;actions : GitHub Actions (ubuntu-24.04)&lt;/u&gt;" style="shape=cube;whiteSpace=wrap;html=1;size=14;direction=south;container=1;collapsible=0;verticalAlign=top;align=center;spacingTop=16;fontSize=11;fillColor=#FFFFFF;" parent="dep32" vertex="1">
-          <mxGeometry x="320" y="50" width="460" height="170" as="geometry" />
-        </mxCell>
-        <mxCell id="dep36" value="«artifact»&lt;br&gt;&lt;u&gt;ci.yml&lt;/u&gt;&lt;br&gt;(on push to main)" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=14;" parent="dep35" vertex="1">
-          <mxGeometry x="20" y="75" width="190" height="70" as="geometry" />
-        </mxCell>
-        <mxCell id="dep37" value="" style="shape=note;size=4;html=1;fillColor=#FFFFFF;" parent="dep36" vertex="1">
-          <mxGeometry x="172" y="6" width="12" height="15" as="geometry" />
-        </mxCell>
-        <mxCell id="dep38" value="«artifact»&lt;br&gt;&lt;u&gt;cd.yml&lt;/u&gt;&lt;br&gt;(on tag v*)" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=14;" parent="dep35" vertex="1">
-          <mxGeometry x="230" y="75" width="190" height="70" as="geometry" />
-        </mxCell>
-        <mxCell id="dep39" value="" style="shape=note;size=4;html=1;fillColor=#FFFFFF;" parent="dep38" vertex="1">
-          <mxGeometry x="172" y="6" width="12" height="15" as="geometry" />
-        </mxCell>
-        <mxCell id="dep40" value="«artifact»&lt;br&gt;&lt;u&gt;release bundle&lt;/u&gt;&lt;br&gt;frontend and backend .tar.gz,&lt;br&gt;BUILD_INFO.json, SHA256SUMS" style="rounded=0;whiteSpace=wrap;html=1;container=1;collapsible=0;fillColor=#FFFFFF;fontSize=10;verticalAlign=middle;align=center;spacingRight=14;" parent="dep32" vertex="1">
-          <mxGeometry x="840" y="85" width="240" height="100" as="geometry" />
-        </mxCell>
-        <mxCell id="dep41" value="" style="shape=note;size=4;html=1;fillColor=#FFFFFF;" parent="dep40" vertex="1">
-          <mxGeometry x="222" y="6" width="12" height="15" as="geometry" />
-        </mxCell>
-        <mxCell id="dep42" value="push, tag" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="dep33" target="dep35">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="dep43" value="«create»" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="dep35" target="dep40">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="dep44" value="«deploy»&lt;br&gt;Vercel Git integration:&lt;br&gt;build and publish on push" style="html=1;dashed=1;endArrow=open;endFill=0;endSize=10;rounded=0;fontSize=10;labelBackgroundColor=#FFFFFF;" parent="1" edge="1" source="dep32" target="dep6">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="dep45" value="The repository does not record how the release bundle reaches the VM, so no «deploy» dependency to the VM is drawn. Add one when the team confirms the method." style="shape=note;whiteSpace=wrap;html=1;size=10;align=left;spacingLeft=4;fontSize=10;fillColor=#FFFFFF;" parent="1" vertex="1">
-          <mxGeometry x="1170" y="720" width="350" height="76" as="geometry" />
+        <mxCell id="dep33" parent="1" style="endArrow=none;html=1;rounded=0;strokeWidth=1.6;fontSize=13;labelBackgroundColor=#FFFFFF;edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.93;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" value="«read/write»&lt;br&gt;API routes and worker" edge="1" source="dep11" target="dep26">
+          <mxGeometry relative="1" as="geometry"/>
         </mxCell>
       </root>
     </mxGraphModel>

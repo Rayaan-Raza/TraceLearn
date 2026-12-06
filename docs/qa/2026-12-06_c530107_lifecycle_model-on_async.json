@@ -1,0 +1,184 @@
+{
+ "commit": "c53010775f339c885aa5f21cfc754691ec7c85ab",
+ "run_at": "2026-12-06T16:36:26+00:00",
+ "python": "3.13.18",
+ "model_sha256": "8860b506160ed29c10a83981b937ee06783ff3f7abfb8e7df17163fc4ea123d3",
+ "settings": {
+  "model_diagnosis": "on",
+  "model_variant": "execution",
+  "model_run_records": "on",
+  "model_rule_mode": "fallback",
+  "model_fusion": "model_first",
+  "m02_check": "output",
+  "model_async": "True",
+  "sandbox_mode": "none"
+ },
+ "steps": [
+  {
+   "problem": "CP09",
+   "source": "data/cpp_diagnostics/variants/CP09__CPP-M01_a.cpp",
+   "submission_id": 1,
+   "first_reply": {
+    "execution_status": "wrong_answer",
+    "diagnosis_pending": true
+   },
+   "diagnoses": {
+    "current_only": [
+     "CPP_LOOP_BOUNDARY",
+     0.951,
+     false
+    ],
+    "history_aware": [
+     "CPP_LOOP_BOUNDARY",
+     0.951,
+     false
+    ]
+   },
+   "model_evidence": [
+    "MODEL_PREDICTION"
+   ],
+   "hint_events": [
+    [
+     2,
+     "CPP_LOOP_BOUNDARY"
+    ]
+   ],
+   "learner_states": {
+    "CPP_LOOP_BOUNDARY": [
+     "NEW",
+     0.951
+    ]
+   }
+  },
+  {
+   "problem": "CP10",
+   "source": "data/cpp_diagnostics/variants/CP10__CPP-M01_a.cpp",
+   "submission_id": 2,
+   "first_reply": {
+    "execution_status": "wrong_answer",
+    "diagnosis_pending": true
+   },
+   "diagnoses": {
+    "current_only": [
+     "CPP_LOOP_BOUNDARY",
+     0.962,
+     false
+    ],
+    "history_aware": [
+     "CPP_LOOP_BOUNDARY",
+     0.962,
+     false
+    ]
+   },
+   "model_evidence": [
+    "MODEL_PREDICTION"
+   ],
+   "hint_events": [
+    [
+     2,
+     "CPP_LOOP_BOUNDARY"
+    ]
+   ],
+   "learner_states": {
+    "CPP_LOOP_BOUNDARY": [
+     "PERSISTENT",
+     0.962
+    ]
+   }
+  },
+  {
+   "problem": "CP09",
+   "source": "data/cpp_diagnostics/solutions/CP09.cpp",
+   "submission_id": 3,
+   "first_reply": {
+    "execution_status": "success",
+    "diagnosis_pending": false
+   },
+   "diagnoses": {
+    "current_only": [
+     "NO_MISCONCEPTION",
+     0.8,
+     false
+    ],
+    "history_aware": [
+     "NO_MISCONCEPTION",
+     0.8,
+     false
+    ]
+   },
+   "model_evidence": [],
+   "hint_events": [],
+   "learner_states": {
+    "CPP_LOOP_BOUNDARY": [
+     "IMPROVING",
+     0.57
+    ]
+   }
+  },
+  {
+   "problem": "CP10",
+   "source": "data/cpp_diagnostics/solutions/CP10.cpp",
+   "submission_id": 4,
+   "first_reply": {
+    "execution_status": "success",
+    "diagnosis_pending": false
+   },
+   "diagnoses": {
+    "current_only": [
+     "NO_MISCONCEPTION",
+     0.8,
+     false
+    ],
+    "history_aware": [
+     "NO_MISCONCEPTION",
+     0.8,
+     false
+    ]
+   },
+   "model_evidence": [],
+   "hint_events": [],
+   "learner_states": {
+    "CPP_LOOP_BOUNDARY": [
+     "RESOLVED",
+     0.056
+    ]
+   }
+  },
+  {
+   "problem": "CP12",
+   "source": "data/cpp_diagnostics/variants/CP12__CPP-M01_a.cpp",
+   "submission_id": 5,
+   "first_reply": {
+    "execution_status": "wrong_answer",
+    "diagnosis_pending": true
+   },
+   "diagnoses": {
+    "current_only": [
+     "CPP_LOOP_BOUNDARY",
+     0.959,
+     false
+    ],
+    "history_aware": [
+     "CPP_LOOP_BOUNDARY",
+     0.959,
+     false
+    ]
+   },
+   "model_evidence": [
+    "MODEL_PREDICTION"
+   ],
+   "hint_events": [
+    [
+     2,
+     "CPP_LOOP_BOUNDARY"
+    ]
+   ],
+   "learner_states": {
+    "CPP_LOOP_BOUNDARY": [
+     "RECURRED",
+     0.959
+    ]
+   }
+  }
+ ]
+}
