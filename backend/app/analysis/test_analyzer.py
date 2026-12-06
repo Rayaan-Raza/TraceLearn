@@ -5,6 +5,11 @@ from backend.app.db.models import Problem, TestCase, TestResult, TestType
 from backend.app.diagnosis.cpp_mapping import code_for_diagnostic_tag
 from backend.app.diagnosis.taxonomy import M02_INDEX_VALUE
 
+# `TestResult.error_type` of a run that did not finish normally (`execution.cpp_runner`); a wrong
+# answer is "AssertionError".
+STOPPED_ERRORS = frozenset({"Timeout", "RuntimeError", "MemoryLimitExceeded"})
+
+
 class TestAnalyzer:
     def analyze(self, db: Session, submission_id: int) -> list[EvidenceRecord]:
         items: list[EvidenceRecord] = []
@@ -46,7 +51,9 @@ class TestAnalyzer:
                         source_type="test", evidence_code=code, misconception_id=mid,
                         direction="support", weight=0.0,
                         description=f"diagnostic test failed: {tc.diagnostic_tag}",
-                        details={"test_case_id": tc.id},
+                        # `stopped`: the program crashed or timed out rather than printing a wrong
+                        # answer (`confidence.MODEL_MASKED_CLASSES` needs it for MISSING_BASE_CASE).
+                        details={"test_case_id": tc.id, "stopped": tr.error_type in STOPPED_ERRORS},
                     ))
             else:
                 items.append(EvidenceRecord(

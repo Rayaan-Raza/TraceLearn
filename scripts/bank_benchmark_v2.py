@@ -35,6 +35,11 @@ OTHER = "CPP_OTHER_ERROR"
 M02 = "M02_INDEX_VALUE"
 M03 = "M03_MISSING_RETURN"
 RULE_ONLY = (M02, M03)
+# The classifier never names these: their probability is folded into OTHER_ERROR
+# (`xgb_classifier.RULE_ONLY_CLASSES`). As served (`confidence.MODEL_MASKED_CLASSES`), the rules
+# naming one stand over the classifier's OTHER_ERROR when a diagnostic test of it stopped
+# (`fuse_diagnosis` decides that; `eval_bank_benchmark._fused_primary` passes `stopped`).
+MASKED = ("CPP_MISSING_BASE_CASE", "CPP_WRONG_LOOP_DIR")
 BANK_CODE = {"CPP-M02": M02, "CPP-M03": M03}
 SOURCES = ("template", "two_bug", "near_miss", "m02_m03")
 
@@ -386,8 +391,14 @@ def summary(pairs: list[tuple[str | None, str]], problems: list[str]) -> dict[st
 
 
 def fused_label(model_label: str | None, fused_primary: str | None) -> str | None:
-    """The system's answer: a rule-only misconception the fusion keeps, else the model's decision."""
-    return fused_primary if fused_primary in RULE_ONLY else model_label
+    """The system's answer: a misconception the fusion keeps although the classifier cannot name it
+    (rule-only, or masked into the classifier's OTHER_ERROR), else the model's decision.
+
+    Not mirrored: when the classifier abstains the served fusion lets the rules name any class;
+    here an abstention stays an abstention for every class but the rule-only ones."""
+    if fused_primary in RULE_ONLY or (fused_primary in MASKED and model_label == OTHER):
+        return fused_primary
+    return model_label
 
 
 def diagnostic_failures(tests: list[dict], statuses: list[str]) -> list[tuple[str, bool]]:

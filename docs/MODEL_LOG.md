@@ -21,6 +21,52 @@ measured at the time. Where an entry and the report disagree, the report is curr
 
 ---
 
+## 2026-12-06: the rules may name MISSING_BASE_CASE over the classifier's OTHER (no model change)
+
+**Why.** In the fresh classroom cohort, the bank's base-case diagnostic tests named 6 of 7
+MISSING_BASE_CASE programs with rules alone, but only 1 of 7 when the classifier ran
+(`CLASSROOM_SIM.md`, step 2). The classifier was confident each one was OTHER_ERROR (0.81-0.95).
+- MISSING_BASE_CASE is rule-only. The classifier folds its probability into OTHER_ERROR
+  (`mask_rule_only`), so that OTHER partly means "one of the classes I may not name".
+- The model-first fusion still let it overrule the rules. It kept a rules answer only for M02/M03.
+
+**Change.**
+- `confidence.MODEL_MASKED_CLASSES` (= `xgb_classifier.RULE_ONLY_CLASSES`, held equal by a test):
+  over the classifier's OTHER, the rules' answer for one of these classes stands when a failing
+  diagnostic test of that class **stopped**, meaning it crashed or timed out (`TestAnalyzer`
+  records `details.stopped`).
+- Recursion that never reaches its base case does not print a wrong value. The model path's own
+  class rule already requires a crash or timeout for the same reason.
+- WRONG_LOOP_DIR has no diagnostic test, so in practice this is MISSING_BASE_CASE.
+
+**Checks.** EVAL_PROTOCOL section 5; nothing was tuned on the cohort.
+
+| Check | Without the fix | With the fix |
+|---|---|---|
+| Bank v2, served model | 0.792 | 0.792, identical report |
+| Bank v2, style held out (same day) | 0.799 | 0.799, identical report |
+
+- **Bank v2, served model:** every class is unchanged.
+- **Bank v2, the first version of the fix (without "stopped"):** it named 2 wrong-answer programs on
+  CP34 as MISSING_BASE_CASE (served macro-F1 0.769 → 0.730). That is why "stopped" was added.
+  - On bank v2, only 3 programs have a base-case test that stopped: the one MISSING_BASE_CASE
+    program, and two ASSIGN_VS_COMPARE programs (`if (n = 0)` in the base case).
+  - The classifier names both ASSIGN_VS_COMPARE programs correctly, so the fusion never consults
+    the rules for them.
+- **Bank v2, style held out:** today's retrains give 0.799 where 2026-12-05 recorded 0.812 for the
+  same configuration. The two runs differ on classes this change cannot touch, because the training
+  data has changed since (the dataset manifest check also fails). Use same-day pairs.
+- **Real-row guard and held-out real rows:** not affected, by construction. They score
+  `runtime_decision` alone, and real problems have no bank diagnostic tests.
+- **End to end:** three of the cohort's missed attempts (bruno 5, farah 8, dara 17), submitted
+  through the backend, are now diagnosed MISSING_BASE_CASE and tracked in learner memory. The
+  classifier still says OTHER. This is a check that the path works, not an evaluation.
+- **Not mirrored in the benchmark:** when the classifier abstains, the served fusion lets the rules
+  name any class. `bank_benchmark_v2.fused_label` counts an abstention as an abstention for every
+  class but M02/M03. That gap predates this change.
+
+---
+
 ## 2026-12-05: simulated classroom, before against after (no model change)
 
 Agent-written students were submitted through the real backend, comparing the system served before

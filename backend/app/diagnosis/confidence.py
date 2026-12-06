@@ -85,6 +85,22 @@ def clamp(v: float) -> float:
 
 # Misconceptions the classifier has no class for; under `model_first` the rules keep them.
 RULE_ONLY_MISCONCEPTIONS = frozenset({"M02_INDEX_VALUE", "M03_MISSING_RETURN"})
+# Classes the classifier has a column for but never names: their probability is folded into
+# OTHER_ERROR (`xgb_classifier.RULE_ONLY_CLASSES`, `mask_rule_only`). The classifier's "OTHER_ERROR"
+# therefore includes them, so it does not overrule the rules naming one, provided a failing
+# diagnostic test of that class STOPPED (crashed or timed out): recursion that never reaches its
+# base case does not return a wrong value. Before 2026-12-06 the OTHER always won: the base-case
+# tests named 6 of 7 MISSING_BASE_CASE programs of the fresh classroom cohort with rules alone, 1
+# of 7 survived the classifier's OTHER (docs/CLASSROOM_SIM.md). Without the "stopped" condition the
+# same change named 2 wrong-answer programs on bank v2 (CP34). WRONG_LOOP_DIR has no diagnostic test,
+# so in practice this is MISSING_BASE_CASE; its class rule in the model path decides first anyway.
+MODEL_MASKED_CLASSES = frozenset({"CPP_MISSING_BASE_CASE", "CPP_WRONG_LOOP_DIR"})
+
+
+def _rules_keep_masked_class(records: list[EvidenceRecord], primary: str | None) -> bool:
+    return primary in MODEL_MASKED_CLASSES and any(
+        r.source_type == "test" and r.direction == "support" and r.misconception_id == primary
+        and (r.details or {}).get("stopped") for r in records)
 LONGITUDINAL = frozenset({"history", "sequence", "context"})
 
 
@@ -104,7 +120,9 @@ def gate_longitudinal(records: list[EvidenceRecord]) -> list[EvidenceRecord]:
 
 
 def _model_first(records: list[EvidenceRecord], result: dict) -> dict:
-    """The model's named class decides; its "none of my classes" leaves only rule-only misconceptions."""
+    """The model's named class decides; its "none of my classes" leaves only the misconceptions it
+    cannot name: the rule-only ones, and a class masked into its OTHER_ERROR whose diagnostic test
+    stopped (`_rules_keep_masked_class`)."""
     if result["primary"] == NO_MISCONCEPTION and result["uncertainty"] == "low":
         return result                               # every test passed
     model = next((r for r in records if r.source_type == "model"
@@ -118,7 +136,7 @@ def _model_first(records: list[EvidenceRecord], result: dict) -> dict:
                 "alternative": alt if alt != model.misconception_id else None,
                 "uncertainty": "low" if p >= 0.55 else "medium", "requires_review": False,
                 "explanation": {**result["explanation"], "policy": "model_first"}}
-    if result["primary"] in RULE_ONLY_MISCONCEPTIONS:
+    if result["primary"] in RULE_ONLY_MISCONCEPTIONS or _rules_keep_masked_class(records, result["primary"]):
         return result
     return {**result, "primary": UNCERTAIN, "uncertainty": "high", "requires_review": True,
             "explanation": {**result["explanation"], "policy": "model_first"}}

@@ -143,8 +143,14 @@ earlier behaviour for the current-only vs history-aware comparison.
 
 **Model fusion (`model_fusion`).** `points`: the model is one weighted vote among the rules.
 `model_first` (default since 2026-11-09): a confident named model prediction is the diagnosis. The model's "none of my classes"
-leaves only M02/M03, which it has no class for, to the rules; everything else becomes UNCERTAIN. An
-abstention falls back to points, and a submission that passes every test is never overridden.
+leaves to the rules only what the model cannot name:
+- M02/M03, which have no model class;
+- since 2026-12-06, MISSING_BASE_CASE (and WRONG_LOOP_DIR), whose probability the classifier folds
+  into OTHER_ERROR, but only when a failing diagnostic test of that class crashed or timed out
+  (`confidence.MODEL_MASKED_CLASSES`).
+
+Everything else becomes UNCERTAIN. An abstention falls back to points, and a submission that
+passes every test is never overridden.
 The "model prediction" is the served runtime decision (`xgb_classifier.runtime_decision`). Since
 2026-12-05 its default is `MODEL_RULE_MODE=fallback`. The class rules for WRONG_LOOP_DIR and
 MISSING_BASE_CASE decide first, because the classifier has no class for them. Then the

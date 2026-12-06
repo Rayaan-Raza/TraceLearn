@@ -296,7 +296,7 @@ after 8, before 7, rules only 14.
 **What this suggests.** None of this is tuned on the cohort; each change goes through bank v2 and
 the real-row guard (EVAL_PROTOCOL section 5):
 1. Let the bank's base-case diagnostic decide MISSING_BASE_CASE (a rule-only class) when the model
-   says OTHER.
+   says OTHER. **Done 2026-12-06** (MODEL_LOG); bank v2 is unchanged, and the cohort was not rerun.
 2. Stop the M03 fallback from firing on any wrong return value in a function problem.
 3. M02 on "first position" problems (CP08), which is named STALE_EXIT.
 
