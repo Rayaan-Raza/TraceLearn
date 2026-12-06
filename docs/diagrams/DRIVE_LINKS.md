@@ -13,24 +13,24 @@ Optional: to open a file straight in draw.io, use `https://app.diagrams.net/#GFI
 
 | # | Figure | File | Source of the file | Google Drive link |
 |---|---|---|---|---|
-| 1 | 4.1 Use case diagram | usecase.drawio | Team's original (not regenerated) | PASTE LINK HERE |
+| 1 | 4.1 Use case diagram | usecase.drawio | **Redrawn** from the report figure, in `drawio/` | PASTE LINK HERE |
 | 2 | 6.1 Deployment diagram | deployment.drawio | **New**, in `drawio/` | PASTE LINK HERE |
-| 3 | 6.2 Domain model | domain.drawio | Team's original (not regenerated) | PASTE LINK HERE |
-| 4 | 6.3 Entity-relationship diagram | erd.drawio | Team's original (not regenerated) | PASTE LINK HERE |
+| 3 | 6.2 Domain model | domain.drawio | **Redrawn** from the report figure, in `drawio/` | PASTE LINK HERE |
+| 4 | 6.3 Entity-relationship diagram | erd.drawio | **Redrawn** from the report figure, in `drawio/` | PASTE LINK HERE |
 | 5 | 6.5 Sequence: submit and execute | seq_submit.drawio | **New**, in `drawio/` | PASTE LINK HERE |
 | 6 | 6.6 Sequence: teacher review | seq_review.drawio | **New**, in `drawio/` | PASTE LINK HERE |
-| 7 | 6.7 Design class diagram | class.drawio | Team's original (not regenerated) | PASTE LINK HERE |
+| 7 | 6.7 Design class diagram | class.drawio | **Redrawn** from the report figure, in `drawio/` | PASTE LINK HERE |
 | 8 | 7.1 Component diagram | component.drawio | **New**, in `drawio/` | PASTE LINK HERE |
 | 9 | 7.2 Activity diagram | activity.drawio | **New**, in `drawio/` | PASTE LINK HERE |
 | 10 | 7.3 Sequence: analyse and diagnose | seq_diagnose.drawio | **New**, in `drawio/` | PASTE LINK HERE |
-| 11 | 7.4 Learner-state machine | state.drawio | Team's original (not regenerated) | PASTE LINK HERE |
+| 11 | 7.4 Learner-state machine | state.drawio | **Redrawn** from the report figure, in `drawio/` | PASTE LINK HERE |
 
 ## Extra file, only if the SSD figure is added to the report
 | # | Figure | File | Source of the file | Google Drive link |
 |---|---|---|---|---|
 | 12 | 4.2 System sequence diagram: Submit C++ Code (proposed number) | ssd_submit.drawio | **New**, in `drawio/` | PASTE LINK HERE |
 
-The five original files (usecase, domain, erd, class, state) were not found in the repository, in Downloads or in the connected Drive. They must come from the team's own copy.
+The team's original files for usecase, domain, erd, class and state were not found in the repository (any branch), in Downloads or in the connected Drive. These five were redrawn from the report figures (same elements, labels and layout), so they can be edited. If the team still has its own originals, those may replace them.
 
 ## Where the links go in the report
 - The "Editable source file: X.drawio (Appendix C)" line under each figure. Select the file name and press Ctrl+K.
