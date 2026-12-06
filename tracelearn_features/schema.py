@@ -16,7 +16,7 @@ breaking changes only in the single post-G3 window (§6).
 
 from __future__ import annotations
 
-SCHEMA_VERSION = "1.4"
+SCHEMA_VERSION = "1.5"
 
 # block -> {short_name: type}. Order = column order in features.csv.
 FEATURE_BLOCKS: dict[str, dict[str, str]] = {
@@ -205,6 +205,13 @@ FEATURE_BLOCKS: dict[str, dict[str, str]] = {
     },
     # 1.4: diagnostic test tags of the 40-problem bank (execution.bank_features); absent elsewhere
     "bank": {**{f"tf_m0{i}": "float" for i in range(1, 9)}, "tf_untagged": "float", "idx_val": "float", "twice": "float"},
+    # 1.5: the pattern over every failing test (execution.outcome_features; PARALLEL_WORK_PLAN contract C4)
+    "outcome": {k: "float" for k in (
+        "fail_at_min", "fail_at_max", "fail_extreme_share", "pass_interior_fail_boundary",
+        "len_delta_pm1_share", "lines_delta", "last_token_only", "first_token_only", "num_delta_pm1_all",
+        "num_delta_sign", "delta_grows_with_size", "first_diff_pos_norm",
+        "partial_site_loop_header", "partial_site_condition", "partial_site_index", "partial_site_init",
+        "partial_site_output", "partial_fix_share", "truncated")},
 }
 
 # Canonical -W flag for every countable warnings.* feature (§6 "full warning

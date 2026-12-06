@@ -38,6 +38,7 @@ for p in (ROOT, ROOT / "scripts"):
         sys.path.insert(0, str(p))
 
 import repair_extra  # noqa: E402
+from outcome_profile import test_profile  # noqa: E402
 import repair_verify  # noqa: E402
 
 from sandbox_runner import RunConfig, run_submission  # noqa: E402
@@ -386,6 +387,7 @@ def evidence_for(job: dict) -> dict:
             s2 = rt["sanitizer"]
             s2["reports"] = (s2.get("reports") or [])[:6]
         if rec["compiled"] and rec["tests"]:
+            rec["test_profile"] = test_profile(tests)
             rec["cf"] = counterfactuals(code, lang, tests, rec["tests"]["results"], t0 + TIME_BUDGET_S)
             # Only when no first-set repair passes every test: that proof wins anyway.
             if not any(c.get("fix_all") for c in (rec["cf"].get("classes") or {}).values()):

@@ -1,6 +1,6 @@
 # TraceLearn dataset feature schema
 
-**schema_version:** 1.4 · **taxonomy_version:** tl-cpp-v2 · **library:** `tracelearn_features` 0.x
+**schema_version:** 1.5 · **taxonomy_version:** tl-cpp-v2 · **library:** `tracelearn_features` 0.x
 **Status:** frozen at Week-0 (R1). Additive changes bump `schema_version`; breaking changes only in the single post-G3 window executed by `scripts/migrate_schema.py` (§6).
 
 This file is the *enumerated* contract: every feature name and type the
@@ -495,6 +495,32 @@ Bank problems only (their tests carry diagnostic tags), from the run record keys
 | `bank.tf_untagged` | float | share of the untagged tests that fail |
 | `bank.idx_val` | float | first failing test: one number printed where the input list holds the expected number at that position, or the reverse (0- or 1-based; `execution.index_value_swap`) |
 | `bank.twice` | float | first failing test: the expected output appears twice (printed inside a function and again by the caller) |
+
+## `outcome`
+
+The pattern over every failing test, not only the first (`execution.outcome_features`; contract C4 of `docs/PARALLEL_WORK_PLAN.md`). Reads the run record's per-test results and diffs, its `test_profile` (per test: input size and expected line count, `scripts/outcome_profile.py`; for records written before 1.5, `scripts/build_outcome_features.py` rebuilds it from the problem's tests) and its first-set repairs. Every value is a share, a sign, a flag or a clipped difference, never a count, so problems with few and many tests are described alike. NaN when the program has no failing test or did not run. Phase 1 keeps these columns in `features/features_v15_candidate.csv`; `features.csv` gets them at the Phase 2 re-merge. Added in 1.5.
+
+| Feature | Type | Meaning |
+|---|---|---|
+| `outcome.fail_at_min` | float | a test of the smallest size fails (size: the input's first integer, else its token count; `outcome_profile.test_size`). NaN without a test profile or with fewer than two sizes. Added in 1.5 |
+| `outcome.fail_at_max` | float | a test of the largest size fails. NaN as `fail_at_min`. Added in 1.5 |
+| `outcome.fail_extreme_share` | float | share of the failing tests whose size is the smallest or the largest. NaN as `fail_at_min`. Added in 1.5 |
+| `outcome.pass_interior_fail_boundary` | float | every failing test has the smallest or the largest size and a test of a size in between passes. NaN with fewer than three sizes. Added in 1.5 |
+| `outcome.len_delta_pm1_share` | float | share of the wrong outputs with exactly one token more or fewer than expected. Added in 1.5 |
+| `outcome.lines_delta` | float | median printed-minus-expected line count over wrong outputs stored whole (shorter than 200 characters), clipped to [-5, 5]. NaN when every output was cut or the expected outputs are unknown (synthetic S2). Added in 1.5 |
+| `outcome.last_token_only` | float | share of the wrong outputs whose only wrong token is the last. Added in 1.5 |
+| `outcome.first_token_only` | float | share of the wrong outputs whose only wrong token is the first; told only when the tokens are numbers, other outputs of equal length left out. Added in 1.5 |
+| `outcome.num_delta_pm1_all` | float | every failing test printed numbers, each off by exactly 1. NaN without numeric differences. Added in 1.5 |
+| `outcome.num_delta_sign` | float | +1 when every numeric difference over the failing tests is positive, -1 when every one is negative, 0 when mixed. NaN without numeric differences. Added in 1.5 |
+| `outcome.delta_grows_with_size` | float | the largest numeric difference rises with the input size (Spearman rho >= 0.8 over three or more failing tests of two or more sizes). NaN when that cannot be told. Added in 1.5 |
+| `outcome.first_diff_pos_norm` | float | mean position of the first wrong token, as a share of the expected tokens, over the wrong outputs. Added in 1.5 |
+| `outcome.partial_site_loop_header` | float | the best first-set repair that fixes the first failing test without breaking a passing one (the class with the largest gain) has an edit at a loop header (`execution.op_site`). Added in 1.5 |
+| `outcome.partial_site_condition` | float | as `partial_site_loop_header`, at a condition (`if` comparison, `=` to `==`, an added guard). Added in 1.5 |
+| `outcome.partial_site_index` | float | as `partial_site_loop_header`, at an index or an array size. Added in 1.5 |
+| `outcome.partial_site_init` | float | as `partial_site_loop_header`, at an initial value. Added in 1.5 |
+| `outcome.partial_site_output` | float | as `partial_site_loop_header`, at a printed value. Added in 1.5 |
+| `outcome.partial_fix_share` | float | share of the failing tests the best first-set repair of any class fixes. Added in 1.5 |
+| `outcome.truncated` | float | share of the wrong outputs stored cut (200 characters, `counterfactual_evidence.slim_tests`); `lines_delta` skips them. Differs by lane (0.12 on real rows, 0.001 on verified ones), so it is not a model input. Added in 1.5 |
 
 ## `tracelearn_features` v0 interface (fixed, Week 0)
 

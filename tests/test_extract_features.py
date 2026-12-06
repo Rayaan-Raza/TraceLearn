@@ -268,7 +268,7 @@ def test_semantics_idx_offset_features():
 
 
 def test_schema_version_and_version_stamp():
-    assert SCHEMA_VERSION == "1.4"
+    assert SCHEMA_VERSION == "1.5"
     import tracelearn_features
 
     assert tracelearn_features.__version__

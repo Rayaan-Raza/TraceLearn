@@ -24,7 +24,7 @@ log = logging.getLogger(__name__)
 
 ROOT = Path(__file__).resolve().parents[3]
 # What the worker imports. The sandbox hides the app directory, so these are copied in.
-WORKER_FILES = ("run_record_worker.py", "counterfactual_evidence.py", "repair_verify.py", "repair_extra.py", "codestream_static.py",
+WORKER_FILES = ("run_record_worker.py", "counterfactual_evidence.py", "outcome_profile.py", "repair_verify.py", "repair_extra.py", "codestream_static.py",
                 "reference_diff.py", "mine_fix_pairs.py")
 MAX_REFERENCES = 30   # correct programs per problem passed to the worker (offline pools hold at most 30 per language)
 WORKER_TIMEOUT_S = 330
