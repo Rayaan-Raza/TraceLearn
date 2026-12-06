@@ -1,0 +1,2151 @@
+{
+  "commit": "f8d355bb41394fe7afc738f12a4af8e8f33d4a59",
+  "model_file_sha256": "8860b506160ed29c10a83981b937ee06783ff3f7abfb8e7df17163fc4ea123d3",
+  "model_status": {
+    "mode": "on",
+    "variant": "execution",
+    "cv_macro_f1_mean": 0.8035,
+    "cv_macro_f1_std": 0.022,
+    "oof_macro_f1": 0.7877,
+    "dev_gold_n": 205,
+    "dev_gold_coverage": 0.829,
+    "dev_gold_precision": 0.771,
+    "dev_gold_ece": 0.1575,
+    "n_classes": 11,
+    "n_train": 2475,
+    "threshold": 0.63,
+    "temperature": 1.0,
+    "model_sha256": "8860b506160ed29c"
+  },
+  "demo_status": {
+    "enabled": true,
+    "sequences": [
+      "SYN001",
+      "SYN002",
+      "SYN003",
+      "SYN004",
+      "SYN005"
+    ],
+    "sandbox": {
+      "mode": "bwrap",
+      "isolated": true,
+      "required": false
+    }
+  },
+  "env_non_secret": {
+    "APP_ENV": "development",
+    "JWT_EXPIRE_MINUTES": "480",
+    "DATABASE_URL": "sqlite:///./tracelearn.db",
+    "EVIDENCE_WEIGHTS_PATH": "./config/evidence_weights.yaml",
+    "CORS_ORIGINS": "[\"http://localhost:5173\",\"http://127.0.0.1:5173\"]",
+    "COOKIE_SAMESITE": "lax",
+    "SERVE_FRONTEND": "false",
+    "ENABLE_DEMO_ENDPOINTS": "true",
+    "SANDBOX_MODE": "bwrap",
+    "EXECUTION_TIMEOUT_SECONDS": "5",
+    "COMPILE_TIMEOUT_SECONDS": "30",
+    "MAX_SOURCE_BYTES": "65536",
+    "MAX_MEMORY_MB": "256",
+    "MAX_CONCURRENT_EXECUTIONS": "4",
+    "LOGIN_ATTEMPTS_PER_MINUTE": "10",
+    "REGISTER_ATTEMPTS_PER_HOUR": "20",
+    "EXECUTIONS_PER_MINUTE": "12",
+    "MODEL_DIAGNOSIS": "on",
+    "MODEL_VARIANT": "execution",
+    "MODEL_RUN_RECORDS": "on",
+    "MODEL_RULE_MODE": "fallback",
+    "MODEL_FUSION": "model_first",
+    "M02_CHECK": "output",
+    "MODEL_ASYNC": "true"
+  },
+  "pip_freeze": [
+    "annotated-doc==0.0.7",
+    "annotated-types==0.8.0",
+    "anyio==4.16.0",
+    "bcrypt==5.1.0",
+    "certifi==2026.11.20",
+    "cffi==2.1.1",
+    "click==8.5.1",
+    "cloudpickle==3.1.3",
+    "cryptography==51.0.1",
+    "ecdsa==0.19.2",
+    "fastapi==0.165.2",
+    "h11==0.16.0",
+    "httpcore==1.0.9",
+    "httptools==0.9.0",
+    "httpx==0.29.0",
+    "idna==3.21",
+    "iniconfig==2.3.1",
+    "joblib==1.6.0",
+    "narwhals==2.30.0",
+    "numpy==2.5.5",
+    "nvidia-nccl-cu13==2.32.7",
+    "opentelemetry-api==1.46.1",
+    "packaging==26.4",
+    "pandas==3.1.2",
+    "passlib==1.9.6",
+    "pluggy==1.7.0",
+    "pyasn1==0.6.5",
+    "pycparser==3.12",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "pydantic_core==2.50.5",
+    "Pygments==2.21.0",
+    "pytest==9.2.0",
+    "python-dateutil==4.0.0",
+    "python-dotenv==1.2.4",
+    "python-jose==3.5.0",
+    "python-multipart==0.0.34",
+    "PyYAML==6.0.4",
+    "rsa==4.9.1",
+    "scikit-learn==1.9.1",
+    "scipy==1.18.1",
+    "six==1.17.0",
+    "SQLAlchemy==2.1.10",
+    "starlette==1.10.0",
+    "threadpoolctl==3.8.0",
+    "typing-inspection==0.4.5",
+    "typing_extensions==4.16.0",
+    "tzdata==2026.6",
+    "uvicorn==0.55.0",
+    "uvloop==0.23.0",
+    "watchfiles==1.3.0",
+    "websockets==17.4",
+    "xgboost==3.4.1"
+  ],
+  "single_cp09": {
+    "problem": "CP09",
+    "kind": "fail",
+    "submission_id": 7,
+    "first_reply_status": 200,
+    "first_reply": {
+      "submission_id": 7,
+      "execution_status": "wrong_answer",
+      "runtime_ms": 161.0617750000074,
+      "stderr": "",
+      "test_results": [
+        {
+          "test_case_id": "CP09-D1",
+          "passed": false,
+          "test_type": "diagnostic",
+          "name": null,
+          "actual_output_json": null,
+          "expected_output_json": null,
+          "error_type": "AssertionError",
+          "runtime_ms": 35.37397200000214
+        },
+        {
+          "test_case_id": "CP09-D2",
+          "passed": false,
+          "test_type": "diagnostic",
+          "name": null,
+          "actual_output_json": null,
+          "expected_output_json": null,
+          "error_type": "AssertionError",
+          "runtime_ms": 18.0731550000246
+        },
+        {
+          "test_case_id": "CP09-H1",
+          "passed": true,
+          "test_type": "hidden",
+          "name": null,
+          "actual_output_json": null,
+          "expected_output_json": null,
+          "error_type": null,
+          "runtime_ms": 18.40884199998527
+        },
+        {
+          "test_case_id": "CP09-H2",
+          "passed": false,
+          "test_type": "hidden",
+          "name": null,
+          "actual_output_json": null,
+          "expected_output_json": null,
+          "error_type": "AssertionError",
+          "runtime_ms": 18.145070999935342
+        },
+        {
+          "test_case_id": "CP09-H3",
+          "passed": false,
+          "test_type": "hidden",
+          "name": null,
+          "actual_output_json": null,
+          "expected_output_json": null,
+          "error_type": "AssertionError",
+          "runtime_ms": 17.29695599999559
+        },
+        {
+          "test_case_id": "CP09-V1",
+          "passed": false,
+          "test_type": "visible",
+          "name": "visible n",
+          "actual_output_json": "30",
+          "expected_output_json": "14\n",
+          "error_type": "AssertionError",
+          "runtime_ms": 17.726878999951623
+        },
+        {
+          "test_case_id": "CP09-V2",
+          "passed": false,
+          "test_type": "visible",
+          "name": "visible n",
+          "actual_output_json": "1",
+          "expected_output_json": "0\n",
+          "error_type": "AssertionError",
+          "runtime_ms": 17.564841000080378
+        },
+        {
+          "test_case_id": "CP09-V3",
+          "passed": false,
+          "test_type": "visible",
+          "name": "visible n",
+          "actual_output_json": "14",
+          "expected_output_json": "5\n",
+          "error_type": "AssertionError",
+          "runtime_ms": 18.47205900003246
+        }
+      ],
+      "evidence_count": 0,
+      "current_only": null,
+      "history_aware": null,
+      "hint": null,
+      "diagnosis_pending": true
+    },
+    "first_reply_seconds": 0.7,
+    "diagnoses": [
+      {
+        "id": 13,
+        "mode": "current_only",
+        "primary_misconception": "CPP_LOOP_BOUNDARY",
+        "primary_confidence": 0.950595,
+        "alternative_misconception": null,
+        "alternative_confidence": 0.0,
+        "uncertainty_level": "low",
+        "requires_teacher_review": false,
+        "explanation": {
+          "scores": {
+            "M01_LOOP_BOUNDARY": 0.0,
+            "M02_INDEX_VALUE": 0.0,
+            "M03_MISSING_RETURN": 0.0,
+            "CPP_LOOP_BOUNDARY": 1.3801999999999999,
+            "CPP_OFF_BY_ONE": 0.0,
+            "CPP_ARRAY_BOUNDS": 0.0,
+            "CPP_UNINITIALIZED_VAR": 0.0,
+            "CPP_INT_OVERFLOW": 0.0,
+            "CPP_MISSING_BASE_CASE": 0.0,
+            "CPP_ASSIGN_VS_COMPARE": 0.0,
+            "CPP_WRONG_LOOP_DIR": 0.0,
+            "CPP_RANGE_CHECK": 0.0,
+            "CPP_STALE_EXIT": 0.0
+          },
+          "supporting": [
+            {
+              "source_type": "static",
+              "evidence_code": "CPP_LOOP_LE_BOUND",
+              "direction": "support",
+              "weight": 0.3,
+              "description": "Loop uses <= with upper bound \u2014 possible off-by-one error",
+              "misconception_id": "CPP_LOOP_BOUNDARY",
+              "details": {}
+            },
+            {
+              "source_type": "test",
+              "evidence_code": "DIAGNOSTIC_INCLUSIVE_UPPER_BOUND_FAIL",
+              "direction": "support",
+              "weight": 0.35,
+              "description": "diagnostic test failed: inclusive_upper_bound",
+              "misconception_id": "CPP_LOOP_BOUNDARY",
+              "details": {
+                "test_case_id": "CP09-D1"
+              }
+            },
+            {
+              "source_type": "test",
+              "evidence_code": "DIAGNOSTIC_INCLUSIVE_UPPER_BOUND_FAIL",
+              "direction": "support",
+              "weight": 0.35,
+              "description": "diagnostic test failed: inclusive_upper_bound",
+              "misconception_id": "CPP_LOOP_BOUNDARY",
+              "details": {
+                "test_case_id": "CP09-D2"
+              }
+            },
+            {
+              "source_type": "model",
+              "evidence_code": "MODEL_PREDICTION",
+              "direction": "support",
+              "weight": 0.3802,
+              "description": "The classifier (execution) supports CPP_LOOP_BOUNDARY at probability 0.95.",
+              "misconception_id": "CPP_LOOP_BOUNDARY",
+              "details": {
+                "variant": "execution",
+                "model_sha256": "8860b506160ed29c10a83981b937ee06783ff3f7abfb8e7df17163fc4ea123d3",
+                "decision_source": "model",
+                "top_label": "CPP_LOOP_BOUNDARY",
+                "top_probability": 0.950595,
+                "abstained": false,
+                "classifier_label": "CPP_LOOP_BOUNDARY",
+                "classifier_probability": 0.950595,
+                "classifier_abstained": false,
+                "threshold": 0.63,
+                "temperature": 1.0,
+                "probabilities": {
+                  "CPP_ARRAY_BOUNDS": 0.000604,
+                  "CPP_ASSIGN_VS_COMPARE": 0.0,
+                  "CPP_INT_OVERFLOW": 0.000118,
+                  "CPP_LOOP_BOUNDARY": 0.950595,
+                  "CPP_MISSING_BASE_CASE": 0.0,
+                  "CPP_OFF_BY_ONE": 0.042655,
+                  "CPP_OTHER_ERROR": 0.003383,
+                  "CPP_RANGE_CHECK": 0.001875,
+                  "CPP_STALE_EXIT": 0.000194,
+                  "CPP_UNINITIALIZED_VAR": 0.000578,
+                  "CPP_WRONG_LOOP_DIR": 0.0
+                },
+                "top_k": [
+                  {
+                    "label": "CPP_LOOP_BOUNDARY",
+                    "p": 0.950595
+                  },
+                  {
+                    "label": "CPP_OFF_BY_ONE",
+                    "p": 0.042655
+                  },
+                  {
+                    "label": "CPP_OTHER_ERROR",
+                    "p": 0.003383
+                  }
+                ],
+                "n_features": 187,
+                "n_missing": 5,
+                "ruled_out": [
+                  {
+                    "label": "CPP_ASSIGN_VS_COMPARE",
+                    "reason": "no assignment in a condition or a parentheses warning was observed"
+                  },
+                  {
+                    "label": "CPP_MISSING_BASE_CASE",
+                    "reason": "the program has no recursive call"
+                  }
+                ]
+              }
+            }
+          ],
+          "conflicting": [],
+          "policy": "model_first"
+        }
+      },
+      {
+        "id": 14,
+        "mode": "history_aware",
+        "primary_misconception": "CPP_LOOP_BOUNDARY",
+        "primary_confidence": 0.950595,
+        "alternative_misconception": null,
+        "alternative_confidence": 0.0,
+        "uncertainty_level": "low",
+        "requires_teacher_review": false,
+        "explanation": {
+          "scores": {
+            "M01_LOOP_BOUNDARY": 0.0,
+            "M02_INDEX_VALUE": 0.0,
+            "M03_MISSING_RETURN": 0.0,
+            "CPP_LOOP_BOUNDARY": 1.3801999999999999,
+            "CPP_OFF_BY_ONE": 0.0,
+            "CPP_ARRAY_BOUNDS": 0.0,
+            "CPP_UNINITIALIZED_VAR": 0.0,
+            "CPP_INT_OVERFLOW": 0.0,
+            "CPP_MISSING_BASE_CASE": 0.0,
+            "CPP_ASSIGN_VS_COMPARE": 0.0,
+            "CPP_WRONG_LOOP_DIR": 0.0,
+            "CPP_RANGE_CHECK": 0.0,
+            "CPP_STALE_EXIT": 0.0
+          },
+          "supporting": [
+            {
+              "source_type": "static",
+              "evidence_code": "CPP_LOOP_LE_BOUND",
+              "direction": "support",
+              "weight": 0.3,
+              "description": "Loop uses <= with upper bound \u2014 possible off-by-one error",
+              "misconception_id": "CPP_LOOP_BOUNDARY",
+              "details": {}
+            },
+            {
+              "source_type": "test",
+              "evidence_code": "DIAGNOSTIC_INCLUSIVE_UPPER_BOUND_FAIL",
+              "direction": "support",
+              "weight": 0.35,
+              "description": "diagnostic test failed: inclusive_upper_bound",
+              "misconception_id": "CPP_LOOP_BOUNDARY",
+              "details": {
+                "test_case_id": "CP09-D1"
+              }
+            },
+            {
+              "source_type": "test",
+              "evidence_code": "DIAGNOSTIC_INCLUSIVE_UPPER_BOUND_FAIL",
+              "direction": "support",
+              "weight": 0.35,
+              "description": "diagnostic test failed: inclusive_upper_bound",
+              "misconception_id": "CPP_LOOP_BOUNDARY",
+              "details": {
+                "test_case_id": "CP09-D2"
+              }
+            },
+            {
+              "source_type": "model",
+              "evidence_code": "MODEL_PREDICTION",
+              "direction": "support",
+              "weight": 0.3802,
+              "description": "The classifier (execution) supports CPP_LOOP_BOUNDARY at probability 0.95.",
+              "misconception_id": "CPP_LOOP_BOUNDARY",
+              "details": {
+                "variant": "execution",
+                "model_sha256": "8860b506160ed29c10a83981b937ee06783ff3f7abfb8e7df17163fc4ea123d3",
+                "decision_source": "model",
+                "top_label": "CPP_LOOP_BOUNDARY",
+                "top_probability": 0.950595,
+                "abstained": false,
+                "classifier_label": "CPP_LOOP_BOUNDARY",
+                "classifier_probability": 0.950595,
+                "classifier_abstained": false,
+                "threshold": 0.63,
+                "temperature": 1.0,
+                "probabilities": {
+                  "CPP_ARRAY_BOUNDS": 0.000604,
+                  "CPP_ASSIGN_VS_COMPARE": 0.0,
+                  "CPP_INT_OVERFLOW": 0.000118,
+                  "CPP_LOOP_BOUNDARY": 0.950595,
+                  "CPP_MISSING_BASE_CASE": 0.0,
+                  "CPP_OFF_BY_ONE": 0.042655,
+                  "CPP_OTHER_ERROR": 0.003383,
+                  "CPP_RANGE_CHECK": 0.001875,
+                  "CPP_STALE_EXIT": 0.000194,
+                  "CPP_UNINITIALIZED_VAR": 0.000578,
+                  "CPP_WRONG_LOOP_DIR": 0.0
+                },
+                "top_k": [
+                  {
+                    "label": "CPP_LOOP_BOUNDARY",
+                    "p": 0.950595
+                  },
+                  {
+                    "label": "CPP_OFF_BY_ONE",
+                    "p": 0.042655
+                  },
+                  {
+                    "label": "CPP_OTHER_ERROR",
+                    "p": 0.003383
+                  }
+                ],
+                "n_features": 187,
+                "n_missing": 5,
+                "ruled_out": [
+                  {
+                    "label": "CPP_ASSIGN_VS_COMPARE",
+                    "reason": "no assignment in a condition or a parentheses warning was observed"
+                  },
+                  {
+                    "label": "CPP_MISSING_BASE_CASE",
+                    "reason": "the program has no recursive call"
+                  }
+                ]
+              }
+            }
+          ],
+          "conflicting": [],
+          "policy": "model_first"
+        }
+      }
+    ],
+    "hints": [
+      {
+        "level": 2,
+        "max_level": 3,
+        "text": "The upper bound of this range is exclusive. The valid integers are 0 to n-1.",
+        "misconception_id": "CPP_LOOP_BOUNDARY"
+      }
+    ],
+    "learner_profile": {
+      "student_id": 8,
+      "display_name": "student-6e027a",
+      "is_synthetic": false,
+      "learner_states": [
+        {
+          "id": 3,
+          "student_id": 8,
+          "misconception_id": "CPP_LOOP_BOUNDARY",
+          "state": "NEW",
+          "confidence": 0.950595,
+          "updated_at": "2026-12-06T17:33:35",
+          "support_count": 4,
+          "cross_problem_support_count": 0,
+          "recent_success_count": 0
+        }
+      ]
+    },
+    "total_seconds": 6.8
+  },
+  "sequence_table_7_5": [
+    {
+      "problem": "CP09",
+      "kind": "fail",
+      "submission_id": 8,
+      "first_reply_status": 200,
+      "first_reply": {
+        "submission_id": 8,
+        "execution_status": "wrong_answer",
+        "runtime_ms": 163.1460110000944,
+        "stderr": "",
+        "test_results": [
+          {
+            "test_case_id": "CP09-D1",
+            "passed": false,
+            "test_type": "diagnostic",
+            "name": null,
+            "actual_output_json": null,
+            "expected_output_json": null,
+            "error_type": "AssertionError",
+            "runtime_ms": 34.926638999991155
+          },
+          {
+            "test_case_id": "CP09-D2",
+            "passed": false,
+            "test_type": "diagnostic",
+            "name": null,
+            "actual_output_json": null,
+            "expected_output_json": null,
+            "error_type": "AssertionError",
+            "runtime_ms": 17.838023000081193
+          },
+          {
+            "test_case_id": "CP09-H1",
+            "passed": true,
+            "test_type": "hidden",
+            "name": null,
+            "actual_output_json": null,
+            "expected_output_json": null,
+            "error_type": null,
+            "runtime_ms": 17.95746200002668
+          },
+          {
+            "test_case_id": "CP09-H2",
+            "passed": false,
+            "test_type": "hidden",
+            "name": null,
+            "actual_output_json": null,
+            "expected_output_json": null,
+            "error_type": "AssertionError",
+            "runtime_ms": 18.20526900007735
+          },
+          {
+            "test_case_id": "CP09-H3",
+            "passed": false,
+            "test_type": "hidden",
+            "name": null,
+            "actual_output_json": null,
+            "expected_output_json": null,
+            "error_type": "AssertionError",
+            "runtime_ms": 19.084799999973256
+          },
+          {
+            "test_case_id": "CP09-V1",
+            "passed": false,
+            "test_type": "visible",
+            "name": "visible n",
+            "actual_output_json": "30",
+            "expected_output_json": "14\n",
+            "error_type": "AssertionError",
+            "runtime_ms": 17.69663400000354
+          },
+          {
+            "test_case_id": "CP09-V2",
+            "passed": false,
+            "test_type": "visible",
+            "name": "visible n",
+            "actual_output_json": "1",
+            "expected_output_json": "0\n",
+            "error_type": "AssertionError",
+            "runtime_ms": 18.502480999927684
+          },
+          {
+            "test_case_id": "CP09-V3",
+            "passed": false,
+            "test_type": "visible",
+            "name": "visible n",
+            "actual_output_json": "14",
+            "expected_output_json": "5\n",
+            "error_type": "AssertionError",
+            "runtime_ms": 18.934703000013542
+          }
+        ],
+        "evidence_count": 0,
+        "current_only": null,
+        "history_aware": null,
+        "hint": null,
+        "diagnosis_pending": true
+      },
+      "first_reply_seconds": 0.6,
+      "diagnoses": [
+        {
+          "id": 15,
+          "mode": "current_only",
+          "primary_misconception": "CPP_LOOP_BOUNDARY",
+          "primary_confidence": 0.950595,
+          "alternative_misconception": null,
+          "alternative_confidence": 0.0,
+          "uncertainty_level": "low",
+          "requires_teacher_review": false,
+          "explanation": {
+            "scores": {
+              "M01_LOOP_BOUNDARY": 0.0,
+              "M02_INDEX_VALUE": 0.0,
+              "M03_MISSING_RETURN": 0.0,
+              "CPP_LOOP_BOUNDARY": 1.3801999999999999,
+              "CPP_OFF_BY_ONE": 0.0,
+              "CPP_ARRAY_BOUNDS": 0.0,
+              "CPP_UNINITIALIZED_VAR": 0.0,
+              "CPP_INT_OVERFLOW": 0.0,
+              "CPP_MISSING_BASE_CASE": 0.0,
+              "CPP_ASSIGN_VS_COMPARE": 0.0,
+              "CPP_WRONG_LOOP_DIR": 0.0,
+              "CPP_RANGE_CHECK": 0.0,
+              "CPP_STALE_EXIT": 0.0
+            },
+            "supporting": [
+              {
+                "source_type": "static",
+                "evidence_code": "CPP_LOOP_LE_BOUND",
+                "direction": "support",
+                "weight": 0.3,
+                "description": "Loop uses <= with upper bound \u2014 possible off-by-one error",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {}
+              },
+              {
+                "source_type": "test",
+                "evidence_code": "DIAGNOSTIC_INCLUSIVE_UPPER_BOUND_FAIL",
+                "direction": "support",
+                "weight": 0.35,
+                "description": "diagnostic test failed: inclusive_upper_bound",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {
+                  "test_case_id": "CP09-D1"
+                }
+              },
+              {
+                "source_type": "test",
+                "evidence_code": "DIAGNOSTIC_INCLUSIVE_UPPER_BOUND_FAIL",
+                "direction": "support",
+                "weight": 0.35,
+                "description": "diagnostic test failed: inclusive_upper_bound",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {
+                  "test_case_id": "CP09-D2"
+                }
+              },
+              {
+                "source_type": "model",
+                "evidence_code": "MODEL_PREDICTION",
+                "direction": "support",
+                "weight": 0.3802,
+                "description": "The classifier (execution) supports CPP_LOOP_BOUNDARY at probability 0.95.",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {
+                  "variant": "execution",
+                  "model_sha256": "8860b506160ed29c10a83981b937ee06783ff3f7abfb8e7df17163fc4ea123d3",
+                  "decision_source": "model",
+                  "top_label": "CPP_LOOP_BOUNDARY",
+                  "top_probability": 0.950595,
+                  "abstained": false,
+                  "classifier_label": "CPP_LOOP_BOUNDARY",
+                  "classifier_probability": 0.950595,
+                  "classifier_abstained": false,
+                  "threshold": 0.63,
+                  "temperature": 1.0,
+                  "probabilities": {
+                    "CPP_ARRAY_BOUNDS": 0.000604,
+                    "CPP_ASSIGN_VS_COMPARE": 0.0,
+                    "CPP_INT_OVERFLOW": 0.000118,
+                    "CPP_LOOP_BOUNDARY": 0.950595,
+                    "CPP_MISSING_BASE_CASE": 0.0,
+                    "CPP_OFF_BY_ONE": 0.042655,
+                    "CPP_OTHER_ERROR": 0.003383,
+                    "CPP_RANGE_CHECK": 0.001875,
+                    "CPP_STALE_EXIT": 0.000194,
+                    "CPP_UNINITIALIZED_VAR": 0.000578,
+                    "CPP_WRONG_LOOP_DIR": 0.0
+                  },
+                  "top_k": [
+                    {
+                      "label": "CPP_LOOP_BOUNDARY",
+                      "p": 0.950595
+                    },
+                    {
+                      "label": "CPP_OFF_BY_ONE",
+                      "p": 0.042655
+                    },
+                    {
+                      "label": "CPP_OTHER_ERROR",
+                      "p": 0.003383
+                    }
+                  ],
+                  "n_features": 187,
+                  "n_missing": 5,
+                  "ruled_out": [
+                    {
+                      "label": "CPP_ASSIGN_VS_COMPARE",
+                      "reason": "no assignment in a condition or a parentheses warning was observed"
+                    },
+                    {
+                      "label": "CPP_MISSING_BASE_CASE",
+                      "reason": "the program has no recursive call"
+                    }
+                  ]
+                }
+              }
+            ],
+            "conflicting": [],
+            "policy": "model_first"
+          }
+        },
+        {
+          "id": 16,
+          "mode": "history_aware",
+          "primary_misconception": "CPP_LOOP_BOUNDARY",
+          "primary_confidence": 0.950595,
+          "alternative_misconception": null,
+          "alternative_confidence": 0.0,
+          "uncertainty_level": "low",
+          "requires_teacher_review": false,
+          "explanation": {
+            "scores": {
+              "M01_LOOP_BOUNDARY": 0.0,
+              "M02_INDEX_VALUE": 0.0,
+              "M03_MISSING_RETURN": 0.0,
+              "CPP_LOOP_BOUNDARY": 1.3801999999999999,
+              "CPP_OFF_BY_ONE": 0.0,
+              "CPP_ARRAY_BOUNDS": 0.0,
+              "CPP_UNINITIALIZED_VAR": 0.0,
+              "CPP_INT_OVERFLOW": 0.0,
+              "CPP_MISSING_BASE_CASE": 0.0,
+              "CPP_ASSIGN_VS_COMPARE": 0.0,
+              "CPP_WRONG_LOOP_DIR": 0.0,
+              "CPP_RANGE_CHECK": 0.0,
+              "CPP_STALE_EXIT": 0.0
+            },
+            "supporting": [
+              {
+                "source_type": "static",
+                "evidence_code": "CPP_LOOP_LE_BOUND",
+                "direction": "support",
+                "weight": 0.3,
+                "description": "Loop uses <= with upper bound \u2014 possible off-by-one error",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {}
+              },
+              {
+                "source_type": "test",
+                "evidence_code": "DIAGNOSTIC_INCLUSIVE_UPPER_BOUND_FAIL",
+                "direction": "support",
+                "weight": 0.35,
+                "description": "diagnostic test failed: inclusive_upper_bound",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {
+                  "test_case_id": "CP09-D1"
+                }
+              },
+              {
+                "source_type": "test",
+                "evidence_code": "DIAGNOSTIC_INCLUSIVE_UPPER_BOUND_FAIL",
+                "direction": "support",
+                "weight": 0.35,
+                "description": "diagnostic test failed: inclusive_upper_bound",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {
+                  "test_case_id": "CP09-D2"
+                }
+              },
+              {
+                "source_type": "model",
+                "evidence_code": "MODEL_PREDICTION",
+                "direction": "support",
+                "weight": 0.3802,
+                "description": "The classifier (execution) supports CPP_LOOP_BOUNDARY at probability 0.95.",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {
+                  "variant": "execution",
+                  "model_sha256": "8860b506160ed29c10a83981b937ee06783ff3f7abfb8e7df17163fc4ea123d3",
+                  "decision_source": "model",
+                  "top_label": "CPP_LOOP_BOUNDARY",
+                  "top_probability": 0.950595,
+                  "abstained": false,
+                  "classifier_label": "CPP_LOOP_BOUNDARY",
+                  "classifier_probability": 0.950595,
+                  "classifier_abstained": false,
+                  "threshold": 0.63,
+                  "temperature": 1.0,
+                  "probabilities": {
+                    "CPP_ARRAY_BOUNDS": 0.000604,
+                    "CPP_ASSIGN_VS_COMPARE": 0.0,
+                    "CPP_INT_OVERFLOW": 0.000118,
+                    "CPP_LOOP_BOUNDARY": 0.950595,
+                    "CPP_MISSING_BASE_CASE": 0.0,
+                    "CPP_OFF_BY_ONE": 0.042655,
+                    "CPP_OTHER_ERROR": 0.003383,
+                    "CPP_RANGE_CHECK": 0.001875,
+                    "CPP_STALE_EXIT": 0.000194,
+                    "CPP_UNINITIALIZED_VAR": 0.000578,
+                    "CPP_WRONG_LOOP_DIR": 0.0
+                  },
+                  "top_k": [
+                    {
+                      "label": "CPP_LOOP_BOUNDARY",
+                      "p": 0.950595
+                    },
+                    {
+                      "label": "CPP_OFF_BY_ONE",
+                      "p": 0.042655
+                    },
+                    {
+                      "label": "CPP_OTHER_ERROR",
+                      "p": 0.003383
+                    }
+                  ],
+                  "n_features": 187,
+                  "n_missing": 5,
+                  "ruled_out": [
+                    {
+                      "label": "CPP_ASSIGN_VS_COMPARE",
+                      "reason": "no assignment in a condition or a parentheses warning was observed"
+                    },
+                    {
+                      "label": "CPP_MISSING_BASE_CASE",
+                      "reason": "the program has no recursive call"
+                    }
+                  ]
+                }
+              }
+            ],
+            "conflicting": [],
+            "policy": "model_first"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "level": 2,
+          "max_level": 3,
+          "text": "The upper bound of this range is exclusive. The valid integers are 0 to n-1.",
+          "misconception_id": "CPP_LOOP_BOUNDARY"
+        }
+      ],
+      "learner_profile": {
+        "student_id": 9,
+        "display_name": "student2-6e027a",
+        "is_synthetic": false,
+        "learner_states": [
+          {
+            "id": 4,
+            "student_id": 9,
+            "misconception_id": "CPP_LOOP_BOUNDARY",
+            "state": "NEW",
+            "confidence": 0.950595,
+            "updated_at": "2026-12-06T17:33:41",
+            "support_count": 4,
+            "cross_problem_support_count": 0,
+            "recent_success_count": 0
+          }
+        ]
+      },
+      "total_seconds": 6.6
+    },
+    {
+      "problem": "CP10",
+      "kind": "fail",
+      "submission_id": 9,
+      "first_reply_status": 200,
+      "first_reply": {
+        "submission_id": 9,
+        "execution_status": "wrong_answer",
+        "runtime_ms": 123.320617000104,
+        "stderr": "",
+        "test_results": [
+          {
+            "test_case_id": "CP10-D1",
+            "passed": false,
+            "test_type": "diagnostic",
+            "name": null,
+            "actual_output_json": null,
+            "expected_output_json": null,
+            "error_type": "AssertionError",
+            "runtime_ms": 18.02543499991316
+          },
+          {
+            "test_case_id": "CP10-D2",
+            "passed": true,
+            "test_type": "diagnostic",
+            "name": null,
+            "actual_output_json": null,
+            "expected_output_json": null,
+            "error_type": null,
+            "runtime_ms": 17.336833000058505
+          },
+          {
+            "test_case_id": "CP10-H1",
+            "passed": true,
+            "test_type": "hidden",
+            "name": null,
+            "actual_output_json": null,
+            "expected_output_json": null,
+            "error_type": null,
+            "runtime_ms": 17.88670700000239
+          },
+          {
+            "test_case_id": "CP10-H2",
+            "passed": true,
+            "test_type": "hidden",
+            "name": null,
+            "actual_output_json": null,
+            "expected_output_json": null,
+            "error_type": null,
+            "runtime_ms": 17.329936000010093
+          },
+          {
+            "test_case_id": "CP10-V1",
+            "passed": true,
+            "test_type": "visible",
+            "name": "visible n k",
+            "actual_output_json": "2",
+            "expected_output_json": "2\n",
+            "error_type": null,
+            "runtime_ms": 17.36333000008017
+          },
+          {
+            "test_case_id": "CP10-V2",
+            "passed": false,
+            "test_type": "visible",
+            "name": "visible n k",
+            "actual_output_json": "2",
+            "expected_output_json": "1\n",
+            "error_type": "AssertionError",
+            "runtime_ms": 17.541738999966583
+          },
+          {
+            "test_case_id": "CP10-V3",
+            "passed": false,
+            "test_type": "visible",
+            "name": "visible n k",
+            "actual_output_json": "1",
+            "expected_output_json": "0\n",
+            "error_type": "AssertionError",
+            "runtime_ms": 17.836637000073097
+          }
+        ],
+        "evidence_count": 0,
+        "current_only": null,
+        "history_aware": null,
+        "hint": null,
+        "diagnosis_pending": true
+      },
+      "first_reply_seconds": 0.5,
+      "diagnoses": [
+        {
+          "id": 17,
+          "mode": "current_only",
+          "primary_misconception": "CPP_LOOP_BOUNDARY",
+          "primary_confidence": 0.962308,
+          "alternative_misconception": null,
+          "alternative_confidence": 0.0,
+          "uncertainty_level": "low",
+          "requires_teacher_review": false,
+          "explanation": {
+            "scores": {
+              "M01_LOOP_BOUNDARY": 0.0,
+              "M02_INDEX_VALUE": 0.0,
+              "M03_MISSING_RETURN": 0.0,
+              "CPP_LOOP_BOUNDARY": 0.9349,
+              "CPP_OFF_BY_ONE": 0.0,
+              "CPP_ARRAY_BOUNDS": 0.0,
+              "CPP_UNINITIALIZED_VAR": 0.0,
+              "CPP_INT_OVERFLOW": 0.0,
+              "CPP_MISSING_BASE_CASE": 0.0,
+              "CPP_ASSIGN_VS_COMPARE": 0.0,
+              "CPP_WRONG_LOOP_DIR": 0.0,
+              "CPP_RANGE_CHECK": 0.0,
+              "CPP_STALE_EXIT": 0.0
+            },
+            "supporting": [
+              {
+                "source_type": "static",
+                "evidence_code": "CPP_LOOP_LE_BOUND",
+                "direction": "support",
+                "weight": 0.3,
+                "description": "Loop uses <= with upper bound \u2014 possible off-by-one error",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {}
+              },
+              {
+                "source_type": "test",
+                "evidence_code": "DIAGNOSTIC_INCLUSIVE_UPPER_BOUND_FAIL",
+                "direction": "support",
+                "weight": 0.35,
+                "description": "diagnostic test failed: inclusive_upper_bound",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {
+                  "test_case_id": "CP10-D1"
+                }
+              },
+              {
+                "source_type": "model",
+                "evidence_code": "MODEL_PREDICTION",
+                "direction": "support",
+                "weight": 0.3849,
+                "description": "The classifier (execution) supports CPP_LOOP_BOUNDARY at probability 0.96.",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {
+                  "variant": "execution",
+                  "model_sha256": "8860b506160ed29c10a83981b937ee06783ff3f7abfb8e7df17163fc4ea123d3",
+                  "decision_source": "model",
+                  "top_label": "CPP_LOOP_BOUNDARY",
+                  "top_probability": 0.962308,
+                  "abstained": false,
+                  "classifier_label": "CPP_LOOP_BOUNDARY",
+                  "classifier_probability": 0.962308,
+                  "classifier_abstained": false,
+                  "threshold": 0.63,
+                  "temperature": 1.0,
+                  "probabilities": {
+                    "CPP_ARRAY_BOUNDS": 0.000255,
+                    "CPP_ASSIGN_VS_COMPARE": 0.0,
+                    "CPP_INT_OVERFLOW": 0.000227,
+                    "CPP_LOOP_BOUNDARY": 0.962308,
+                    "CPP_MISSING_BASE_CASE": 0.0,
+                    "CPP_OFF_BY_ONE": 0.016725,
+                    "CPP_OTHER_ERROR": 0.004768,
+                    "CPP_RANGE_CHECK": 0.014818,
+                    "CPP_STALE_EXIT": 0.0006,
+                    "CPP_UNINITIALIZED_VAR": 0.0003,
+                    "CPP_WRONG_LOOP_DIR": 0.0
+                  },
+                  "top_k": [
+                    {
+                      "label": "CPP_LOOP_BOUNDARY",
+                      "p": 0.962308
+                    },
+                    {
+                      "label": "CPP_OFF_BY_ONE",
+                      "p": 0.016725
+                    },
+                    {
+                      "label": "CPP_RANGE_CHECK",
+                      "p": 0.014818
+                    }
+                  ],
+                  "n_features": 187,
+                  "n_missing": 5,
+                  "ruled_out": [
+                    {
+                      "label": "CPP_ASSIGN_VS_COMPARE",
+                      "reason": "no assignment in a condition or a parentheses warning was observed"
+                    },
+                    {
+                      "label": "CPP_MISSING_BASE_CASE",
+                      "reason": "the program has no recursive call"
+                    }
+                  ]
+                }
+              }
+            ],
+            "conflicting": [
+              {
+                "source_type": "test",
+                "evidence_code": "DIAGNOSTIC_CONFLICTING_OUTCOMES",
+                "direction": "conflict",
+                "weight": -0.2,
+                "description": "diagnostic tests disagree for tag inclusive_upper_bound",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {
+                  "tag": "inclusive_upper_bound"
+                }
+              }
+            ],
+            "policy": "model_first"
+          }
+        },
+        {
+          "id": 18,
+          "mode": "history_aware",
+          "primary_misconception": "CPP_LOOP_BOUNDARY",
+          "primary_confidence": 0.962308,
+          "alternative_misconception": null,
+          "alternative_confidence": 0.0,
+          "uncertainty_level": "low",
+          "requires_teacher_review": false,
+          "explanation": {
+            "scores": {
+              "M01_LOOP_BOUNDARY": 0.0,
+              "M02_INDEX_VALUE": 0.0,
+              "M03_MISSING_RETURN": 0.0,
+              "CPP_LOOP_BOUNDARY": 1.1849,
+              "CPP_OFF_BY_ONE": 0.0,
+              "CPP_ARRAY_BOUNDS": 0.0,
+              "CPP_UNINITIALIZED_VAR": 0.0,
+              "CPP_INT_OVERFLOW": 0.0,
+              "CPP_MISSING_BASE_CASE": 0.0,
+              "CPP_ASSIGN_VS_COMPARE": 0.0,
+              "CPP_WRONG_LOOP_DIR": 0.0,
+              "CPP_RANGE_CHECK": 0.0,
+              "CPP_STALE_EXIT": 0.0
+            },
+            "supporting": [
+              {
+                "source_type": "static",
+                "evidence_code": "CPP_LOOP_LE_BOUND",
+                "direction": "support",
+                "weight": 0.3,
+                "description": "Loop uses <= with upper bound \u2014 possible off-by-one error",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {}
+              },
+              {
+                "source_type": "test",
+                "evidence_code": "DIAGNOSTIC_INCLUSIVE_UPPER_BOUND_FAIL",
+                "direction": "support",
+                "weight": 0.35,
+                "description": "diagnostic test failed: inclusive_upper_bound",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {
+                  "test_case_id": "CP10-D1"
+                }
+              },
+              {
+                "source_type": "model",
+                "evidence_code": "MODEL_PREDICTION",
+                "direction": "support",
+                "weight": 0.3849,
+                "description": "The classifier (execution) supports CPP_LOOP_BOUNDARY at probability 0.96.",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {
+                  "variant": "execution",
+                  "model_sha256": "8860b506160ed29c10a83981b937ee06783ff3f7abfb8e7df17163fc4ea123d3",
+                  "decision_source": "model",
+                  "top_label": "CPP_LOOP_BOUNDARY",
+                  "top_probability": 0.962308,
+                  "abstained": false,
+                  "classifier_label": "CPP_LOOP_BOUNDARY",
+                  "classifier_probability": 0.962308,
+                  "classifier_abstained": false,
+                  "threshold": 0.63,
+                  "temperature": 1.0,
+                  "probabilities": {
+                    "CPP_ARRAY_BOUNDS": 0.000255,
+                    "CPP_ASSIGN_VS_COMPARE": 0.0,
+                    "CPP_INT_OVERFLOW": 0.000227,
+                    "CPP_LOOP_BOUNDARY": 0.962308,
+                    "CPP_MISSING_BASE_CASE": 0.0,
+                    "CPP_OFF_BY_ONE": 0.016725,
+                    "CPP_OTHER_ERROR": 0.004768,
+                    "CPP_RANGE_CHECK": 0.014818,
+                    "CPP_STALE_EXIT": 0.0006,
+                    "CPP_UNINITIALIZED_VAR": 0.0003,
+                    "CPP_WRONG_LOOP_DIR": 0.0
+                  },
+                  "top_k": [
+                    {
+                      "label": "CPP_LOOP_BOUNDARY",
+                      "p": 0.962308
+                    },
+                    {
+                      "label": "CPP_OFF_BY_ONE",
+                      "p": 0.016725
+                    },
+                    {
+                      "label": "CPP_RANGE_CHECK",
+                      "p": 0.014818
+                    }
+                  ],
+                  "n_features": 187,
+                  "n_missing": 5,
+                  "ruled_out": [
+                    {
+                      "label": "CPP_ASSIGN_VS_COMPARE",
+                      "reason": "no assignment in a condition or a parentheses warning was observed"
+                    },
+                    {
+                      "label": "CPP_MISSING_BASE_CASE",
+                      "reason": "the program has no recursive call"
+                    }
+                  ]
+                }
+              },
+              {
+                "source_type": "history",
+                "evidence_code": "PREVIOUS_RELATED_CPP",
+                "direction": "support",
+                "weight": 0.05,
+                "description": "same CPP_LOOP_BOUNDARY evidence on related problem(s): ['CP09']",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {
+                  "problems": [
+                    "CP09"
+                  ],
+                  "source_submission_ids": [
+                    8
+                  ],
+                  "latest_submission_id": 8,
+                  "age": 0
+                }
+              },
+              {
+                "source_type": "history",
+                "evidence_code": "CROSS_PROBLEM_RECURRENCE",
+                "direction": "support",
+                "weight": 0.2,
+                "description": "cross-problem recurrence for CPP_LOOP_BOUNDARY (1 earlier problem(s), age 0)",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {
+                  "problems": [
+                    "CP09"
+                  ],
+                  "source_submission_ids": [
+                    8
+                  ],
+                  "latest_submission_id": 8,
+                  "age": 0
+                }
+              }
+            ],
+            "conflicting": [
+              {
+                "source_type": "test",
+                "evidence_code": "DIAGNOSTIC_CONFLICTING_OUTCOMES",
+                "direction": "conflict",
+                "weight": -0.2,
+                "description": "diagnostic tests disagree for tag inclusive_upper_bound",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {
+                  "tag": "inclusive_upper_bound"
+                }
+              }
+            ],
+            "policy": "model_first"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "level": 2,
+          "max_level": 3,
+          "text": "The range 0 to n-1 holds n integers. The bound n is never a member of the range.",
+          "misconception_id": "CPP_LOOP_BOUNDARY"
+        }
+      ],
+      "learner_profile": {
+        "student_id": 9,
+        "display_name": "student2-6e027a",
+        "is_synthetic": false,
+        "learner_states": [
+          {
+            "id": 4,
+            "student_id": 9,
+            "misconception_id": "CPP_LOOP_BOUNDARY",
+            "state": "PERSISTENT",
+            "confidence": 0.962308,
+            "updated_at": "2026-12-06T17:33:48",
+            "support_count": 7,
+            "cross_problem_support_count": 2,
+            "recent_success_count": 0
+          }
+        ]
+      },
+      "total_seconds": 6.6
+    },
+    {
+      "problem": "CP09",
+      "kind": "pass",
+      "submission_id": 10,
+      "first_reply_status": 200,
+      "first_reply": {
+        "submission_id": 10,
+        "execution_status": "success",
+        "runtime_ms": 142.38992100013093,
+        "stderr": "",
+        "test_results": [
+          {
+            "test_case_id": "CP09-D1",
+            "passed": true,
+            "test_type": "diagnostic",
+            "name": null,
+            "actual_output_json": null,
+            "expected_output_json": null,
+            "error_type": null,
+            "runtime_ms": 17.898873000035564
+          },
+          {
+            "test_case_id": "CP09-D2",
+            "passed": true,
+            "test_type": "diagnostic",
+            "name": null,
+            "actual_output_json": null,
+            "expected_output_json": null,
+            "error_type": null,
+            "runtime_ms": 17.58657100003802
+          },
+          {
+            "test_case_id": "CP09-H1",
+            "passed": true,
+            "test_type": "hidden",
+            "name": null,
+            "actual_output_json": null,
+            "expected_output_json": null,
+            "error_type": null,
+            "runtime_ms": 19.311783999910404
+          },
+          {
+            "test_case_id": "CP09-H2",
+            "passed": true,
+            "test_type": "hidden",
+            "name": null,
+            "actual_output_json": null,
+            "expected_output_json": null,
+            "error_type": null,
+            "runtime_ms": 17.664307000018198
+          },
+          {
+            "test_case_id": "CP09-H3",
+            "passed": true,
+            "test_type": "hidden",
+            "name": null,
+            "actual_output_json": null,
+            "expected_output_json": null,
+            "error_type": null,
+            "runtime_ms": 17.491857999971216
+          },
+          {
+            "test_case_id": "CP09-V1",
+            "passed": true,
+            "test_type": "visible",
+            "name": "visible n",
+            "actual_output_json": "14",
+            "expected_output_json": "14\n",
+            "error_type": null,
+            "runtime_ms": 17.676713000014388
+          },
+          {
+            "test_case_id": "CP09-V2",
+            "passed": true,
+            "test_type": "visible",
+            "name": "visible n",
+            "actual_output_json": "0",
+            "expected_output_json": "0\n",
+            "error_type": null,
+            "runtime_ms": 17.61460500006251
+          },
+          {
+            "test_case_id": "CP09-V3",
+            "passed": true,
+            "test_type": "visible",
+            "name": "visible n",
+            "actual_output_json": "5",
+            "expected_output_json": "5\n",
+            "error_type": null,
+            "runtime_ms": 17.145210000080624
+          }
+        ],
+        "evidence_count": 5,
+        "current_only": {
+          "id": 19,
+          "mode": "current_only",
+          "primary_misconception": "NO_MISCONCEPTION",
+          "primary_confidence": 0.8,
+          "alternative_misconception": null,
+          "alternative_confidence": null,
+          "uncertainty_level": "low",
+          "requires_teacher_review": false,
+          "explanation": {
+            "scores": {
+              "M01_LOOP_BOUNDARY": 0.0,
+              "M02_INDEX_VALUE": 0.0,
+              "M03_MISSING_RETURN": 0.0,
+              "CPP_LOOP_BOUNDARY": 0.0,
+              "CPP_OFF_BY_ONE": 0.0,
+              "CPP_ARRAY_BOUNDS": 0.0,
+              "CPP_UNINITIALIZED_VAR": 0.0,
+              "CPP_INT_OVERFLOW": 0.0,
+              "CPP_MISSING_BASE_CASE": 0.0,
+              "CPP_ASSIGN_VS_COMPARE": 0.0,
+              "CPP_WRONG_LOOP_DIR": 0.0,
+              "CPP_RANGE_CHECK": 0.0,
+              "CPP_STALE_EXIT": 0.0
+            },
+            "supporting": [],
+            "conflicting": []
+          }
+        },
+        "history_aware": {
+          "id": 20,
+          "mode": "history_aware",
+          "primary_misconception": "NO_MISCONCEPTION",
+          "primary_confidence": 0.8,
+          "alternative_misconception": null,
+          "alternative_confidence": null,
+          "uncertainty_level": "low",
+          "requires_teacher_review": false,
+          "explanation": {
+            "scores": {
+              "M01_LOOP_BOUNDARY": 0.0,
+              "M02_INDEX_VALUE": 0.0,
+              "M03_MISSING_RETURN": 0.0,
+              "CPP_LOOP_BOUNDARY": 0.0,
+              "CPP_OFF_BY_ONE": 0.0,
+              "CPP_ARRAY_BOUNDS": 0.0,
+              "CPP_UNINITIALIZED_VAR": 0.0,
+              "CPP_INT_OVERFLOW": 0.0,
+              "CPP_MISSING_BASE_CASE": 0.0,
+              "CPP_ASSIGN_VS_COMPARE": 0.0,
+              "CPP_WRONG_LOOP_DIR": 0.0,
+              "CPP_RANGE_CHECK": 0.0,
+              "CPP_STALE_EXIT": 0.0
+            },
+            "supporting": [],
+            "conflicting": []
+          }
+        },
+        "hint": null,
+        "diagnosis_pending": false
+      },
+      "first_reply_seconds": 0.9,
+      "diagnoses": [
+        {
+          "id": 19,
+          "mode": "current_only",
+          "primary_misconception": "NO_MISCONCEPTION",
+          "primary_confidence": 0.8,
+          "alternative_misconception": null,
+          "alternative_confidence": null,
+          "uncertainty_level": "low",
+          "requires_teacher_review": false,
+          "explanation": {
+            "scores": {
+              "M01_LOOP_BOUNDARY": 0.0,
+              "M02_INDEX_VALUE": 0.0,
+              "M03_MISSING_RETURN": 0.0,
+              "CPP_LOOP_BOUNDARY": 0.0,
+              "CPP_OFF_BY_ONE": 0.0,
+              "CPP_ARRAY_BOUNDS": 0.0,
+              "CPP_UNINITIALIZED_VAR": 0.0,
+              "CPP_INT_OVERFLOW": 0.0,
+              "CPP_MISSING_BASE_CASE": 0.0,
+              "CPP_ASSIGN_VS_COMPARE": 0.0,
+              "CPP_WRONG_LOOP_DIR": 0.0,
+              "CPP_RANGE_CHECK": 0.0,
+              "CPP_STALE_EXIT": 0.0
+            },
+            "supporting": [],
+            "conflicting": []
+          }
+        },
+        {
+          "id": 20,
+          "mode": "history_aware",
+          "primary_misconception": "NO_MISCONCEPTION",
+          "primary_confidence": 0.8,
+          "alternative_misconception": null,
+          "alternative_confidence": null,
+          "uncertainty_level": "low",
+          "requires_teacher_review": false,
+          "explanation": {
+            "scores": {
+              "M01_LOOP_BOUNDARY": 0.0,
+              "M02_INDEX_VALUE": 0.0,
+              "M03_MISSING_RETURN": 0.0,
+              "CPP_LOOP_BOUNDARY": 0.0,
+              "CPP_OFF_BY_ONE": 0.0,
+              "CPP_ARRAY_BOUNDS": 0.0,
+              "CPP_UNINITIALIZED_VAR": 0.0,
+              "CPP_INT_OVERFLOW": 0.0,
+              "CPP_MISSING_BASE_CASE": 0.0,
+              "CPP_ASSIGN_VS_COMPARE": 0.0,
+              "CPP_WRONG_LOOP_DIR": 0.0,
+              "CPP_RANGE_CHECK": 0.0,
+              "CPP_STALE_EXIT": 0.0
+            },
+            "supporting": [],
+            "conflicting": []
+          }
+        }
+      ],
+      "hints": [],
+      "learner_profile": {
+        "student_id": 9,
+        "display_name": "student2-6e027a",
+        "is_synthetic": false,
+        "learner_states": [
+          {
+            "id": 4,
+            "student_id": 9,
+            "misconception_id": "CPP_LOOP_BOUNDARY",
+            "state": "IMPROVING",
+            "confidence": 0.5698464000000001,
+            "updated_at": "2026-12-06T17:33:50",
+            "support_count": 7,
+            "cross_problem_support_count": 2,
+            "recent_success_count": 1
+          }
+        ]
+      },
+      "total_seconds": 1.0
+    },
+    {
+      "problem": "CP10",
+      "kind": "pass",
+      "submission_id": 11,
+      "first_reply_status": 200,
+      "first_reply": {
+        "submission_id": 11,
+        "execution_status": "success",
+        "runtime_ms": 80.20882100004201,
+        "stderr": "",
+        "test_results": [
+          {
+            "test_case_id": "CP10-D1",
+            "passed": true,
+            "test_type": "diagnostic",
+            "name": null,
+            "actual_output_json": null,
+            "expected_output_json": null,
+            "error_type": null,
+            "runtime_ms": 9.201777000043876
+          },
+          {
+            "test_case_id": "CP10-D2",
+            "passed": true,
+            "test_type": "diagnostic",
+            "name": null,
+            "actual_output_json": null,
+            "expected_output_json": null,
+            "error_type": null,
+            "runtime_ms": 26.21888399994532
+          },
+          {
+            "test_case_id": "CP10-H1",
+            "passed": true,
+            "test_type": "hidden",
+            "name": null,
+            "actual_output_json": null,
+            "expected_output_json": null,
+            "error_type": null,
+            "runtime_ms": 9.289407000096617
+          },
+          {
+            "test_case_id": "CP10-H2",
+            "passed": true,
+            "test_type": "hidden",
+            "name": null,
+            "actual_output_json": null,
+            "expected_output_json": null,
+            "error_type": null,
+            "runtime_ms": 8.957967000014833
+          },
+          {
+            "test_case_id": "CP10-V1",
+            "passed": true,
+            "test_type": "visible",
+            "name": "visible n k",
+            "actual_output_json": "2",
+            "expected_output_json": "2\n",
+            "error_type": null,
+            "runtime_ms": 8.819881000022178
+          },
+          {
+            "test_case_id": "CP10-V2",
+            "passed": true,
+            "test_type": "visible",
+            "name": "visible n k",
+            "actual_output_json": "1",
+            "expected_output_json": "1\n",
+            "error_type": null,
+            "runtime_ms": 8.878162999963024
+          },
+          {
+            "test_case_id": "CP10-V3",
+            "passed": true,
+            "test_type": "visible",
+            "name": "visible n k",
+            "actual_output_json": "0",
+            "expected_output_json": "0\n",
+            "error_type": null,
+            "runtime_ms": 8.84274199995616
+          }
+        ],
+        "evidence_count": 6,
+        "current_only": {
+          "id": 21,
+          "mode": "current_only",
+          "primary_misconception": "NO_MISCONCEPTION",
+          "primary_confidence": 0.8,
+          "alternative_misconception": null,
+          "alternative_confidence": null,
+          "uncertainty_level": "low",
+          "requires_teacher_review": false,
+          "explanation": {
+            "scores": {
+              "M01_LOOP_BOUNDARY": 0.0,
+              "M02_INDEX_VALUE": 0.0,
+              "M03_MISSING_RETURN": 0.0,
+              "CPP_LOOP_BOUNDARY": 0.0,
+              "CPP_OFF_BY_ONE": 0.0,
+              "CPP_ARRAY_BOUNDS": 0.0,
+              "CPP_UNINITIALIZED_VAR": 0.0,
+              "CPP_INT_OVERFLOW": 0.0,
+              "CPP_MISSING_BASE_CASE": 0.0,
+              "CPP_ASSIGN_VS_COMPARE": 0.0,
+              "CPP_WRONG_LOOP_DIR": 0.0,
+              "CPP_RANGE_CHECK": 0.0,
+              "CPP_STALE_EXIT": 0.0
+            },
+            "supporting": [],
+            "conflicting": []
+          }
+        },
+        "history_aware": {
+          "id": 22,
+          "mode": "history_aware",
+          "primary_misconception": "NO_MISCONCEPTION",
+          "primary_confidence": 0.8,
+          "alternative_misconception": null,
+          "alternative_confidence": null,
+          "uncertainty_level": "low",
+          "requires_teacher_review": false,
+          "explanation": {
+            "scores": {
+              "M01_LOOP_BOUNDARY": 0.0,
+              "M02_INDEX_VALUE": 0.0,
+              "M03_MISSING_RETURN": 0.0,
+              "CPP_LOOP_BOUNDARY": -0.1,
+              "CPP_OFF_BY_ONE": 0.0,
+              "CPP_ARRAY_BOUNDS": 0.0,
+              "CPP_UNINITIALIZED_VAR": 0.0,
+              "CPP_INT_OVERFLOW": 0.0,
+              "CPP_MISSING_BASE_CASE": 0.0,
+              "CPP_ASSIGN_VS_COMPARE": 0.0,
+              "CPP_WRONG_LOOP_DIR": 0.0,
+              "CPP_RANGE_CHECK": 0.0,
+              "CPP_STALE_EXIT": 0.0
+            },
+            "supporting": [],
+            "conflicting": []
+          }
+        },
+        "hint": null,
+        "diagnosis_pending": false
+      },
+      "first_reply_seconds": 0.9,
+      "diagnoses": [
+        {
+          "id": 21,
+          "mode": "current_only",
+          "primary_misconception": "NO_MISCONCEPTION",
+          "primary_confidence": 0.8,
+          "alternative_misconception": null,
+          "alternative_confidence": null,
+          "uncertainty_level": "low",
+          "requires_teacher_review": false,
+          "explanation": {
+            "scores": {
+              "M01_LOOP_BOUNDARY": 0.0,
+              "M02_INDEX_VALUE": 0.0,
+              "M03_MISSING_RETURN": 0.0,
+              "CPP_LOOP_BOUNDARY": 0.0,
+              "CPP_OFF_BY_ONE": 0.0,
+              "CPP_ARRAY_BOUNDS": 0.0,
+              "CPP_UNINITIALIZED_VAR": 0.0,
+              "CPP_INT_OVERFLOW": 0.0,
+              "CPP_MISSING_BASE_CASE": 0.0,
+              "CPP_ASSIGN_VS_COMPARE": 0.0,
+              "CPP_WRONG_LOOP_DIR": 0.0,
+              "CPP_RANGE_CHECK": 0.0,
+              "CPP_STALE_EXIT": 0.0
+            },
+            "supporting": [],
+            "conflicting": []
+          }
+        },
+        {
+          "id": 22,
+          "mode": "history_aware",
+          "primary_misconception": "NO_MISCONCEPTION",
+          "primary_confidence": 0.8,
+          "alternative_misconception": null,
+          "alternative_confidence": null,
+          "uncertainty_level": "low",
+          "requires_teacher_review": false,
+          "explanation": {
+            "scores": {
+              "M01_LOOP_BOUNDARY": 0.0,
+              "M02_INDEX_VALUE": 0.0,
+              "M03_MISSING_RETURN": 0.0,
+              "CPP_LOOP_BOUNDARY": -0.1,
+              "CPP_OFF_BY_ONE": 0.0,
+              "CPP_ARRAY_BOUNDS": 0.0,
+              "CPP_UNINITIALIZED_VAR": 0.0,
+              "CPP_INT_OVERFLOW": 0.0,
+              "CPP_MISSING_BASE_CASE": 0.0,
+              "CPP_ASSIGN_VS_COMPARE": 0.0,
+              "CPP_WRONG_LOOP_DIR": 0.0,
+              "CPP_RANGE_CHECK": 0.0,
+              "CPP_STALE_EXIT": 0.0
+            },
+            "supporting": [],
+            "conflicting": []
+          }
+        }
+      ],
+      "hints": [],
+      "learner_profile": {
+        "student_id": 9,
+        "display_name": "student2-6e027a",
+        "is_synthetic": false,
+        "learner_states": [
+          {
+            "id": 4,
+            "student_id": 9,
+            "misconception_id": "CPP_LOOP_BOUNDARY",
+            "state": "RESOLVED",
+            "confidence": 0.05587712000000006,
+            "updated_at": "2026-12-06T17:33:51",
+            "support_count": 7,
+            "cross_problem_support_count": 2,
+            "recent_success_count": 2
+          }
+        ]
+      },
+      "total_seconds": 0.9
+    },
+    {
+      "problem": "CP12",
+      "kind": "fail",
+      "submission_id": 12,
+      "first_reply_status": 200,
+      "first_reply": {
+        "submission_id": 12,
+        "execution_status": "wrong_answer",
+        "runtime_ms": 114.8543750001636,
+        "stderr": "",
+        "test_results": [
+          {
+            "test_case_id": "CP12-D1",
+            "passed": false,
+            "test_type": "diagnostic",
+            "name": null,
+            "actual_output_json": null,
+            "expected_output_json": null,
+            "error_type": "AssertionError",
+            "runtime_ms": 8.587997000063297
+          },
+          {
+            "test_case_id": "CP12-D2",
+            "passed": false,
+            "test_type": "diagnostic",
+            "name": null,
+            "actual_output_json": null,
+            "expected_output_json": null,
+            "error_type": "AssertionError",
+            "runtime_ms": 17.425619000050574
+          },
+          {
+            "test_case_id": "CP12-H1",
+            "passed": false,
+            "test_type": "hidden",
+            "name": null,
+            "actual_output_json": null,
+            "expected_output_json": null,
+            "error_type": "AssertionError",
+            "runtime_ms": 17.53193199999714
+          },
+          {
+            "test_case_id": "CP12-H2",
+            "passed": false,
+            "test_type": "hidden",
+            "name": null,
+            "actual_output_json": null,
+            "expected_output_json": null,
+            "error_type": "AssertionError",
+            "runtime_ms": 17.811855999980253
+          },
+          {
+            "test_case_id": "CP12-V1",
+            "passed": false,
+            "test_type": "visible",
+            "name": "visible n",
+            "actual_output_json": "105",
+            "expected_output_json": "15\n",
+            "error_type": "AssertionError",
+            "runtime_ms": 17.32194700002765
+          },
+          {
+            "test_case_id": "CP12-V2",
+            "passed": false,
+            "test_type": "visible",
+            "name": "visible n",
+            "actual_output_json": "3",
+            "expected_output_json": "1\n",
+            "error_type": "AssertionError",
+            "runtime_ms": 18.011082000043643
+          },
+          {
+            "test_case_id": "CP12-V3",
+            "passed": true,
+            "test_type": "visible",
+            "name": "visible n",
+            "actual_output_json": "1",
+            "expected_output_json": "1\n",
+            "error_type": null,
+            "runtime_ms": 18.163942000001043
+          }
+        ],
+        "evidence_count": 0,
+        "current_only": null,
+        "history_aware": null,
+        "hint": null,
+        "diagnosis_pending": true
+      },
+      "first_reply_seconds": 0.5,
+      "diagnoses": [
+        {
+          "id": 23,
+          "mode": "current_only",
+          "primary_misconception": "CPP_LOOP_BOUNDARY",
+          "primary_confidence": 0.959487,
+          "alternative_misconception": null,
+          "alternative_confidence": 0.0,
+          "uncertainty_level": "low",
+          "requires_teacher_review": false,
+          "explanation": {
+            "scores": {
+              "M01_LOOP_BOUNDARY": 0.0,
+              "M02_INDEX_VALUE": 0.0,
+              "M03_MISSING_RETURN": 0.0,
+              "CPP_LOOP_BOUNDARY": 1.3838,
+              "CPP_OFF_BY_ONE": 0.0,
+              "CPP_ARRAY_BOUNDS": 0.0,
+              "CPP_UNINITIALIZED_VAR": 0.0,
+              "CPP_INT_OVERFLOW": 0.0,
+              "CPP_MISSING_BASE_CASE": 0.0,
+              "CPP_ASSIGN_VS_COMPARE": 0.0,
+              "CPP_WRONG_LOOP_DIR": 0.0,
+              "CPP_RANGE_CHECK": 0.0,
+              "CPP_STALE_EXIT": 0.0
+            },
+            "supporting": [
+              {
+                "source_type": "static",
+                "evidence_code": "CPP_LOOP_LE_BOUND",
+                "direction": "support",
+                "weight": 0.3,
+                "description": "Loop uses <= with upper bound \u2014 possible off-by-one error",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {}
+              },
+              {
+                "source_type": "test",
+                "evidence_code": "DIAGNOSTIC_INCLUSIVE_UPPER_BOUND_FAIL",
+                "direction": "support",
+                "weight": 0.35,
+                "description": "diagnostic test failed: inclusive_upper_bound",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {
+                  "test_case_id": "CP12-D1"
+                }
+              },
+              {
+                "source_type": "test",
+                "evidence_code": "DIAGNOSTIC_INCLUSIVE_UPPER_BOUND_FAIL",
+                "direction": "support",
+                "weight": 0.35,
+                "description": "diagnostic test failed: inclusive_upper_bound",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {
+                  "test_case_id": "CP12-D2"
+                }
+              },
+              {
+                "source_type": "model",
+                "evidence_code": "MODEL_PREDICTION",
+                "direction": "support",
+                "weight": 0.3838,
+                "description": "The classifier (execution) supports CPP_LOOP_BOUNDARY at probability 0.96.",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {
+                  "variant": "execution",
+                  "model_sha256": "8860b506160ed29c10a83981b937ee06783ff3f7abfb8e7df17163fc4ea123d3",
+                  "decision_source": "model",
+                  "top_label": "CPP_LOOP_BOUNDARY",
+                  "top_probability": 0.959487,
+                  "abstained": false,
+                  "classifier_label": "CPP_LOOP_BOUNDARY",
+                  "classifier_probability": 0.959487,
+                  "classifier_abstained": false,
+                  "threshold": 0.63,
+                  "temperature": 1.0,
+                  "probabilities": {
+                    "CPP_ARRAY_BOUNDS": 0.000991,
+                    "CPP_ASSIGN_VS_COMPARE": 0.0,
+                    "CPP_INT_OVERFLOW": 0.000123,
+                    "CPP_LOOP_BOUNDARY": 0.959487,
+                    "CPP_MISSING_BASE_CASE": 0.0,
+                    "CPP_OFF_BY_ONE": 0.03334,
+                    "CPP_OTHER_ERROR": 0.004011,
+                    "CPP_RANGE_CHECK": 0.001312,
+                    "CPP_STALE_EXIT": 0.000172,
+                    "CPP_UNINITIALIZED_VAR": 0.000564,
+                    "CPP_WRONG_LOOP_DIR": 0.0
+                  },
+                  "top_k": [
+                    {
+                      "label": "CPP_LOOP_BOUNDARY",
+                      "p": 0.959487
+                    },
+                    {
+                      "label": "CPP_OFF_BY_ONE",
+                      "p": 0.03334
+                    },
+                    {
+                      "label": "CPP_OTHER_ERROR",
+                      "p": 0.004011
+                    }
+                  ],
+                  "n_features": 187,
+                  "n_missing": 5,
+                  "ruled_out": [
+                    {
+                      "label": "CPP_ASSIGN_VS_COMPARE",
+                      "reason": "no assignment in a condition or a parentheses warning was observed"
+                    },
+                    {
+                      "label": "CPP_MISSING_BASE_CASE",
+                      "reason": "the program has no recursive call"
+                    }
+                  ]
+                }
+              }
+            ],
+            "conflicting": [],
+            "policy": "model_first"
+          }
+        },
+        {
+          "id": 24,
+          "mode": "history_aware",
+          "primary_misconception": "CPP_LOOP_BOUNDARY",
+          "primary_confidence": 0.959487,
+          "alternative_misconception": null,
+          "alternative_confidence": 0.0,
+          "uncertainty_level": "low",
+          "requires_teacher_review": false,
+          "explanation": {
+            "scores": {
+              "M01_LOOP_BOUNDARY": 0.0,
+              "M02_INDEX_VALUE": 0.0,
+              "M03_MISSING_RETURN": 0.0,
+              "CPP_LOOP_BOUNDARY": 1.4438,
+              "CPP_OFF_BY_ONE": 0.0,
+              "CPP_ARRAY_BOUNDS": 0.0,
+              "CPP_UNINITIALIZED_VAR": 0.0,
+              "CPP_INT_OVERFLOW": 0.0,
+              "CPP_MISSING_BASE_CASE": 0.0,
+              "CPP_ASSIGN_VS_COMPARE": 0.0,
+              "CPP_WRONG_LOOP_DIR": 0.0,
+              "CPP_RANGE_CHECK": 0.0,
+              "CPP_STALE_EXIT": 0.0
+            },
+            "supporting": [
+              {
+                "source_type": "static",
+                "evidence_code": "CPP_LOOP_LE_BOUND",
+                "direction": "support",
+                "weight": 0.3,
+                "description": "Loop uses <= with upper bound \u2014 possible off-by-one error",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {}
+              },
+              {
+                "source_type": "test",
+                "evidence_code": "DIAGNOSTIC_INCLUSIVE_UPPER_BOUND_FAIL",
+                "direction": "support",
+                "weight": 0.35,
+                "description": "diagnostic test failed: inclusive_upper_bound",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {
+                  "test_case_id": "CP12-D1"
+                }
+              },
+              {
+                "source_type": "test",
+                "evidence_code": "DIAGNOSTIC_INCLUSIVE_UPPER_BOUND_FAIL",
+                "direction": "support",
+                "weight": 0.35,
+                "description": "diagnostic test failed: inclusive_upper_bound",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {
+                  "test_case_id": "CP12-D2"
+                }
+              },
+              {
+                "source_type": "model",
+                "evidence_code": "MODEL_PREDICTION",
+                "direction": "support",
+                "weight": 0.3838,
+                "description": "The classifier (execution) supports CPP_LOOP_BOUNDARY at probability 0.96.",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {
+                  "variant": "execution",
+                  "model_sha256": "8860b506160ed29c10a83981b937ee06783ff3f7abfb8e7df17163fc4ea123d3",
+                  "decision_source": "model",
+                  "top_label": "CPP_LOOP_BOUNDARY",
+                  "top_probability": 0.959487,
+                  "abstained": false,
+                  "classifier_label": "CPP_LOOP_BOUNDARY",
+                  "classifier_probability": 0.959487,
+                  "classifier_abstained": false,
+                  "threshold": 0.63,
+                  "temperature": 1.0,
+                  "probabilities": {
+                    "CPP_ARRAY_BOUNDS": 0.000991,
+                    "CPP_ASSIGN_VS_COMPARE": 0.0,
+                    "CPP_INT_OVERFLOW": 0.000123,
+                    "CPP_LOOP_BOUNDARY": 0.959487,
+                    "CPP_MISSING_BASE_CASE": 0.0,
+                    "CPP_OFF_BY_ONE": 0.03334,
+                    "CPP_OTHER_ERROR": 0.004011,
+                    "CPP_RANGE_CHECK": 0.001312,
+                    "CPP_STALE_EXIT": 0.000172,
+                    "CPP_UNINITIALIZED_VAR": 0.000564,
+                    "CPP_WRONG_LOOP_DIR": 0.0
+                  },
+                  "top_k": [
+                    {
+                      "label": "CPP_LOOP_BOUNDARY",
+                      "p": 0.959487
+                    },
+                    {
+                      "label": "CPP_OFF_BY_ONE",
+                      "p": 0.03334
+                    },
+                    {
+                      "label": "CPP_OTHER_ERROR",
+                      "p": 0.004011
+                    }
+                  ],
+                  "n_features": 187,
+                  "n_missing": 5,
+                  "ruled_out": [
+                    {
+                      "label": "CPP_ASSIGN_VS_COMPARE",
+                      "reason": "no assignment in a condition or a parentheses warning was observed"
+                    },
+                    {
+                      "label": "CPP_MISSING_BASE_CASE",
+                      "reason": "the program has no recursive call"
+                    }
+                  ]
+                }
+              },
+              {
+                "source_type": "history",
+                "evidence_code": "PREVIOUS_RELATED_CPP",
+                "direction": "support",
+                "weight": 0.03200000000000001,
+                "description": "same CPP_LOOP_BOUNDARY evidence on related problem(s): ['CP09', 'CP10']",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {
+                  "problems": [
+                    "CP09",
+                    "CP10"
+                  ],
+                  "source_submission_ids": [
+                    8,
+                    9
+                  ],
+                  "latest_submission_id": 9,
+                  "age": 2
+                }
+              },
+              {
+                "source_type": "history",
+                "evidence_code": "CROSS_PROBLEM_RECURRENCE",
+                "direction": "support",
+                "weight": 0.12800000000000003,
+                "description": "cross-problem recurrence for CPP_LOOP_BOUNDARY (2 earlier problem(s), age 2)",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {
+                  "problems": [
+                    "CP09",
+                    "CP10"
+                  ],
+                  "source_submission_ids": [
+                    8,
+                    9
+                  ],
+                  "latest_submission_id": 9,
+                  "age": 2
+                }
+              }
+            ],
+            "conflicting": [
+              {
+                "source_type": "history",
+                "evidence_code": "RELATED_SUCCESS_AFTER_MISCONCEPTION",
+                "direction": "conflict",
+                "weight": -0.2,
+                "description": "2 related success(es) for CPP_LOOP_BOUNDARY since its last evidence",
+                "misconception_id": "CPP_LOOP_BOUNDARY",
+                "details": {
+                  "count": 2,
+                  "problems": [
+                    "CP09",
+                    "CP10"
+                  ],
+                  "source_submission_ids": [
+                    11,
+                    10
+                  ],
+                  "age": 0
+                }
+              }
+            ],
+            "policy": "model_first"
+          }
+        }
+      ],
+      "hints": [
+        {
+          "level": 2,
+          "max_level": 3,
+          "text": "The range holds n integers. The last odd integer is 2*n - 1, not 2*n + 1.",
+          "misconception_id": "CPP_LOOP_BOUNDARY"
+        }
+      ],
+      "learner_profile": {
+        "student_id": 9,
+        "display_name": "student2-6e027a",
+        "is_synthetic": false,
+        "learner_states": [
+          {
+            "id": 4,
+            "student_id": 9,
+            "misconception_id": "CPP_LOOP_BOUNDARY",
+            "state": "RECURRED",
+            "confidence": 0.959487,
+            "updated_at": "2026-12-06T17:33:56",
+            "support_count": 11,
+            "cross_problem_support_count": 3,
+            "recent_success_count": 0
+          }
+        ]
+      },
+      "total_seconds": 6.5
+    }
+  ]
+}
