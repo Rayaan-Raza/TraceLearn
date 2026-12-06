@@ -59,7 +59,7 @@ Estimated time: **6–8 minutes**.
 **Say**
 > “This is the problem screen. In the real system this would compile and run. In the POC, Submit uses a prepared incorrect attempt so we can focus on the learning flow.”
 
-**Click:** **Run / Submit**
+**Click:** **Submit attempt**
 
 ---
 
