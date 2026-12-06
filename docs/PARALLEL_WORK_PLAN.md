@@ -3,7 +3,7 @@
 Written 2026-12-06. It replaces the open items of `docs/MODEL_IMPROVEMENT_PLAN.md` (22 Nov). Owners: **Rayaan** (model and runtime), **Eman** (measurement and evaluation), **Umaima** (data and learner model).
 
 The plan has two phases.
-- **Phase 1** has three tracks. They run fully in parallel and can merge to `main` in any order. Each person owns their files, works against the contracts in section 4, and checks their work with tests they can run alone.
+- **Phase 1** has three tracks. They run fully in parallel and merge into the `test` branch in any order. Nothing merges into `main` until the release check in section 8 passes. Each person owns their files, works against the contracts in section 4, and checks their work with tests they can run alone.
 - **Phase 2** is one short integration week that needs all three.
 
 ---
@@ -110,7 +110,21 @@ Change a contract only by editing this section in its own PR, approved by the ot
 
 **Nobody regenerates `data/misconception_dataset/features/features.csv` or re-merges the dataset in Phase 1.** R2 writes its features to a separate file (R2.3), and U2 writes a lane file. Phase 2 merges them once.
 
-**Branches.** One per task, off `origin/main`, named `<owner>/<task-id>-<slug>`, e.g. `rayaan/r1-gate-parity`. The current checkout `feat/mine-real-bugs` is 116 commits behind main; do not build on it.
+**Branches.** `main` works and is what we demo, so all of this work goes through `test` first.
+
+```
+main ──(created from)──► test ◄── PR ── rayaan/r1-gate-parity
+                          ▲   ◄── PR ── eman/e1-harness
+                          │   ◄── PR ── umaima/u3-learner-fixes ...
+                          └── one PR test → main, only after the release check (section 8)
+```
+
+1. **Start every task from `test`:** `git fetch origin && git switch -c <owner>/<task-id>-<slug> origin/test`, e.g. `rayaan/r1-gate-parity`. One branch per task.
+2. **Open the PR against `test`, never `main`.** It needs one approving review from someone else on the team, and green CI.
+3. **Keep the branch current:** `git fetch origin && git merge origin/test` before asking for review. Fix conflicts on your branch, not on `test`.
+4. **Nobody pushes to `main` or `test` directly.** If a fix lands on `main` (for example for a demo), merge `main` into `test` the same day.
+5. **`main` changes only by one PR from `test`,** after the release check passes.
+6. **Don't build on `feat/mine-real-bugs` or any branch older than `test`.** `feat/mine-real-bugs` is 116 commits behind.
 
 ---
 
@@ -228,7 +242,7 @@ Each task gives its goal, steps, deliverable and a **done-when** check its owner
 2. **Choose 50 CodeNet problems** that have `derived/input_output` and are not in `splits.csv`, the refused list or f738030's 34 problems. Prefer easy AtCoder problems (p02xxx–p03xxx) with a high Accepted rate and a short median accepted program, spread over task types: loops over ranges, input validation, counting, recursion, reverse output.
 3. **Sample about 400 failing C++ programs** (WA/RE/TLE): at most 1 per user per problem, at most 10 per problem.
 4. **Commit** `confirmatory/problems_v2.csv` and `confirmatory/rows_v2.jsonl`, with sha256 in `confirmatory/MANIFEST.md`, in a commit that touches nothing else.
-5. **Done when** the commit is on main. U2 reads `problems_v2.csv` as its exclusion list.
+5. **Done when** the commit is on `test`. U2 reads `problems_v2.csv` as its exclusion list.
 
 **U2. Mine and label CodeNet fix pairs** (C1). About 9 days.
 1. **Extract** with `scripts/extract_codenet.py`: one streaming pass over the tarball with `tarfile`, taking C++ submissions for problems with `input_output`, excluding U1's. Output goes to `G:\TraceLearn\Datasets_RAW\codenet_full\extract`, with counts logged.
@@ -280,11 +294,11 @@ Each task gives its goal, steps, deliverable and a **done-when** check its owner
 
 ---
 
-## 7. Phase 2: integration (about 1 week, after every Phase 1 task merges)
+## 7. Phase 2: integration on `test` (about 1 week, after every Phase 1 task merges into `test`)
 
 Do these in this order. Each is owned by one person and reviewed or reproduced by another.
 
-1. **Rebaseline** (Eman). Rerun E1's harness on `main`, with R1's gates and S3's label fixes, giving `baseline_v3`. Rayaan reproduces it.
+1. **Rebaseline** (Eman). Rerun E1's harness on `test`, with R1's gates and S3's label fixes, giving `baseline_v3`. Rayaan reproduces it.
 2. **Data merge** (Umaima). Re-merge the dataset with the C1 rows of the classes that passed S2, and regenerate `features.csv` at schema 1.5 with R2's features. This is the only re-merge.
 3. **Candidates** (Rayaan). `+outcome`, `+diff rows`, `+both`, `+p1_cap_1`, scored with the harness against `baseline_v3`. Per-class thresholds target precision 0.85, fit in the inner folds (Learn-then-Test style). Optionally a boundary-family fallback (LOOP_BOUNDARY + OFF_BY_ONE + RANGE_CHECK), only if the supervisor agrees and the cleanlab overlap matrix supports it.
 4. **Bank guard** (Eman). `scripts/eval_bank_benchmark.py score --v2`, style held out, on every candidate. A drop of more than 0.02 blocks it.
@@ -298,18 +312,35 @@ Do these in this order. Each is owned by one person and reviewed or reproduced b
 
 ---
 
-## 8. Calendar
+## 8. Release check: `test` → `main`
+
+`test` merges into `main` in one PR, and only when every line holds. Whoever opens the PR ticks the list in its description; the other two approve.
+
+- [ ] `python -m pytest backend/tests tests -q` passes on `test` on Linux CI, with no new skips.
+- [ ] `cd frontend && npm run build` passes.
+- [ ] The served model is either unchanged, or the change won the §6 rule in Phase 2 step 5 with a MODEL_LOG entry. Otherwise the model files on `test` are reverted to `main`'s before release.
+- [ ] Bank benchmark v2 is no more than 0.02 below `main`'s.
+- [ ] The 5-minute demo (README section 28) runs end to end on a fresh database from `test`, checked by someone who did not write the changes.
+- [ ] The simulated classroom (`docs/CLASSROOM_SIM.md`) is rerun on `test`. No correct program is accused, and named-class precision is not lower than `main`'s.
+- [ ] Every new setting has a default that keeps today's behaviour (for example `history_prior.lam = 0`), unless the release PR switches it on with its evidence.
+- [ ] `docs/MODEL_LOG.md` and README are up to date.
+
+If the check fails, `main` stays as it is. Fix on new task branches into `test`, then try again.
+
+**Undo.** Before merging, tag `main`: `git tag pre-test-merge-<date> origin/main && git push origin pre-test-merge-<date>`. If something breaks after the merge, revert the merge commit on `main` with a PR; never force-push.
+
+## 9. Calendar
 
 | Week | Rayaan | Eman | Umaima | Shared |
 |---|---|---|---|---|
 | 1 | R1, then R2 starts | E1, E3 | U1, then U2 extract and pair; U3 starts | S1 (end of week) |
 | 2 | R2 | E2, E4 starts | U2 label and run records; U3 | S2 |
 | 3 (first half) | R3 | E4 | U4; U3 done | S3 |
-| 3 (second half) to 4 | Phase 2 steps 3, 5 and 6 (R4) | Phase 2 steps 1, 4 and 6 | Phase 2 step 2 | Gate 6 |
+| 3 (second half) to 4 | Phase 2 steps 3, 5 and 6 (R4) | Phase 2 steps 1, 4 and 6 | Phase 2 step 2 | Gate 6, then the release check (section 8) |
 
 ---
 
-## 9. Targets and how they are judged
+## 10. Targets and how they are judged
 
 - **Model:**
   - estimable real macro-F1 at least +0.05 over `baseline_v3`, with a paired interval above 0;
@@ -323,7 +354,7 @@ Do these in this order. Each is owned by one person and reviewed or reproduced b
   - Gate 6 is scored once;
   - a second person reproduces every headline number.
 
-## 10. What we will not do
+## 11. What we will not do
 
 - Class weights or oversampling.
 - More synthetic mutants from reference solutions.
@@ -333,14 +364,14 @@ Do these in this order. Each is owned by one person and reviewed or reproduced b
 - Relabelling by script.
 - Taking mining rows from confirmatory problems.
 
-## 11. Decisions for the supervisor
+## 12. Decisions for the supervisor
 
 - [ ] The §6 non-inferiority merge rule (E3).
 - [ ] The boundary-family fallback (Phase 2 step 3).
 - [ ] The history prior changing a model-named diagnosis in history_aware mode (R3). It is in line with "history as evidence" and is switched off by default (λ = 0).
 - [ ] Rewording the research claim if Phase 2 step 6 shows no gain.
 
-## 12. Sources for this plan
+## 13. Sources for this plan
 
 - Docs: `docs/MODEL_LOG.md` (main, through 2026-12-06), `docs/MODEL_IMPROVEMENT_PLAN.md`, `docs/EVAL_PROTOCOL.md`, `docs/REPORT_MODEL_PERFORMANCE.md`.
 - Code audits of `origin/main` a61b9d3 (model, runtime and history paths).
