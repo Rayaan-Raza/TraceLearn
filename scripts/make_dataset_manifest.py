@@ -13,6 +13,13 @@ The manifest records:
 Hashes read CRLF as LF, so a Windows checkout and a Linux checkout agree, and keys use forward
 slashes. `--check` exits 1 if anything the manifest lists has changed, or if there is no manifest.
 
+`--check --data-drift warn` still fails when a model file, the training row list or the manifest
+itself is out of date, but only warns when the data files changed. The data files are rewritten by
+every re-merge, while the model is retrained only when a candidate wins, so between the two the data
+legitimately moves on without the model: the warning says the served model was trained on older
+data, which is true and worth seeing, and the failure is kept for the files that identify the model.
+CI uses it until the next retrain re-records the manifest (docs/PARALLEL_WORK_PLAN.md, Phase 2).
+
 A model trained before the trainer wrote training_row_ids.txt has no row list; its manifest says so
 in `training.row_ids_note` instead of pretending the data hashes identify the training rows.
 """
@@ -23,6 +30,7 @@ import ast
 import datetime as dt
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -186,28 +194,35 @@ def build_manifest(root: Path | None = None) -> dict:
     }
 
 
-def differences(stored: dict, current: dict) -> list[str]:
-    """What changed since `stored` was written.
+def classified_differences(stored: dict, current: dict) -> list[tuple[str, str]]:
+    """What changed since `stored` was written, as (kind, line): kind "data" for the data files,
+    "model" for everything that identifies the model (model files, training row ids, the manifest's
+    own schema and sections).
 
     A manifest older than this schema, or one missing a section, is itself a change: it does not
     pin everything (an old manifest lists no model files), so it must not pass `--check`.
     """
-    out = []
+    out: list[tuple[str, str]] = []
     if stored.get("schema_version", 1) < SCHEMA_VERSION:
-        out.append(f"  manifest schema {stored.get('schema_version', 1)} is older than {SCHEMA_VERSION}: regenerate it")
-    for section in ("files", "model_files"):
+        out.append(("model", f"  manifest schema {stored.get('schema_version', 1)} is older than {SCHEMA_VERSION}: regenerate it"))
+    for section, kind in (("files", "data"), ("model_files", "model")):
         if section not in stored:
-            out.append(f"  section {section!r} missing from the manifest")
+            out.append(("model", f"  section {section!r} missing from the manifest"))
             continue
         for key, digest in current[section].items():
             if key in stored[section] and stored[section][key] != digest:
-                out.append(f"  {key}: stored={stored[section][key]} current={digest}")
+                out.append((kind, f"  {key}: stored={stored[section][key]} current={digest}"))
             elif key not in stored[section]:
-                out.append(f"  {key}: stored=(missing) current={digest}")
+                out.append((kind, f"  {key}: stored=(missing) current={digest}"))
     s_train, c_train = stored.get("training"), current["training"]
     if s_train is not None and s_train.get("row_ids_sha256") != c_train.get("row_ids_sha256"):
-        out.append(f"  training row ids: stored={s_train.get('row_ids_sha256')} current={c_train.get('row_ids_sha256')}")
+        out.append(("model", f"  training row ids: stored={s_train.get('row_ids_sha256')} current={c_train.get('row_ids_sha256')}"))
     return out
+
+
+def differences(stored: dict, current: dict) -> list[str]:
+    """Every change since `stored` was written (see `classified_differences`)."""
+    return [line for _, line in classified_differences(stored, current)]
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -215,6 +230,9 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", default=str(ROOT / "data" / "misconception_dataset" / "models" / "dataset_manifest.json"))
     ap.add_argument("--check", action="store_true",
                     help="only verify an existing manifest, don't write")
+    ap.add_argument("--data-drift", choices=("fail", "warn"), default="fail",
+                    help="with --check: whether changed data files fail the check (default) or only warn; "
+                         "model files, training row ids and the manifest schema always fail")
     args = ap.parse_args(argv)
 
     out_path = Path(args.out)
@@ -222,14 +240,21 @@ def main(argv: list[str] | None = None) -> int:
 
     if out_path.exists():
         existing = json.loads(out_path.read_text(encoding="utf-8"))
-        changed = differences(existing, manifest)
-        if not changed:
+        classified = classified_differences(existing, manifest)
+        if not classified:
             print(f"[manifest] everything listed in {out_path} matches")
             return 0
-        print(f"[manifest] WARNING — {len(changed)} item(s) changed since the manifest was written:")
-        for line in changed:
+        print(f"[manifest] WARNING — {len(classified)} item(s) changed since the manifest was written:")
+        for _, line in classified:
             print(line)
         if args.check:
+            if args.data_drift == "warn" and all(kind == "data" for kind, _ in classified):
+                note = ("only the data files changed: the served model was trained on older data "
+                        "(the model files and training row ids still match). Re-record the manifest when the model is retrained.")
+                print(f"[manifest] {note}")
+                if os.environ.get("GITHUB_ACTIONS") == "true":
+                    print(f"::warning title=Dataset manifest::{note}")
+                return 0
             return 1
 
     if args.check:
