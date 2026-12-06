@@ -39,7 +39,11 @@ export function CreateClassForm({ onCreated }: { onCreated?: (c: Classroom) => v
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Introduction to Programming" maxLength={128} required />
         </label>
       </div>
-      {err ? <p className="form-error">{err}</p> : null}
+      {err ? (
+        <p className="form-error" role="alert">
+          {err}
+        </p>
+      ) : null}
       <div>
         <button type="submit" className="btn btn-primary" disabled={busy}>
           Create classroom

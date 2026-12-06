@@ -183,7 +183,9 @@ export function ResearchPage() {
           </p>
         )}
         {busy ? <p className="muted">{busy}…</p> : null}
-        {msg ? <p className="toast-msg">{msg}</p> : null}
+        <p className="toast-msg" role="status" aria-live="polite">
+          {msg}
+        </p>
         {synthetic.length > 0 && (
           <div className="student-checkboxes">
             {synthetic.map((s) => (

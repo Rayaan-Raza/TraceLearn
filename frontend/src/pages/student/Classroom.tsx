@@ -37,7 +37,11 @@ function JoinForm({ onJoined }: { onJoined: () => void }) {
       <button type="submit" className="btn btn-primary" disabled={busy || code.trim().length < 4}>
         Join class
       </button>
-      {msg ? <p className="toast-msg" style={{ width: '100%' }}>{msg}</p> : null}
+      {msg ? (
+        <p className="toast-msg" role="status" style={{ width: '100%' }}>
+          {msg}
+        </p>
+      ) : null}
     </form>
   )
 }
