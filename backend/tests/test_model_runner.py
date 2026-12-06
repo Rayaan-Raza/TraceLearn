@@ -43,10 +43,13 @@ def test_missing_warnings_block_forces_abstain_in_on_mode(monkeypatch):
     assert model_runner.model_records(ASSIGN)[0].evidence_code != "MODEL_PREDICTION"
 
 
-def test_failure_never_raises(monkeypatch):
+def test_failure_never_raises_and_leaves_a_visible_weightless_record(monkeypatch):
     monkeypatch.setattr(settings, "model_diagnosis", "on")
     monkeypatch.setattr(model_runner, "_classifier", lambda *a: (_ for _ in ()).throw(RuntimeError("boom")))
-    assert model_runner.model_records(ASSIGN) == []
+    recs = model_runner.model_records(ASSIGN)
+    assert len(recs) == 1 and recs[0].evidence_code == "MODEL_ERROR"
+    assert recs[0].source_type == "model" and recs[0].direction == "neutral" and recs[0].weight == 0.0
+    assert recs[0].misconception_id is None and "boom" in recs[0].details["error"]
 
 
 def test_oversized_or_empty_source_is_skipped(monkeypatch):

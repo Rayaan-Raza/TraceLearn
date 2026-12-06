@@ -19,9 +19,9 @@ out-of-bounds access crashes or is flagged by the compiler or sits in an index
 expression; endless recursion crashes or times out; an assignment used as a condition
 shows in the code or in a compiler warning. A class is ruled out when its evidence is
 KNOWN to be absent (every feature the gate reads is present and none shows it). A
-missing feature means "cannot tell", so the class stays possible. Gates exist only for
-ARRAY_BOUNDS, MISSING_BASE_CASE and ASSIGN_VS_COMPARE, whose evidence is reliable
-(0 of 899 certain training rows are ruled out by their own label). Gates for
+missing feature means "cannot tell", so the class stays possible. The served gate is
+ASSIGN_VS_COMPARE. The ARRAY_BOUNDS and MISSING_BASE_CASE gates are candidates, not served
+(`EXECUTION_EVIDENCE`): their old versions read fields that serving never fills. Gates for
 STALE_EXIT (no timeout in 15 of 41 mutants), WRONG_LOOP_DIR (no `--` in 16 of 31) and
 UNINITIALIZED_VAR (no compiler report in 8 of 39) were tried and removed: the symptom
 is not reliable enough to demand.
@@ -109,40 +109,76 @@ def _has_all(features: Mapping[str, float | None], names: tuple[str, ...]) -> bo
     return all(_val(features, n) is not None for n in names)
 
 
+def _any_above_zero(features: Mapping[str, float | None], names: tuple[str, ...]) -> bool:
+    """True when any named feature is known and greater than 0 (for shares such as `fr_crash`)."""
+    return any((v := _val(features, n)) is not None and v > 0 for n in names)
+
+
+# Execution gates for ARRAY_BOUNDS and MISSING_BASE_CASE: NOT SERVED (docs/PARALLEL_WORK_PLAN.md, F1).
+#
+# These two gates used to read the dataset's `tests.*` and `runtime.*` blocks. The served path
+# (`model_runner.code_features`) never fills those blocks, so in serving the gates could never rule
+# a class out, while the evaluation (which reads `features.csv`) ruled ARRAY_BOUNDS out on 596 of
+# 7,280 rows and MISSING_BASE_CASE on 77. Evaluated precision was therefore not what students got.
+# They are now off by default, which is exactly what has always been served, so evaluation and
+# serving agree (`backend/tests/test_gate_parity.py`).
+#
+# The versions below read only fields both paths fill (the run record's `evidence` block,
+# compiler warnings, `semantics`). They are a candidate, switched on with
+# `ruled_out(..., execution_gates=True)`: on 2026-12-06 they would rule ARRAY_BOUNDS out on 4,591
+# rows (not 1,683) and rule 7 labelled rows out by their own label (6 verified-lane ARRAY_BOUNDS
+# rows and stu-s2-f-08-01). Serving them changes the model's answers, so they must win a candidate
+# comparison first (EVAL_PROTOCOL section 5); they are not a parity fix.
+_CRASH_SIGNS = ("evidence.ff_crash", "evidence.fr_crash")          # a test ended in a runtime error
+_MEMORY_SIGNS = ("evidence.sa_oob", "evidence.sa_stack", "evidence.sa_heap", "evidence.sa_global",
+                 "evidence.sa_null", "evidence.sa_vla")            # a sanitizer saw a bad access
+_STOP_SIGNS = ("evidence.ff_timeout", "evidence.fr_timeout", "evidence.sa_so", "evidence.rt_so")
+
+
 def _array_bounds_evidence(f: Mapping[str, float | None]) -> bool | None:
-    crash = ("tests.runtime_error_count", "runtime.crashed", "runtime.asan_error", "warnings.array_bounds")
-    code = ("semantics.index_is_bound", "semantics.idx_plus1", "semantics.idx_minus1")
-    shown = _any_positive(f, crash + code)
-    # known-absent only when the crash side AND the code side were both observable
-    return shown if (shown or (_has_all(f, ("tests.runtime_error_count", "semantics.index_is_bound"))
-                               and _has_all(f, ("runtime.crashed",)))) else None
+    shown = (_any_above_zero(f, _CRASH_SIGNS + _MEMORY_SIGNS)
+             or bool(_any_positive(f, ("warnings.array_bounds", "semantics.index_is_bound",
+                                       "semantics.idx_plus1", "semantics.idx_minus1"))))
+    if shown:
+        return True
+    # Known-absent only when the tests ran, the sanitizer ran, and the index code was read.
+    observed = (_has_all(f, ("evidence.fr_crash", "semantics.index_is_bound"))
+                and _val(f, "evidence.sa_avail") == 1)
+    return False if observed else None
 
 
 def _recursion_evidence(f: Mapping[str, float | None]) -> bool | None:
-    run = ("runtime.crashed", "runtime.stack_overflow", "runtime.timed_out", "tests.runtime_error_count",
-           "tests.timeout_count", "warnings.infinite_recursion")
-    shown = _any_positive(f, run)
+    shown = (_any_above_zero(f, _CRASH_SIGNS + _STOP_SIGNS + ("evidence.sa_null",))
+             or bool(_any_positive(f, ("warnings.infinite_recursion",))))
     no_base = _val(f, "semantics.recursion") == 1 and _val(f, "semantics.base_case") == 0
     if shown or no_base:
         return True
-    return False if _has_all(f, ("tests.timeout_count", "runtime.crashed", "semantics.base_case")) else None
+    return False if _has_all(f, ("evidence.fr_crash", "evidence.fr_timeout", "semantics.base_case")) else None
 
 
 EVIDENCE: tuple[Rule, ...] = (
-    Rule("CPP_ARRAY_BOUNDS", "crash, array warning or index equal to the length", _array_bounds_evidence),
-    Rule("CPP_MISSING_BASE_CASE", "crash, timeout or recursion without a base case", _recursion_evidence),
     Rule("CPP_ASSIGN_VS_COMPARE", "assignment in a condition or a parentheses warning",
          _evidence(("semantics.assign_in_cond", "warnings.parentheses"))),
 )
 
+# Candidate gates, not served: see the note above `_CRASH_SIGNS`.
+EXECUTION_EVIDENCE: tuple[Rule, ...] = (
+    Rule("CPP_ARRAY_BOUNDS", "crash, array warning or index equal to the length", _array_bounds_evidence),
+    Rule("CPP_MISSING_BASE_CASE", "crash, timeout or recursion without a base case", _recursion_evidence),
+)
 
-def ruled_out(features: Mapping[str, float | None]) -> dict[str, str]:
-    """Classes this program cannot exhibit (missing construct) or shows no evidence of."""
+
+def ruled_out(features: Mapping[str, float | None], execution_gates: bool = False) -> dict[str, str]:
+    """Classes this program cannot exhibit (missing construct) or shows no evidence of.
+
+    `execution_gates` adds the candidate ARRAY_BOUNDS and MISSING_BASE_CASE gates, which are not
+    served (see the note above `_CRASH_SIGNS`).
+    """
     out: dict[str, str] = {}
     for rule in RULES:
         if rule.possible(features) is False:
             out[rule.label] = f"the program has no {rule.needs}"
-    for rule in EVIDENCE:
+    for rule in EVIDENCE + (EXECUTION_EVIDENCE if execution_gates else ()):
         if rule.label not in out and rule.possible(features) is False:
             out[rule.label] = f"no {rule.needs} was observed"
     return out

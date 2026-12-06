@@ -44,6 +44,30 @@ const ruleDecision = (source: string, precision: number): Partial<ModelPredictio
   top_k: [{ label: 'CPP_OFF_BY_ONE', p: 0.41 }, { label: 'CPP_OTHER_ERROR', p: 0.3 }, { label: 'CPP_LOOP_BOUNDARY', p: 0.12 }],
 })
 
+describe('ModelPanel, evidence basis and classifier failure', () => {
+  it('flags a rule decision whose precision rests on synthetic programs', () => {
+    render(<ModelPanel items={[record({ ...ruleDecision('class_rule', 0.959), evidence_basis: 'synthetic' })]} />)
+    expect(within(screen.getByTestId('model-panel')).getByText('Rule evidence mostly synthetic')).toBeInTheDocument()
+  })
+
+  it('does not flag a rule decision measured on real code', () => {
+    render(<ModelPanel items={[record({ ...ruleDecision('repair', 0.817), evidence_basis: 'real' })]} />)
+    expect(screen.queryByTestId('synthetic-evidence')).toBeNull()
+  })
+
+  it('says the rules decided when the classifier failed, instead of showing an empty prediction', () => {
+    const item: EvidenceItem = {
+      id: 2, submission_id: 1, source_type: 'model', evidence_code: 'MODEL_ERROR', misconception_id: null,
+      direction: 'neutral', weight: 0, description: '', details_json: JSON.stringify({ error: 'ModelContractError: boom', mode: 'on' }),
+    }
+    render(<ModelPanel items={[item]} />)
+    const panel = screen.getByTestId('model-panel')
+    expect(within(panel).getByText(/could not run for this submission/)).toBeInTheDocument()
+    expect(within(panel).getByText('Error: ModelContractError: boom')).toBeInTheDocument()
+    expect(within(panel).queryByText(/Decided by/)).toBeNull()
+  })
+})
+
 describe('ModelPanel, one case per deciding stage', () => {
   it('classifier: says so, shows a probability with its band, and titles the list as the classifier\'s', () => {
     render(<ModelPanel items={[record({ decision_source: 'model' })]} />)

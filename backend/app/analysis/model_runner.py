@@ -3,9 +3,10 @@
 Safety rules (this is the path a student's code takes into a diagnosis):
 
 - `settings.model_diagnosis == "off"`: nothing is loaded, nothing runs.
-- Any failure (missing files, a contract error, a feature error, an oversized
-  source) returns no evidence and logs; it never raises into the pipeline, so the rule
-  engine always still produces a diagnosis.
+- Any failure (missing files, a contract error, a feature error) returns one weightless
+  `MODEL_ERROR` record and logs; it never raises into the pipeline, so the rule engine
+  always still produces a diagnosis, and the record shows that it did. An oversized or
+  empty source returns no evidence.
 - `shadow`: the prediction is stored as neutral, weightless evidence
   (`MODEL_SHADOW`) so it can be audited against teacher decisions; the diagnosis
   does not change.
@@ -45,7 +46,7 @@ WARNING_FLAGS = ["-O2", "-Wall", "-Wextra", "-Wmaybe-uninitialized", "-Wparenthe
 
 @lru_cache(maxsize=2)
 def _classifier(variant: str, models_dir: str) -> ModelClassifier:
-    return ModelClassifier.load(variant, models_dir)
+    return ModelClassifier.load(variant, models_dir, require_backend_labels=True)
 
 
 def code_features(source: str, language: str = "cpp", warnings: dict[str, Any] | None = None,
@@ -154,6 +155,15 @@ def model_records(source: str, language: str = "cpp", warnings: dict[str, Any] |
                              f"at {pred.top_probability:.2f}{' (abstained)' if pred.abstained else ''}; not used."),
                 details=pred.as_dict())]
         return [model_evidence(pred)]
-    except Exception:  # the rules must still diagnose
+    except Exception as exc:  # the rules must still diagnose
         log.exception("model diagnosis failed; continuing with rules only")
-        return []
+        return [model_error_record(exc, mode)]
+
+
+def model_error_record(exc: BaseException, mode: str) -> EvidenceRecord:
+    """Weightless evidence that the classifier failed, so a teacher (and an audit) can see that the
+    rules alone decided this diagnosis instead of the failure passing silently."""
+    return EvidenceRecord(
+        source_type="model", evidence_code="MODEL_ERROR", direction="neutral", weight=0.0,
+        description="The classifier could not run for this submission; the rules decided the diagnosis.",
+        details={"error": f"{type(exc).__name__}: {exc}"[:500], "mode": mode})
