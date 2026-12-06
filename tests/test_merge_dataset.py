@@ -528,7 +528,7 @@ def test_feature_availability_matrix_reports_lane_gaps(tmp_path: Path):
     assert avail["static"]["PROGPEDIA"] == 0.5
     assert set(avail) <= {
         "static", "warnings", "runtime", "tests", "cpg", "semantics", "context", "source", "evidence", "repair",
-        "ref", "bank",
+        "ref", "bank", "outcome",
     }
 
 

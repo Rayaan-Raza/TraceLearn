@@ -465,4 +465,5 @@ def extract_features(
         "repair": _nan_block("repair"),
         "ref": _nan_block("ref"),
         "bank": _nan_block("bank"),
+        "outcome": _nan_block("outcome"),
     }

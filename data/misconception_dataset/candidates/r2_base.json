@@ -1,0 +1,8 @@
+{
+ "name": "r2_base",
+ "note": "R2 baseline: the served features, model-first (rule_mode fallback, as served), narrow-repair records, calibration and bars refitted per fold. Paired with r2_outcome.",
+ "calibration": "refit",
+ "bars": "cross_fit",
+ "run_records": true,
+ "rule_mode": "fallback"
+}

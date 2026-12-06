@@ -1,6 +1,6 @@
-"""Source-pattern, execution-evidence and repair-evidence features (schema 1.2).
+"""Source-pattern, execution-evidence and repair-evidence features (schema 1.5).
 
-Three blocks, none of which reads a label:
+The main blocks, none of which reads a label:
 
 - `source`: patterns in the submission's own code (loop shapes, array sizes, integer widths).
 - `evidence`: what running it against the problem's tests shows (per-test output diffs,
@@ -398,8 +398,168 @@ def bank_features(record: dict[str, Any]) -> dict[str, float]:
     return f
 
 
+# Where a repair op edits (`repair_verify` / `repair_extra` op names). `int_to_long_long` changes a type
+# and has no site here.
+_SITE_OF_OP = (("loop_header", ("loop_cmp_", "loop_<", "bound_minus_1", "reverse_loop_direction")),
+               ("condition", ("if_cmp_", "assign_to_eq", "add_guard")),
+               ("index", ("index_", "enlarge_")),
+               ("init", ("init_",)),
+               ("output", ("output_",)))
+OUTCOME_SITES = tuple(site for site, _ in _SITE_OF_OP)
+# Computed and stored, but not model inputs: whether an output was cut depends on the lane (0.12 of
+# real rows' wrong outputs against 0.001 of verified ones on 2026-12-06), so both would mark the lane.
+OUTCOME_NOT_MODEL_INPUTS = ("lines_delta", "truncated")
+# The stored output is cut here (`counterfactual_evidence.slim_tests`); a longer one is not read.
+STDOUT_KEPT = 200
+
+
+def op_site(op: str) -> str | None:
+    """The part of the program a repair op edits, or None for an op with no site (a type change)."""
+    for site, heads in _SITE_OF_OP:
+        if op.startswith(heads):
+            return site
+    return None
+
+
+def _line_count(text: str) -> int:
+    lines = [ln.rstrip() for ln in text.replace("\r\n", "\n").replace("\r", "\n").split("\n")]
+    while lines and lines[-1] == "":
+        lines.pop()
+    return len(lines)
+
+
+def _spearman(xs: list[float], ys: list[float]) -> float:
+    def ranks(v: list[float]) -> list[float]:
+        order = sorted(range(len(v)), key=v.__getitem__)
+        r = [0.0] * len(v)
+        i = 0
+        while i < len(order):
+            j = i
+            while j + 1 < len(order) and v[order[j + 1]] == v[order[i]]:
+                j += 1
+            for k in range(i, j + 1):
+                r[order[k]] = (i + j) / 2
+            i = j + 1
+        return r
+    rx, ry = ranks(xs), ranks(ys)
+    mx, my = sum(rx) / len(rx), sum(ry) / len(ry)
+    cov = sum((a - mx) * (b - my) for a, b in zip(rx, ry))
+    vx = sum((a - mx) ** 2 for a in rx)
+    vy = sum((b - my) ** 2 for b in ry)
+    return cov / math.sqrt(vx * vy) if vx and vy else NAN
+
+
+def outcome_features(record: dict[str, Any] | None) -> dict[str, float]:
+    """The `outcome` block (schema 1.5, docs/PARALLEL_WORK_PLAN.md contract C4), over every failing test.
+
+    Reads the run record's per-test results and diffs, its `test_profile` (one entry per test, aligned
+    with the results: `size`, the first integer of the input or its token count, and `exp_lines`, the
+    expected output's line count; `counterfactual_evidence.test_profile`) and its first-set repairs.
+    No absolute count enters: every value is a share, a sign, a flag or a clipped difference, so a
+    problem with 5 tests and one with 50 are described alike. A value that cannot be told is left out.
+
+    Which inputs fail (needs `test_profile`, and two or more distinct sizes):
+    - `fail_at_min` / `fail_at_max`: a test of the smallest / largest size fails;
+    - `fail_extreme_share`: share of failing tests whose size is the smallest or the largest;
+    - `pass_interior_fail_boundary`: every failing test is at an extreme size and some test of a
+      size in between passes (needs three distinct sizes).
+    How the output is wrong (failing tests that ran to the end and printed something different):
+    - `len_delta_pm1_share`: share with exactly one token more or fewer than expected;
+    - `lines_delta`: median printed-minus-expected line count, clipped to [-5, 5], over outputs that
+      were stored whole (`truncated` is the share of failing outputs that were cut);
+    - `last_token_only` / `first_token_only`: share whose only wrong token is the last / the first;
+    - `num_delta_pm1_all`: every failing test's numbers are each off by exactly 1;
+    - `num_delta_sign`: +1 when every numeric difference is positive, -1 when every one is negative, 0 if mixed;
+    - `delta_grows_with_size`: the largest numeric difference rises with the input size (Spearman
+      rho >= 0.8 over three or more failing tests of two or more sizes);
+    - `first_diff_pos_norm`: mean position of the first wrong token, as a share of the expected tokens.
+    Where the best partial repair edits (first-set repairs that fix the first failing test without
+    breaking a passing one; the class with the largest gain wins):
+    - `partial_site_<site>`: one of that class's fixing edits is at a loop header, a condition, an
+      index, an initial value or a printed value;
+    - `partial_fix_share`: share of the failing tests the best edit of any class fixes.
+    """
+    record = record or {}
+    results = [x for x in ((record.get("tests") or {}).get("results") or []) if isinstance(x, dict)]
+    fails = [x for x in results if x.get("status") not in ("pass", "skipped")]
+    if not results or not fails:
+        return {}
+    f: dict[str, float] = {}
+
+    profile = record.get("test_profile")
+    if isinstance(profile, list) and len(profile) == len(results):
+        sizes = [p.get("size") if isinstance(p, dict) else None for p in profile]
+        known = [(s, x) for s, x in zip(sizes, results) if s is not None and x.get("status") != "skipped"]
+        distinct = sorted({s for s, _ in known})
+        if len(distinct) >= 2:
+            lo, hi = distinct[0], distinct[-1]
+            failed = [(s, x.get("status") != "pass") for s, x in known]
+            f["fail_at_min"] = float(any(bad for s, bad in failed if s == lo))
+            f["fail_at_max"] = float(any(bad for s, bad in failed if s == hi))
+            bad_sizes = [s for s, bad in failed if bad]
+            if bad_sizes:
+                f["fail_extreme_share"] = sum(s in (lo, hi) for s in bad_sizes) / len(bad_sizes)
+            if len(distinct) >= 3:
+                inner_pass = any(not bad and lo < s < hi for s, bad in failed)
+                f["pass_interior_fail_boundary"] = float(bool(bad_sizes) and inner_pass
+                                                         and all(s in (lo, hi) for s in bad_sizes))
+    else:
+        sizes = [None] * len(results)
+
+    wrong = [(i, x) for i, x in enumerate(results) if x.get("status") in ("wrong", "presentation") and x.get("diff")]
+    if wrong:
+        diffs = [x["diff"] for _, x in wrong]
+        f["len_delta_pm1_share"] = sum(abs(d.get("token_count_delta", 0)) == 1 for d in diffs) / len(diffs)
+        same_len = [d for d in diffs if d.get("token_count_delta") == 0 and (d.get("expected_tokens") or 0) >= 1]
+        f["last_token_only"] = (sum(d.get("prefix_tokens") == d["expected_tokens"] - 1 for d in same_len) / len(diffs))
+        # Only the first token wrong: it can be told when the tokens are numbers (one numeric delta).
+        told = [d for d in diffs if d.get("numeric_deltas") is not None or d.get("token_count_delta") != 0
+                or d.get("prefix_tokens") != 0]
+        if told:
+            f["first_token_only"] = sum(d.get("token_count_delta") == 0 and d.get("prefix_tokens") == 0
+                                        and len(d.get("numeric_deltas") or []) == 1 for d in told) / len(told)
+        pos = [d.get("prefix_tokens", 0) / d["expected_tokens"] for d in diffs if (d.get("expected_tokens") or 0) > 0]
+        if pos:
+            f["first_diff_pos_norm"] = sum(pos) / len(pos)
+        numeric = [(i, d) for (i, _), d in zip(wrong, diffs) if d.get("numeric_deltas")]
+        if numeric:
+            deltas = [v for _, d in numeric for v in d["numeric_deltas"]]
+            f["num_delta_sign"] = 1.0 if all(v > 0 for v in deltas) else -1.0 if all(v < 0 for v in deltas) else 0.0
+            f["num_delta_pm1_all"] = float(len(numeric) == len(fails) and all(d.get("all_deltas_pm1") for _, d in numeric))
+            pts = [(sizes[i], max(abs(v) for v in d["numeric_deltas"])) for i, d in numeric if sizes[i] is not None]
+            if len(pts) >= 3 and len({s for s, _ in pts}) >= 2:
+                rho = _spearman([s for s, _ in pts], [m for _, m in pts])
+                f["delta_grows_with_size"] = float(not math.isnan(rho) and rho >= 0.8)
+        cut = [len(x.get("stdout_head") or "") >= STDOUT_KEPT for _, x in wrong]
+        f["truncated"] = sum(cut) / len(cut)
+        if isinstance(profile, list) and len(profile) == len(results):
+            gaps = [_line_count(x.get("stdout_head") or "") - profile[i]["exp_lines"]
+                    for (i, x), c in zip(wrong, cut)
+                    if not c and isinstance(profile[i], dict) and profile[i].get("exp_lines") is not None]
+            if gaps:
+                gaps.sort()
+                mid = len(gaps) // 2
+                med = gaps[mid] if len(gaps) % 2 else (gaps[mid - 1] + gaps[mid]) / 2
+                f["lines_delta"] = max(-5.0, min(5.0, float(med)))
+
+    classes = (record.get("cf") or {}).get("classes") or {}
+    if classes:
+        best, best_gain = None, -1.0
+        for name in REPAIR_CLASSES:
+            v = classes.get("CPP_" + name)
+            if v and v.get("fix_first_noreg", 0) > 0 and v.get("best_gain", 0) > best_gain:
+                best, best_gain = v, v.get("best_gain", 0)
+        sites = {op_site(str(op)) for op in (best or {}).get("ops") or []}
+        for site in OUTCOME_SITES:
+            f[f"partial_site_{site}"] = float(site in sites)
+        gain = max((v.get("best_gain", 0) for v in classes.values() if v), default=0)
+        n = len(results)
+        f["partial_fix_share"] = min(1.0, gain * n / len(fails))
+    return f
+
+
 def execution_blocks(record: dict[str, Any] | None) -> dict[str, dict[str, float]]:
-    """`evidence` and `repair` blocks from one run record; empty when the program did not compile and run.
+    """`evidence`, `repair` and `outcome` blocks from one run record; empty when the program did not compile and run.
 
     Missing values are left out, so they become NaN downstream rather than a fabricated zero.
     """
@@ -407,7 +567,8 @@ def execution_blocks(record: dict[str, Any] | None) -> dict[str, dict[str, float
         return {}
     keep = lambda block: {k: v for k, v in block.items() if not (isinstance(v, float) and math.isnan(v))}  # noqa: E731
     out = {"evidence": keep(evidence_features(record.get("tests"), record.get("runtime"))),
-           "repair": keep(repair_features(record.get("cf"), record.get("cf_narrow")))}
+           "repair": keep(repair_features(record.get("cf"), record.get("cf_narrow"))),
+           "outcome": keep(outcome_features(record))}
     if record.get("ref"):
         out["ref"] = keep(reference_features(record["ref"]))
     if record.get("tags"):

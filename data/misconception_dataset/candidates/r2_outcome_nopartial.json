@@ -1,0 +1,9 @@
+{
+ "name": "r2_outcome_nopartial",
+ "note": "r2_outcome without the six partial_* features (they restate the repair block): the 11 test-outcome inputs only. Second look, decided after r2_outcome's read; reported beside it.",
+ "calibration": "refit",
+ "bars": "cross_fit",
+ "run_records": true,
+ "rule_mode": "fallback",
+ "extra_features": "data/misconception_dataset/features/features_v15_candidate_nopartial.csv"
+}

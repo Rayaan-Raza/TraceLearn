@@ -21,6 +21,43 @@ measured at the time. Where an entry and the report disagree, the report is curr
 
 ---
 
+## 2026-12-06: test-outcome features (`outcome.*`, schema 1.5) measured; not served (R2)
+
+Track R2 of `docs/PARALLEL_WORK_PLAN.md` (contract C4). **No model change.** Full report:
+[`reports/candidates/r2_outcome.md`](../data/misconception_dataset/reports/candidates/r2_outcome.md).
+
+- **What.** A new `outcome` block describes every failing test, not only the first:
+  - which inputs fail (smallest, largest, middle);
+  - how the output is wrong (±1 token, ±1 values, only the last or first token, sign, growth
+    with input size);
+  - where the best partial repair edits.
+
+  Live run records now carry a per-test `test_profile` (`scripts/outcome_profile.py`).
+  `scripts/build_outcome_features.py` rebuilds it for the cached training records without
+  running any program, and writes `features/features_v15_candidate*.csv`. `features.csv` is
+  unchanged.
+- **Parity.** `tests/test_outcome_parity.py`: training path = `model_runner.code_features`, on a
+  fixture and on 40 cached records.
+- **Lane check.** `lines_delta` and `truncated` are not model inputs. Stored outputs are cut at 200
+  characters on 12% of real rows' wrong outputs, against 0.1% of verified rows', so their
+  missingness marks the lane.
+- **Score.** `eval_candidate_oof`, model-first, cross-fitted bars, paired with `r2_base`:
+
+  | Candidate | Real macro-F1 | Estimable, difference (95%) | False alarm |
+  |---|---|---|---|
+  | `r2_base` | 0.489 ± 0.006 | | 85/998 |
+  | `r2_outcome` | 0.494 ± 0.009 | +0.003 (−0.030 to +0.105) | 97/998 (+0.012) |
+  | `r2_outcome_nopartial` | 0.504 ± 0.011 | −0.003 (−0.031 to +0.093) | 67/998 (−0.018) |
+
+  - RANGE_CHECK is named in the no-repair slice for the first time (3 right of 6, against 0).
+  - OFF_BY_ONE recall is unchanged, and precision falls for the named classes.
+  - Rejected under the rule "interval above 0 and false alarm not higher".
+- **Why.** On synthetic and verified rows a partial repair fixes about 0.6 of the failing tests;
+  on real rows it fixes 0.12. The classifier learns the relation of the training lanes, which
+  does not carry to real code. Retest in Phase 2 with U2's diff-labelled CodeNet rows.
+
+---
+
 ## 2026-12-06: the rules may name MISSING_BASE_CASE over the classifier's OTHER (no model change)
 
 **Why.** In the fresh classroom cohort, the bank's base-case diagnostic tests named 6 of 7

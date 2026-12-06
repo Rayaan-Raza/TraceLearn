@@ -1,0 +1,9 @@
+{
+ "name": "r2_outcome",
+ "note": "r2_base + the schema 1.5 outcome block (17 inputs; lines_delta and truncated left out because their missingness marks the lane). Built by scripts/build_outcome_features.py from the cached run records.",
+ "calibration": "refit",
+ "bars": "cross_fit",
+ "run_records": true,
+ "rule_mode": "fallback",
+ "extra_features": "data/misconception_dataset/features/features_v15_candidate_inputs.csv"
+}
