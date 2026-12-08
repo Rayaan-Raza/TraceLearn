@@ -58,6 +58,14 @@ function EvidenceGroups({ items }: { items: EvidenceItem[] }) {
   )
 }
 
+// The labels a teacher can correct to for this language. The C++ bank maps CPP-M02 and CPP-M03 to the
+// shared M02/M03 codes, so those stay; M01 is the Python loop label (C++ uses CPP_LOOP_BOUNDARY).
+function correctionChoices(language: string | null | undefined): string[] {
+  const cpp = language === 'cpp'
+  const named = KNOWN_MISCONCEPTIONS.filter((m) => (cpp ? m !== 'M01_LOOP_BOUNDARY' : !m.startsWith('CPP_')))
+  return [...named, ...(cpp ? ['CPP_OTHER_ERROR'] : []), 'NO_MISCONCEPTION']
+}
+
 export function SubmissionDetail() {
   const { submissionId = '' } = useParams()
   const id = Number(submissionId)
@@ -74,7 +82,7 @@ export function SubmissionDetail() {
     return { submission, problem, tests, diags, evidence, reviews, profile }
   }, [id])
   const [action, setAction] = useState('CONFIRM')
-  const [corrected, setCorrected] = useState(KNOWN_MISCONCEPTIONS[0])
+  const [corrected, setCorrected] = useState<string | null>(null)
   const [comment, setComment] = useState('')
   const [msg, setMsg] = useState('')
   const [reviewError, setReviewError] = useState('')
@@ -93,6 +101,9 @@ export function SubmissionDetail() {
     (current.primary_misconception !== history.primary_misconception || Math.abs(current.primary_confidence - history.primary_confidence) > 0.05)
   const passed = tests.length > 0 && tests.every((t) => t.passed)
   const fail = tests.find((t) => !t.passed)
+  // Start the correction list on the current diagnosis when it is one of this language's choices.
+  const choices = correctionChoices(problem?.language)
+  const chosen = corrected ?? (history && choices.includes(history.primary_misconception) ? history.primary_misconception : choices[0])
 
   async function review() {
     if (!history || saving) return
@@ -100,7 +111,7 @@ export function SubmissionDetail() {
     setReviewError('')
     setSaving(true)
     try {
-      const r = await api.review(history.id, { action, corrected_misconception: action === 'CORRECT' ? corrected : null, comment: comment.trim() || undefined })
+      const r = await api.review(history.id, { action, corrected_misconception: action === 'CORRECT' ? chosen : null, comment: comment.trim() || undefined })
       setData((prev) => (prev ? { ...prev, reviews: [...prev.reviews, r] } : prev))
       setComment('')
       setMsg('Review saved. The original diagnosis is kept unchanged alongside it.')
@@ -231,10 +242,10 @@ export function SubmissionDetail() {
               {action === 'CORRECT' ? (
                 <label className="field">
                   <span>Correct misconception</span>
-                  <select value={corrected} onChange={(e) => setCorrected(e.target.value)}>
-                    {[...KNOWN_MISCONCEPTIONS, 'NO_MISCONCEPTION'].map((m) => (
+                  <select value={chosen} onChange={(e) => setCorrected(e.target.value)}>
+                    {choices.map((m) => (
                       <option key={m} value={m}>
-                        {misconceptionLabel(m)} ({m})
+                        {misconceptionLabel(m)}
                       </option>
                     ))}
                   </select>

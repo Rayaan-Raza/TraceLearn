@@ -30,9 +30,10 @@ function AssignForm({ room }: { room: Classroom }) {
   const [topic, setTopic] = useState('Loops')
   const [difficulty, setDifficulty] = useState('Easy')
   const [starterCode, setStarterCode] = useState(STARTER)
+  // Empty rows with example placeholders: real default values were easy to keep by mistake.
   const [testCases, setTestCases] = useState<NewTestCase[]>([
-    { input: '10 2', expected: '2 4 6 8 10', visible: true },
-    { input: '15 5', expected: '5 10 15', visible: false },
+    { input: '', expected: '', visible: true },
+    { input: '', expected: '', visible: false },
   ])
 
   useEffect(() => {
@@ -175,11 +176,11 @@ function AssignForm({ room }: { room: Classroom }) {
                 <div className="test-case-row" key={i}>
                   <label className="field">
                     <span>Input (stdin)</span>
-                    <input value={tc.input} onChange={(e) => updateTc(i, { input: e.target.value })} maxLength={4000} />
+                    <input value={tc.input} onChange={(e) => updateTc(i, { input: e.target.value })} maxLength={4000} placeholder={i === 0 ? '10 2' : '15 5'} />
                   </label>
                   <label className="field">
                     <span>Expected output</span>
-                    <input value={tc.expected} onChange={(e) => updateTc(i, { expected: e.target.value })} maxLength={4000} />
+                    <input value={tc.expected} onChange={(e) => updateTc(i, { expected: e.target.value })} maxLength={4000} placeholder={i === 0 ? '2 4 6 8 10' : '5 10 15'} />
                   </label>
                   <div style={{ display: 'flex', gap: 8, alignItems: 'flex-end' }}>
                     <label className="check-pill" title="Hidden tests are graded but never shown to students">
@@ -221,6 +222,9 @@ function AssignForm({ room }: { room: Classroom }) {
           <label className="field">
             <span>Due date</span>
             <input type="date" value={dueDate} onChange={(e) => setDueDate(e.target.value)} />
+            {dueDate && dueDate < new Date().toLocaleDateString('en-CA') ? (
+              <small className="form-error">This date has already passed.</small>
+            ) : null}
           </label>
           <label className="field">
             <span>Notes for students</span>

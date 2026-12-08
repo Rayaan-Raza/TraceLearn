@@ -2,12 +2,20 @@ from __future__ import annotations
 from sqlalchemy.orm import Session, joinedload
 from backend.app.analysis.evidence_models import EvidenceRecord
 from backend.app.db.models import Problem, TestCase, TestResult, TestType
+from backend.app.diagnosis.confidence import MODEL_MASKED_CLASSES
 from backend.app.diagnosis.cpp_mapping import code_for_diagnostic_tag
 from backend.app.diagnosis.taxonomy import M02_INDEX_VALUE
 
 # `TestResult.error_type` of a run that did not finish normally (`execution.cpp_runner`); a wrong
 # answer is "AssertionError".
 STOPPED_ERRORS = frozenset({"Timeout", "RuntimeError", "MemoryLimitExceeded"})
+# Misconceptions whose own symptom is that stop, so a diagnostic test that stopped this way still names
+# them when every test stopped: an index past the end crashes, an exit test never updated hangs.
+# `confidence.MODEL_MASKED_CLASSES` (missing base case, loop running the wrong way) count for any stop.
+STOP_SYMPTOM_OF = {
+    "RuntimeError": frozenset({"CPP_ARRAY_BOUNDS"}),
+    "Timeout": frozenset({"CPP_STALE_EXIT"}),
+}
 
 
 class TestAnalyzer:
@@ -28,6 +36,10 @@ class TestAnalyzer:
                 source_type="test", evidence_code="OUTPUT_INDEX_VALUE_SWAP", direction="neutral", weight=0.0,
                 description="the first failing test printed a position where the value was expected, or the reverse",
             ))
+        # When every test crashed or timed out, the diagnostic tests cannot tell faults apart: a null
+        # pointer fails the boundary test exactly as it fails the others. Only a crash or a hang that is
+        # itself the symptom of the tagged misconception still names it (`STOP_SYMPTOM_OF`).
+        all_stopped = bool(rows) and all(tr.error_type in STOPPED_ERRORS for tr, _ in rows)
         for tr, tc in rows:
             if tr.passed:
                 continue
@@ -44,6 +56,14 @@ class TestAnalyzer:
                         source_type="test", evidence_code=code + "_UNCONFIRMED", direction="neutral", weight=0.0,
                         description=f"diagnostic test failed: {tc.diagnostic_tag} (output shows no index/value swap)",
                         details={"test_case_id": tc.id},
+                    ))
+                    continue
+                if (mid and all_stopped and mid not in MODEL_MASKED_CLASSES
+                        and mid not in STOP_SYMPTOM_OF.get(tr.error_type, ())):
+                    items.append(EvidenceRecord(
+                        source_type="test", evidence_code=code + "_STOPPED", direction="neutral", weight=0.0,
+                        description=f"diagnostic test failed: {tc.diagnostic_tag} (every test crashed or timed out)",
+                        details={"test_case_id": tc.id, "stopped": True},
                     ))
                     continue
                 if mid:

@@ -45,3 +45,45 @@ def test_failing_diagnostic_test_records_whether_it_stopped(monkeypatch, error_t
     assert len(recs) == 1
     assert recs[0].misconception_id == "CPP_MISSING_BASE_CASE"
     assert recs[0].details["stopped"] is stopped
+
+
+def _visible(error_type):
+    case = SimpleNamespace(id="v", test_type=Kind.VISIBLE, diagnostic_tag=None, name="v",
+                           problem=SimpleNamespace(language="cpp"), input_json="{}", expected_output_json="null")
+    return SimpleNamespace(passed=False, error_type=error_type, actual_output_json="null"), case
+
+
+def _support(rows, monkeypatch):
+    from backend.app.config import settings
+
+    monkeypatch.setattr(settings, "m02_check", "off")
+    db = SimpleNamespace(query=lambda *a, **k: _Query(rows))
+    return [r for r in Analyzer().analyze(db, 1) if r.direction == "support"]
+
+
+def test_every_test_crashed_names_no_misconception(monkeypatch):
+    # A null pointer crashes every test; the boundary test failing tells nothing about loop bounds.
+    assert _support([_row("RuntimeError", "upper_boundary"), _visible("RuntimeError")], monkeypatch) == []
+
+
+@pytest.mark.parametrize("error_type", ["Timeout", "RuntimeError"])
+def test_every_test_stopped_still_supports_a_missing_base_case(monkeypatch, error_type):
+    recs = _support([_row(error_type, "base_case"), _visible(error_type)], monkeypatch)
+    assert [r.misconception_id for r in recs] == ["CPP_MISSING_BASE_CASE"]
+
+
+def test_a_crash_with_other_tests_answering_still_counts(monkeypatch):
+    recs = _support([_row("RuntimeError", "upper_boundary"), _visible("AssertionError")], monkeypatch)
+    assert [r.misconception_id for r in recs] == ["CPP_LOOP_BOUNDARY"]
+
+
+@pytest.mark.parametrize("error_type, tag, kept", [
+    ("RuntimeError", "index_equal_to_size", "CPP_ARRAY_BOUNDS"),   # an index past the end crashes
+    ("Timeout", "exit_condition_not_updated", "CPP_STALE_EXIT"),   # an exit test never updated hangs
+    ("Timeout", "index_equal_to_size", None),                      # a hang says nothing about bounds
+    ("RuntimeError", "exit_condition_not_updated", None),          # a crash says nothing about a stale exit
+    ("RuntimeError", "above_range", None),
+])
+def test_every_test_stopped_keeps_only_the_misconception_that_stop_is_a_symptom_of(monkeypatch, error_type, tag, kept):
+    recs = _support([_row(error_type, tag), _visible(error_type)], monkeypatch)
+    assert [r.misconception_id for r in recs] == ([kept] if kept else [])

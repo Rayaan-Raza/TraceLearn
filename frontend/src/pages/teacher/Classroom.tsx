@@ -3,7 +3,7 @@ import { api } from '../../api/client'
 import type { Classroom } from '../../api/types'
 import { ErrorState, Loading } from '../../components/PageState'
 import { StatusBadge } from '../../components/StatusBadge'
-import { formatDate, misconceptionLabel, bySeverity, worstStatus } from '../../lib/labels'
+import { formatDate, misconceptionLabel, bySeverity, stateToStatus, statusLabel, worstStatus } from '../../lib/labels'
 import { submissionArea } from '../../lib/studentData'
 import { useApi } from '../../lib/useApi'
 import { JoinCodeCard, RequireClass } from './shared'
@@ -73,7 +73,7 @@ function Room({ room }: { room: Classroom }) {
                   <div className="split-header">
                     <Link to={`/teacher/students/${s.id}`} style={{ textDecoration: 'none', color: 'inherit', flex: 1 }}>
                       <h3 style={{ margin: 0 }}>{s.display_name}</h3>
-                      <p style={{ marginTop: '0.25rem' }}>{top ? `${misconceptionLabel(top.misconception_id)} — ${top.state.toLowerCase().replace(/_/g, ' ')}` : 'No misconception tracked'}</p>
+                      <p style={{ marginTop: '0.25rem' }}>{top ? `${misconceptionLabel(top.misconception_id)} — ${statusLabel(stateToStatus(top.state)).toLowerCase()}` : 'No misconception tracked'}</p>
                       <p className="meta" style={{ marginTop: '0.35rem' }}>
                         {s.submission_count} submissions · {s.solved_problems} solved · {assigned} assigned problems
                       </p>

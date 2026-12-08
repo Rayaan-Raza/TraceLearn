@@ -48,7 +48,7 @@ function View({ room }: { room: Classroom }) {
               <div className="grid-3" style={{ marginTop: '1.1rem' }}>
                 <div>
                   <div className="faint" style={{ fontSize: '0.8rem' }}>Learner state</div>
-                  <div style={{ marginTop: '0.45rem', fontWeight: 650 }}>{s.state.replace(/_/g, ' ').toLowerCase()}</div>
+                  <div style={{ marginTop: '0.45rem', fontWeight: 650 }}>{statusLabel(stateToStatus(s.state))}</div>
                 </div>
                 <div>
                   <div className="faint" style={{ fontSize: '0.8rem' }}>Confidence</div>

@@ -3,7 +3,7 @@ import { api } from '../../api/client'
 import type { Classroom } from '../../api/types'
 import { ErrorState, Loading } from '../../components/PageState'
 import { StatusBadge } from '../../components/StatusBadge'
-import { bySeverity, misconceptionLabel, teacherLabel, worstStatus } from '../../lib/labels'
+import { bySeverity, misconceptionLabel, stateToStatus, statusLabel, teacherLabel, worstStatus } from '../../lib/labels'
 import { useApi } from '../../lib/useApi'
 import { RequireClass } from './shared'
 
@@ -37,7 +37,7 @@ function List({ room }: { room: Classroom }) {
                   <div>
                     <h2 style={{ margin: 0 }}>{s.display_name}</h2>
                     <p style={{ marginTop: '0.35rem' }}>
-                      {top ? `${misconceptionLabel(top.misconception_id)} — ${top.state.replace(/_/g, ' ').toLowerCase()}` : 'No continuing misconception'} · {s.solved_problems} solved
+                      {top ? `${misconceptionLabel(top.misconception_id)} — ${statusLabel(stateToStatus(top.state)).toLowerCase()}` : 'No continuing misconception'} · {s.solved_problems} solved
                     </p>
                   </div>
                   <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>

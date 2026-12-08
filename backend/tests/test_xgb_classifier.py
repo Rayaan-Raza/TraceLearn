@@ -340,3 +340,18 @@ def test_all_tests_passing_still_wins_over_the_model():
     )
     result = fuse_diagnosis([passed, model_evidence(_prediction("CPP_RANGE_CHECK", 0.98), max_weight=0.4)])
     assert result["primary"] == NO_MISCONCEPTION
+
+
+@pytest.mark.parametrize("p, missing, reason", [
+    (0.40, 3, "threshold 0.63"),
+    (0.70, 3, "below the bar set for that class"),
+    (0.90, 40, "40 of its 90 inputs were missing"),
+])
+def test_abstain_message_gives_the_reason_that_applied(p, missing, reason):
+    from backend.app.analysis.model_evidence import model_evidence
+    from backend.app.diagnosis.xgb_classifier import ModelPrediction
+
+    pred = ModelPrediction(variant="execution", model_sha256="x", top_label="CPP_OFF_BY_ONE", top_probability=p,
+                           abstained=True, threshold=0.63, temperature=1.0, probabilities={}, top_k=(),
+                           n_features=90, n_missing=missing)
+    assert reason in model_evidence(pred).description

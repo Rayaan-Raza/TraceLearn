@@ -9,7 +9,7 @@ import { useClasses } from '../../context/ClassContext'
 import { formatDate } from '../../lib/labels'
 import { useApi } from '../../lib/useApi'
 
-function JoinForm({ onJoined }: { onJoined: () => void }) {
+function JoinForm({ onJoined, joinedIds }: { onJoined: () => void; joinedIds: number[] }) {
   const [code, setCode] = useState('')
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
@@ -19,7 +19,7 @@ function JoinForm({ onJoined }: { onJoined: () => void }) {
     setMsg('')
     try {
       const room = await api.joinClassroom(code)
-      setMsg(`Joined ${room.code} — ${room.name}.`)
+      setMsg(joinedIds.includes(room.id) ? `You are already in ${room.code} — ${room.name}.` : `Joined ${room.code} — ${room.name}.`)
       setCode('')
       onJoined()
     } catch (err) {
@@ -131,7 +131,7 @@ export function StudentClassroomPage() {
 
       <section className="card">
         <div className="card-label">Join a class</div>
-        <JoinForm onJoined={() => void refresh()} />
+        <JoinForm onJoined={() => void refresh()} joinedIds={classrooms.map((c) => c.id)} />
       </section>
 
       <div className="grid-3">

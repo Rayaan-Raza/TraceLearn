@@ -32,10 +32,21 @@ export function ModelPanel({ items }: { items: EvidenceItem[] }) {
   const olderRule = details.decision_source == null && details.top_probability === 1
   const source = details.decision_source ?? 'model'
   const byClassifier = source === 'model' && !olderRule
-  const stage = olderRule ? 'rule or repair (record from before stages were stored)' : decisionSourceLabel(source)
+  // An abstention or "Other error" names nothing: the diagnosis above then comes from the rule evidence,
+  // so "Decided by: classifier" would credit the wrong stage.
+  const handedToRules = byClassifier && (abstained || details.top_label === 'CPP_OTHER_ERROR')
+  const stage = olderRule
+    ? 'rule or repair (record from before stages were stored)'
+    : handedToRules
+      ? `rule evidence (the classifier ${abstained ? 'abstained' : 'said Other error'})`
+      : decisionSourceLabel(source)
   const p = details.top_probability
   const band = p != null ? confidenceBandLabel(p) : ''
   const classifierLabel = details.classifier_label
+  // Same share as `xgb_classifier.MAX_MISSING_SHARE`: above it the classifier abstains, and its
+  // probabilities come from too few inputs to read (on Windows there is no run record, for example).
+  const missingShare = details.n_features ? (details.n_missing ?? 0) / details.n_features : 0
+  const tooFewInputs = missingShare > 0.25
 
   return (
     <section className="card" data-testid="model-panel">
@@ -65,6 +76,11 @@ export function ModelPanel({ items }: { items: EvidenceItem[] }) {
       {topK.length > 0 && (
         <div style={{ marginTop: '0.9rem' }}>
           <div className="card-label">Classifier probabilities (top {topK.length})</div>
+          {tooFewInputs ? (
+            <p className="muted" style={{ margin: '0.3rem 0 0' }}>
+              {details.n_missing} of {details.n_features} inputs were missing, so these figures are not reliable.
+            </p>
+          ) : null}
           <ul className="evidence-list" style={{ marginTop: '0.4rem' }}>
             {topK.map((tk) => (
               <li key={tk.label}>

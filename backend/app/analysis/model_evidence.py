@@ -28,7 +28,7 @@ from backend.app.analysis.evidence_models import EvidenceRecord
 from backend.app.config import settings
 from backend.app.db.models import EvidenceItem, EvidenceSourceType
 from backend.app.diagnosis.cpp_mapping import backend_code_for_model_label
-from backend.app.diagnosis.xgb_classifier import ModelPrediction
+from backend.app.diagnosis.xgb_classifier import MAX_MISSING_SHARE, ModelPrediction
 
 log = logging.getLogger(__name__)
 
@@ -60,16 +60,25 @@ def stored_model_prediction(db: Session, submission_id: int) -> ModelPrediction 
         return None
 
 
+def _abstain_reason(p: ModelPrediction) -> str:
+    """Why the classifier abstained. A class with its own bar (`decide`) can abstain above the global
+    threshold, and a prediction with too many missing features abstains whatever its probability, so
+    printing only the global threshold would read as a contradiction."""
+    best = f"best {p.top_label} at {p.top_probability:.2f}"
+    if p.n_features and p.n_missing / p.n_features > MAX_MISSING_SHARE:
+        return f"The classifier was not sure ({best}, but {p.n_missing} of its {p.n_features} inputs were missing)."
+    if p.top_probability >= p.threshold:
+        return f"The classifier was not sure ({best}, below the bar set for that class)."
+    return f"The classifier was not sure ({best}, threshold {p.threshold:.2f})."
+
+
 def model_evidence(prediction: ModelPrediction, max_weight: float | None = None) -> EvidenceRecord:
     ceiling = settings.model_evidence_weight if max_weight is None else max_weight
     details = prediction.as_dict()
     if prediction.abstained:
         return EvidenceRecord(
             source_type="model", evidence_code="MODEL_ABSTAINED", direction="neutral", weight=0.0,
-            description=(
-                f"The classifier was not sure (best {prediction.top_label} at "
-                f"{prediction.top_probability:.2f}, threshold {prediction.threshold:.2f})."
-            ),
+            description=_abstain_reason(prediction),
             details=details,
         )
     code = backend_code_for_model_label(prediction.top_label)

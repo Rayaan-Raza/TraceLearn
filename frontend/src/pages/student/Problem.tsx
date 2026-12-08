@@ -8,6 +8,13 @@ import { useApi } from '../../lib/useApi'
 
 const CodeEditor = lazy(() => import('../../components/CodeEditor'))
 
+// The C++ bank ships no starter code; a beginner should not face an empty editor.
+const CPP_SKELETON = '#include <iostream>\nusing namespace std;\n\nint main() {\n    \n    return 0;\n}\n'
+
+function starterFor(problem: { starter_code: string; language: string }) {
+  return problem.starter_code || (problem.language === 'cpp' ? CPP_SKELETON : '')
+}
+
 function draftKey(userId: number, problemId: string) {
   return `tl_draft_${userId}_${problemId}`
 }
@@ -32,7 +39,7 @@ export function ProblemPage() {
     } catch {
       /* storage unavailable */
     }
-    setCode(draft ?? data[0].starter_code)
+    setCode(draft ?? starterFor(data[0]))
   }, [data, me.user_id, problemId])
 
   function updateCode(v: string) {
@@ -136,11 +143,11 @@ export function ProblemPage() {
             className="btn btn-ghost"
             onClick={() => {
               if (
-                code !== problem.starter_code &&
+                code !== starterFor(problem) &&
                 !window.confirm('Replace your code with the starter code? Your current code will be lost.')
               )
                 return
-              updateCode(problem.starter_code)
+              updateCode(starterFor(problem))
             }}
             disabled={running}
           >

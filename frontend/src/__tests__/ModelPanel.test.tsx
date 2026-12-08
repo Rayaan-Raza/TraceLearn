@@ -82,6 +82,17 @@ describe('ModelPanel, outcomes that are not a named decision', () => {
     const panel = screen.getByTestId('model-panel')
     expect(within(panel).getByText('Abstained')).toBeInTheDocument()
     expect(within(panel).queryByText(/confidence/i)).toBeNull()
+    expect(within(panel).getByText('Decided by: rule evidence (the classifier abstained)')).toBeInTheDocument()
+  })
+
+  it('too many inputs missing: the probabilities carry a warning', () => {
+    render(<ModelPanel items={[record({ abstained: true, top_probability: 0.94, n_features: 187, n_missing: 101 }, 'MODEL_ABSTAINED')]} />)
+    expect(screen.getByText('101 of 187 inputs were missing, so these figures are not reliable.')).toBeInTheDocument()
+  })
+
+  it('OTHER_ERROR: the panel does not credit the classifier with the diagnosis', () => {
+    render(<ModelPanel items={[record({ top_label: 'CPP_OTHER_ERROR', top_probability: 0.9, top_k: [] }, 'MODEL_OTHER_ERROR')]} />)
+    expect(screen.getByText('Decided by: rule evidence (the classifier said Other error)')).toBeInTheDocument()
   })
 
   it('OTHER_ERROR: has its own display name, not the generic fallback', () => {
