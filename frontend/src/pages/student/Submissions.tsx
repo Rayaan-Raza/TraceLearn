@@ -71,7 +71,7 @@ export function StudentSubmissionsPage() {
                   <td>{submissionArea(s) ?? '—'}</td>
                   <td>
                     <span className="btn btn-ghost" style={{ padding: 0 }}>
-                      View solution →
+                      View attempt →
                     </span>
                   </td>
                 </tr>

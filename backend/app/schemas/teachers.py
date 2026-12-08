@@ -3,9 +3,10 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-from backend.app.diagnosis.taxonomy import ALL_LABELS, CPP_MISCONCEPTIONS
+from backend.app.diagnosis.taxonomy import ALL_LABELS, CPP_MISCONCEPTIONS, CPP_OTHER_ERROR
 
-VALID_LABELS = set(ALL_LABELS) | set(CPP_MISCONCEPTIONS)
+# A teacher may correct a C++ diagnosis to "Other error": the classifier's own class for a fault outside the taxonomy.
+VALID_LABELS = set(ALL_LABELS) | set(CPP_MISCONCEPTIONS) | {CPP_OTHER_ERROR}
 
 
 class TeacherReviewCreate(BaseModel):

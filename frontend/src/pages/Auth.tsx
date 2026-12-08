@@ -54,10 +54,10 @@ export function AuthPage() {
         </div>
 
         <div className="mode-switch" style={{ marginBottom: '1.25rem' }}>
-          <button type="button" className={mode === 'login' ? 'active' : ''} aria-pressed={mode === 'login'} onClick={() => setMode('login')}>
+          <button type="button" className={mode === 'login' ? 'active' : ''} aria-pressed={mode === 'login'} onClick={() => { setMode('login'); setError('') }}>
             Sign in
           </button>
-          <button type="button" className={mode === 'register' ? 'active' : ''} aria-pressed={mode === 'register'} onClick={() => setMode('register')}>
+          <button type="button" className={mode === 'register' ? 'active' : ''} aria-pressed={mode === 'register'} onClick={() => { setMode('register'); setError('') }}>
             Create account
           </button>
         </div>

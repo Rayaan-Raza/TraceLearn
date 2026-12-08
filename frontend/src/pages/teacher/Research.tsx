@@ -43,6 +43,8 @@ export function ResearchPage() {
   const cur = (m.current_only_metrics ?? {}) as Metrics
   const hist = (m.history_aware_metrics ?? {}) as Metrics
   const synthetic = (students.data ?? []).filter((s) => s.is_synthetic)
+  // The metrics are scored on labelled attempts only; with none the backend reports 0.0, not "no data".
+  const labelled = Array.isArray(m.misconception_labels) ? m.misconception_labels.length : 0
   const rows: [string, unknown, unknown][] = [
     ['Accuracy', pct(cur.accuracy), pct(hist.accuracy)],
     ['Macro precision', pct(cur.macro_precision), pct(hist.macro_precision)],
@@ -65,7 +67,13 @@ export function ResearchPage() {
             History changed {String(m.history_changed_predictions ?? 0)} predictions, {String(m.history_changed_correctly ?? 0)} of them correctly · learner-state accuracy{' '}
             {pct(m.learner_state_accuracy)}
           </p>
+          <p className="muted" style={{ margin: '0.3rem 0 0' }}>
+            {labelled
+              ? `Scored on ${labelled} labelled attempt${labelled === 1 ? '' : 's'}. Macro scores average every label, including labels with no attempts here, so they can be far below accuracy.`
+              : 'No labelled attempts yet. Run a demo sequence or the synthetic experiment to fill this table.'}
+          </p>
         </div>
+        {labelled ? (
         <table className="table">
           <thead>
             <tr>
@@ -84,6 +92,7 @@ export function ResearchPage() {
             ))}
           </tbody>
         </table>
+        ) : null}
       </section>
 
       {model.data && (

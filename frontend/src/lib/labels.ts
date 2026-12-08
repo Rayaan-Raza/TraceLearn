@@ -117,7 +117,7 @@ export function teacherLabel(status: UiStatus): string {
     case 'review':
       return 'Review diagnosis'
     case 'isolated':
-      return 'Watch'
+      return 'Isolated'
     case 'improving':
       return 'Improving'
     case 'none':

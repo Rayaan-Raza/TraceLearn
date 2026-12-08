@@ -10,6 +10,7 @@ import {
   formatDate,
   stateToStatus,
   statusExplanation,
+  statusLabel,
   type ChartPoint,
   type ProblemStatus,
   type UiStatus,
@@ -122,13 +123,15 @@ export function conceptStories(bundle: StudentBundle | null, problemTitle: (id: 
       const diagnosed = entry.primary_diagnosis === st.misconception_id
       if (!t && !diagnosed) continue
       const status = stateToStatus(t?.new_state ?? 'NEW')
-      const good = status === 'improving' || status === 'none'
+      const solved = entry.execution_status === 'success'
+      const good = solved || status === 'improving' || status === 'none'
+      // The same names as the status badges; a passing attempt says so before the status.
+      const before = t ? statusLabel(stateToStatus(t.old_state)) : ''
+      const after = statusLabel(status)
       events.push({
         label: `${problemTitle(entry.problem_id)} · attempt ${entry.attempt_number}`,
         detail: t
-          ? t.old_state === t.new_state
-            ? `Still ${t.new_state.toLowerCase().replace(/_/g, ' ')} (confidence ${Math.round(t.new_confidence * 100)}%)`
-            : `${t.old_state.toLowerCase().replace(/_/g, ' ')} → ${t.new_state.toLowerCase().replace(/_/g, ' ')}`
+          ? `${solved ? 'Solved. ' : ''}${before === after ? `Status: ${after}` : `Status: ${before} → ${after}`}`
           : 'Mistake seen',
         tone: good ? 'positive' : 'negative',
         date: formatDate(entry.submitted_at),

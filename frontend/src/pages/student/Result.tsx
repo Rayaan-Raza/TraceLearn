@@ -113,11 +113,28 @@ export function ResultPage() {
       ? 'Your code did not compile'
       : data.status === 'timeout'
         ? 'Your code took too long'
-        : data.status === 'system_error'
-          ? 'We could not run your code'
-          : allPassed
-            ? 'All tests passed'
-            : 'Not quite yet'
+        : data.status === 'runtime_error'
+          ? 'Your code crashed'
+          : data.status === 'system_error'
+            ? 'We could not run your code'
+            : allPassed
+              ? 'All tests passed'
+              : 'Not quite yet'
+  // Visible examples first, then the rest; the server hides the names of hidden and diagnostic tests.
+  const examples = tests.filter((t) => t.test_type === 'visible')
+  const others = tests.filter((t) => t.test_type !== 'visible')
+  const ordered = [
+    ...examples.map((t, i) => ({ t, label: `Example ${i + 1}` })),
+    ...others.map((t, i) => ({ t, label: `Test ${i + 1}` })),
+  ]
+  const stoppedOutput = (errorType: string | null | undefined) =>
+    errorType === 'RuntimeError'
+      ? 'Crashed before printing an answer'
+      : errorType === 'Timeout'
+        ? 'Stopped: took too long'
+        : errorType === 'MemoryLimitExceeded'
+          ? 'Stopped: used too much memory'
+          : errorType
 
   return (
     <div className="stack">
@@ -136,6 +153,15 @@ export function ResultPage() {
         </div>
       </header>
 
+      {data.status === 'runtime_error' && !data.stderr ? (
+        <section className="card">
+          <p style={{ margin: 0 }}>
+            Your program stopped with an error while it ran, for example a division by zero, an index outside an array, or a
+            pointer that does not point to anything. Check the lines that run before the first output.
+          </p>
+        </section>
+      ) : null}
+
       {data.stderr && !allPassed ? (
         <section className="card">
           <div className="card-label">{data.status === 'syntax_error' ? 'Compiler output' : 'Error output'}</div>
@@ -151,7 +177,7 @@ export function ResultPage() {
           </div>
           <div className="output-box">
             <div className="label">Your output</div>
-            <code>{firstVisibleFail.error_type && firstVisibleFail.actual_output_json == null ? firstVisibleFail.error_type : display(firstVisibleFail.actual_output_json)}</code>
+            <code>{firstVisibleFail.error_type && firstVisibleFail.actual_output_json == null ? stoppedOutput(firstVisibleFail.error_type) : display(firstVisibleFail.actual_output_json)}</code>
           </div>
         </div>
       ) : !allPassed && hiddenFails > 0 ? (
@@ -173,10 +199,10 @@ export function ResultPage() {
               </tr>
             </thead>
             <tbody>
-              {tests.map((t, i) => (
+              {ordered.map(({ t, label }) => (
                 <tr key={t.test_case_id}>
-                  <td>{t.name ?? `Test ${i + 1}`}</td>
-                  <td style={{ textTransform: 'capitalize' }}>{t.test_type ?? '—'}</td>
+                  <td>{label}</td>
+                  <td>{t.test_type === 'visible' ? 'Visible' : 'Hidden'}</td>
                   <td>
                     <StatusBadge status={t.passed ? 'correct' : 'incorrect'} />
                   </td>
@@ -255,7 +281,7 @@ export function ResultPage() {
       {allPassed && (
         <div className="btn-row">
           <Link className="btn btn-primary" to="/student/practice">
-            Next problem
+            Choose another problem
           </Link>
           <Link className="btn btn-secondary" to="/student/progress">
             View Progress
